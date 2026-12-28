@@ -32,6 +32,10 @@ import KSVacuum.GaussianGradient
 import KSVacuum.GaussianTrace
 import KSVacuum.Gradient
 import KSVacuum.Grid
+import KSVacuum.HaarClosure
+import KSVacuum.HaarFrame
+import KSVacuum.HaarTransport
+import KSVacuum.HaarTree
 import KSVacuum.HeatModes
 import KSVacuum.HeatTrace
 import KSVacuum.Hodge
@@ -106,6 +110,7 @@ import KSVacuum.Tree
 import KSVacuum.TreeChart
 import KSVacuum.TreeGauge
 import KSVacuum.TreeMap
+import KSVacuum.TreeSlots
 import KSVacuum.UniformOscillator
 import KSVacuum.Velocity
 import KSVacuum.WeakData

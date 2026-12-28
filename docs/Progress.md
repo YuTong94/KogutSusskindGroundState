@@ -94,6 +94,11 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [TerminalPin](../KSVacuum/TerminalPin.lean) splits a plan at a retained size. The same split localizes the smoothed pin to the retained slice and factors the linear response through the retained field. [TerminalAngles](../KSVacuum/TerminalAngles.lean) bounds the exponent on balls of radius x², proves suppression exp(−δ x^(−1/50)) if any winding exceeds x^0.49 and bounds each spatial tree angle by 4πL⁴ times the common curvature and winding tolerance.
 * [TemporalTree](../KSVacuum/TemporalTree.lean) proves the temporal plaquette inequality is preserved by independent changes of frame at its two ends. The tree-fixed temporal link has a small left factor relative to its root value with angular logarithm bounded by 2πL times the temporal plaquette tolerance.
 
+## Haar measure in the tree coordinates, §6.1
+
+* [TreeSlots](../KSVacuum/TreeSlots.lean) counts exactly N²−1 tree coordinates and N²+1 remaining spatial coordinates per slice. [HaarFrame](../KSVacuum/HaarFrame.lean) proves preservation of the product measure under left and right translations chosen using other variables. [HaarTree](../KSVacuum/HaarTree.lean) proves the residual law on any number of slices. [HaarTransport](../KSVacuum/HaarTransport.lean) identifies that change with the quaternion tree gauge for a representation sending the original link values to unit quaternions.
+* [HaarClosure](../KSVacuum/HaarClosure.lean) constructs the successive root frames. In a product of Haar probabilities the open root links transform to the identity. The closure and all re-framed nonroot links have joint product Haar law. The integral formula includes no extra multiplicative factor. These are measure identities prior to weighting by the action. The Gaussian determinant and quotient identities require additional arguments.
+
 ## Open work
 
 The remaining inputs include the regular-history estimates, identification of the relevant heat kernels, the local matching and filling estimates, trace matching, semiclassical localization and circuit construction.

@@ -170,3 +170,10 @@ KSVacuum.Weak.discard
 KSVacuum.Weak.angular_bound
 KSVacuum.Weak.TimeRegular.change
 KSVacuum.Weak.time_log
+KSVacuum.Haar.dependent_frames
+KSVacuum.Haar.integrate_closure
+KSVacuum.Haar.branch_count
+KSVacuum.Haar.free_count
+KSVacuum.Haar.residual_law
+KSVacuum.Haar.time_slices
+KSVacuum.Haar.map_fix

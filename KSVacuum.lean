@@ -76,9 +76,11 @@ import KSVacuum.EndpointAccuracy
 import KSVacuum.EndpointBits
 import KSVacuum.EndpointEnergy
 import KSVacuum.EndpointGap
+import KSVacuum.EndpointLCU
 import KSVacuum.EndpointSchedule
 import KSVacuum.EndpointStep
 import KSVacuum.EndpointTail
+import KSVacuum.EndpointTerms
 import KSVacuum.EndpointVacuum
 import KSVacuum.EndpointWarm
 import KSVacuum.EnergyChange
@@ -164,12 +166,18 @@ import KSVacuum.LemmaTwo
 import KSVacuum.LevelGrowth
 import KSVacuum.Linear
 import KSVacuum.LinearBound
+import KSVacuum.LinkBasis
 import KSVacuum.LinkDegrees
 import KSVacuum.LinkDirections
+import KSVacuum.LinkPolynomials
 import KSVacuum.LinkQuadrature
 import KSVacuum.LinkSpin
+import KSVacuum.LocalElectric
+import KSVacuum.LocalEntries
 import KSVacuum.LocalHamiltonian
+import KSVacuum.LocalMagnetic
 import KSVacuum.LocalMatrix
+import KSVacuum.LocalProduct
 import KSVacuum.LogConvex
 import KSVacuum.LogThreshold
 import KSVacuum.LowerTests
@@ -222,6 +230,7 @@ import KSVacuum.Potential
 import KSVacuum.PotentialNodes
 import KSVacuum.PotentialVariation
 import KSVacuum.PreparationSchedule
+import KSVacuum.ProductBasis
 import KSVacuum.ProjectedDerivatives
 import KSVacuum.Pulse
 import KSVacuum.PulseDecomposition
@@ -279,6 +288,7 @@ import KSVacuum.SpatialControl
 import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
+import KSVacuum.SpectatorIntegral
 import KSVacuum.SpectralFilter
 import KSVacuum.SpectralForm
 import KSVacuum.SpectralLine
@@ -296,6 +306,7 @@ import KSVacuum.TaylorSegment
 import KSVacuum.TaylorSimulation
 import KSVacuum.TaylorWords
 import KSVacuum.TemporalTree
+import KSVacuum.TensorCut
 import KSVacuum.TensorQuadrature
 import KSVacuum.Terminal
 import KSVacuum.TerminalAngles

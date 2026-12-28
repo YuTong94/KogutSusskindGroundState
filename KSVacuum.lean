@@ -57,6 +57,7 @@ import KSVacuum.ControlledSum
 import KSVacuum.CoordinateEnergy
 import KSVacuum.CoordinateWave
 import KSVacuum.CorrectedCurve
+import KSVacuum.CovarianceScale
 import KSVacuum.CrossTerm
 import KSVacuum.CubeMass
 import KSVacuum.Cubic
@@ -158,8 +159,10 @@ import KSVacuum.HorizontalPenalty
 import KSVacuum.IMS
 import KSVacuum.IndependentRecords
 import KSVacuum.InfiniteTrials
+import KSVacuum.InitialCovariance
 import KSVacuum.InterlaceMatrix
 import KSVacuum.InverseDecay
+import KSVacuum.InverseFrequency
 import KSVacuum.Joining
 import KSVacuum.KernelRows
 import KSVacuum.Laplacian
@@ -267,6 +270,8 @@ import KSVacuum.RelativeLoss
 import KSVacuum.RelativeRamp
 import KSVacuum.RelativeResolvent
 import KSVacuum.Replacement
+import KSVacuum.ResidualBasis
+import KSVacuum.ResidualMap
 import KSVacuum.ResolventChange
 import KSVacuum.ResolventRegularity
 import KSVacuum.RingJensen
@@ -287,6 +292,7 @@ import KSVacuum.ScheduledRamps
 import KSVacuum.ScheduledScheme
 import KSVacuum.ScheduledWell
 import KSVacuum.Schur
+import KSVacuum.SchurVariance
 import KSVacuum.SearchSchedule
 import KSVacuum.SectorReduction
 import KSVacuum.SeedProjection

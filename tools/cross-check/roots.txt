@@ -562,3 +562,13 @@ KSVacuum.Physical.LocalData.seed_bound
 KSVacuum.Physical.LocalData.projected_eventually
 KSVacuum.Physical.seed_schedule
 KSVacuum.Physical.paper_reduction
+KSVacuum.Initialization.dimension
+KSVacuum.Initialization.bijective
+KSVacuum.Initialization.transpose_upper
+KSVacuum.Initialization.inverse_identity
+KSVacuum.Initialization.inverse_bounds
+KSVacuum.Initialization.covariance_range
+KSVacuum.Initialization.Range.regression
+KSVacuum.Initialization.Regression.schur
+KSVacuum.Initialization.scaled_covariance
+KSVacuum.Initialization.conditional_bounds

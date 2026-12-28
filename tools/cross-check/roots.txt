@@ -518,3 +518,10 @@ KSVacuum.LCU.Decomposition.exact_repeat
 KSVacuum.LCU.allocation
 KSVacuum.LCU.Decomposition.simulation
 KSVacuum.LCU.Decomposition.ideal
+KSVacuum.LCU.signed_unit
+KSVacuum.LCU.entry_sum
+KSVacuum.LCU.entry_mass
+KSVacuum.LCU.entry_bound
+KSVacuum.LCU.total_bound
+KSVacuum.LCU.choices_bound
+KSVacuum.LCU.segments_bound

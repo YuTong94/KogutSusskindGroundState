@@ -263,6 +263,10 @@ The sentence on B₁ in “Sizes for digitization and evolution” cannot hold w
 * [ObliviousAmplification](../KSVacuum/ObliviousAmplification.lean) and [AmplificationError](../KSVacuum/AmplificationError.lean) verify the cubic identity, unitarity, exactness at half amplitude and stability. [Leakage](../KSVacuum/Leakage.lean) and [TaylorSegment](../KSVacuum/TaylorSegment.lean) bound the full vector error with the work registers retained and reused.
 * [PulseDecomposition](../KSVacuum/PulseDecomposition.lean) and [TaylorSimulation](../KSVacuum/TaylorSimulation.lean) prove `LCU.Decomposition.simulation`. Given a positive decomposition into unitaries with mass Λ, take n = ⌈|t|Λ/log 2⌉ + 1 identical segments and degree 2(p + ⌊log₂ n⌋ + 5). The vector error for any unit input is ≤ 2^(−p), including a contraction error of 2^(−p−⌊log₂ n⌋−3) per segment in operator norm. This is an operator construction. Preparing the registers by uniform finite gates and bounding the cost of the endpoint coefficients are additional steps.
 
+## Positive decompositions of sums of local terms, §8.3
+
+* [SignedPermutations](../KSVacuum/SignedPermutations.lean), [LocalMatrix](../KSVacuum/LocalMatrix.lean) and [LocalHamiltonian](../KSVacuum/LocalHamiltonian.lean) give a variant of the Pauli expansion. In a basis indexed by the active and spectator registers, each local matrix entry uses two signed transpositions with a common phase. The second sign cancels all but the specified column. For q terms in local dimension ≤ D with entries bounded by B, the exact decomposition uses at most 2qD² choices and has mass ≤ qD²B. The register factorization may vary with the term. It remains to identify the actual Hamiltonian in such bases and supply an efficient description of the entries and changes of register order.
+
 ## Open work
 
 The two uniform gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

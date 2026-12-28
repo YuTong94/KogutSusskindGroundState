@@ -168,6 +168,8 @@ import KSVacuum.LinkDegrees
 import KSVacuum.LinkDirections
 import KSVacuum.LinkQuadrature
 import KSVacuum.LinkSpin
+import KSVacuum.LocalHamiltonian
+import KSVacuum.LocalMatrix
 import KSVacuum.LogConvex
 import KSVacuum.LogThreshold
 import KSVacuum.LowerTests
@@ -266,6 +268,7 @@ import KSVacuum.ScheduledScheme
 import KSVacuum.Schur
 import KSVacuum.SectorReduction
 import KSVacuum.SeedScale
+import KSVacuum.SignedPermutations
 import KSVacuum.SimulationCeiling
 import KSVacuum.SimulationSpeed
 import KSVacuum.SimulationTaylor

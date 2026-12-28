@@ -84,4 +84,9 @@ theorem polys_dim (n : ℕ) : finrank ℂ (polys n) ≤ (n+1)^4 := by
   apply (Fintype.card_range_le _).trans
   simp [Index]
 
+theorem polys_mono {k : ℕ} (h : n ≤ k) : polys n ≤ polys k := by
+  apply Submodule.span_le.mpr
+  rintro g ⟨d,hd,rfl⟩
+  exact Submodule.subset_span ⟨d,hd.trans h,rfl⟩
+
 end KSVacuum.Physical.Tensor

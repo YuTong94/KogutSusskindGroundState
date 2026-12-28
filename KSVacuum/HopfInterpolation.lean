@@ -1,5 +1,5 @@
 import KSVacuum.FourierTable
-import KSVacuum.LinkBasis
+import KSVacuum.LinkPolynomials
 
 /-!
 # Coefficient and variation bounds from a finite Fourier table on the unit circle

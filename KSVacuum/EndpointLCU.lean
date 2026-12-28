@@ -3,9 +3,9 @@ import KSVacuum.EndpointTerms
 /-!
 # A polynomial-weight unitary expansion of the actual cutoff
 
-Each matrix element is specified by a fixed choice of spectator
-labels. The basis used to define the expansion is the same product
-basis in each term, up to splitting its link indices.
+Each local block is given by one-link diagonal energies or a finite
+sum of products of integer moment tables and radicals. The product
+basis is regrouped by the active links in each term.
 -/
 
 noncomputable section
@@ -25,13 +25,33 @@ def order (hn : 0 < N) (n : ℕ) (a : Term N) :
   regroup hn (zone hn a) n
 
 def small (hn : 0 < N) (x : ℝ) (n : ℕ) (a : Term N) : Active hn n a → Active hn n a → ℂ :=
-  block (zone hn a) (entry hn x a)
+  match a with
+  | .inl e => fun i j => ((x:ℂ)/2) * PW.electricBlock e i j
+  | .inr v => fun i j => (x:ℂ)⁻¹ * PW.magneticBlock hn v i j
+
+theorem small_eq (n : ℕ) (a : Term N) :
+    small hn x n a = block (zone hn a) (entry hn x a) := by
+  cases a with
+  | inl e =>
+    funext i j
+    exact congrArg (((x:ℂ)/2) * ·) (PW.electric_block e i j).symm
+  | inr v =>
+    funext i j
+    exact congrArg ((x:ℂ)⁻¹ * ·) (PW.magnetic_block hn v i j).symm
 
 theorem small_bound {x : ℝ} (hx : 0 < x) (n : ℕ) (a : Term N) (i j : Active hn n a) :
-    ‖small hn x n a i j‖ ≤ cap N n x := term_bound hn hx _ _ _
+    ‖small hn x n a i j‖ ≤ cap N n x := by
+  rw [small_eq]
+  exact term_bound hn hx _ _ _
 
-theorem active_size (n : ℕ) (a : Term N) : Fintype.card (Active hn n a) ≤ (n+1)^16 :=
-  inside_size _ (zone_card hn a) _
+theorem active_size (n : ℕ) (a : Term N) : Fintype.card (Active hn n a) ≤ (n+1)^12 := by
+  change Fintype.card (Inside (zone hn a) n) ≤ _
+  unfold Inside
+  rw [Fintype.card_fun,Fintype.card_coe]
+  apply (Nat.pow_le_pow_left (size_cubic n) _).trans
+  rw [← pow_mul]
+  have h := zone_card hn a
+  exact Nat.pow_le_pow_right (by omega) (by omega)
 
 theorem expansion (n : ℕ) :
     LCU.localSum (order hn n) (small hn x n) = endpoint hn hm x n := by
@@ -41,7 +61,9 @@ theorem expansion (n : ℕ) :
   ext i
   rw [OrthonormalBasis.repr_apply_apply,OrthonormalBasis.repr_apply_apply,fullBasis_apply,
     fullBasis_apply,endpoint_terms,LCU.localSum,sum_apply,inner_sum]
-  exact sum_congr rfl fun a _ => local_entry _ hn (term_local hn x n a) i j
+  refine sum_congr rfl fun a _ => ?_
+  rw [small_eq]
+  exact local_entry _ hn (term_local hn x n a) i j
 
 abbrev Labels (hn : 0 < N) (n : ℕ) := LCU.Choices (Active hn n)
 
@@ -52,12 +74,12 @@ def expansionLCU (n : ℕ) : LCU.Decomposition (Labels hn n) (endpoint hn hm x n
   unit := (LCU.decomposition (order hn n) (small hn x n)).unit
   eq := (LCU.decomposition (order hn n) (small hn x n)).eq.trans (expansion hn hm x n)
 
-theorem label_count (n : ℕ) : Fintype.card (Labels hn n) ≤ 14*N^2*(n+1)^32 := by
+theorem label_count (n : ℕ) : Fintype.card (Labels hn n) ≤ 6*N^2*(n+1)^24 := by
   apply (LCU.choices_bound (active_size hn n)).trans_eq
   rw [term_count,← pow_mul]
   ring
 
-def massBound (N n : ℕ) (x : ℝ) := 7*(N:ℝ)^2*((n:ℝ)+1)^32*cap N n x
+def massBound (N n : ℕ) (x : ℝ) := 3*(N:ℝ)^2*((n:ℝ)+1)^24*cap N n x
 
 theorem mass_bound {x : ℝ} (hx : 0 < x) (n : ℕ) :
     (expansionLCU hn hm x n).mass ≤ massBound N n x := by

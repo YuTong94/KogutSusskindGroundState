@@ -1,9 +1,9 @@
-import KSVacuum.LocalMagnetic
+import KSVacuum.PWElectric
 
 /-!
-# The 7N² local summands of the endpoint
+# The 3N² local summands of the endpoint
 
-The full spin compression has one term per angular generator and
+The full spin compression has one diagonal term per link and
 one per face. The pin vanishes identically at this endpoint.
 -/
 
@@ -16,14 +16,14 @@ attribute [local instance] Physical.complete
 
 variable {N m n : ℕ} (hn : 0 < N) (hm : 1 < m) (x : ℝ)
 
-abbrev Term (N : ℕ) := Generator N ⊕ Sites N
+abbrev Term (N : ℕ) := Edge N ⊕ Sites N
 
-theorem term_count (N : ℕ) : Fintype.card (Term N) = 7*N^2 := by
-  rw [Fintype.card_sum,generator_count]
-  simp only [Sites,Fintype.card_prod,Fintype.card_fin]
+theorem term_count (N : ℕ) : Fintype.card (Term N) = 3*N^2 := by
+  rw [Fintype.card_sum]
+  simp only [Edge,Sites,Fintype.card_prod,Fintype.card_fin,show Fintype.card Axis = 2 by decide]
   ring
 
-def zone : Term N → Finset (Edge N) := Sum.elim (fun a => {edgeOf a}) (sides hn)
+def zone : Term N → Finset (Edge N) := Sum.elim (fun a => {a}) (sides hn)
 
 theorem zone_card (a : Term N) : (zone hn a).card ≤ 4 := by
   cases a with
@@ -31,7 +31,7 @@ theorem zone_card (a : Term N) : (zone hn a).card ≤ 4 := by
   | inr v => exact sides_size hn v
 
 def entry : Term N → Multi N n → Multi N n → ℂ :=
-  Sum.elim (fun a i j => ((x:ℂ)/2) * electricEntry hn a i j)
+  Sum.elim (fun a i j => ((x:ℂ)/2) * PW.electricEntry a i j)
     (fun v i j => (x:ℂ)⁻¹ * magneticEntry hn v i j)
 
 theorem Local.scale {s : Finset (Edge N)} {f : Multi N n → Multi N n → ℂ} (h : Local s f) (z : ℂ) :
@@ -43,14 +43,14 @@ theorem Local.scale {s : Finset (Edge N)} {f : Multi N n → Multi N n → ℂ} 
 
 theorem term_local (n : ℕ) (a : Term N) : Local (zone hn a) (entry (n := n) hn x a) := by
   cases a with
-  | inl i => exact (electric_local hn i n).scale _
+  | inl i => exact (PW.electric_local i n).scale _
   | inr v => exact (magnetic_local hn v n).scale _
 
-def cap (N n : ℕ) (x : ℝ) := x/2*ceiling N n + 8*(N:ℝ)^2/x
+def cap (N n : ℕ) (x : ℝ) := x/2*Test.weight n + 8*(N:ℝ)^2/x
 
 variable {x}
 theorem cap_nonneg (N n : ℕ) (hx : 0 < x) : 0 ≤ cap N n x := by
-  unfold cap ceiling Test.weight
+  unfold cap Test.weight
   positivity
 
 theorem term_bound (hx : 0 < x) (a : Term N) (i j : Multi N n) :
@@ -59,11 +59,11 @@ theorem term_bound (hx : 0 < x) (a : Term N) (i j : Multi N n) :
   cases a with
   | inl k =>
     apply le_add_of_le_of_nonneg _ (by positivity)
-    change ‖((x:ℂ)/2) * electricEntry hn k i j‖ ≤ _
+    change ‖((x:ℂ)/2) * PW.electricEntry k i j‖ ≤ _
     rw [norm_mul,norm_div,Complex.norm_real,Real.norm_of_nonneg hx.le,Complex.norm_ofNat]
-    exact mul_le_mul_of_nonneg_left (electric_entry_bound _ _ _ _) (by positivity)
+    exact mul_le_mul_of_nonneg_left (PW.electric_bound _ _ _) (by positivity)
   | inr v =>
-    apply le_add_of_nonneg_of_le (by unfold ceiling Test.weight; positivity)
+    apply le_add_of_nonneg_of_le (by unfold Test.weight; positivity)
     change ‖(x:ℂ)⁻¹ * magneticEntry hn v i j‖ ≤ _
     rw [norm_mul,norm_inv,Complex.norm_real,Real.norm_of_nonneg hx.le,div_eq_inv_mul]
     exact mul_le_mul_of_nonneg_left (magnetic_entry_bound _ _ _ _) (by positivity)
@@ -78,9 +78,9 @@ theorem endpoint_terms (x : ℝ) (i j : Multi N n) :
     ⟪state hn i,endpoint hn hm x n (state hn j)⟫_ℂ = ∑ a, entry hn x a i j := by
   change ⟪state hn i,compressed (embed hn .full n) hm x 0 (state hn j)⟫_ℂ = _
   rw [compressed,LinearMap.add_apply,LinearMap.smul_apply,inner_add_right,
-    inner_smul_right,kinetic_pair,ContinuousLinearMap.coe_coe,sandwich_right,
+    inner_smul_right,kinetic_pair,PW.electric_total,ContinuousLinearMap.coe_coe,sandwich_right,
     multiplier_apply,Complex.ofReal_zero,zero_smul,add_zero,inner_smul_right,
-    magnetic_sum,inner_sum,electric,mul_sum,mul_sum,Fintype.sum_sum_type]
+    magnetic_sum,inner_sum,mul_sum,mul_sum,Fintype.sum_sum_type]
   rfl
 
 end KSVacuum.Physical.Tensor

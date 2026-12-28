@@ -274,7 +274,7 @@ The sentence on B₁ in “Sizes for digitization and evolution” cannot hold w
 
 * [LinkPolynomials](../KSVacuum/LinkPolynomials.lean), [LinkBasis](../KSVacuum/LinkBasis.lean), [TensorCut](../KSVacuum/TensorCut.lean) and [ProductBasis](../KSVacuum/ProductBasis.lean) construct an orthonormal basis in the actual product Haar space at degree n. The proof checks both inclusions between the product basis span and the full band. One link has at most (n+1)⁴ basis labels.
 * [LocalEntries](../KSVacuum/LocalEntries.lean), [SpectatorIntegral](../KSVacuum/SpectatorIntegral.lean) and [LocalProduct](../KSVacuum/LocalProduct.lean) split a basis label and integral into the active links and the remaining links. [LocalElectric](../KSVacuum/LocalElectric.lean) differentiates the translated matrix identity to prove support on one link. [LocalMagnetic](../KSVacuum/LocalMagnetic.lean) checks the four-link plaquette support and the exact sum of their multiplication operators.
-* [EndpointTerms](../KSVacuum/EndpointTerms.lean) and [EndpointLCU](../KSVacuum/EndpointLCU.lean) identify the unrestricted endpoint compression with this local sum. There are 7N² terms, at most 14N²(n+1)³² coefficient labels, and a polynomial bound on the sum of the absolute coefficients for any fixed x > 0. `Physical.Tensor.simulate_endpoint` applies the full-vector Taylor theorem to this Hamiltonian. The chosen one-link basis is obtained by finite-dimensional existence. Uniform computation of the entries and finite gate costs remain open.
+* [EndpointTerms](../KSVacuum/EndpointTerms.lean) and [EndpointLCU](../KSVacuum/EndpointLCU.lean) identify the unrestricted endpoint compression with this local sum. There are 3N² terms, at most 6N²(n+1)²⁴ coefficient labels, and a polynomial bound on the sum of the absolute coefficients for any fixed x > 0. `Physical.Tensor.simulate_endpoint` applies the full-vector Taylor theorem to this Hamiltonian. The [explicit occupation basis and local blocks](LinkBasis.md) give exact finite formulas. Uniform bit and gate costs remain open.
 
 ## Ranking the candidate preparations without a gap input, §§7.4 and 8
 
@@ -493,6 +493,30 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 * [SelectionClock](../KSVacuum/SelectionClock.lean), [SelectionBranch](../KSVacuum/SelectionBranch.lean) and [CommonReadout](../KSVacuum/CommonReadout.lean) prove the dyadic clock bound and the equality of the repeated Fourier measurement with the spectral description. The operation uses a common local sum and a rational bandwidth.
 * [SelectionExperiment](../KSVacuum/SelectionExperiment.lean), [SelectionPicker](../KSVacuum/SelectionPicker.lean) and [SelectionReport](../KSVacuum/SelectionReport.lean) prove the discarded-record estimate. [Unconditional](../KSVacuum/Unconditional.lean) applies it to the full cutoff with a valid constant replacement, success probability one and operational distance at most 23ε/80 under the [stated tolerances](Schedule.md#selection-after-discarding-the-records).
 * [SearchSchedule](../KSVacuum/SearchSchedule.lean), [PaperReduction](../KSVacuum/PaperReduction.lean) and [CellSeed](../KSVacuum/CellSeed.lean) now use this rule. [DyadicCandidates](../KSVacuum/DyadicCandidates.lean) runs all the candidates, and [AllInputs](../KSVacuum/AllInputs.lean) gives a single padding integer for all N and p under the path gap, or under the two sets of microscopic hypotheses.
+
+## Explicit links, local operations and controlled readout in Theorem 1, §§5–7
+
+* [PWBasis](../KSVacuum/PWBasis.lean) constructs the normalized matrix-coefficient basis with labels (q,r,s) on the existing polynomial space. [PWCasimir](../KSVacuum/PWCasimir.lean) diagonalizes the actual electric form on product states. [PWPulse](../KSVacuum/PWPulse.lean) gives the per-link phases of the kinetic pulse.
+* [PWRational](../KSVacuum/PWRational.lean), [PWAccumulator](../KSVacuum/PWAccumulator.lean) and [PWGuard](../KSVacuum/PWGuard.lean) supply exact Haar moments, a shared integer denominator, and coefficient bounds. [PWPlaquette](../KSVacuum/PWPlaquette.lean) derives the supported magnetic block as 256 channels. The [link note](LinkBasis.md) describes the proofs and executable checks.
+* [PWIsometry](../KSVacuum/PWIsometry.lean), [PWRoute](../KSVacuum/PWRoute.lean) and [PWDigits](../KSVacuum/PWDigits.lean) give the tree pullback by at most 4N(N²+1) two-link substitutions. The result holds on arbitrary converted inputs.
+* [TaylorReadout](../KSVacuum/TaylorReadout.lean) uses the local sum from [EndpointLCU](../KSVacuum/EndpointLCU.lean) at every controlled time. [ScheduleExistence](../KSVacuum/ScheduleExistence.lean) gives a [single fixed schedule](Schedule.md#controlled-times-and-one-schedule) for all sizes and precisions, assuming the uniform path gap or the fiber and compact-history inputs.
+
+## Free heat kernel in Theorem 1, §4
+
+* [PWCharacter](../KSVacuum/PWCharacter.lean) and [PWTime](../KSVacuum/PWTime.lean) compute the real spin kernel, its diagonal and a summable geometric bound at physical time 20. [PWFreeKernel](../KSVacuum/PWFreeKernel.lean) proves a one-link deviation of at most 1/3, then lower and upper bounds 2^(−2N²) and 2^(2N²) on each lattice partial sum and its limit.
+* [PWHeatTable](../KSVacuum/PWHeatTable.lean) identifies the finite lattice expansion and verifies its integral on every basis wave. This is the kinetic part of the explicit finite-count argument.
+
+## Interacting heat kernel in Theorem 1, §4
+
+* [PhysicalOrder](../KSVacuum/PhysicalOrder.lean) compares implicit steps at two different dimensionless times, both representing the same physical time. [PhysicalMultiplier](../KSVacuum/PhysicalMultiplier.lean) proves comparison in both directions with the shift (8N⁴ + 16u)/x².
+* [PhysicalResidual](../KSVacuum/PhysicalResidual.lean) and [PWHeatLimit](../KSVacuum/PWHeatLimit.lean) identify the zero-potential limit by testing with kinetic eigenvectors. The proof uses the existing spectral expansion and Bessel's inequality. It implements the bridge comparison through order of the forms.
+* [PWHeatSandwich](../KSVacuum/PWHeatSandwich.lean) bounds all nonnegative pairings by taking first the potential and then the projection limit. [PWHeatRows](../KSVacuum/PWHeatRows.lean) gives the corresponding almost-everywhere **full-space** kernel bounds at time 20, before gauge restriction. This avoids choosing pointwise representatives of eigenmodes.
+
+## Explicit finite-count gap in Theorem 1, §4
+
+* [PWPositiveMode](../KSVacuum/PWPositiveMode.lean) identifies a strictly positive normalized real ground mode. [PWMinorant](../KSVacuum/PWMinorant.lean) proves domination by the corresponding rank-one term, with fraction ρ = (a/b)², a = exp(−20(8N⁴+16u)/x²) 2^(−2N²), b = 2^(2N²).
+* [PWHeatRemainder](../KSVacuum/PWHeatRemainder.lean) proves positivity of the subtracted operator on the nonnegative cone. Testing its action on the absolute value of the next eigenfunction against the ground mode gives the required eigenvalue ratio ≤ 1 − ρ directly.
+* [PWFiniteGap](../KSVacuum/PWFiniteGap.lean) proves `PW.full_gap` and `PW.finite_gap` with lower bound xρ/20 for every N ≥ 2, m > 1, x > 0 and u ≥ 0. The gauge step uses equality of the bottom energies and the variational comparison of the next levels. The numerical bound deteriorates with N, so the large-count argument is still needed.
 
 ## Open work
 

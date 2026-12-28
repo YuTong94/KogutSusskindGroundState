@@ -88,9 +88,4 @@ theorem product_piece (w : Word N) : product (piece w) = word w := by
       rw [ite_eq_right h.symm]; rfl),ite_eq_left rfl]
     rfl
 
-theorem polys_mono {k : ℕ} (h : n ≤ k) : polys n ≤ polys k := by
-  apply Submodule.span_le.mpr
-  rintro g ⟨d,hd,rfl⟩
-  exact Submodule.subset_span ⟨d,hd.trans h,rfl⟩
-
 end KSVacuum.Physical.Tensor

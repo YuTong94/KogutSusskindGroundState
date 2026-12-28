@@ -40,7 +40,7 @@ theorem Stage.read_dominates {X : Stage T B} {a : ℝ≥0∞} (h : X.Dominates a
   exact b
 
 /-- The hierarchy of reference laws and their projections onto the fine planes. -/
-structure Tower (w : Costs) (Ω : Type) [MeasurableSpace Ω] where
+structure Layout (w : Costs) (Ω : Type) [MeasurableSpace Ω] where
   T : ℕ → Type
   B : ℕ → Type
   [mt : ∀ i, MeasurableSpace (T i)]
@@ -60,10 +60,12 @@ structure Tower (w : Costs) (Ω : Type) [MeasurableSpace Ω] where
   step : ∀ i < n, 2*a (i+1) ≤ a i
   volume : ∀ i < n, 0 ≤ v i ∧ v i*(a i)^3 ≤ w.volume
   loss : ∀ i < n, l i ≤ w.C * v i * (a i^4 + tail w.c (a i))
+
+attribute [instance] Layout.mt Layout.st Layout.ne Layout.mb Layout.eq
+
+structure Tower (w : Costs) (Ω : Type) [MeasurableSpace Ω] extends Layout w Ω where
   fill : (X 0).Dominates (discount w.D)
   matchBands : ∀ i, i < n → (X i).Descent (X (i+1)) (discount (l i))
-
-attribute [instance] Tower.mt Tower.st Tower.ne Tower.mb Tower.eq
 
 /-- Connection of a hierarchy to normalized heat-kernel events. -/
 structure Matching (w : Costs) (r : Rows μ) (Q : ℝ) extends Tower w Ω where

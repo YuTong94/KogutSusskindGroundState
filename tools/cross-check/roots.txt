@@ -852,3 +852,17 @@ KSVacuum.Bands.Change.compare
 KSVacuum.Physical.Microscopic.Reference.target
 KSVacuum.Physical.Microscopic.Compact.bare
 KSVacuum.Physical.spacetime_reduction
+KSVacuum.Bands.PinLaw.ratio
+KSVacuum.Bands.JointPins.conditional
+KSVacuum.Bands.JointPins.Compatible.domination
+KSVacuum.Bands.Potential.prob_density
+KSVacuum.Bands.Potential.pins_preserving
+KSVacuum.Bands.Potential.compatible
+KSVacuum.Bands.ScorePath.oscillation
+KSVacuum.Bands.Window.regular
+KSVacuum.Bands.Triple.comparison
+KSVacuum.Bands.chart_loss
+KSVacuum.Bands.Filling.dominates
+KSVacuum.Bands.Geometry.Face.taper_bound
+KSVacuum.Bands.Geometry.Grid.Separated.paste
+KSVacuum.Bands.Geometry.Grid.coarse

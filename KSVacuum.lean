@@ -15,6 +15,7 @@ import KSVacuum.Average
 import KSVacuum.BackwardEvolution
 import KSVacuum.Balanced
 import KSVacuum.BandEvidence
+import KSVacuum.BandSeparation
 import KSVacuum.BandStep
 import KSVacuum.BareRange
 import KSVacuum.BareReduction
@@ -42,6 +43,7 @@ import KSVacuum.CentralBoxes
 import KSVacuum.ChainIntegral
 import KSVacuum.ChartComparison
 import KSVacuum.ChartDensity
+import KSVacuum.ChartDescent
 import KSVacuum.ChartIntegral
 import KSVacuum.ChartMeasurable
 import KSVacuum.ChartProduct
@@ -57,6 +59,9 @@ import KSVacuum.ClosedEnergy
 import KSVacuum.ClosedGenerators
 import KSVacuum.ClosedTrace
 import KSVacuum.ClosureAverage
+import KSVacuum.CoarseDomination
+import KSVacuum.CoarseSplit
+import KSVacuum.CoarseStage
 import KSVacuum.CoherentMajority
 import KSVacuum.CoherentReadout
 import KSVacuum.Collars
@@ -181,6 +186,7 @@ import KSVacuum.FullRamps
 import KSVacuum.GaugeAverage
 import KSVacuum.GaugeBands
 import KSVacuum.GaugeContinuity
+import KSVacuum.GaugeFilling
 import KSVacuum.GaugeFubini
 import KSVacuum.GaugeHamiltonian
 import KSVacuum.GaugeLift
@@ -200,6 +206,9 @@ import KSVacuum.GaussianTail
 import KSVacuum.GaussianTrace
 import KSVacuum.GaussianTrial
 import KSVacuum.GeneratorCalculus
+import KSVacuum.GibbsLocal
+import KSVacuum.GibbsPins
+import KSVacuum.GibbsTest
 import KSVacuum.Gradient
 import KSVacuum.GradientComparison
 import KSVacuum.Grid
@@ -216,6 +225,7 @@ import KSVacuum.GroundTransform
 import KSVacuum.HaarBall
 import KSVacuum.HaarBox
 import KSVacuum.HaarClosure
+import KSVacuum.HaarCompletion
 import KSVacuum.HaarCoordinates
 import KSVacuum.HaarFrame
 import KSVacuum.HaarKernel
@@ -253,11 +263,13 @@ import KSVacuum.InverseFrequency
 import KSVacuum.IsometricSlice
 import KSVacuum.Joining
 import KSVacuum.JointLaw
+import KSVacuum.JointPins
 import KSVacuum.KernelRows
 import KSVacuum.KineticMetric
 import KSVacuum.Laplacian
 import KSVacuum.LatticeFilter
 import KSVacuum.LayerNorm
+import KSVacuum.LayerTaper
 import KSVacuum.Leakage
 import KSVacuum.LeastEstimate
 import KSVacuum.LemmaTwo
@@ -298,6 +310,7 @@ import KSVacuum.MarkedInsertion
 import KSVacuum.MarkedOperator
 import KSVacuum.MarkedPositive
 import KSVacuum.Matching
+import KSVacuum.MatchingTriple
 import KSVacuum.MeanGradient
 import KSVacuum.MeasurableLinks
 import KSVacuum.MeasuredBranches
@@ -354,6 +367,7 @@ import KSVacuum.NormalVariation
 import KSVacuum.NormalizedChange
 import KSVacuum.ObliviousAmplification
 import KSVacuum.Occupations
+import KSVacuum.OppositePins
 import KSVacuum.OrbitCalculus
 import KSVacuum.OrthonormalSum
 import KSVacuum.Oscillator
@@ -387,14 +401,20 @@ import KSVacuum.PhysicalRings
 import KSVacuum.PhysicalSlab
 import KSVacuum.PhysicalSpectrum
 import KSVacuum.PhysicalTilt
+import KSVacuum.PinChainRule
 import KSVacuum.PinFormOrder
 import KSVacuum.PinGenerator
 import KSVacuum.PinHeatOrder
 import KSVacuum.PinLabels
+import KSVacuum.PinLaw
 import KSVacuum.PinLipschitz
+import KSVacuum.PinOscillation
+import KSVacuum.PinPotential
+import KSVacuum.PinReadout
 import KSVacuum.PinRows
 import KSVacuum.PinSlope
 import KSVacuum.PinSymbol
+import KSVacuum.PinWindow
 import KSVacuum.PinnedTraces
 import KSVacuum.PinnedWellGap
 import KSVacuum.PlaquetteKinetic
@@ -416,6 +436,7 @@ import KSVacuum.PotentialNodes
 import KSVacuum.PotentialVariation
 import KSVacuum.PreparationSchedule
 import KSVacuum.ProductBasis
+import KSVacuum.ProductFilling
 import KSVacuum.ProductOrder
 import KSVacuum.ProductSegment
 import KSVacuum.ProductTrace
@@ -508,6 +529,7 @@ import KSVacuum.ScheduledScheme
 import KSVacuum.ScheduledWell
 import KSVacuum.Schur
 import KSVacuum.SchurVariance
+import KSVacuum.ScorePath
 import KSVacuum.SearchSchedule
 import KSVacuum.SecantEnergy
 import KSVacuum.SectionPolynomial
@@ -552,6 +574,8 @@ import KSVacuum.SpinPath
 import KSVacuum.SpinProjection
 import KSVacuum.SplitStep
 import KSVacuum.SquareCompletion
+import KSVacuum.SquareFace
+import KSVacuum.SquareGrid
 import KSVacuum.StandardDensity
 import KSVacuum.StepEnergy
 import KSVacuum.StepPowers
@@ -568,6 +592,9 @@ import KSVacuum.TaperExpansion
 import KSVacuum.TaperLoss
 import KSVacuum.TaperScale
 import KSVacuum.TaperShape
+import KSVacuum.TaperedFace
+import KSVacuum.TaperedLink
+import KSVacuum.TaperedPair
 import KSVacuum.TargetAccuracy
 import KSVacuum.TaylorPulse
 import KSVacuum.TaylorSegment
@@ -622,11 +649,13 @@ import KSVacuum.TrialMass
 import KSVacuum.TrialPlane
 import KSVacuum.TrotterTrace
 import KSVacuum.TwoLevels
+import KSVacuum.TwoPinBands
 import KSVacuum.TwoRamps
 import KSVacuum.UniformCandidate
 import KSVacuum.UniformCells
 import KSVacuum.UniformGap
 import KSVacuum.UniformOscillator
+import KSVacuum.UniformPins
 import KSVacuum.UniformTail
 import KSVacuum.UnitaryPath
 import KSVacuum.UnitaryWords

@@ -26,7 +26,7 @@ local notation "e₀" => ends (hm := hm) hN hx hδ ht eq h
 def circle_matching (r : Reference e₀ w) :
     (Q).BoxMatching w ht (e₀).retain := by
   let := fine_finite hN hm hx le_rfl hδ (by decide : 2 ≤ 2) k
-  refine { toTower := r.hierarchy, left := ?_,right := ?_,target := ?_ }
+  refine { toTower := r.tower, left := ?_,right := ?_,target := ?_ }
   · intro A hA
     exact ((Q).endpoint_source ht e₀ hA).1.trans (r.source hA).1
   · intro A hA

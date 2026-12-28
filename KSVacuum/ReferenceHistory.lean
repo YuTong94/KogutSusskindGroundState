@@ -1,6 +1,7 @@
 import KSVacuum.FirstStopping
 import KSVacuum.CommonEndpoints
 import KSVacuum.NormalizedChange
+import KSVacuum.HaarCompletion
 
 /-!
 # Reference laws at the second stopping scale
@@ -29,7 +30,9 @@ theorem First.partition [IsFiniteMeasure ν] (d : First ν C E B) :
   exact ⟨a.trans h,by linarith⟩
 
 structure Reference (e : Endpoints μ ν) (w : Costs) where
-  hierarchy : Tower w Ω
+  hierarchy : Layout w Ω
+  fill : Filling (hierarchy.X 0) w.D
+  charts : ∀ i, i < hierarchy.n → ChartStep (hierarchy.X i) (hierarchy.X (i+1)) (hierarchy.l i)
   C : ℝ
   E : ℝ
   B : ℝ
@@ -49,7 +52,12 @@ namespace Reference
 
 variable [IsFiniteMeasure ν] (r : Reference e w)
 local notation "H" => Reference.hierarchy r
-local notation "Y" => Tower.X H (Tower.n H)
+local notation "Y" => Layout.X H (Layout.n H)
+
+def tower (r : Reference e w) : Tower w Ω where
+  toLayout := r.hierarchy
+  fill := r.fill.dominates
+  matchBands i h := (r.charts i h).descent
 
 include r in
 theorem positive : 0 < ν.real univ :=

@@ -365,3 +365,15 @@ KSVacuum.Physical.Poly.endpoint_accuracy
 KSVacuum.Physical.Poly.offset_exists
 KSVacuum.Physical.Poly.logarithmic_cutoff
 KSVacuum.TwoLevels.simple
+KSVacuum.Physical.generator_closed
+KSVacuum.Physical.Poly.sublevel_closed
+KSVacuum.Physical.Poly.compact_energy
+KSVacuum.Physical.Poly.trial_injective
+KSVacuum.Physical.exists_minimum
+KSVacuum.Physical.Problem.eigen
+KSVacuum.Physical.Problem.count_bound
+KSVacuum.Physical.Problem.heat
+KSVacuum.Physical.Problem.parseval
+KSVacuum.Physical.Problem.expansion
+KSVacuum.Physical.diagonal_exists
+KSVacuum.Physical.Poly.endpoint_gap

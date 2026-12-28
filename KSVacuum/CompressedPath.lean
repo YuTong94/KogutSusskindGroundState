@@ -18,15 +18,6 @@ variable {N m : ℕ} {hn : 0 < N} {hm : 1 < m} {j : Sector}
 
 def compressionError (g ν : ℝ) := g*ν^2/10
 
-theorem AnalyticData.expansion (d : AnalyticData hm X) (n : Size N)
-    (hx : 0 < x) (hx' : x ≤ X) (hu : 0 ≤ u) (hu' : u ≤ 1) :
-    HasExpansion n.pos hm x u := by
-  obtain ⟨c⟩ := d.compact x hx hx'
-  have hp : (x,u) ∈ rectangle x X := ⟨⟨le_rfl,hx'⟩,hu,hu'⟩
-  rcases lt_or_ge N c.K with h|h
-  · exact (c.finite n h _ hp).imp fun _ e => e.1
-  · exact (c.bands n h _ hp).imp fun _ e => e.1
-
 theorem SpinFloor.low_levels (f : SpinFloor U J) (l : LowTrial U) (hd : 2 ≤ finrank ℂ E)
     (hx₀ : 0 < x₀) (hx : x₀ ≤ x) (hx' : x ≤ X) (hu : 0 ≤ u) (hu' : u ≤ 1)
     (hζ : 0 < ζ) (hJ : budget N x₀ + 3*X/2 ≤ threshold N x₀ J ζ)
@@ -56,13 +47,14 @@ theorem SpinFloor.ground (f : SpinFloor U J) (l : LowTrial U) (hd : 2 ≤ finran
   obtain ⟨z,hz,he⟩ := compression_angle (h := d.discrete) (k := k) rfl hk hg hs cmp.upper
   exact ⟨k.ground,z,k.unit,hz,hk₀,he.trans_eq (by unfold compressionError; field_simp; ring)⟩
 
-theorem compressed_path (d : AnalyticData hm X) (n : Size N) (p : PathBound hm X g)
+theorem compressed_path (n : Size N) (p : PathBound hm X g)
     {U : E →ₗᵢ[ℂ] States n.pos .physical} (f : SpinFloor U J) (l : LowTrial U)
     (hd : 2 ≤ finrank ℂ E) (hx₀ : 0 < x₀) (hν : 0 < ν) (hν' : ν ≤ 1)
     (hJ : budget N x₀ + 3*X/2 ≤ threshold N x₀ J (compressionError g ν))
     (hx : x₀ ≤ x) (hx' : x ≤ X) (hu : 0 ≤ u) (hu' : u ≤ 1)
     (path : u = 1 ∨ x = X) : g/2 ≤ Variational.gap (energy U hm x u) := by
-  obtain ⟨S,⟨q⟩⟩ := d.expansion n (hx₀.trans_le hx) hx' hu hu'
+  obtain ⟨S,⟨q⟩⟩ := diagonal_exists n.pos (by have := n.four; omega) hm .physical
+    (hx₀.trans_le hx) hu
   have he : g ≤ S.gap := by
     rw [← gap_eq n.pos hm q]
     rcases path with rfl|rfl

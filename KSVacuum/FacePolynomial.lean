@@ -1,5 +1,5 @@
 import KSVacuum.ConcreteCutoff
-import KSVacuum.TrialPlane
+import KSVacuum.PlaquetteWave
 
 /-!
 # A plaquette has degree one on each of four different links

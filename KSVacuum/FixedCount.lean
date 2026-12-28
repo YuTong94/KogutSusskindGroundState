@@ -1,4 +1,5 @@
 import KSVacuum.Hamiltonian
+import KSVacuum.PhysicalSpectrum
 import KSVacuum.PositiveHeat
 
 /-!

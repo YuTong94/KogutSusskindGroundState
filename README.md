@@ -2,7 +2,7 @@
 
 This repository tracks the formalization of [Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf), the December 2026 research draft. The source PDF has SHA-256 `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
 
-**Theorem 1 remains open.** The [two gap inequalities](KSVacuum/UniformGap.lean) are proved under explicit analytical hypotheses. Their [variational gap](KSVacuum/Hamiltonian.lean) uses the product Haar space and the gauge-invariant domain of the electric derivatives. The main missing step is to construct the analytic data for that Hamiltonian. See [the proof inventory](docs/Progress.md) for the precise scope and remaining assumptions.
+**Theorem 1 remains open.** The [finite-volume spectral theorem](KSVacuum/PhysicalSpectrum.lean) is proved in both sectors, including heat summability at every positive time. The [two gap inequalities](KSVacuum/UniformGap.lean) are proved under explicit analytical hypotheses. Their [variational gap](KSVacuum/Hamiltonian.lean) uses the product Haar space and the gauge-invariant domain of the electric derivatives. The main missing step is to construct the analytic data for that Hamiltonian. See [the proof inventory](docs/Progress.md) for the precise scope and remaining assumptions.
 
 ## Build and verify
 

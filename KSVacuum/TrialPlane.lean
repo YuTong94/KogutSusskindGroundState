@@ -79,13 +79,13 @@ end Trials
 
 variable {X g J ν x₀ x u : ℝ}
 
-theorem common_space [FiniteDimensional ℂ E] (d : AnalyticData hm X) (n : Size N)
+theorem common_space [FiniteDimensional ℂ E] (n : Size N)
     (p : PathBound hm X g) {U : E →ₗᵢ[ℂ] States n.pos .physical}
     (f : SpinFloor U J) (q : Trials U (by have := n.four; omega)) (hx₀ : 0 < x₀)
     (hν : 0 < ν) (hν' : ν ≤ 1)
     (hJ : budget N x₀ + 3*X/2 ≤ threshold N x₀ J (compressionError g ν))
     (hx : x₀ ≤ x) (hx' : x ≤ X) (hu : 0 ≤ u) (hu' : u ≤ 1)
     (path : u = 1 ∨ x = X) : g/2 ≤ Variational.gap (energy U hm x u) :=
-  compressed_path d n p f q.low q.dimension hx₀ hν hν' hJ hx hx' hu hu' path
+  compressed_path n p f q.low q.dimension hx₀ hν hν' hJ hx hx' hu hu' path
 
 end KSVacuum.Physical

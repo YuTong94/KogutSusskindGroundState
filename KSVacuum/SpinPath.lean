@@ -1,4 +1,5 @@
 import KSVacuum.FacePolynomial
+import KSVacuum.TrialPlane
 
 /-!
 # Applying the low-level comparison to the polynomial spin cutoff
@@ -61,12 +62,12 @@ def trials (h : 1 ≤ n) : Trials (embed hn .physical n) hN where
 
 variable {hm} {X g ν x₀ x u : ℝ}
 
-theorem concrete_path (d : AnalyticData hm X) (s : Size N) (p : PathBound hm X g)
+theorem concrete_path (s : Size N) (p : PathBound hm X g)
     (h : 1 ≤ n) (hx₀ : 0 < x₀) (hν : 0 < ν) (hν' : ν ≤ 1)
     (hJ : budget N x₀ + 3*X/2 ≤ threshold N x₀ ((n:ℝ)/2) (compressionError g ν))
     (hx : x₀ ≤ x) (hx' : x ≤ X) (hu : 0 ≤ u) (hu' : u ≤ 1) (path : u = 1 ∨ x = X) :
     g/2 ≤ Variational.gap (energy (embed s.pos .physical n) hm x u) :=
-  common_space (hN := by have := s.four; omega) d s p (spin_bound s.pos .physical n) (trials s.pos (by have := s.four; omega) h)
+  common_space (hN := by have := s.four; omega) s p (spin_bound s.pos .physical n) (trials s.pos (by have := s.four; omega) h)
     hx₀ hν hν' hJ hx hx' hu hu' path
 
 end KSVacuum.Physical.Poly

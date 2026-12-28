@@ -77,6 +77,12 @@ import KSVacuum.CubeMass
 import KSVacuum.Cubic
 import KSVacuum.Curvature
 import KSVacuum.CurvatureBudget
+import KSVacuum.CurveLift
+import KSVacuum.CutAlgebra
+import KSVacuum.CutDoubling
+import KSVacuum.CutGrowth
+import KSVacuum.CutLimit
+import KSVacuum.CutTrace
 import KSVacuum.CutoffSymmetry
 import KSVacuum.Cycle
 import KSVacuum.DensityRatio
@@ -128,6 +134,7 @@ import KSVacuum.FlaggedState
 import KSVacuum.Flat
 import KSVacuum.FockSector
 import KSVacuum.Folding
+import KSVacuum.FormCommutator
 import KSVacuum.FormContraction
 import KSVacuum.FormDomain
 import KSVacuum.FormTransfer
@@ -189,6 +196,7 @@ import KSVacuum.IMS
 import KSVacuum.IndependentRecords
 import KSVacuum.InfiniteTrials
 import KSVacuum.InitialCovariance
+import KSVacuum.InsertionFields
 import KSVacuum.InterlaceMatrix
 import KSVacuum.InverseDecay
 import KSVacuum.InverseFrequency
@@ -229,6 +237,9 @@ import KSVacuum.LowerTests
 import KSVacuum.MajorityTail
 import KSVacuum.MarginalLaw
 import KSVacuum.MarginalScore
+import KSVacuum.MarkedInsertion
+import KSVacuum.MarkedOperator
+import KSVacuum.MarkedPositive
 import KSVacuum.Matching
 import KSVacuum.MeanGradient
 import KSVacuum.MeasurableLinks
@@ -236,6 +247,7 @@ import KSVacuum.MeasuredBranches
 import KSVacuum.MeasurementEffect
 import KSVacuum.MedianEnergy
 import KSVacuum.MinimizingSequence
+import KSVacuum.MixedEnergy
 import KSVacuum.ModeCount
 import KSVacuum.Motion
 import KSVacuum.Moving
@@ -266,6 +278,7 @@ import KSVacuum.PaperReduction
 import KSVacuum.PeriodError
 import KSVacuum.PhaseClose
 import KSVacuum.PhaseResolution
+import KSVacuum.PhysicalDoubling
 import KSVacuum.PhysicalGradient
 import KSVacuum.PhysicalHeat
 import KSVacuum.PhysicalPotential
@@ -276,6 +289,7 @@ import KSVacuum.PinHeatOrder
 import KSVacuum.PinLabels
 import KSVacuum.PinLipschitz
 import KSVacuum.PinRows
+import KSVacuum.PinSymbol
 import KSVacuum.PinnedTraces
 import KSVacuum.PlaquetteKinetic
 import KSVacuum.PlaquetteTail
@@ -295,6 +309,7 @@ import KSVacuum.PotentialNodes
 import KSVacuum.PotentialVariation
 import KSVacuum.PreparationSchedule
 import KSVacuum.ProductBasis
+import KSVacuum.ProductTrace
 import KSVacuum.ProductWaves
 import KSVacuum.ProjectedDerivatives
 import KSVacuum.Pulse
@@ -359,6 +374,7 @@ import KSVacuum.SamplerStep
 import KSVacuum.SamplingDiagonal
 import KSVacuum.SamplingIsometry
 import KSVacuum.Sandwich
+import KSVacuum.ScalarAction
 import KSVacuum.ScaleLoss
 import KSVacuum.ScheduleObstruction
 import KSVacuum.ScheduleThreshold
@@ -404,6 +420,9 @@ import KSVacuum.StandardDensity
 import KSVacuum.StepEnergy
 import KSVacuum.StepPowers
 import KSVacuum.SuccessRecord
+import KSVacuum.Symbol
+import KSVacuum.SymbolEnergy
+import KSVacuum.SymbolMoments
 import KSVacuum.SynthesizedSteps
 import KSVacuum.TaperColumns
 import KSVacuum.TaperDifference
@@ -437,6 +456,7 @@ import KSVacuum.TopSpin
 import KSVacuum.TraceLimit
 import KSVacuum.TracePower
 import KSVacuum.TraceRatio
+import KSVacuum.TraceWord
 import KSVacuum.Transport
 import KSVacuum.Transverse
 import KSVacuum.Tree

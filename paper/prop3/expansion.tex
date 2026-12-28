@@ -1,0 +1,541 @@
+\section{One logarithmic integral with a uniform remainder}\label{sec:integration}
+
+\subsection{A smooth extension from nested cubes}
+Suppress the parent $B$. On a neighborhood of $u=u_1$ put $x=y-u$ and
+\begin{equation}\label{eq:morse}
+ H(x)=2\int_0^1(1-t)\partial_y^2 E_0(u+tx)\dd t,\qquad
+ P(x)=H(x)^{1/2},\qquad w(x)=P(x)x .
+\end{equation}
+Then $E_0(u+x)=E_0(u)+|w|^2/2$ exactly. In this section $P$ denotes a
+matrix on free coordinates. For $H$ in the uniform positive range use
+\begin{align}
+ H^{-1/2}&=\pi^{-1}\int_0^\infty t^{-1/2}(H+tI)^{-1}\dd t,\nonumber\\
+ \log H&=\int_0^\infty
+ \big[(1+t)^{-1}I-(H+tI)^{-1}\big]\dd t .\label{eq:matrix}
+\end{align}
+These follow from the scalar integrals by spectral calculus.
+For the second use $(H-I)(H+tI)^{-1}/(1+t)$ before estimating.
+Equation \eqref{eq:res} makes the integrals absolutely convergent
+in a weighted row and column norm, even with entrywise suprema.
+Derivatives insert differentiated Hessians between resolvents.
+For each fixed derivative order all resulting products are connected
+and have integrable majorants by \eqref{eq:mark}. Multiplying by $H$
+gives $P$. The same statements apply to derivatives in the parent links.
+
+Write $Dw=P(I+K)$, where
+\[
+ K_{ij}=\sum_{a,b}(P^{-1})_{ia}(\partial_j P_{ab})x_b .
+\]
+Its weighted absolute row and column sums are $O_m(\|x\|_\infty)$,
+by the three marked indices of $\partial P$. Also $Dw-P(0)$
+has that bound. In particular the following construction uses radii
+independent of dimension. Choose an outer centered neighborhood where
+the weighted norm of $K$ and the supremum operator norm of
+$P(0)^{-1}(Dw-P(0))$ are at most $1/2$. Then $w$ is injective
+by integrating its derivative after multiplying by $P(0)^{-1}$.
+If this neighborhood contains a cube of radius $r_0$, solve
+\[
+ x=P(0)^{-1}w-P(0)^{-1}(P(x)-P(0))x
+\]
+by contraction on that cube for $\|w\|_\infty\le r_1$ with
+$r_1\|P(0)^{-1}\|_{\infty\to\infty}\le r_0/2$. The inverse is
+uniformly Lipschitz and has the derivative bounds \eqref{eq:mark},
+by implicit differentiation using $(I+K)^{-1}P^{-1}$.
+One can make all the neighborhoods in this construction products of
+three-vector balls by changing the constants by fixed factors.
+Then all the inverse operations are equivariant under changes of frame.
+
+The determinant is positive by homotopy from $x=0$. Its forward log is
+\begin{equation}\label{eq:logjac}
+ \log\det Dw=\tfrac12\Tr\log H+
+   \sum_{a\ge1}\frac{(-1)^{a+1}}a\Tr(K^a).
+\end{equation}
+Keep one diagonal block as root. For fixed derivative order $s$ the
+series of its rooted derivatives converges since at most $s$ factors
+are differentiated, there are $O_s((1+a)^s)$ choices, and the other
+factors have norm at most $1/2$. This proves locality and exterior
+insensitivity for the logarithm, also by telescoping a difference of
+products. The inverse coordinate map has the latter property by
+subtracting its contraction equations, or inverting the average
+of $Dw$ between the two solutions at fixed background. That average
+is a small weighted perturbation of $P(0)$.
+
+Write $S_z(\Phi_B)=z^{-1} E_0+\sum_{j=1}^4 z^{j-1}U_j$.
+On the inner $w$ neighborhood form the four functions
+\begin{equation}\label{eq:V}
+ V_1=U_1-\log J_B+\log\det Dw,\qquad V_j=U_j\quad(2\le j\le4),
+ \qquad V=\sum_{j=1}^4 z^{j-1}V_j ,
+\end{equation}
+all evaluated through $y=u+x(w)$. The sign in \eqref{eq:V} comes from
+$\dd y=(\det Dw)^{-1}\dd w$.
+Extend the $V_j$ to all $w$ by first replacing each three-vector
+by a smooth radial function equal to itself on the ball of radius
+$r_1/4$ and of norm below $r_1/2$ everywhere, for example a smooth
+radial cutoff times the vector. Choose the \emph{integration} cube
+$\mc C$ centered at $y=0$ sufficiently small, and then the parent
+curvature small enough, that every $y\in\mc C$ has $\|y-u\|_\infty<r_0$
+and every triple of its $w$ image has norm $<r_1/4$.
+This is possible by the uniform row sums of $P$. The extension now
+agrees on the entire image of both domains, irrespective of its shape.
+One may leave a further centered cube about $u$ containing $\mc C$
+inside the region of agreement. The regular coverage and margin
+\eqref{eq:ball} continue to hold. The nested construction ensures
+the smoothness needed for the differentiated identities below,
+which does not follow from a Lipschitz extension alone.
+
+The resulting functions are bounded at fixed volume with
+$\sup_i\|\partial_i V\|_\infty\le C_m$ and higher derivatives
+satisfying \eqref{eq:mark} with a root for individual summands.
+They are sums over $O_m(v_z)$ roots. All their Taylor coefficients
+at $w=0$ apart from the explicit powers of $z$ are independent of
+the extension and the radii.
+
+\subsection{The cost of both restrictions}
+Let $\nu_t$ be the normalized density proportional to
+$\exp(-|w|^2/(2z)-tV(w))$ on all of $\R^d$, $0\le t\le1$, with
+$d=6(v_z-v_{z'})$. Conditional on the other coordinates the log of the
+factor multiplying the scalar Gaussian has Lipschitz constant $\le L$
+for fixed $L$. Completing the square on both half-lines gives
+\[
+ \E_t(e^{s|w_i|/z}\mid w_{\ne i})\le 2e^{s^2/(2z)+Ls}\qquad(s\ge0).
+\]
+Indeed translate the positive half-line integral by $-s$ and the
+negative one by $s$, bounding each translated integral by the full one.
+Take $s=\sqrt z$ to get all fixed moments bounded by $C_{p,m}z^{p/2}$.
+For $s=b z^\eta\ge4Lz$, the conditional probability of $|w_i|>s$
+is at most $2e^{-s^2/(4z)}$. The bound survives conditioning on any
+previous coordinate restrictions. For $b>0$ sufficiently small depending
+on $m,\rho$, \eqref{eq:ball} and the inverse Lipschitz bound imply that
+the product of these intervals is contained in the image of either
+integration domain. Thus its probability is at least
+$(1-2e^{-b^2 z^{-q_*}/4})^d$. Using $-\log(1-s)\le2s$ for
+$0\le s\le1/2$ bounds the log loss by $C_m v_z e^{-c_{m,\rho}z^{-q_*}}$.
+This remains true when the product probability itself is small.
+
+For either domain let $I_{\mc D}$ denote the integral in
+\eqref{eq:11}. Differentiating the full-space normalization in $t$ gives
+\begin{equation}\label{eq:interpolate}
+ -\log I_{\mc D}
+ =z^{-1}E_0(u)-\tfrac d2\log(2\pi z)
+       +\int_0^1\E_t V\dd t
+       +O(C_m v_z e^{-c_{m,\rho}z^{-q_*}}).
+\end{equation}
+In particular the error is $O_{m,\rho}(v_z z^4)$.
+
+\subsection{A finite expansion with one factor of volume}
+We give a stopping rule for the normalized expectations in
+\eqref{eq:interpolate}. It avoids any expansion in the total size of $V$.
+Assign weight $2a+n$ to $z^a$ times a product of $n$ scalar coordinates.
+For an inserted smooth factor $f$ at a node with $2a+n<8$, Taylor
+expand $f$ at zero through $b-1$ with $b=8-2a-n$. Its integral
+remainder is the sum over ordered indices of
+\[
+ \frac{w_{i_1}\cdots w_{i_b}}{(b-1)!}
+ \int_0^1(1-s)^{b-1}(\partial_{i_1}\cdots\partial_{i_b} f)(sw)\dd s.
+\]
+This gives a stopped term of weight eight, with a bounded continuous
+last factor after taking the entrywise supremum as coefficient.
+Zero coefficients can be dropped. If the weight was already at least
+eight, keep the inserted factor without expanding.
+
+Start at each rooted $z^{j-1}V_j$. For an unstopped monomial of positive
+degree use, with $P_1$ the product of the other labelled factors,
+\begin{equation}\label{eq:ibp}
+ \E_t(w_i P_1)=z\,\E_t(\partial_i P_1)
+             -zt\sum_{j=1}^4 z^{j-1}\E_t(P_1\partial_i V_j).
+\end{equation}
+The equality follows by Gaussian integration by parts, justified at
+infinity by the bounded tilt at fixed volume and its bounded derivatives.
+Each occurrence in $P_1$ gives a pairing, including repeated indices.
+Pairing preserves weight and decreases degree by two. The insertion
+removes one factor, adds $2j$ to the power weight and attaches a new
+vertex already differentiated at the known index $i$. Before any
+Taylor terms it increases weight by $2j-1\ge1$. Apply the preceding
+Taylor rule to that derivative. The lexicographic measure
+$(8-\text{weight},n)$ strictly decreases along unstopped branches.
+There are boundedly many steps and choices of pairing positions, since
+$n\le7$ on such branches. Constants of weight below eight have powers
+$z^0,\ldots,z^3$.
+
+All initial coefficient sums with one root fixed are bounded by
+\eqref{eq:mark}. A pairing imposes an equality on two existing labels, so it can
+only decrease the absolute index sum. In an insertion,
+sum the new vertex, including its root, with the derivative label $i$
+held fixed. This costs $C_m$ and preserves connectedness. The Taylor
+integral remainder obeys the identical absolute bound by the entrywise
+supremum. Consequently the absolute coefficient sum of all stopped
+terms, summed over their original roots, is at most $C_m v_z$.
+H\"older's inequality and the scalar moments give $C_m z^{n/2}$ for
+a product of $n$ coordinates, without an independence assumption.
+Every stopped term has weight at least eight. Thus
+\begin{equation}\label{eq:bulk}
+ \int_0^1\E_t V\dd t=\sum_{j=1}^4 z^{j-1} P_j(B)+O(C_m v_z z^4).
+\end{equation}
+The $P_j$ are the finite constant contractions just described, integrated
+in $t$. Their rooted derivatives in $B$ satisfy \eqref{eq:mark} and
+the exterior estimate by the same connected argument. For each monomial
+one may always select the first remaining labelled occurrence in
+\eqref{eq:ibp}, independently of the value of its index. A pairing then
+uses a Kronecker delta, an insertion pairs the selected coordinate with
+the corresponding derivative, and all colour indices are summed.
+Consequently every rooted scalar is invariant under independent adjoint
+changes of frame. The same conclusion holds for each rooted diagonal
+colour trace in \eqref{eq:logjac}. A restricted scalar cube need not
+be invariant. Its boundaries have already been accounted for in
+\eqref{eq:interpolate}.
+
+\subsection{A second expansion by varying the Gaussian variance}\label{sec:heatflow}
+
+There is a short independent derivation of \eqref{eq:bulk}. It gives
+a recursion for the four coefficients using only gradients and
+Laplacians on the real free coordinates. It also avoids expanding
+the normalized expectation term by term.
+
+\begin{lemma}[Polynomial for the log of the Gaussian integral]\label[lemma]{lem:heatflow}
+Let $G$ be standard Gaussian in $\R^d$, and keep the smooth extended
+$V_j$ of \eqref{eq:V} fixed. For $r,s\ge0$, $r+s\le3$, define
+functions $C_{r,s}(w)$ by $C_{r,0}=V_{r+1}$ and, for $r+s\le2$,
+\begin{equation}\label{eq:heatcoef}
+ 2(s+1)C_{r,s+1}
+ =\Delta_w C_{r,s}-
+ \sum_{\substack{r_1+r_2=r\\s_1+s_2=s}}
+    \nabla_w C_{r_1,s_1}\cdot\nabla_w C_{r_2,s_2}.
+\end{equation}
+The sum includes both orders of distinct pairs. With
+$P_j=\sum_{r+s=j-1}C_{r,s}(0)$ one has
+\[
+ \left|-\log\E e^{-V(\sqrt z G)}
+               -\sum_{j=1}^4 z^{j-1}P_j\right|\le C_m v_z z^4,
+ \qquad 0<z\le1 .
+\]
+The constant uses just the fixed bounds on the derivatives through
+order eight for the scalar error. The rooted coefficient prescription
+has the same locality and degree bounds as the one obtained from
+\eqref{eq:ibp}.
+\end{lemma}
+\begin{proof}
+Write $W(t,w)=\sum_{r+s\le3}z^rt^s C_{r,s}(w)$ for $0\le t\le z$.
+Initially $W(0,\cdot)=V$. In the residual
+\[
+ R=\partial_t W-\tfrac12\Delta_w W+\tfrac12|\nabla_w W|^2
+\]
+the terms of total degree at most two in $z,t$ cancel by
+\eqref{eq:heatcoef}. Every coefficient of the residual is bounded
+in absolute value by $C_m v_z$. Indeed a Laplacian closes two
+derivative indices at a single vertex and the dot product joins
+two expressions at one derivative index. Keep the old root for a
+Laplacian and the root of the first operand for a dot product.
+By \eqref{eq:mark} the absolute sum per retained root stays bounded.
+For example if $F=\sum_x F_x$ and $H=\sum_y H_y$, the product
+rooted at $x$ has the estimate
+\[
+ \sum_{i,y}\sup|\partial_i F_x|\sup|\partial_i H_y|
+ \le\left(\sum_i\sup|\partial_i F_x|\right)
+          \sup_i\left(\sum_y\sup|\partial_i H_y|\right).
+\]
+Taking further derivatives distributes them among the factors.
+No term in $C_{r,s}$ uses more than $2s$ derivatives of any input,
+and the residual takes at most two more. It follows that
+$\sup|R|\le C_m v_z z^3$.
+
+Set $f=e^{-W}$ and $F(t)=\E f(t,\sqrt{z-t}\,G)$. On $0<t<z$,
+\[
+ F'(t)=\E\big[(\partial_t-\tfrac12\Delta_w)f\big](t,\sqrt{z-t}\,G)
+      =-\E[(R f)(t,\sqrt{z-t}\,G)] .
+\]
+For the first equality, differentiation of the argument gives
+$-G_i/(2\sqrt{z-t})$ and a single standard Gaussian integration
+by parts on each $i$ cancels the square root. At each finite volume
+all the functions and derivatives needed are bounded. This justifies
+differentiation on compact interior intervals and continuity at the
+endpoints. Positivity gives
+$|(\log F)'|\le C_m v_z z^3$, with no bound needed on the ratio of
+the maximum to the minimum of $f$. Integrate and use
+$F(0)=\E e^{-V(\sqrt z G)}$, $F(z)=e^{-W(z,0)}$.
+
+In a monomial with $a$ original vertices of orders $j_i$, the sum
+of $j_i-1$ is $r$, the number of joining products is $a-1$, and if
+there are $h$ Laplacians then $s=a-1+h$. Thus $j=r+s+1=\sum j_i+h$
+and the number of contracted derivative slots is $2s$.
+This is the same count as in \eqref{eq:order} below.
+The contractions are orthogonally invariant on each triple. The
+bounds with parent derivatives and on exterior changes follow by
+the connected product argument, keeping the indicated root.
+All these rules apply on the cover before the extra periodic
+identifications.
+\end{proof}
+
+As a sign and normalization check, the first two coefficients are
+\[
+ P_1=V_1(0),\qquad
+ P_2=V_2(0)+\tfrac12\big(\Delta V_1(0)-|\nabla V_1(0)|^2\big).
+\]
+The full-space term in \eqref{eq:interpolate} is exactly
+$-\log\E e^{-V(\sqrt z G)}$. Thus either construction gives
+\eqref{eq:bulk}. For fixed volume, fixed parent and fixed smooth
+$V_1,\dots,V_4$ the two total polynomials coincide, since their
+difference is $O(z^4)$ for arbitrarily small $z$ with those functions
+frozen. This last uniqueness argument concerns total coefficients.
+For a rooted recursion use one prescription consistently throughout,
+for example \eqref{eq:heatcoef} with the first operand as root.
+
+\subsection{Cover prescriptions and the scalar error}\label{sec:cover}
+Here are details of how a finite contraction is compared with its cover
+version. They are also useful for separating the time dependence.
+For the original rooted sums on a periodic field, differentiate the
+sum over one period with one output derivative index fixed. Translate
+each term by a period to bring the chosen occurrence to the fixed lift.
+This gives precisely the cover gradient. Further periodic derivatives
+sum over all lifts of their additional arguments. The same identity
+for a matrix $Q$ gives its action on periodic arrays by summing the
+second index over lifts. The absolutely summable cover inverse of
+$Q+tI$ is the periodic inverse after this operation, by multiplying
+the two matrices. The integral in \eqref{eq:matrix} obeys this rule.
+The stationary point and inverse coordinate solution repeat by
+uniqueness in the small neighborhoods. Differentiating those identities
+gives the same rule for their rooted derivatives. All statements hold
+also for smooth pointwise cutoffs.
+
+Taking a diagonal entry after periodization can identify two distinct
+cover labels. For example, with $A^\Lambda,B^\Lambda$ the periodized
+matrices of two jointly periodic cover kernels,
+\[
+ (A^\Lambda B^\Lambda)_{\bar x\bar x}-(AB)_{xx}
+       =\sum_{\ell\in\Lambda\setminus\{0\}}\sum_y A_{xy}B_{y,x+\ell}.
+\]
+Choose the lift of $y$ in the first matrix and translate the
+second matrix by the same period. The displacement now costs at
+least $P_{\min}$ in the sum of the two path lengths. This gives
+the general rule below. Fix a root lift, and in each connected product successively
+lift identifications along a spanning tree of the factors. This is a
+bijection of the summation choices before imposing the remaining
+equalities because a lifted occurrence determines the translation
+of its neighboring factor. If a surplus equality holds only modulo periods,
+the path through the lifted factors joins two distinct translates
+of a label. The sum of their diameters is at least the shortest
+period $P_{\min}$ in parent units. Reserving half the exponential
+in \eqref{eq:mark} therefore bounds the difference per root by
+$C_m e^{-\epsilon P_{\min}/2}$. This includes a single diagonal
+identification, and applies with repeated labels. In a rooted
+$\log H$ use \eqref{eq:matrix} with subtraction. For the near-identity
+trace series use the geometric majorant following \eqref{eq:logjac}.
+Alternatively its derivatives at $x=0$ use only finitely many powers
+since $K(0)=0$. These comparisons also apply when the root is a free
+link subsequently assigned to a cell. In particular a closed trace
+is only exponentially close to the trace per fundamental set computed
+on the cover. Replacing it by an exact identity would lose control
+of the scalar. The period hypothesis makes even
+$z^{-1}e^{-\epsilon P_{\min}/2}=O(z^4)$.
+
+\section{Closing the recursion in Proposition 11}\label{sec:iteration}
+\subsection{Rooting the classical value and taking Taylor coefficients}
+On a finite torus stationarity gives
+\begin{equation}\label{eq:homotopy}
+ E_0(u)=E_2(u_0)+\int_0^1 D_E(u_s)\dd s .
+\end{equation}
+Here the suppressed argument is $B$, and $E_{0,s}=E_2+sD_E$ as above.
+Differentiate the total $E_{0,s}(u_s)$ in $s$. Its gradient in $y$
+vanishes, proving \eqref{eq:homotopy}. Only afterwards distribute
+the summands on the right by their original child roots. A separate
+stationary-value assertion at each root would be unjustified.
+
+Group child roots into their actual parent cells. In the negative
+logarithm \eqref{eq:interpolate} take \eqref{eq:homotopy} as the
+order-zero contribution and \eqref{eq:bulk} for the other orders.
+Assign free-link and determinant roots by any fixed local covariant
+rule, using the child cell for every original input root. Keep the
+Gaussian scalar separately. Use the cover versions of the rooted
+coefficients by \cref{sec:cover}. At order $j$ take the Taylor polynomial
+of degree $10-2j$ in the parent tree coordinates at each new root.
+Specifically differentiate the corresponding rooted function at
+identity along the nontree links with all tree links fixed at identity,
+dividing the symmetric $k$-th derivative by $k!$. In the root frame
+these are precisely the independent link angles inside the box in the Taylor procedure of \cref{sec:taylorrule}. The zeroth term goes
+into the scalar. Each first-order form is invariant under simultaneous
+colour rotations and hence zero. With the original power $z^{j-1}$,
+the error per root is at most
+\begin{equation}\label{eq:taylor}
+ C_m\left[
+ z^{j-1}\big((1+L|\log z|)^2(lz)^\eta\big)^{11-2j}
+      + z^{-1}e^{-\epsilon L\log(1/z)}\right]\le C_m' z^4 .
+\end{equation}
+Indeed $\min_{0\le j\le4}\{j-1+(11-2j)\eta\}=4.39$. The finitely
+many polynomial factors in the logarithm are harmless. $L$ is taken
+large for the common reduced exponent. To express the result with
+$(z')^{j-1}$ multiply the tensor by $l^{1-j}$.
+
+The quadratic term in \eqref{eq:homotopy} comes only from $E_2(u_0)$.
+Every summand vanishes to first order at identity. Its quadratic jet
+uses the linear minimum of the full constrained form, independently
+of the representative. The child assignment of \cref{cor:cells},
+multiplied by $l$ and summed over the child roots of the parent cell,
+is exactly the required $F_X$ at the next level. This also follows
+on the cover by taking periodic repetitions at fixed scales.
+The argument identifies each assigned form separately.
+
+There are two star parities. The regular integral is the same in both
+charts by coverage and the Haar changes of variables. More explicitly,
+on the open region where both coordinate descriptions hold the
+transition fixes $B$ and is a smooth bijection in the remaining
+variables, with the corresponding fiber Jacobian from \eqref{eq:J}.
+It covers the regular subset at each such $B$. Average the two
+\emph{logarithmic} approximations on this common domain. By the
+product-ball bound the result approximates each full-cube integral
+in the logarithm to the same accuracy. This restores translation
+covariance, including in time. A time shift interchanges the parities
+and leaves the spatial words unchanged. The scalar in the positive
+logarithm is $d\log(2\pi z)/2$ minus the extracted constants in the
+negative logarithm. It is exactly linear in the number of time layers
+when computed on the cover.
+
+\subsection{Dependence on derivatives and on earlier entries}
+We next justify that the preceding formal rule closes with one
+exponential bound. We need bounds at identity before the nonlinear
+neighborhoods can be fixed uniformly. For any single finite input
+bound the local arguments already give the requisite germs. Their
+jets at zero are unique, even if the neighborhoods used to first
+define them depend on the input.
+
+In a retained constant of \eqref{eq:ibp} with $a$ vertices of orders
+$j_i\ge1$ and $s$ ordinary pairings there are exactly $a-1$ differentiated
+insertions. Let $D_w$ be the sum of original Taylor degrees at all
+vertices, counting the derivative at each attachment. Then
+\begin{equation}\label{eq:order}
+ D_w=2(a-1+s),\qquad
+ j=1+\sum_i(j_i-1)+D_w/2=\sum_i j_i+s .
+\end{equation}
+In particular $D_w\le 2(j-j_i)$ for each vertex. Equality of some
+$j_i$ to $j$ forces a single vertex and zero contractions. For a
+parent degree $k$, a vertex of order $j_i$ therefore needs at most
+$k+2(j-j_i)$ total derivatives before the implicit changes. The
+following details explain this count for the changes themselves.
+
+\begin{itemize}
+\item A mixed jet of degree $r$ of $H$ or $P$ in $(x,B)$ uses the
+classical energy through degree $r+2$ and $u$ through degree $r$.
+A jet of $K$ in \eqref{eq:logjac} has the same bound because a factor
+$x$ vanishes at the expansion point. For $x(w,B)$ the equation
+$w=P(x,B)x$ through degree $r$ uses $P$ only through degree $r-1$
+and the inverse of $P(0,1)$, where $1$ denotes the identity field.
+\item A degree $r$ jet of $u_s$ uses classical energy jets through
+degree $r+1$ by its gradient equation. The preceding bounds follow
+inductively by the product rule. Thus at positive output order the
+classical input degrees needed are at most
+$k+2(j-1)+2\le10$. For the original $U_{j_i}$ the bound
+$k+2(j-j_i)\le10-2j_i$ suffices. At classical output order the
+rooted summands in \eqref{eq:homotopy} have zero first derivative at
+the origin. Consequently a substitution through degree $k$ needs
+$u_s$ only through degree $k-1$.
+\item Derivatives of the star equation use the same fixed invertible
+six-link matrix at each degree. All matrix inverses at identity used
+in the stationary equation depend only on the already assigned
+quadratic form and the linear chart. Thus the needed derivatives
+do not require a prior bound on the output tensor being constructed.
+\end{itemize}
+
+Order pairs $(j,k)$ lexicographically. At $j\ge1$ the only
+same-order input in \eqref{eq:order} occurs by evaluating
+$U_j$ at $u(B)$ without a contraction. At $j=1$ the two log
+Jacobians are additional sources depending on the geometry and the
+classical terms. A degree-$k$ input of order $j$ enters its own
+output degree only on the linear lift since the substituted field
+vanishes at identity. At $j=0$, $k\ge3$, a degree-$k$ input changes
+the stationary point first at degree $k-1$. It cannot affect the
+degree-$k$ substitution into lower parts of $D_E$ since their
+derivatives vanish through degree one. The first term in
+\eqref{eq:homotopy} uses only the fixed quadratic tensor. Hence the
+same diagonal description holds. Higher input orders or degrees
+in the same order do not enter.
+
+\subsection{One exponent at every depth}
+At the trivial field the constrained Hessian gap and exponential
+decay bounds use only \eqref{eq:cellnorm}, the chart and the fixed
+$m$. Choose $\alpha>0$ so that its inverse, the resolvents and the
+two square roots at that field admit bounds at $2\alpha$, that the
+circulation exponent in \cref{thm:29} exceeds $2\alpha$ in the
+chosen metric, and that the microscopic coefficients below admit
+this exponent. The input compression in \cref{sec:local} is then
+available at $2\alpha$ for every higher tensor with bound at $\alpha$.
+To check connectedness of the identity jets, observe that each
+implicit derivative attaches the new derivatives to an existing
+factor with an inverse, every differentiated matrix function is a
+resolvent product with insertions, traces retain a root, and
+\eqref{eq:ibp} only adds attached factors. The integrals over
+resolvent parameters have the integrable bounds in \eqref{eq:matrix},
+and the other parameters range over unit intervals. At zero the log series
+for $K$ is finite at each derivative order. Restricting to nontree
+directions only drops entries. Thus every off-diagonal source is
+bounded at $\alpha$ by a fixed function of the bounds on earlier
+entries. This step does not propagate a diminished exponent obtained
+from comparing two nontrivial backgrounds.
+
+Here is the diagonal estimate explicitly. At each child root $x$
+the substituted row on a parent link field is the corresponding
+linear tree circulation of the minimizing lift, with the parent
+tree edges zero in the parent root frame. When multiplying these
+substitutions, the intermediate $\pi_Y$ changes the field by a
+gradient, invisible to the next tree circulation. By \cref{thm:29}
+the product is the direct substitution. For clarity, on the cover
+one can apply the matrices to finitely supported ancestor fields.
+Intermediate tree projections of bounded fields are at most of
+polynomial growth. Gradients of polynomially growing potentials
+are killed by absolutely convergent curl rows, by cutting off the
+potential and taking limits. Thus the inserted tree projections
+can be removed even for slots at arbitrarily large radius.
+
+For a span with $p=R/r>1$, a child loop of radius $D$ has a filling
+by at most $C(1+D)^2$ faces inside the coordinate box. The ancestor
+cell of each such face is at distance at most $D/p+C$ from the
+ancestor of $x$ in maximum distance because every full interval uses
+at least its nominal length in the finer units. Thus the absolute
+row sum and the row sum with ancestor weight $e^{\alpha D'}$ are
+bounded respectively by
+\begin{equation}\label{eq:diagrow}
+ H_p(D)=Cp^{-2}(1+\log p)(1+D)^2,\qquad
+ H_p(D)e^{\alpha D/p}.
+\end{equation}
+Here the constant shift of distance is absorbed in $C$.
+For $k$ legs bound $e^{\alpha\max_i D'_i}$ by the sum of the $k$
+individual exponentials. Use the weighted estimate on only the
+selected leg. The factor $(1+D_{\max})^{2k}$ is absorbed by
+$e^{\alpha(1-1/p)D_{\max}}$ up to a uniform constant since $p\ge2$.
+There are $\le Cp^3$ child roots per ancestor, as only the initial
+step has unequal intervals. Multiplication by $p^{1-j}$ yields the
+operator norm for the entire span,
+\begin{equation}\label{eq:diag}
+ C_{j,k}\,p^{4-j-2k}(1+\log p)^k .
+\end{equation}
+These are exactly the row, count and scaling estimates needed in
+the diagonal induction. In particular no power of a one-step norm
+constant is taken.
+
+Write the recursion as $F_{i+1}=D_i F_i+G_{i+1}$ for one entry,
+with $G_0=F_0$ the initial entry. For every listed pair except
+$(0,2)$, $4-j-2k\le-1$. For a span of $v$ steps,
+$p\ge m^v$ and $\log p\le 2v\log m$. Summing
+\eqref{eq:diag} on all earlier $G$ therefore costs a fixed constant.
+Induct on the finite rank $11j+k$ starting with the assigned quadratic
+bound. This gives a common $M_*$ at the chosen exponent. The argument
+uses absolute sums on countable sets, justified by monotone convergence
+of the majorants. Equivalently one can do the source estimates on
+finite subsets and take their supremum. Truncating the intermediate
+tree substitutions before proving their composition would require an
+extra truncation estimate.
+
+\begin{proof}[Conclusion of the proof of \cref{prop:11}]
+To make the order of the choices explicit, first fix the microscopic
+time aspect as justified in \cref{sec:initial}. The linear estimates
+then permit a single large $m$ in \eqref{eq:margin}. The assigned
+quadratic bounds and the finite local star maps determine the flat
+gap and the exponent for the identity jets. The rank induction
+bounds all list entries at that exponent, before choosing a uniform
+radius about a nontrivial background. With this bound, choose the
+localization windows, a fixed curvature neighborhood, the outer
+inverse chart and then the smaller integration cube. The stationary
+estimate, the product-ball bound, and the period and Taylor errors
+now require only that the last spacing be small enough. This last
+threshold may depend on $\rho$. Equations \eqref{eq:interpolate}, \eqref{eq:bulk},
+\eqref{eq:homotopy} and \eqref{eq:taylor} now prove \eqref{eq:11}
+uniformly at every step, for an initial list as in \eqref{eq:list}.
+The next section constructs it from the microscopic kernel.
+\end{proof}

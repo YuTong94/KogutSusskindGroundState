@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{xcolor,booktabs,array,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{163E60}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,
+ pdftitle={Regular histories for the SU(2) Hamiltonian. A proof audit of Proposition 3}]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Regular histories for the $\mathrm{SU}(2)$ Hamiltonian}}
+\fancyhead[R]{\small\textcolor{ink}{Proof audit \enspace / \enspace Proposition 3}}
+\fancyfoot[C]{\small\thepage}
+\setlength\parindent{1.2em}
+\setlength\parskip{2pt}
+\setlength\emergencystretch{2em}
+\setlist{topsep=3pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\g}{\mathfrak{su}(2)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\lean}[1]{\textcolor{teal}{\texttt{\detokenize{#1}}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ppr}[1]{\textnormal{(#1)}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\sffamily\bfseries MATHEMATICAL PROOF NOTES \hfill DECEMBER 2026}\par
+\bigskip
+\noindent{\LARGE\bfseries Regular histories for the $\su$ Hamiltonian\par}
+\smallskip
+\noindent{\large An audit and proof of Proposition 3, starting with (29) and Proposition 11\par}
+\medskip
+\noindent\textbf{Scope.}
+Numbers in plain parentheses referring to the draft are those in
+\emph{Vacuum preparation by pinning two smoothed holonomies},
+\texttt{paper/KS\_vacuum.pdf}. Equations here have a section prefix.
+The claim proved below is the short-distance statement in \S3 of that draft,
+with the scale and period conventions in its appendices. This is a mathematical
+argument for verification. No new Lean certification is asserted.
+\medskip
+
+\noindent\textbf{Findings.}
+The exact scalar average in Lean and the smoothed penalty in the draft
+lead to the same physical minimum. A direct substitution in the
+auxiliary-force bound of B.4 fails even on floor-rule grids
+(\cref{prop:obstruction}). We recover the curls from the physical
+multipliers and boundary values. For (29) this gives the stated
+logarithmic loss on spatial faces and no loss on temporal faces.
+
+\smallskip
+\noindent\textbf{Proof routes.}
+For (29), \cref{lem:pad,sec:finitegreen} give a route from existing
+finite-grid results. For Proposition 11, nested cubes give a smooth
+extension, and differentiating the total stationary value before
+assigning roots closes the recursion. The volume-linear remainder
+has two proofs, by normalized integration by parts and by a polynomial
+recursion in the Gaussian variance (\cref{lem:heatflow}).
+The microscopic kernel comparison uses a product barrier. The
+unrestricted probabilities require a separate argument since an
+$O(v_b b^4)$ log-density error alone is too large to imply them.
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+\input{prop3/linear}
+\input{prop3/fiber}
+\input{prop3/expansion}
+\input{prop3/initial}
+\input{prop3/tails}
+\input{prop3/assembly}
+\end{document}

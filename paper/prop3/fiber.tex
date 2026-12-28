@@ -1,0 +1,444 @@
+\section{The nonlinear fiber in Proposition 11}\label{sec:fiber}
+From now on constants marked $C_m$ may also depend on the fixed list
+of allowed single ratios, the time aspect and the uniform tensor bounds.
+Choose $c$ first, then $m$, then make the last spacing small.
+Write $z$ for the child spacing, $l$ for this single ratio ($m$ or the
+initial $n$), $z'=lz$ and $v_z,v_{z'}$ for the site counts.
+Use $\g\simeq\R^3$ in the orthonormal basis $\ii\sigma_i/2$.
+Group distance $d_G$ is round distance on the sphere of radius two.
+In particular $\|U-1\|_{\mathbb H}=2\sin(d_G(U,1)/4)$.
+A threshold at level $z$ will mean $\rho z^\eta$ with fixed
+$0<\rho\le1$. For the ordinary reference law take $\rho=1$.
+
+Here and below the period hypothesis used for the integrations is that
+the shortest period in cells at each level dominates every fixed
+multiple of $\log(1/z)$ as the allowed last spacing decreases. We also
+use even parent counts. We verify these conditions for the relevant
+boxes in \cref{sec:ranges}. Temporal factors $c$ enter only the
+conversion between physical periods and counts.
+
+\subsection{The input class and the statement to prove}
+On the cover use the coordinate-ordered paths from $x$ which take the
+signed displacement in direction one, then two, then three.
+Their union is a tree. Write $\chi_{x,e}(U)$ for the logarithm of the
+loop out to $e$, across it and back along this tree. Multiply the log
+by a smooth conjugation-invariant cutoff supported strictly inside
+its injectivity ball and equal to one in a smaller ball, setting the
+result to zero elsewhere. Tree edges give zero. Write $\pi_x$ for
+the linear circulation in the same loops. A path of length $s$ closed
+in its coordinate box is a product of conjugates of at most $Cs^2$
+plaquettes or their inverses. To obtain the product, commute adjacent
+steps to coordinate order, recording one plaquette per interchange, then cancel opposite
+steps. Consequently, with $D$ the maximum grid distance of the edge
+endpoints from the root,
+\begin{equation}\label{eq:path}
+ |\chi_{x,e}|\le C(1+D)^2\max_{p\text{ in the box}} d_G(U_p,1).
+\end{equation}
+Each fixed derivative has an absolute sum bounded by a polynomial in
+$1+D$, by differentiating the words and the smooth cutoff.
+All paths on a torus are evaluated on the periodic extension.
+
+The input action has the draft's form (21),
+\begin{equation}\label{eq:list}
+ S_z(U)=\sum_{x\bmod\Lambda}\sum_{j=0}^4 z^{j-1}
+       \sum_{k=2}^{10-2j}F^{j,k}_{z,x}[\chi_x(U)^{\otimes k}],
+ \qquad
+ \sup_x\sum_{\bm e} e^{\alpha\max_i D(x,e_i)}
+              |F^{j,k}_{z,x;\bm e}|\le M_* .
+\end{equation}
+Here $\Lambda$ is the period lattice, $\bm e$ includes colour slots
+on the cover, and tensors are symmetric and invariant under simultaneous
+adjoint rotation. Covariance under shifts includes shifting the words
+of first lengths. The coefficients on the cover use the infinite
+periodic pattern, without choosing a period in time. For $(j,k)=(0,2)$
+take $F_x$ of \cref{cor:cells} restricted to nontree inputs, extending
+a nontree array by zero on the tree. Indeed $\pi_x A-A$ is a gradient,
+so $F_x(\pi_x A,\pi_x A)=F_x(A,A)$, even for bounded $A$ since the
+tree potential has at most linear growth. For this one coefficient
+the stronger bound \eqref{eq:cellnorm} is available independently of
+$\alpha$.
+
+\begin{proposition}[One integration, draft Proposition 11]\label[proposition]{prop:11}
+For the lists constructed below there is a fixed real product cube
+$\mc C$ for each step type, with a uniformly bounded number of coordinates
+per parent cell, and a reconstruction $\Phi_B(y)$ in forest gauge
+for every regular parent $B$. Independent internal Haar gauges restore
+the other variables. The chart includes all regular preimages under
+the exact blocking $Q$. Its positive chart density $J_B$ is relative
+to parent Haar measure, Lebesgue measure on the free variables and
+the internal Haar measures. For $\mc D=\mc C$ or the subset giving
+regular children,
+\begin{equation}\label{eq:11}
+ \log\int_{\mc D}e^{-S_z(\Phi_B(y))}J_B(y)\dd y
+     =a_{z,z'}-S_{z'}(B)+O(C_m v_z z^4).
+\end{equation}
+$a_{z,z'}$ is the number of parent time layers times a scalar depending
+only on the spatial pattern and scales. On a uniform grid it is a
+constant per parent site times $v_{z'}$, independent of the periods.
+The lists admit fixed $\alpha,M_*>0$ for every depth. The energy
+$\mathcal E=zS_z(\Phi_B(y))-z\log J_B(y)$
+has Hessian at least $g_* I$ with $g_*>0$ on $\mc C$, and for $a=2,3$
+\begin{equation}\label{eq:deriv}
+ \sup_{i_1}\sum_{i_2,\ldots,i_a}
+ e^{\epsilon\diam(i_1,\ldots,i_a)}
+ \sup_{B,y}|\partial_{i_1}\cdots\partial_{i_a}\mathcal E|\le C_m .
+\end{equation}
+At common $y$, changing $B$ outside distance $D$ from label $i$ changes
+$\partial_i\mathcal E$ by at most $C_m e^{-\epsilon D}$.
+Reconstruction has bounded range in parent cells.
+\end{proposition}
+
+The proof occupies \cref{sec:fiber,sec:integration,sec:iteration}.
+First assume a provisional finite bound in \eqref{eq:list}. For the
+iteration we will bound jets at the trivial field before fixing the
+cube used for the actual integrals.
+
+\subsection{Geometry and change of variables}
+At the given step take offsets $(s_1,s_2,0)$ with independent weights
+$h_l(s_i)$. From the starting anchor follow the coordinate-ordered
+connector, the translated straight segment of the actual length and
+the reversed connector at the end. Normalize the mean quaternion, using
+the unshifted segment at zero. Reverse edges by inversion. This defines
+a Borel map everywhere and a smooth one when the words stay close to
+one another. It is equivariant at anchors.
+
+Colour parent vertices black or white by coordinate parity. Reserve
+at each black anchor the six incident child links, oriented outwards.
+An output word touches a reserved edge only at the star of its black
+endpoint. Indeed, each connector moves strictly less than the minimum
+anchor gap in either spatial direction. A straight segment can hit
+an anchor only with zero transverse offsets. Its longitudinal endpoints
+are shifted by less than the minimum neighboring gaps, so it can hit
+only the two indicated anchors. Each output link belongs to exactly
+one star.
+
+Gauge fix a forest rooted at all anchors. In white half-open cells
+reduce nonzero coordinates to zero in order. From a nonanchor in a
+black cell advance in direction one to the next white cell, and follow
+its rule. No forest edge touches a black anchor. The remaining path
+length decreases at each step and is at most $4(l+1)$, including
+rectangular cells. Use the transport on each path to put the forest
+links at identity. The product Haar law becomes independent Haar
+variables at nonanchors and product Haar on the off-forest links.
+Indeed, conditional on the forest variables, left and right
+invariance retain product Haar on all remaining links. Change the
+forest edges to path products in order from roots outwards. This is triangular with Haar translations or inversion at
+each vertex. Its inverse restores each link using only the two endpoint
+gauges. This also gives a direct extension of the equal-cube
+\lean{CubeForest} construction to the initial rectangles.
+
+In the flat frame at a black anchor write $v_{\pm i}$ for the outgoing
+star variations. The six output variations are
+\begin{align}
+ C_0&=\sum_{a=1}^2\frac{l-1}{2l^a}(v_{+a}+v_{-a}),\nonumber\\
+ d_{\pm i}&=C_0+\frac{l+1}{2l^2}v_{\pm i}
+                    -\frac{l-1}{2l^2}v_{\mp i}\quad(i=1,2),&
+ d_{\pm3}&=C_0+l^{-2}v_{\pm3}.\label{eq:star}
+\end{align}
+The first connector uses edge $\pm a$ when earlier offsets vanish
+and this offset has the required sign. In the oriented longitudinal
+coordinate, the straight spatial segment uses the outgoing edge for
+offset $\le0$ and the opposite incoming edge for offset $<0$,
+provided the transverse offset vanishes. This is unchanged at length
+$l+1$. In time both offsets must vanish. At identity normalization
+acts as identity on tangents. The antisymmetric spatial eigenvalues
+are $1/l,1/l$. On the symmetric spatial pair the matrix is $l^{-2}I$
+plus a rank-one map with trace $1-l^{-2}$. The last diagonal block is
+$l^{-2} I_2$. Thus the determinant per colour is $l^{-8}$, and the
+absolute Haar determinant at identity in three colours is $l^{-24}$.
+This agrees with \lean{StarOperator} and \lean{SixDeterminant}.
+
+Use a reference child with identity on interior links of each half-open
+cell and the corresponding parent link at every crossing of its boundary.
+Put it in the forest gauge by transformations equal to identity at
+anchors. On each unreserved off-forest edge write the actual gauged
+link as $\exp(y_e)$ times its reference, in a fixed orientation. Use
+analogous variables on the reserved edges. On the bounded parent
+neighborhood of one star choose a tree frame. By \eqref{eq:path}
+the parent links, the gauged references and the residual in the six
+output equations at zero are within $C_m\delta$ of their flat values
+when the parent plaquette bound is $\delta$. The derivative in the
+reserved block is within $C_m\delta$ of \eqref{eq:star}.
+Here one extends the parent transformation to each cell before fixing
+the forest. After fixing, the transformation at any vertex is the
+transformation of its forest root, so a left exponential variable
+rotates by the adjoint at the initial root. These rotations are
+isometries in three-vector norm.
+
+The finitely many local patterns for fixed $m$ and uniform lower
+bound on the lengths of the average quaternions give uniform bounds
+on each fixed derivative on a slightly enlarged neighborhood. More explicitly, subtract the
+linear map \eqref{eq:star} from the equation in logarithms of output
+errors and apply its inverse to the residual. On a small fixed ball
+in the reserved variables this fixed point map has derivative bounded
+by $1/2$, and maps zero within half its radius if $\delta$ and the
+free radius are small. This gives a unique small solution, smooth by
+implicit differentiation, independent from star to star given the
+unreserved links. The resulting reconstruction has fixed range.
+One may first work on products of three-vector balls and later put
+scalar cubes strictly inside them. This keeps all local rotations
+within the domain.
+
+To see coverage, in forest gauge an edge represents a bounded path
+between two roots. Its reference represents another such path made
+out of parent links. Replace each parent link by the corresponding
+straight child transport. When the child curvature is at most
+$\delta_f$, every word is within $C_m\delta_f$ of the straight word
+by filling. Lipschitz continuity of normalization gives the same
+order of discrepancy for each replacement. The remaining paths
+have the same lifted endpoints in a bounded box, so filling again
+bounds their difference by $C_m\delta_f$. This applies to reserved
+and unreserved links. Hence every regular preimage has variables of
+size at most $C_m\rho z^\eta$ and belongs to the unique small branch.
+
+Let $D_s$ denote the derivative of the six outputs with respect to the
+six actual reserved links at star $s$, in Haar orthonormal frames with
+all actual unreserved links fixed. For the free edges $f$ the density is
+\begin{equation}\label{eq:J}
+ J_B(y)=\prod_s|\det D_s|^{-1}
+  \prod_f\frac{1}{16\pi^2}
+       \left(\frac{\sin(|y_f|/2)}{|y_f|/2}\right)^2 .
+\end{equation}
+First change reserved links to $B$ keeping unreserved links fixed, then
+translate the latter relative to the references at fixed $B$. Both
+changes are block triangular in that order, explaining why derivatives
+of the references in $B$ do not enter. The density in the second
+product is the exponential volume element of the radius-two sphere
+divided by its volume. Local inverse charts give the same formula on
+overlaps by uniqueness. Equivalently, the parametrization and its inverse
+($Q$ followed by reading off the free variables) give a diffeomorphism
+on the open chart image, with Borel restriction to the sets in use.
+The number of real free coordinates is
+$3[3v_z-(v_z-v_{z'})-3v_{z'}]=6(v_z-v_{z'})$.
+In particular all log volume terms are sums of smooth local terms.
+This proves the claimed measure statement even if further distant
+branches of the output equation exist outside the regular set.
+
+\subsection{Local estimates and uniform convexity}\label{sec:local}
+We record the estimates on kernels that will also be used in taking
+Taylor coefficients. Label positions by parent cells, keeping orientation,
+colour and type as separate finite labels. For a marked kernel $K$
+use
+\begin{equation}\label{eq:mark}
+ \max_j\sup_{i_j}\sum_{(i_s)_{s\ne j}}
+    e^{\epsilon\diam(i_1,\ldots,i_a)}\sup |K(i_1,\ldots,i_a)|.
+\end{equation}
+A specified root is an additional label. The entrywise supremum runs
+over admitted backgrounds and coordinate neighborhoods. For a derivative
+of an extensive sum at least one derivative label remains. A scalar
+trace is rooted at one diagonal location, summed over its whole colour
+block. For a connected contraction of a fixed number of such kernels,
+the bound is the product of the bounds, up to finite label factors.
+To see this, choose a spanning tree of the identifications, retain a prescribed
+external index in its initial factor, drop surplus equalities in
+absolute sums and sum leaves first. Output diameter is at most the
+sum of factor diameters. This applies also to repeated labels and
+self-identifications.
+
+Use the maximum grid distance in all three axes here and for tree
+radii, changing exponential rates as necessary. A term of input radius
+$D$ uses, after reconstruction, a set of diameter at most $2D/l+C$.
+Derivatives of fixed order, choices of path occurrences and roots of
+a given radius touching a fixed label cost at most $C_m(1+D)^b$
+for some fixed $b$. Indeed each path has $O(1+D)$ edges, all touched
+roots lie in a box of volume $O_m((1+D)^3)$ and the chart derivatives
+have fixed range. Thus at exponent $2\alpha$ the sum is bounded by
+\[
+ C_m M_* \sum_{D\ge0}(1+D)^b
+       \exp\{-\alpha D+2\alpha(2D/l+C)\}<\infty
+\]
+for $m>4$. This calculation allows one to fix \emph{any} marked label.
+For a periodic evaluation the same proof sums lifted occurrences with
+one occurrence fixed. It also bounds dependence on exterior data because a term touching
+both the observed index and a changed variable has support diameter
+at least the separation. Reserve part of the
+exponent for that separation, keeping the support marked when
+necessary. This argument uses actual support, including undifferentiated
+path factors.
+
+\begin{lemma}[Locality under contraction]\label[lemma]{lem:exterior}
+For two backgrounds let $Z$ be the set of locations of their unequal
+entries. For a kernel difference $\delta K$, use the norm in
+\eqref{eq:mark} with weight
+\[
+ \exp\big(\lambda[\diam(i_1,\ldots,i_a)+d(i_j,Z)]\big)
+\]
+when $i_j$ is the retained label. Take the supremum over pairs with
+this same $Z$, and then over $Z\ne\varnothing$. The action and chart
+kernels just described have bounded difference norm for some
+$\lambda>0$. If one forms a connected contraction, this property
+is preserved at a possibly smaller fixed exponent.
+\end{lemma}
+\begin{proof}
+For the original kernels only summands whose support meets $Z$ can
+change. Both terms in the weight are bounded by the diameter of that
+support, so use the compression estimate above and a factor two
+for the difference. For the contraction telescope one changed factor
+at a time. In the spanning tree run from the retained label to a
+label $q$ in the changed factor along shared indices. By the triangle
+inequality the distance of the retained label to $Z$ is at most
+$d(q,Z)$ plus the sum of diameters on that path before the changed
+factor. Its weight is paid by the difference norm there and ordinary
+norms at $2\lambda$ elsewhere. Summing the leaves proves the bound.
+For a series of products with small ordinary norms, the choice of
+changed factor costs only the number of factors. In particular
+products of $a$ factors of norm at most $1/2$ give a majorant
+$C a\,2^{1-a}$. One can always choose the small radius for the
+undifferentiated factors at the required larger exponent.
+\end{proof}
+
+This lemma also applies to substitution into a smooth kernel if the
+substituted arrays $u,\tilde u$ satisfy
+$|u_i-\tilde u_i|\le C e^{-\lambda d(i,Z)}$. Split the difference
+at common $\tilde u$, then integrate the derivative in $u$ along
+the joining segment at fixed background. The latter is a contraction
+with the single-index difference $u-\tilde u$. This argument
+requires a segment only in the free coordinates. It never connects
+two different gauge backgrounds by a segment of regular fields.
+
+Let $E_0$ denote the classical part $j=0$ of $zS_z(\Phi_B(y))$.
+We will also use $E_{0,s}=E_2+sD_E$ for $0\le s\le1$, where $E_2$
+contains the quadratic tensors in the nonlinear tree variables and
+$D_E$ the other classical tensors. At identity the first derivatives
+vanish. With $B$ fixed, the differential of a free variation gives
+a child one-form $A$ in forest gauge with zero linearized output.
+Closing each free path as in the coverage proof, use that the weighted
+average variation of the parent paths is zero. The difference between
+each straight path and its average, and between the two remaining
+paths, is a sum of boundedly many child curls with bounded coefficients.
+Every child face is used with bounded multiplicity. Since at fixed
+parent the free variations are the corresponding actual edge
+variations, this gives
+\[
+ \|\dot y\|_2^2\le C_m\sum_p|(\curl A)_p|^2
+     \le C_m'\sum_X F_X(A,A).
+\]
+Use \eqref{eq:celltrace} in the last inequality. This proves the
+flat Hessian gap for all $s$ on tori and for finite supports on
+the cover. It uses only the assigned quadratic form and the chart.
+
+For completeness, let $Q$ be this Hessian evaluated instead at
+$y=0$ and small parent curvature. Localize by translates of
+$(1-d(\cdot,x)/W)_+$ divided at each location by the square root
+of the sum of their squares. The denominator squared is comparable
+to $W^3$ for periods bigger than $8W$. The normalized functions
+$\theta_x$ satisfy $\sum_x(\theta_x(i)-\theta_x(j))^2
+\le C d(i,j)^2/W^2$, by counting the nonzero summands and using
+the Lipschitz bound. Since
+$1-\sum_x\theta_x(i)\theta_x(j)=\tfrac12\sum_x(\theta_x(i)-\theta_x(j))^2$,
+the difference between the form and the sum of its localizations
+is at most $C_m W^{-2}\|\dot y\|_2^2$ by \eqref{eq:mark}.
+Compare each localized form in a tree frame on its doubled window
+with the flat form on the same labels. Terms reaching outside that
+window cost at most $C_m e^{-\epsilon W}$ in row and column sums,
+and all others change by $C_{m,W}\delta$ by \eqref{eq:path} and
+the derivative bounds. The frame changes are orthogonal on each triple.
+Choose $W$ large then the parent threshold small. The flat gap persists.
+Uniform third derivatives in \eqref{eq:mark} extend it throughout a
+fixed small cube. Adding the other terms of $zS_z$ and $-z\log J_B$
+changes the Hessian by at most $C_m z$ in row and column sums.
+This proves the gap, \eqref{eq:deriv} and the exterior gradient
+assertion of \cref{prop:11}. The same proof works on larger product
+neighborhoods of three-vectors used before restricting to a cube.
+
+\subsection{Stationary maps and their locality}\label{sec:stationary}
+On the cover an extensive action is used only through its gradients,
+derivatives, or individual rooted summands. Absolute sums above give
+smooth maps of bounded arrays in the supremum norm. In fact Taylor's
+formula on each input term with the next derivative summed in absolute
+value bounds the remainder in that norm. All estimates below are uniform
+on the cover and on the admitted tori.
+
+For a symmetric matrix $Q\ge g_* I$ with \eqref{eq:mark}, let $D$ denote multiplication
+by $\exp(\lambda\min(d(i,i_0),L))$. For sufficiently small $\lambda>0$,
+$\|D QD^{-1}-Q\|_{2\to2}\le C\lambda$, uniformly in $i_0,L$.
+Indeed $|e^t-1|\le |t|e^{|t|}$ and use the row and column sums.
+Choose $\lambda$ small compared with $g_*$. The inverse series, then
+$L\to\infty$, gives
+\begin{equation}\label{eq:res}
+ |(Q+tI)^{-1}_{ij}|\le \frac{C}{g_*+t}e^{-\lambda d(i,j)}
+ \qquad(t\ge0).
+\end{equation}
+This is entrywise uniform. Summing at a smaller exponent gives
+\eqref{eq:mark}, and the two inverse identities hold also on bounded
+arrays by absolute convergence.
+
+At $y=0$ every child plaquette is within $C_m\delta$ of identity
+by local tree frames and the star equation. Equation \eqref{eq:path}
+and the lack of terms below degree two therefore imply
+$\|\partial_y E_{0,s}(0)\|_\infty\le C_m\delta$.
+Freeze the Hessian at zero and solve by the iteration
+$y\mapsto y-Q(0)^{-1}\partial_y E_{0,s}(y)$. By \eqref{eq:res}
+and the third derivatives this is a contraction on a fixed sufficiently
+small supremum ball. It has a unique solution $u_s(B)$ there, with
+$\|u_s\|_\infty\le C_m\delta$. On a finite cube it is the unique
+classical minimum by convexity. Write $u=u_1$.
+
+With $Q_s=\partial_y^2 E_{0,s}$, implicit differentiation gives
+$D_B u_s=-Q_s(u_s)^{-1}\partial_B\partial_y E_{0,s}(u_s)$.
+In all higher derivatives isolate $Q_s(u_s)$ times the unknown
+derivative. All other terms are connected products of previously obtained derivatives and action derivatives.
+Thus \eqref{eq:mark} holds at every fixed order, possibly at a smaller
+positive exponent. If $B,\widetilde B$ agree on a ball, subtract
+the two gradient equations at the common point $u_s(\widetilde B)$.
+The remaining difference in $u_s$ is multiplied by the Hessian
+averaged on the joining segment at fixed $B$, still uniformly positive.
+Its inverse has \eqref{eq:res}. Convolution with the exterior gradient
+bound gives exponential insensitivity in the inner ball. To spell out
+the summation, insert at location $j$ a difference bounded by
+$C e^{-\lambda (D-d(i,j))_+}$, multiply by
+$C e^{-\lambda d(i,j)}$, and reserve half the exponent for summation.
+Differences of inverses use $Q^{-1}-\widetilde Q^{-1}
+=Q^{-1}(\widetilde Q-Q)\widetilde Q^{-1}$. Now apply \cref{lem:exterior} to the inverses and to each
+differentiated equation, using its substitution statement with
+the bound just proved for $u_s(B)-u_s(\widetilde B)$. This gives
+exterior bounds for all fixed derivatives. This reasoning compares arbitrary holonomies directly.
+
+\subsection{The interior margin, including the dependence on the ratio}\label{sec:taylorrule}
+For a rooted covariant output or invariant scalar with the preceding
+locality, use the following Taylor procedure. Lift a box of radius
+$D_0=L\log(1/z)$ about its root on the parent cover. Put the field
+in the tree frame there, extending the gauge transformation arbitrarily
+outside. Keep just the inside links, setting the other links to identity
+in this frame. The change at the root is $O(C_m e^{-\epsilon D_0})$.
+The kept angles are bounded by $C(1+D_0)^2\delta$ by \eqref{eq:path}.
+The new field and its radial line to identity have small enough
+curvature for the fixed neighborhoods by this bound. These neighborhoods
+allow a fixed curvature regardless of the shrinking threshold. Taylor expansion in these
+angles has the ordinary supremum-norm remainder by \eqref{eq:mark}.
+Restoring the Taylor coefficients outside the box costs another
+exponential tail, since the cut logs are bounded. To lift a periodic input for this comparison, group translated roots
+with a derivative occurrence fixed. The periodic gradient then equals
+the cover gradient on periodic arrays, so the unique stationary
+solution repeats exactly.
+
+Apply this procedure to the logarithm of each reconstructed child
+plaquette at $u_s(B)$, in the frame of its starting forest root.
+Its derivative at identity is the minimizing circulation.
+Indeed differentiation of the fiber equation gives the linear
+constraint, and differentiation of stationarity gives orthogonality
+in the quadratic form to the kernel variations in forest gauge.
+Every compatible variation is of this type modulo internal gradients
+by the invertible linear star system. The positive cell assignment
+therefore identifies the lift by \cref{thm:29,cor:cells}.
+The forest root is within a bounded number of parent cells, independent
+of $l$. Sum the estimate of \cref{thm:29} against the parent filling
+bound $C(1+D)^2\delta$, absorbing the polynomial by the exponential.
+Taking $L$ large gives the bound
+\begin{equation}\label{eq:margin}
+ C l^{-2}(1+\log l)\rho(lz)^\eta
+ +C_m(1+|\log z|)^4(lz)^{2\eta}+C_m z^5 .
+\end{equation}
+Only the first $C$ must be independent of the single ratio. Choose
+$m$ so that $C l^{\eta-2}(1+\log l)<1/4$ for all $l\ge m$,
+then choose the last spacing small depending on $m,\rho$. All
+stationary plaquettes are then within $\rho z^\eta/2$.
+Bounded local derivatives give the inclusions
+\begin{equation}\label{eq:ball}
+ \{\|y-u\|_\infty\le b_m\rho z^\eta\}
+ \subseteq \mc D_{\rm reg}
+ \subseteq\{\|y\|_\infty\le C_m\rho z^\eta\}\subseteq\mc C .
+\end{equation}
+For the last two inclusions use coverage, shrinking $z$ after choosing
+the fixed cube. The first inclusion holds also for $u_s$.
+This is the margin required for the logarithmic integration error.

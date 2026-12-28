@@ -1,0 +1,880 @@
+\section{The linear lift in (29)}\label{sec:linear}
+Set $\eta=49/100$, $q_*=1-2\eta=1/50$. Write $a$ for the microscopic
+spacing. The temporal spacing at spatial scale $z$ is $cz$ with $c>0$
+fixed. At the first step the temporal ratio is $n\in[m,m^2]$, the two
+spatial axes have independent periodic words of lengths $n,n+1$, and the
+subsequent ratios are $m$ in every direction. We use $m$ large, even and
+dyadic. We will also use all-uniform grids with initial ratio $m$.
+All linear constants through \cref{sec:positive} can be taken independent
+of $m,n$, the words, the periods and the depth for $m$ sufficiently large.
+They may depend on $c$ in a compact subinterval of $(0,\infty)$.
+We work in one real colour, complexifying for Fourier transforms.
+
+For an output spacing $R=Ka$, put $h=1/K$ and use units $R,cR$ in
+space and time. Denote a coarse site by $X$ and an oriented output link
+by $e$. Use the distance of its initial site from $X$, with the maximum
+of the two spatial grid distances plus the time distance. Equivalent
+lattice distances require only a change of exponent. Write $T_{r,R}$
+for lifting an output field by minimization of the microscopic quadratic
+action and reading it back at an intermediate listed spacing $r$.
+A lift into the exact fiber is unique up to a gradient there.
+
+\begin{theorem}[Intermediate circulations, draft (29)]\label{thm:29}
+For $p'=R/r$ and a face $P$ at spacing $r$ based in the half-open
+output cell $X$, on the cover and on its periodic quotients,
+\[
+ \sum_e e^{\gamma d(X,e)}
+       |(\curl T_{r,R})_{P,e}|
+ \le C(p')^{-2}
+ \begin{cases}
+   1+\log p'&\text{for a spatial face},\\
+   1&\text{for a temporal face}.
+ \end{cases}
+\]
+Here $\gamma>0$ is uniform. The curl is a signed sum of \emph{angles},
+without division by the area. Products of successive lifts give the
+same circulations.
+\end{theorem}
+
+\subsection{Boundary variables, constraints and normalization}
+In the linear proof alone $b=K/n$ for $K>1$ is a ratio.
+Later $b$ denotes the terminal spacing. On one axis write
+$t_j=h p_{bj}$ with
+$p_{l+1}-p_l\in\{n,n+1\}$. With $h_s(u)=(s-|u|)_+/s^2$, the nodal and longitudinal weights
+on integer arguments are
+\[
+ \phi_j(u)=\sum_l h_b(l) h_n(u-p_{bj+l}),\qquad
+ \psi_j(u)=\sum_{w\le u}\{\phi_j(w)-\phi_{j+1}(w)\}.
+\]
+Indeed use one draw of the offsets at both ends of a segment.
+The middle segments concatenate in the linear rule, and the higher
+offsets have law $h_b$ by writing two independent uniform integers
+in mixed radix and taking their difference. Thus $\psi$ is the probability
+that an edge lies in the half-open shifted segment. In particular
+$0\le\psi\le1$, $\sum\phi=1$, $\phi\le 2/K$ since at most two first
+tents overlap, and all supports have length $O(K)$. For $K=1$ use
+point sampling and single edges. In two axes the scalar map $M$ has
+kernel $\phi_1\phi_2$ and the field map $L$ has three kernels
+\begin{equation}\label{eq:L}
+     h\psi_1\phi_2,\qquad h\phi_1\psi_2,\qquad \phi_1\phi_2 .
+\end{equation}
+The two spatial inputs are angle densities. The third is the sum of
+microscopic temporal angles between retained planes. Its averaging
+commutes with this summation. Every kernel in \eqref{eq:L} is bounded
+by $Ch^2$ and has bounded support in output units. In particular
+$L^*$ maps coarse bounded fields to bounded fine fields with the same
+locality, using fine measure $h^2$ times counting measure.
+
+Let $d$ be the spatial forward gradient divided by $h$, $C_h$ the
+oriented spatial curl with the same scaling, $D X_j=X_{j+1}-X_j$ the
+time difference, and $g=(d,D)$. Our signs are
+$C_h X=d_1X_2-d_2X_1$ and $\Delta_t A_i-\Delta_i A_t$ for the
+temporal face, using unscaled forward differences $\Delta$ of
+angles. Thus a forward gradient is end value minus start value.
+The action of a vertex frame $U_{vw}\mapsto g_vU_{vw}g_w^{-1}$
+has the negative of this infinitesimal sign and the same gradient
+subspace. Set $P_h^2=d^*d$, acting componentwise when appropriate. Then
+\[
+ C_h d=0,\quad C_h^* C_h+dd^*=P_h^2 I,\quad C_h C_h^*=P_h^2,\qquad
+ Lg=G M
+\]
+where $G$ is the output gradient. The last identity is telescoping.
+At the differential of the actual map, each omitted outgoing connector
+contributes a value at its initial vertex minus the same function at
+its terminal vertex. These differences remain output gradients under
+further steps. The full rule on input gradients samples vertex values at
+anchors. This sampling is onto, as is $M$ by the construction below.
+Consequently the feasible classes modulo fine gradients are identical
+for the two prescriptions. In particular the connector changes no
+minimizing curl. All such statements include the temporal links.
+
+Write $Y_j=(X_j,b_j)$ at plane $j$, where $X_j$ denotes spatial
+angles divided by $h$ and $b_j$ the temporal sum. Redistribute the time
+angles to constant density on $[j,j+1]$ by a gradient zero at its
+endpoints. In the coordinate $v\in[0,1]$ on that interval let
+\begin{equation}\label{eq:slab}\begin{gathered}
+ E_j=X'_j(v)-db_j,\qquad W_j=C_h X_j(v),\\
+ \Q_j=\frac12\int_0^1
+ \big(c^{-1}\|E_j\|_h^2+c\|W_j\|_h^2\big)\dd v,\quad
+ \|U\|_h^2=h^2\sum_x |U(x)|^2 .
+\end{gathered}\end{equation}
+Here $X_j(0)=X_j$, $X_j(1)=X_{j+1}$. To check the units, a microscopic
+space link is $hX$, a spatial flux $h^2W$, and time in microscopic
+lattice units has differential $(c/h)\dd v$. The covariant velocity
+of an angle is $h^2 E/c$. Multiplying the microscopic quadratic integral
+by $K$ to change its prefactor $1/a$ to $1/R$ gives \eqref{eq:slab}.
+Minimizing first on microscopic subintervals and then over their common
+endpoints gives the same minimum, by concatenation of absolutely
+continuous paths. Redistributing time angles back on any subdivision
+changes the intermediate field by a gradient.
+
+On a spatial Fourier mode let $q_i=(e^{\ii hk_i}-1)/h$, $p^2=\sum|q_i|^2$,
+and write $P_L=qq^*/p^2$, $P_T=I-P_L$ when $p>0$.
+Use $P_L=I$ at zero for the interpolation. Put
+\[
+ S_t(p)=\frac{\sinh(tcp)}{\sinh(cp)},\quad S_t(0)=t.
+\]
+The longitudinal interpolation is linear, the transverse one is
+$S_{1-v}X_{j,T}+S_v X_{j+1,T}$. This follows from
+$X''=c^2 C_h^* C_h X$. The temporal cross term with $db_j$ is an
+endpoint term. At time frequency $\tau$, $D=e^{\ii\tau}-1$, integrating
+the transverse energy by parts expresses twice the minimum at
+fixed $Y$ as $\ip{Y}{K_{\rm el}Y}_h$ with
+\begin{align}
+ K_{\rm el}&=c^{-1}J^*J+C_h^* F(P_h,\tau)C_h,\qquad JY=DX-db,\label{eq:Kel}\\
+ F(p,\tau)&=\frac{2p(\cosh(cp)-\cos\tau)/\sinh(cp)-2(1-\cos\tau)/c}{p^2},
+ & F(0,\tau)&=c(2+\cos\tau)/3 .\nonumber
+\end{align}
+$C_h$ acts on the spatial pair. The limiting value follows by Taylor
+expansion. In particular the normalization is that of \lean{SlabFactor},
+with $hY$ in Euclidean coordinates.
+
+\subsection{Precisely which boundary estimate is needed}\label{sec:bound}
+Use the saddle equations
+\begin{equation}\label{eq:saddle}
+ K_{\rm el}Y+g d_0+L^*\lambda=0,\qquad LY=B,\qquad
+ -M d_0=0,\qquad d_0=g^*Y-M^*f .
+\end{equation}
+The scalar operator in both occurrences is the actual $M$.
+At the solution $d_0=0$. Indeed $d_0\in\ker M$, so testing the first row
+on $g d_0$ gives $g d_0=0$ and the scalar Poincar\'e estimate below
+gives the claim. In particular
+\begin{equation}\label{eq:forces}
+ K_{\rm el}Y=-L^*\lambda=(F_j^s,F_j^t)_j .
+\end{equation}
+For a unit output at $e$, let $x_e,j_e$ be its actual spatial knot and
+plane. Define $\ell_e(x,j)=|x-x_e|_\infty+|j-j_e|$, with physical
+spatial distances in output units.
+\begin{lemma}[Boundary data]\label[lemma]{lem:boundary}
+For some $\beta>0$ one has on the cover
+\[
+ \sum_{j,x}h^2 e^{2\beta\ell_e(x,j)}|Y_j(x)|^2\le C,\qquad
+ |F_j^s(x)|+|F_j^t(x)|\le C e^{-\beta\ell_e(x,j)} .
+\]
+There are the same bounds with cyclic distances on finite grids.
+\end{lemma}
+
+On square tori this is a consequence of
+\lean{Uneven.Slab.local_patterns} in \lean{SlabRows.lean} at zero
+frequency offset. Take a fixed size window about each knot, use the
+individual bound from the row sum and sum with a smaller exponent.
+The multiplier is minus the effective entry by \lean{entry_formula}.
+Use \eqref{eq:L} for the last step. We give the extension to the cover
+and to rectangular grids used by reflection, so that a rectangular
+version of a square-grid theorem need not be assumed.
+
+\begin{proof}
+We give the details for $K>1$. At $K=1$, $Y=B$ and the estimates for
+\eqref{eq:Kel} follow directly from its analytic bounded symbol at $h=1$
+or the argument below with $L=M=I$.
+
+\lead{Two extensions.}
+First construct exact, commuting right inverses $R_0,R_1$ for $M,L$
+bounded into the spatial first-order norm. On each physical interval
+$[t_j,t_{j+1}]$ interpolate nodal values by
+$u_j+H(s)(u_{j+1}-u_j)$ where $s$ is fractional position and $H$ is a
+fixed smooth increasing transition from $0$ to $1$ supported in the
+sense $H=0$ on $s\le .46$, $H=1$ on $s\ge .54$.
+Use the scaled forward difference of $H$ times the coarse edge value
+as preliminary edge extension. The extensions commute with gradients,
+and their values and first differences have bounded norms by the
+length bounds, the flat ends and bounded derivatives through order two.
+
+The nodal readback has coefficients $\beta_j,1-\beta_j-\alpha_j,\alpha_j$
+on $j-1,j,j+1$. A sampled point lies between the two neighboring
+knots. Its displacement in integer sites differs from the difference
+of two uniform $K$-digits by at most $b\le K/n$. Hence a nonzero
+right coefficient needs digit difference $>.4K$, and the left one
+the opposite. Each probability is at most $1/5$ for $n\ge100$ by
+summing $(K-|s|)/K^2$. By taking a primitive of the edge data on
+the line and differencing the nodal readback, the corresponding edge
+row has coefficients $\beta_j,1-\alpha_j-\beta_{j+1},\alpha_{j+1}$.
+This calculation works for nonzero mean on a cycle by lifting the
+primitive. Both readbacks have diagonal at least $3/5$ and off-diagonal
+row and column sums at most $2/5$. Invert by a Neumann series after
+removing the diagonal. Precompose each extension with its readback
+inverse. Invertibility and commutation before correction imply
+commutation afterwards. Tensor the two axes using the edge extension
+in the link direction and nodal extensions elsewhere, including for
+time. We obtain $MR_0=I$, $LR_1=I$, $R_1G=gR_0$ with uniform bounds.
+These maps are distinct from the next, simpler interpolation.
+
+Let $I_0,I_1$ use linear nodal interpolation and a constant longitudinal
+density (edge value divided by physical length). Then $I_1G=gI_0$.
+The matrices $I_1L,I_0M$ have entries bounded by $Ch^2$ and fixed
+spatial range. The scalar rows sum to one. Applied to spatial constants
+the field matrix gives the same constant up to $O(1/n)$, since shifted
+segment lengths and unshifted widths lie in $[1,1+1/n]$.
+For a scalar $v$ telescoping spatial translations therefore gives
+$\|v-I_0 M v\|_h\le C\|dv\|_h$. More explicitly, subtract the value
+at the observed site, sum over all offsets $w$ of bounded physical
+length with weights at most $Ch^2$, and use
+$\|v(\cdot+w)-v\|_h\le |w|_1\|dv\|_h$ in physical units.
+
+\lead{The gap on the constraint kernel.}
+Work first on finite rectangular grids at real $\tau$. Write
+$\mathcal E=\ip{Y}{K_{\rm el}Y}$ and decompose $Y=T+gv$ orthogonally,
+retaining the full zero symbol in $T$. On the longitudinal-temporal
+pair the nonzero eigenvalue is $(p^2+|D|^2)/c$, and on the spatial
+transverse direction it is $2p(\cosh(cp)-\cos\tau)/\sinh(cp)$.
+Thus $\min(1,p^2)|\widehat T|^2$ sums to at most $C\mathcal E$.
+The preceding translation argument, using
+$|e^{\ii k\cdot w}-1|\le C\min(1,p)$ for bounded physical $w$, gives
+\[
+ \|T-I_1LT\|_h\le C\sqrt{\mathcal E}+(C/n)\|T\|_h .
+\]
+If $LY=0$, $I_1LT=-g I_0 M v$. Orthogonality and large $n$ imply
+$\|T\|_h\le C\sqrt{\mathcal E}$. Put $w=v-R_0 Mv$. Then $Mw=0$,
+$\|w\|_h\le C\|gw\|_h$ and $Y-gw=T-R_1LT$.
+Pair $g^*Y-M^* f$ against $w$ and use Cauchy--Schwarz. This proves
+$\|Y\|_h\le C(\sqrt{\mathcal E}+\|d_0\|_h)$ on $\ker L$.
+Pair $M^* f=g^*Y-d_0$ against $R_0 f$ to control $\|f\|$, hence
+$\|g^*Y\|_h$, by $C(\|Y\|_h+\|d_0\|_h)$. Subtracting $R_1 LY$ gives
+for all $Y,f$
+\begin{equation}\label{eq:Wbound}
+ \|Y\|_{\W}+\|f\|\le C(\sqrt{\mathcal E}+\|d_0\|_h+\|LY\|),
+ \quad
+ \|Y\|_{\W}^2=\|Y\|_h^2+\mathcal E+\|g^*Y\|_h^2.
+\end{equation}
+The lift has bounded $\W$ norm by \eqref{eq:Kel} and $F\le C$.
+At fixed $h$ apply \eqref{eq:Wbound} to finite supports in successively
+larger repetitions of the words. The multiplier in \eqref{eq:Kel} is
+continuous, so the energy converges by Riemann summation. All other
+terms are local. Density gives both this estimate and the scalar
+estimate on the cover.
+
+For completeness the quadratic form on $(Y,f)$ is
+$\mathcal E+\|d_0\|_h^2$. On $LY=0$ it is coercive by
+\eqref{eq:Wbound}. Lift an arbitrary second row by $R_1$, solve for
+the correction on $\ker L$ times the scalar space by the coercive
+form theorem, then evaluate the missing functional on $R_1$ to recover
+$\lambda$. This gives a bounded inverse from
+$\W^*\oplus\ell^2\oplus\ell^2$ into $\W\oplus\ell^2\oplus\ell^2$
+for the entire system. Its bound is uniform.
+
+\lead{Exponential localization.}
+Here is one way to pass to spatial and time weights on the cover.
+For real $\zeta$ conjugate entries by $e^{\ii\zeta\cdot(x-y)}$ with
+actual fine positions and coarse knots. Allow $\zeta,\tau$ to move a
+small complex distance $\epsilon$ from $0,\tau_0$, $\tau_0$ real,
+continuing adjoints by the opposite phases. The estimates below use
+the unshifted $\W$ norm. Each shifted difference changes by $O(\epsilon)$
+in the base norm. The finite-range averages, including their adjoints,
+do so by the absolute row and column bounds in their measures.
+For real variables $F\asymp(1+p)^{-1}$. On a bounded range of $p$
+this follows from strict positivity and the value at zero. Indeed,
+the interpolating transverse energy exceeds the constant-speed
+kinetic energy when $p>0$ and a transverse endpoint is nonzero.
+At large $p$ use $F=2/p+O(p^{-2})$. Under the shifts we claim that
+$|\Delta F|\le C\epsilon/(1+p)$. At bounded $p$ the series makes
+the expression analytic in $p^2,\tau$ across $p=0$. In this
+continuation $p^2$ means $\sum_i q_i^\sharp q_i$, where $q_i^\sharp$
+is the continuation of the adjoint symbol. At large $p$, $p^2$
+changes by $O(\epsilon p)$ so the square root with positive real part
+changes by $O(\epsilon)$. Differentiating the hyperbolic formula in
+this fixed strip gives the bound. In the form \eqref{eq:Kel} this costs $O(\epsilon)$ from
+$\W$ to $\W^*$, since $\W$ controls $J$ and $(1+p)^{-1/2}C_h$.
+For the penalty use its factored form with $g^*Y-M^* f$.
+There is no estimate of a spatial difference of $M^* f$ here.
+
+The inverse series now gives an analytic inverse with uniform bound.
+For real shifts in space the response to a single link has the
+corresponding phase. Continue this entrywise to imaginary shifts,
+choose the signs on each quadrant and use the square norm bound.
+For the time coefficient of displacement $j-j_e$, move the integral
+in $\tau$ a fixed small imaginary distance in the decaying direction,
+using periodicity. This gives exponential decay in $|j-j_e|$ of the
+spatially weighted square norm of $Y$ and $\lambda$. Reducing the
+exponent and using \eqref{eq:forces} proves the claim. At fixed $h$
+the kernels are absolutely summable, as are those of the original
+system (the same strip argument applies to its symbol). Summing
+translates solves the periodic system by matrix multiplication and
+uniqueness. Shell summation, or a covering by unit boxes followed
+by a reduction of exponent, gives the cyclic estimates.
+\end{proof}
+
+\subsection{A second route using only square-grid estimates}\label{sec:square}
+For verification one can avoid both complex perturbations and a new
+rectangular saddle theorem. We give the reduction because the two
+axes of a rectangular box typically have different mean first lengths.
+Repeating each axis an integer number of times need not make both
+the fine and the output counts agree.
+
+\begin{lemma}[Padding and exhaustion]\label[lemma]{lem:pad}
+Assume the square-torus bounds of \lean{local_patterns}
+and the stationary identity \eqref{eq:forces} there.
+For each output pulse, on the cover of any of the periodic patterns
+there are fields $Y,\lambda$ satisfying $LY=B$ and
+$K_{\rm el}Y=-L^*\lambda$ with the bounds of \cref{lem:boundary}.
+All such solutions have the same $W,E$. They give minimizing
+circulations on every rectangular quotient by summing translates.
+\end{lemma}
+\begin{proof}
+For $K>1$ center the pulse at output site zero and take its two
+spatial knots for the fine origins. Fix $K=bn$ during the limit.
+For an integer $d\ge1$ keep the first lengths with elementary index
+in $[-bd,bd)$ on each axis. Complete both words to period $4bd$,
+each with exactly $2bd$ long letters. This is possible because
+there are $2bd$ unused places on each axis. Extend periodically.
+The common output count is $4d$ and the common microscopic count
+is $4bdn+2bd$. Use time period $4d$ and zero frequency offset.
+The words and all readout stencils on any fixed box eventually agree
+with the prescribed ones. The case $K=1$ uses identity readout.
+
+For each spacetime cell of the padded torus use its fine links as
+the window in \lean{local_rows}, with $R=2$ in that theorem. The
+window is within $2K$ fine steps of the actual knot. Taking the
+single pulse term gives the bound
+\[
+  \|Y\|_{h,\text{cell }X}+|\lambda_X|
+                 \le C e^{-\gamma d_{\rm cyc}(X,0)}
+\]
+by \lean{entry_columns} and \lean{entry_formula} for the multiplier.
+Here the harmless three components are combined. The cell norm
+already contains $h$ on the fields, as in \eqref{eq:slab}.
+At fixed $h$ the entries of the periodic extensions are bounded,
+so a diagonal subsequence converges on all fixed finite sets.
+The cell estimates pass individually to the limit. Summing their
+squares with a smaller exponential, and using that adjacent knots
+are between $1$ and $1+1/n$ apart, gives the uniform estimate.
+The factor $h^{-1}$ in a pointwise bound used for extracting a
+subsequence is never used in this sum.
+
+Passing the first equation to the limit requires a check because
+$K_{\rm el}$ is not finite range. By \lean{Slab.stiffness_series},
+with $s_l=\pi l/c$,
+\[
+ F(P_h,\tau)=\frac4c\sum_{l\ge1}
+  (1-(-1)^l\cos\tau)(P_h^2+s_l^2)^{-1}.
+\]
+The resolvent is a nonnegative kernel of mass $s_l^{-2}$ on the
+cover by the random walk argument in \cref{lem:mass}. On a torus
+it is exactly the sum over translates, termwise in that walk.
+The time factor uses only the current and two neighboring planes
+and has absolute sum at most two. Thus $F$ has an absolutely summable
+kernel whose periodizations are the finite operators. The finite
+differences in \eqref{eq:Kel} preserve this property at fixed $h$.
+Apply dominated convergence to this single cover convolution on
+the periodically extended arrays. $L,L^*$ are local. This proves
+both equations and the force bound, without any uniform bound
+on the sum of absolute entries of $K_{\rm el}$ as $h\to0$.
+
+Two square-summable solutions differ by a field $Z$ with $LZ=0$.
+Pairing their difference equation with $Z$ gives zero energy and
+thus zero $W,E$ by \eqref{eq:slab}. In a quotient sum the constructed
+solution over translations by the desired periods. Absolute convergence
+follows from the cell estimate, and the two equations pass to the
+sum, now with the rectangular point source. Testing against any
+feasible difference shows that the linear term in the energy
+difference vanishes, so this is a minimum. The same uniqueness
+argument applies. For the cyclic bounds, decompose into the lifted
+cells and sum the decaying exponentials, retaining half the exponent
+for the cyclic distance. This proves the lemma.
+\end{proof}
+
+Even the surjectivity on scalar data needed for the connector argument
+has a short proof independent of the uniform extension estimate.
+In a single spatial step of pitch $l$, prescribe $l^2$ times the
+desired scalar values at the anchors and zero elsewhere. Neighboring
+anchors have separation at least $l$ in one of the two directions
+and their tents vanish at one another. The two center weights give
+$l^{-2}$. Iterate this right inverse on retained planes and extend
+to the other planes arbitrarily. For a homogeneous solution on a
+finite torus, zero energy also implies that the boundary one-form
+is closed, by $C_hX=0$ and $J=0$. A closed form on the cover is a
+gradient by path interchange. Its potential changes by constants
+under period translations. Averaging that potential with $M$
+preserves the constants since the weights sum to one. Thus $LY=0$
+forces those constants to vanish, so the potential is periodic.
+This explains the residual gradient assertion also in this route.
+
+\subsection{Audit of the auxiliary scalar average in B.3--B.4}\label{sec:aux}
+The draft changes the scalar block in the penalty while keeping
+the physical constraint $L$. One must then check that the resulting
+minimum is physical, since $Lg=GM$ still involves the original $M$.
+This can be done on both the cover and the periodic grids by a small
+perturbation of the exact system.
+
+\begin{lemma}[Stability of the gauge choice]\label[lemma]{lem:gaugechoice}
+In \eqref{eq:saddle} replace $M,M^*$ in the last two equations
+by $M^\#, (M^\#)^*$ with $\|M^\#-M\|\le\epsilon$ in the scaled
+square norms. Keep $L$ fixed. For sufficiently small fixed $\epsilon$
+the inverse bound persists, the penalty on a response to output data
+vanishes, and the minimizing $W,E$ are unchanged.
+\end{lemma}
+\begin{proof}
+The energy form on $(Y,f)$ changes only in
+$\|g^*Y-M^*f\|_h^2$. The polarized difference costs $C\epsilon$
+in the product norm of \eqref{eq:Wbound} for $\epsilon\le1$.
+Thus a Neumann series gives the inverse. Write
+$d^\#=g^*Y-(M^\#)^*f$. Then $M^\# d^\#=0$.
+Let $e=R_0 M d^\#$, $v=d^\#-e$, with $R_0$ from
+\cref{lem:boundary}. Thus $Mv=0$ and
+$\|e\|_h+\|ge\|_h\le C\epsilon\|d^\#\|_h$.
+Testing the first equation against $gv$ gives
+$\ip{gv}{g d^\#}_h=0$, since $K_{\rm el}g=0$ and $Lgv=0$.
+It follows that
+\[
+ \|g d^\#\|_h\le\|g e\|_h,\qquad
+ \|d^\#\|_h\le\|e\|_h+C\|gv\|_h
+                     \le C'\epsilon\|d^\#\|_h .
+\]
+Hence $d^\#=0$. Subtracting the two physical stationary systems
+and testing with their field difference proves the assertion on
+curls. This proof also explains why a dimension argument for
+surjectivity on finite tori need not be passed to the infinite cover.
+\end{proof}
+
+To check the hypothesis for the draft's choice, write
+$\varphi(t)=(1-|t|)_+$ and $\widetilde\phi_j(u)=h\varphi(hu-t_j)$.
+For $p_v\le u\le p_{v+1}$ the weights $n h_n(u-p_i)$, $i=v,v+1$,
+differ by at most $1/n$ each from the two linear interpolation
+weights on that interval. All other contributions vanish. Thus
+$h^{-1}\phi_j(u)$ is within $2/n$ of the interpolant of the nodal
+values $\varphi((v-bj)/b)$. This tent is linear between successive
+integer nodes since its three corners are at integers. The
+piecewise linear coordinate taking $v$ to $hp_v$ has slopes in
+$[1/b,(1+1/n)/b]$. Where either tent is nonzero, the change
+in its argument from the unperturbed coordinate is at most $C/n$.
+Consequently $|\widetilde\phi_j-\phi_j|\le Ch/n$. The product
+kernels of the scalar averages differ by $Ch^2/n$ on a common
+bounded stencil. The row and column bounds in their respective
+measures give $\|\widetilde M-M\|\le C/n$. Moreover
+$h^{-2}\widetilde\phi_1\widetilde\phi_2$ is Lipschitz in physical
+positions, uniformly on its support. This verifies the first-difference
+input for the auxiliary average. The curl proof below works directly
+with the exact average as well.
+
+\section{Recovering the two curls from the boundary data}\label{sec:recover}
+We prove the estimates on the cover. Work at one fixed time and abbreviate
+$P_h$ to $P$. For spatial convolution use kernel masses relative to
+\emph{counting} measure, so a probability kernel has sum one.
+A weighted kernel bound means $\sum_x |K(x)|e^{\theta |x|_\infty}$
+is bounded, with $\theta>0$ sufficiently small. All the estimates below
+hold also after reducing $\theta$.
+
+\subsection{Elementary resolvent estimates}
+Let $R_s=s^2(P^2+s^2)^{-1}$ with $s\ge s_0>0$. We will use the following
+bounds, including their uniformity for $s>1/h$.
+\begin{lemma}\label[lemma]{lem:mass}
+$R_s$ is a probability kernel. Products of $R_{s_l}$ or of
+$t^2 I+(1-t^2)R_{s_l}$, $0\le t\le1$, have uniformly bounded weighted
+kernels when $\sum_l s_l^{-2}\le C$. With $D_i$ a scaled spatial
+difference and $\kappa=\min(s,1/h)$, for some $\epsilon>0$
+\[
+ \sum_x e^{\epsilon\kappa |x|_\infty}|D_i R_s(x)|\le C\kappa .
+\]
+In particular for $f$ satisfying
+$|f(x)|\le H e^{\theta |x-z|_\infty}$ and vanishing at distances
+$<u$ from $z$,
+\begin{equation}\label{eq:away}
+ |D_i(P^2+s^2)^{-1}f(z)|
+ \le C H\min\{s^{-1},(u s^2)^{-1}\}\qquad (u>0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expand the inverse in powers of the nearest-neighbor random walk with
+coefficient $4/(4+h^2s^2)<1$. For $\xi\in\R^2$ this gives
+\[
+ \sum_x R_s(x)e^{\xi\cdot x}
+ =\left(1-\frac{2}{h^2s^2}\sum_i(\cosh(h\xi_i)-1)\right)^{-1}
+\]
+whenever the subtracted quantity is less than one. Thus, for
+$|\xi|_\infty\le\epsilon\kappa$, it is at most
+$\exp(C|\xi|^2/s^2)$. Multiply these \emph{signed-direction}
+moment bounds and only at the end sum over four signs to dominate
+the radial weight. This gives the product assertion without a constant
+raised to the number of factors.
+
+For the gradient, $R_s$ is even and decreases in $|x_1|$ for fixed
+$x_2$. In fact on $x_1\ge0$ the difference
+$R_s(x)-R_s(x+h e_1)$ has nonnegative source under $P^2+s^2$
+and its missing boundary value at $-h$ is minus the value at zero.
+A negative minimum is impossible, including at zero. Decay at infinity
+follows from the mass bound. With $\lambda=\epsilon\kappa$, summing
+this difference against $e^{\lambda x_1}$ by parts costs, after division
+by $h$, at most
+\[
+ h^{-1} R_s(0,x_2)
+   + C\lambda\sum_{x_1\ge0}e^{\lambda x_1}R_s(x).
+\]
+The negative half costs at most a further bounded factor.
+For the first term sum against $e^{\pm\lambda x_2}$. Fourier inversion
+in $x_1$ and the random walk series give
+\[
+ h^{-1}\sum_{x_2} e^{\pm\lambda x_2} R_s(0,x_2)
+ \le C \int_{-\pi/h}^{\pi/h}\frac{s^2}{s^2+k^2}\dd k
+ \le C\kappa ,
+\]
+using $4h^{-2}\sin^2(hk/2)\ge 4k^2/\pi^2$ and absorbing
+$2h^{-2}(\cosh(h\lambda)-1)$. The second term uses the moment
+bound. The other direction is identical by interchange of axes.
+Take $2\theta\le\epsilon\min(s_0,1)$ and use
+$\kappa e^{-\epsilon\kappa u/2}\le C/u$ to get \eqref{eq:away}.
+\end{proof}
+
+For $s_l=\pi l/c$, $\tilde s_l=\pi(l-\tfrac12)/c$, $l\ge1$, put
+\[
+ A(p)=cp/\sinh(cp),\quad B_0(p)=\sech(cp),\quad
+ G_0(p)=\tanh(cp)/(2p),
+\]
+with values $1,1,c/2$ at zero. The identities used below are
+\begin{align}
+ A(P)&=\prod_{l\ge1}R_{s_l},&
+ B_0(P)&=\prod_{l\ge1}R_{\tilde s_l},\label{eq:prod}\\
+ S_t(P)&=t\prod_{l\ge1}\big[t^2 I+(1-t^2)R_{s_l}\big],&
+ G_0(P)&=\frac1c\sum_{l\ge1}(P^2+\tilde s_l^2)^{-1}.\label{eq:series}
+\end{align}
+Integrate $\coth x-1/x=\sum_{l\ge1}2x/(x^2+\pi^2l^2)$ from zero
+to obtain the first product, then use $\sinh(2x)=2\sinh x\cosh x$
+and the quotient for $S_t$. Differentiating $\log\cosh x$ gives the
+last series. All these operations converge locally uniformly, including
+at zero via the removable values. The starting partial fractions and
+the last identity are \lean{coth_fractions} and \lean{Elliptic.green_series}.
+For fixed $h$ the products converge in kernel mass norm since
+$\|I-R_s\|_{\ell^1\to\ell^1}\le 8h^{-2}/s^2$.
+Weighted bounds pass by Fatou.
+
+\begin{lemma}[Smoothing and interpolation]\label[lemma]{lem:smooth}
+$S_t$ has a uniformly bounded weighted kernel. The two operators $A,B_0$
+and their first spatial differences map weighted spatial $\ell^2_h$
+to weighted supremum norm, with weight $e^{\theta|x-y|_\infty}$ about
+any $y$. The kernels of
+\begin{equation}\label{eq:DL}
+ D_i\,\frac{1-A(P)}{P^2},\qquad
+ D_i\,\frac{t-S_t(P)}{P^2}
+\end{equation}
+have uniformly bounded weighted sums, with quotients continued at zero.
+\end{lemma}
+\begin{proof}
+For either product in \eqref{eq:prod}, the convolution $K$ of its
+first two fixed masses has $\|K\|_\infty\le Ch^2$ by Fourier inversion
+because the product of the multipliers is bounded by $C(1+|k|^2)^{-2}$
+on the frequency square. Hence
+$h^{-2}\sum_x K(x)^2 e^{2\theta|x|_\infty}\le C$ by \cref{lem:mass}.
+Cauchy--Schwarz gives the smoothing claim with the derivative, when
+needed, put on the third factor. All remaining factors together have
+bounded weighted sums.
+
+For \eqref{eq:DL} let $M_l=t^2 I+(1-t^2)R_{s_l}$.
+Telescoping gives
+\[
+ \frac{I-\prod_l M_l}{P^2}
+   = (1-t^2)\sum_{l\ge1}s_l^{-2}R_{s_l}\prod_{k<l}M_k .
+\]
+In the expansion of each product use the first resolvent retained
+among $1,\ldots,l$, retaining $l$ for certain. Its index $J$ has
+$\Prob(J\ge j)=t^{2(j-1)}$ for $1\le j\le l$. Put the derivative on
+that factor. Its weighted norm is at most $CJ$ and all other factors together
+cost at most $C$. Equivalently, the coefficients of the first index are
+$(1-t^2)t^{2(j-1)}$ for $j<l$ and $t^{2(l-1)}$ for $j=l$, so that
+\[
+ (1-t^2)\E J=(1-t^2)\sum_{j=1}^l t^{2(j-1)}=1-t^{2l}\le1 .
+\]
+The series after differentiation is bounded by $C\sum s_l^{-2}$. Take $t=0$ for the first operator and
+multiply by $t$ for the second. The endpoint $t=1$ is immediate.
+\end{proof}
+
+\subsection{A finite-torus implementation of the kernel estimates}\label{sec:finitegreen}
+We detail how to obtain exactly the bounds used below directly
+from the formalized massive equations. This gives a shorter route
+for square grids and a way to use the padding argument without
+formalizing Fourier integration on $\R^2$.
+Let $N$ count microscopic sites along each axis and $K=1/h\le N$.
+Write $d_N$ for the maximum cyclic distance in \emph{steps}.
+Take $s_0$ smaller than or equal to the first of both mass sequences,
+and $0<128\theta\le\min(1,s_0)$.
+
+\lead{Positive products.}
+The maximum principle on the finite grid gives positivity of
+$R_s$ on real data by considering a negative minimum, and $R_s1=1$.
+For $w(x)=\lean{shield}(\theta/K,z,x)$ the bounds
+\lean{shield_lap}, \lean{shield_center}, \lean{shield_lower} give
+\[
+ (P^2+s^2)w\ge (s^2-2\theta^2)w,\qquad
+ w(z)=2,\quad e^{\theta h d_N(x,z)}\le2 w(x).
+\]
+Apply the positive inverse to see
+$R_s w\le (1-2\theta^2/s^2)^{-1}w$.
+The same upper bound holds for each convex mixture with identity.
+Iteration and $-\log(1-r)\le2r$ for $0\le r\le1/2$ give the
+weighted row bound $4\exp(4\theta^2\sum_l s_l^{-2})$ for any
+partial product, including subproducts. This argument also works at
+$2\theta$.
+
+\lead{One derivative.}
+For $M=D_i(P^2+s^2)^{-1}$ and fixed row $z$, take as input
+\[
+ v(x)=e^{\theta h d_N(x,z)}
+       \overline{M_{zx}}/|M_{zx}|
+ \quad (M_{zx}\ne0),\qquad v(x)=0\quad (M_{zx}=0).
+\]
+It satisfies \lean{Growth} with $H=1$ and \lean{Away} with $R=0$.
+Apply the first conclusion of \lean{Elliptic.Frame.away}, taking
+the east or north frame, mass $a=s$ and difference scale $k=K$.
+This gives
+\[
+ \sum_x e^{\theta h d_N(x,z)}|(D_iR_s)_{zx}|
+       =s^2 |(Mv)(z)|\le128s .
+\]
+The bound $Cs$ already suffices for the first-index calculation of
+\cref{lem:smooth}. With a positive excluded radius $u$ the same
+theorem gives both bounds $128H/s$ and $8192H/(us^2)$ directly
+for $|Mv(z)|$. For the odd series combine \lean{green_point} and
+\lean{logarithmic} with $\tilde s_{j+1}\ge\pi(j+1)/(2c)$.
+Use \lean{green_global} on the near part after multiplying both
+Euclidean norms by $h$.
+
+\lead{From square norm to pointwise norm.}
+For the convolution of the first two fixed factors of $A$ or $B_0$,
+the discrete inversion bound is
+\[
+ \frac C{N^2}\sum_{0\le r\le N/2}
+       \frac{1+r}{(1+(Kr/N)^2)^2}\le C K^{-2}.
+\]
+Here $r$ is the maximum absolute value of the two centered
+frequency indices. Count at most $8r+1$ terms and use the sine
+lower bound. For $H=N/K\ge1$ the part $r\le H$ costs $O(H^2)$
+before division, and the part $2^jH<r\le2^{j+1}H$ costs
+$O(2^{-2j}H^2)$. The rest of the proof is Cauchy--Schwarz as
+in \cref{lem:smooth}. The preliminary products can all be taken
+finite. Indeed the integrated scalar tail of the partial fractions
+for $\log(\sinh x/x)$ after $L$ factors is at most
+$x^2\sum_{l>L}(\pi l)^{-2}\le x^2/(\pi^2 L)$.
+For $\log\cosh x$ take the first $2L$ factors at $2x$ and cancel
+the first $L$ at $x$. This proves convergence on every finite
+spectrum and justifies passage in each finite row sum.
+
+To pass these statements to a limit in \cref{lem:pad}, each of
+$S_t,A,B_0,G_0$ at fixed $h$ is the limit in unweighted kernel
+mass norm of finite-range polynomials in $P^2$. For resolvents
+truncate the geometric walk, then take finite sums and products
+using \eqref{eq:prod}--\eqref{eq:series}. For the quotients in
+\eqref{eq:DL} use the telescoping sum, whose unweighted undifferentiated
+tail is at most $\sum_{l>L}s_l^{-2}$. Thus periodizations commute
+with these operations. Limits on fixed boxes use just the finite
+polynomials followed by the mass-norm error. Equivalently the
+bounds for any fixed finite subset pass to the cover and one takes
+the supremum over those subsets.
+
+\subsection{Magnetic trace and interior}
+Use $W_j^0=C_h X_j$. With the sign convention of \eqref{eq:forces},
+variation at the shared plane and in the temporal angle gives
+\begin{equation}\label{eq:jump}
+ E_{j-1}(1)-E_j(0)=c F_j^s,\qquad
+ d^*J_j=-c F_j^t,\qquad J_j=X_{j+1}-X_j-db_j .
+\end{equation}
+In fact $J_j=\int_0^1 E_j(v)\dd v$, and $d^*E'_j=0$.
+Take $C_h$ of the first equation and use $C_h E=W'$ and the
+interpolation for $W$. This gives
+\begin{align}
+ W_j^0&=G_0(P)\, C_h F_j^s+
+ \tfrac12 B_0(P) C_h (X_{j-1}+X_{j+1}),\label{eq:Wtrace}\\
+ W_j(v)&=S_{1-v}(P)W_j^0+S_v(P)W_{j+1}^0 .\label{eq:Wint}
+\end{align}
+Indeed for $p>0$ the jump of the two derivatives is
+$cp\{2\cosh(cp)W_j^0-W_{j-1}^0-W_{j+1}^0\}/\sinh(cp)$.
+At $p=0$ all curls vanish.
+
+For $h\le u\le1$ and a square $B_u(z)$ of radius $u$, define the
+local norm by restricting the sum in $\|\cdot\|_h$ to that square.
+The second term in \eqref{eq:Wtrace} is pointwise bounded by
+$C e^{-\theta\ell_e(z,j)}$ at $z$, by \cref{lem:boundary,lem:smooth}
+after reducing $\theta$. For the first term split $F_j^s$ on
+$B_{2u}(z)$ and its complement. The near part has global norm
+$\le Cu e^{-\theta\ell_e(z,j)}$ since the square has at most
+$C(u/h)^2$ sites. Use $pG_0(p)\le1/2$ and Parseval.
+For the far part, at every observation in $B_u(z)$ the input satisfies
+the growth hypothesis in \cref{lem:mass} with
+$H=C e^{-\theta\ell_e(z,j)}$ and vanishes within radius $u$.
+Thus its pointwise contribution is bounded by
+\[
+ C H\sum_{l\ge1}\min\{l^{-1},u^{-1}l^{-2}\}
+ \le C H(1+\log(1/u)).
+\]
+Splitting at $\lceil1/u\rceil$ proves the last inequality. The two Lean bounds are
+ \lean{Elliptic.Frame.away} and
+\lean{Elliptic.green_global}. Summing in the local norm
+and using \eqref{eq:Wint} yields
+\begin{equation}\label{eq:mag}
+ \|W_j(v)\|_{h,B_u(z)}
+ \le C u(1+\log(1/u)) e^{-\theta\ell_e(z,j)} .
+\end{equation}
+For the last step apply the triangle inequality to the convolution
+with $S_t$, translating the entire observed square. Its translation by
+$w$ costs at most $e^{\theta |w|_\infty}$, covered by \cref{lem:smooth}.
+Estimating the kernel down to $h$ without separating the near part
+would instead have lost a factor involving $K$.
+
+\subsection{Electric traces and interior}
+There is a cancellation between the two one-sided traces that removes
+the order-one spatial derivative of the boundary values.
+Set $H_j=(E_j(0)+E_{j-1}(1))/2$. Directly from the longitudinal and
+transverse interpolants,
+\begin{align}
+ H_j&=\tfrac12 A(P)(J_j+J_{j-1})
+ -\tfrac c2 \frac{1-A(P)}{P^2}d(F_j^t+F_{j-1}^t),\label{eq:H}\\
+ E_j(0)&=H_j-\tfrac c2 F_j^s,\qquad
+ E_j(1)=H_{j+1}+\tfrac c2 F_{j+1}^s,\label{eq:Eends}\\
+ E_j(v)&=S_{1-v} E_j(0)+S_v E_j(1)
+       -c\,\frac{1-S_{1-v}-S_v}{P^2}dF_j^t .\label{eq:Eint}
+\end{align}
+To verify \eqref{eq:H}, the transverse terms proportional to
+$cp\coth(cp)X_{j,T}$ cancel in the sum. The remaining transverse
+term is $A(P)P_T(X_{j+1}-X_{j-1})/2$.
+The longitudinal average is $P_L(J_j+J_{j-1})/2$. Now
+$P_LJ_j=-c\,d F_j^t/p^2$ at $p>0$ by \eqref{eq:jump}.
+This proves \eqref{eq:H}, and the difference of traces gives
+\eqref{eq:Eends}. The transverse velocity satisfies the oscillator
+equation, and the longitudinal velocity is constant $P_LJ_j$.
+This proves \eqref{eq:Eint}. At $p=0$, $A=1$, $S_t=t$ and
+$E_j(v)=X_{j+1}-X_j$, with all terms multiplied by $d$ vanishing.
+These are identities for the unprojected pair. No nonlocal Helmholtz
+projection needs a weighted estimate.
+
+In $A(P)J_j$ commute the gradient on $b_j$ onto $A$.
+Apply \cref{lem:smooth} to \eqref{eq:H}--\eqref{eq:Eint}, writing
+$1-S_{1-v}-S_v=(1-v-S_{1-v})+(v-S_v)$. We have proved the stronger
+pointwise estimate
+\begin{equation}\label{eq:elec}
+ |E_j(x,v)|\le C e^{-\theta\ell_e(x,j)}\qquad (0\le v\le1).
+\end{equation}
+Both endpoint values are understood from inside the indicated slab.
+Equations \eqref{eq:mag} and \eqref{eq:elec} give the draft's (28)
+with spatial and temporal decay. In particular one never needs the
+inequality $\|d M^* f\|_\infty\le C\|f\|_\infty$.
+
+\begin{proposition}[Failure of a uniform auxiliary-force bound in the exact gauge]\label[proposition]{prop:obstruction}
+At real time frequency $\pi$, with the exact $M$ in \eqref{eq:saddle},
+the bound $\|F_0\|_\infty\le C$ for every single output pulse,
+where $F_0=-L^*\lambda+gM^* f$, fails uniformly even for the
+manuscript's spatial grids. This concerns the auxiliary force
+$F_0$. The physical force in \eqref{eq:forces} retains its bound.
+\end{proposition}
+\begin{proof}
+For example take every first length $n+1$, the next composite ratio
+$b$ large and one nodal output at zero. At $u=0,1$ the next knot does
+not yet contribute to the first tent. Thus
+$\phi_0(0)=1/(bn)$ and $\phi_0(1)=(1-1/n)/(bn)$.
+In the other direction evaluate at the central knot. The scaled adjoint
+$h^{-2}\phi_0\phi_0$ changes by $1/n$ in one lattice step, so its
+scaled first difference has magnitude $b$. This proves the unboundedness of $g M^*$ on arbitrary scalar
+data. We next check that the problem is present for actual saddle
+responses as well.
+
+The same obstruction occurs for the manuscript's floor rule.
+Take $N_1=32m^j$, $N=mN_1+1$ and read back after the first step and
+$s$ further reductions, $s\le j$. The gap immediately to the left
+of zero has length $m+1$, since $\lfloor-N/N_1\rfloor=-m-1$.
+Use $u=0,-1$ in the computation above, $n=m$ and $b=m^s$.
+No other center contributes there, even after periodization.
+Taking $s$ and $j-s$ both large allows the output counts to grow
+while the obstruction diverges.
+
+At $\tau=\pi$ one has $D=-2$. On any of these tori let $f$ be the
+unit nodal pulse used in the computation and choose
+\[
+ v=(P^2+4)^{-1}M^*f,\qquad Y=gv,\qquad \lambda=0,\qquad B=GMv.
+\]
+Then $g^*Y=M^*f$, $K_{\rm el}Y=0$ and $LY=B$. Thus the displayed
+triple is the unique exact saddle solution and $F_0=gM^*f$.
+In fact $\|B\|_{\ell^1}\le3/2$. To see this, on one axis
+\[
+ \sum_j\phi_j(u)=\sum_v h_n(u-p_v)\sum_j h_b(v-bj)
+    =b^{-1}\sum_v h_n(u-p_v)\le 1/K.
+\]
+Adjacent tents spaced by at least $n$ have sum at most $1/n$,
+and the uniform $b$-tents sum to $1/b$ by linear interpolation.
+The identity passes to a period by summing lifts. Thus $M$ has
+norm at most one from fine $\ell^1$ with measure $h^2$ to coarse
+$\ell^1$. Now $M^*f$ is nonnegative of fine mass one,
+$(P^2+4)^{-1}$ has mass $1/4$, and $G$ has absolute column sums
+at most six. By linearity, some single output link pulse therefore
+has auxiliary force at the indicated fine edge of magnitude at least
+$2b/3$.
+For the combined datum $B=GMv$ one has $W=E=0$. The
+unbounded part is a gradient, compatible with (29) and with
+\cref{lem:gaugechoice}.
+\end{proof}
+
+\subsection{Readback, positive assignment and composition}\label{sec:positive}
+\begin{proof}[Proof of \cref{thm:29}]
+Use $k=r/a$, $u=k h=1/p'$. A spatial face involves a weighted sum
+of $W$ at a retained time, with weights $h^2\psi_1\psi_2$ for the
+intermediate readback. This follows by differencing the two boundary
+edge sums and using $\psi_j(w)-\psi_j(w-1)=\phi_j(w)-\phi_{j+1}(w)$
+in each direction. The support fits a square of radius $Cu$.
+The scaled square norm of the weight divided by $h^2$ is at most $Cu$.
+Using \eqref{eq:mag} on a bounded number of squares gives
+$Cu^2(1+\log(1/u)) e^{-\theta' d(X,e)}$.
+For a temporal face in direction one, use
+\[
+ \int_{v_0}^{v_0+u}\sum_x h\psi_1(x_1)\phi_2(x_2) E_{j,1}(x,v)\dd v .
+\]
+This follows from the difference of the spatial readbacks and
+$Lg=GM$ at the intermediate scale. The weight is at most $Ch/k$ on
+$Ck^2$ sites, hence has sum $\le Cu$. Equation \eqref{eq:elec} and
+the interval length give $Cu^2 e^{-\theta'd(X,e)}$. Interchange axes
+for the other direction. This includes $k=1$. Distances from the
+square to the cell differ by a bounded amount, and the actual spatial
+knot distances are comparable to output grid distances. Sum over $e$
+with any sufficiently small $\gamma<\theta'$, using polynomial shell
+growth. Periodization can only decrease this weighted absolute bound
+when distance is replaced by cyclic distance.
+
+The feasible sets are linear fibers. A minimum for the product of two
+constraints stays minimal on its intermediate fiber, since a competitor
+there gives a competitor for the product. Conversely lifting an
+intermediate minimizer by the preceding minimum realizes the product
+minimum. For the same data the difference of two minima has zero
+energy by the parallelogram identity. In the gauge \eqref{eq:saddle}
+it is a gradient, by the kernel estimate for $T$ in the proof of
+\cref{lem:boundary}. For the actual constraint, convert by gradients
+first. The intermediate curl is therefore independent of representatives.
+For cover identities one may first use finite tori made of repeated
+periods and let the number of copies tend to infinity. At fixed ratios
+all kernels in the identity are exponentially summable for each
+localized curl or link readback. Thus their periodized entries converge
+to the cover entries. This proves the composition statement.
+\end{proof}
+
+\begin{corollary}[Positive cell forms and draft (19)]\label[corollary]{cor:cells}
+Assign to each output root $X$ the part $F_X$ of \eqref{eq:slab}
+at the minimum in its actual half-open spatial cell and time interval,
+summing over colours. Then $F_X$ is positive semidefinite and
+annihilates gradients. For some $\gamma>0$,
+\begin{align}
+ \sup_X\sum_{e,f}e^{\gamma\max(d(X,e),d(X,f))}|F_{X;ef}|&\le C,\label{eq:cellnorm}\\
+ |(\curl B)_{P_X}|^2&\le C\sum_{d(X,Y)\le C'}F_Y(B,B) .\label{eq:celltrace}
+\end{align}
+The assignment composes by grouping child roots and multiplying by the
+ratio of spacings.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:mag} at $u=1$ and \eqref{eq:elec} on both columns
+of the polarized form, then Cauchy--Schwarz. Coarse gradients have
+zero attainable energy. On the cover this also holds for gradients
+of polynomial growth by cutoff and absolute convergence. For the
+spatial output face let $I(v)$ be its readback flux. Its weights on
+$W$ are bounded by $Ch^2$ on $O(h^{-2})$ sites and its derivative is
+the signed readback of the four boundary edges on $E$, with the same
+bounds by \eqref{eq:L}. The identity
+$I(0)=\int_0^1[I(v)-(1-v)I'(v)]\dd v$ gives \eqref{eq:celltrace}.
+A temporal face uses the integrated edge directly. This proof holds
+for any bounded input on the cover by local limits, since the curl
+identities are linear with absolutely summable coefficients.
+For the normalization on a finite periodic input, polarization gives
+\[
+ \sum_{X\bmod\Lambda} F_X(B',B)
+ =\tfrac12\ip{Y(B')}{K_{\rm el} Y(B)}_h
+ =-\tfrac12\ip{B'}{\lambda(B)} .
+\]
+Thus \lean{Slab.minimumPair} per frequency represents twice the
+polarization of the assigned energy, with its second argument in
+the conjugate slot. Nesting of the actual half-open cells, the
+change of prefactor in \eqref{eq:slab} and composition prove the
+final assertion. In
+particular it is equality of assigned forms, stronger than equality
+after summing all roots.
+\end{proof}

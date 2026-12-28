@@ -1,0 +1,518 @@
+\section{Restricted densities, coercivity and moments}\label{sec:ranges}
+\subsection{The two ranges and the first telescope}
+Write $z_i$ for the listed spacings from $a=z_0$ to $b=z_j$ and
+$v_i=v_{z_i}$ for the spacetime site counts. A regular history
+$\A_i^\rho$ tests \emph{all} plaquettes through level $i$ against
+$\rho z_k^\eta$ at their respective levels. Use $\le$ for the tests.
+The same estimates hold for open tests by the same interior margin.
+We use two families of rectangular tori, each including the given torus.
+\begin{enumerate}
+\item The three physical lengths are in a fixed compact subinterval
+of $(0,\infty)$, with $b$ sufficiently small.
+\item They lie between $d x$ and $D x$ for fixed $0<d<D$,
+$R_x=\log(1/x)\to\infty$, and $b\le x/R_x^2$.
+\end{enumerate}
+We require counts divisible by 32 at the last retained level. The
+unequal first step does not require the microscopic spatial counts
+to be divisible by 32. In either family $v_i\le C z_i^{-3}$
+and $v_i/v_k\le C(z_k/z_i)^3$ for $i\le k$, by the length bounds.
+In the first family the shortest side count is at least $c_0/z_i$.
+In the second it is at least $c_0 u$ with $u=x/z_i\ge R_x^2$, and
+$\log(1/z_i)=R_x+\log u\le\sqrt u+\log u=o(u)$ uniformly.
+This verifies the period assumption for the local integrations,
+including $e^{-\epsilon P_{\min}}=O(z_i^j)$ for each fixed $j$.
+Allowing fixed enlargements of the ranges makes no difference.
+
+Let $p_i^\rho$ be the Haar density at level $i$ of the pushforward
+of unnormalized microscopic weight restricted to $\A_i^\rho$.
+Use the version defined by the chart integrals, zero off the terminal
+regular domain. Equations \eqref{eq:initial} and \eqref{eq:11} imply,
+on the regular domain,
+\begin{equation}\label{eq:density}
+ \log p_i^\rho(B)=A_i T-S_{z_i}(B)+\epsilon_i^\rho(B),\qquad
+ |\epsilon_i^\rho|\le C_{m,\rho}\sum_{k=0}^i v_k z_k^4
+               \le C_{m,\rho}' v_i z_i^4 .
+\end{equation}
+In fact multiplying the integrand by a factor between $e^{-\epsilon}$
+and $e^\epsilon$ gives the same bounds on the ratio of positive
+integrals. Sum the new errors using
+$v_k z_k^4/(v_i z_i^4)\le C z_k/z_i$. The scalar is that of
+\eqref{eq:initial} plus the sum of the extracted step scalars,
+divided by $T$ as appropriate. It is independent of $\rho$ and of
+the time period. On all-uniform grids $A_i T$ divided by physical
+volume is independent of all periods, for fixed $a,c$ and step list.
+So far the restriction has never been divided out.
+
+\subsection{Proof of the nonlinear coercive bounds (12)}
+Let $W(U)=\sum_p q(U_p)$ at one spacetime level $z$, and let
+$\delta\le z^\eta$ bound the plaquette distances. Put
+$D_2=\sum_p d_G(U_p,1)^2\asymp W(U)$. For a face at $x$, three
+of its four links are on the coordinate-ordered tree. The remaining
+angle in the $x$ frame has norm $d_G(U_p,1)$, since it is within
+the uncut ball. Thus \eqref{eq:celltrace} applied to the bounded
+cover array $\chi_x$ gives
+\[
+ d_G(U_p,1)^2\le C\sum_{d(x,y)\le C'} F_y(\pi_y\chi_x,\pi_y\chi_x).
+\]
+This is a local inequality on the cover, so $\chi_x$ itself is not
+required to be periodic.
+
+For $D=D(y,e)$ let $m_{x,D}$ be the maximum plaquette distance
+in the box of radius $C''(1+D)$ about $x$ with $C''$ sufficiently
+large. Let $O$ rotate the $y$ frame back to the $x$ frame along the
+$x$ tree. Then
+\begin{equation}\label{eq:frames}
+ |(\pi_y\chi_x)_e-O\chi_{y,e}|\le C(1+D)^6 m_{x,D}^2 .
+\end{equation}
+Indeed the $O(1+D)$ links in the $y$ loop in the $x$ frame have
+distances at most $C(1+D)^2 m_{x,D}$ by filling. If their sum is
+small, no cutoff acts and the product log differs from the signed sum
+of logs by at most a constant times the square of that sum of norms.
+This follows by expanding the product of exponentials to first order
+with error bounded by $e^s-1-s$ for sum of norms $s$, then expanding
+the log. If the upper bound $C(1+D)^3m_{x,D}$ is larger than a fixed
+small constant, use the linear bound on $\pi_y\chi_x$ and the bounded
+cutoff for $\chi_y$, increasing the constant of its square.
+
+Positivity and rotation invariance bound each form on $\pi_y\chi_x$
+by twice the form on $\chi_y$ plus twice the form on the error.
+Summed over $x$ and the bounded neighbors, the latter costs at most
+$C\delta^2 D_2$. Indeed the estimate at maximal radius $D$ uses
+$m_{x,D}^4\le\delta^2\sum_{p\text{ in box}}d_G(U_p,1)^2$.
+A face is counted at most $C(1+D)^3$ times over roots with multiplicity
+on the periodic extension. All polynomial factors are summable by
+\eqref{eq:cellnorm}. Absorbing the error gives
+$\sum_y F_y(\chi_y,\chi_y)\ge c_1D_2$.
+Similarly \eqref{eq:path} and \eqref{eq:list} bound the absolute
+sum at degree $k\ge3$ of the classical action before division by $z$
+by $C_m\delta^{k-2} D_2$. Absorb this also for small $z$. The
+remaining orders are bounded by $C_m v_z$ by the cutoff. If all link
+distances are at most $\sqrt z$, then every tree log is bounded by
+$C(1+D)\sqrt z$ directly by path length. We obtain
+\begin{equation}\label{eq:12}
+ S_z\ge c_2 W/z-C_m v_z\quad\text{on regular fields},\qquad
+ |S_z|\le C_m v_z\quad\text{on the link ball of radius }\sqrt z .
+\end{equation}
+
+\subsection{The two moment bounds}
+In this section $\Prob,\E$ refer to the true normalized microscopic law.
+By \eqref{eq:density} and \eqref{eq:12}, for a fixed small $\theta>0$,
+\begin{equation}\label{eq:24}
+ \E\left[\one_{\A_i^\rho}
+       \exp\left(\theta W(U^i)/z_i\right)\right]
+ \le \exp(C v_i\log(2/z_i)).
+\end{equation}
+Indeed one may first divide by the mass of $\A_i^\rho$ since its
+probability is at most one. The common scalar then cancels. Bound
+the numerator by the lower action bound and the denominator by
+integrating all links on balls of radius $c_3\sqrt {z_i}$.
+Such fields are regular for small $z_i$ since $1/2>\eta$, and each Haar ball has probability at least $c_4 z_i^{3/2}$. The resulting
+cost is as stated. The constants can depend on the fixed $\rho$.
+
+At $i=0$ we need \eqref{eq:24} \emph{without} the indicator. This
+requires control outside the kernel chart. Dropping the potential gives
+an upper bound on the step kernel by
+$(C a^{-3/2})^M\exp[-c_5\sum_e d_G(A_e,B_e)^2/a]$ from \eqref{eq:heat}.
+For a second bound run independent link motions on the first half
+$0\le s\le c/2$ with Brownian time $as$. Bound the remaining transition
+by its free supremum. Write $W_s(A)$ for the spatial plaquette sum at
+$A$ (the subscript means spatial) and $D_e$ for each maximal motion
+from its initial point on the first half. Chordal distance, telescoping
+products and bounded incidence give
+$W_s(A)\le 2 W_s(U(t))+C\sum_e D_e^2$ throughout this half.
+Retain a small fixed fraction of the potential there. The resulting
+motion expectation is bounded by
+\[
+ \exp[-c_6 W_s(A)/a]\,\E_{\rm free}
+            \exp[(C c_6/a)\sum_e D_e^2]\le
+ C^M\exp[-c_6 W_s(A)/a],
+\]
+choosing $c_6>0$ sufficiently small by the Gaussian maximum bound and
+independence. Taking the geometric mean of the two upper bounds
+over all steps controls the entire spacetime $W$ with a positive
+coefficient over $a$. The resulting prefactor has log at most
+$C v_0\log(2/a)$. For a lower bound on $Z$ restrict all spacetime
+links to radius $c_7\sqrt a$. Then every step has endpoint distances
+$O(\sqrt a)$, and straight linkwise interpolation gives $E_c\le C M a$
+since all intermediate spatial links remain $O(\sqrt a)$.
+By \cref{lem:13} and the coefficient estimates the step density is
+at least $(c_8 a^{-3/2})^M e^{-C M}$. The Haar volumes cost at most
+$C v_0\log(2/a)$ in the negative logarithm. This proves the
+unrestricted microscopic estimate after reducing $\theta$.
+
+\begin{lemma}[A bounded number of steps]\label[lemma]{lem:many}
+Fix an integer $K_0\ge1$. At level $i$ suppose an event $D_i$ forces
+at least $J_i=v_i/8^3$ distinct faces to fail the threshold
+$\rho z_i^\eta$. Put $h_0=\max(0,i-K_0)$. Then
+\[
+ \Prob(D_i\cap\A_{h_0}^\rho)\le e^{-c_9J_i z_i^{-q_*}}.
+\]
+When $h_0=0$ the same estimate holds with no restriction.
+\end{lemma}
+\begin{proof}
+Deterministically $W(Q U)\le C_m W(U)$ at every step. On a small
+stencil-curvature set use the filling comparison with straight words,
+square the bound, and sum with bounded overlap. When some stencil
+plaquette is larger than the fixed small threshold, its $q$ pays
+for the bounded output $q$ even at the zero fallback. On $D_i$,
+$W(U^i)\ge c_\rho J_i z_i^{2\eta}$. Iterating at most $K_0$ times
+gives $\theta W(U^{h_0})/z_{h_0}\ge c_{m,K_0,\rho} J_i z_i^{-q_*}$.
+In \eqref{eq:24} the cost per tile is at most
+$C_{m,K_0}\log(2/z_i)$, since all ratios for this bounded number
+of steps are bounded. Absorb it into half the gain for sufficiently
+small final spacing. At zero use the unrestricted bound.
+\end{proof}
+
+\section{Unrestricted failure probabilities}\label{sec:tails}
+The reflection step is applied to the original microscopic law.
+We prove the uniform-grid estimate first to control pressure. Only then
+do we compare arrays on unequal grids.
+
+\subsection{Splitting time and transferring in any direction}
+At fixed microscopic lattice and sampling subdivide each sampling
+interval into $s$ equal substeps of physical size $\Delta t=ca/s$.
+Use the symmetric product of free heat transfer and magnetic
+multiplication with half weights on the boundary slices, and integrate
+independent temporal Haar links at all substeps. On the resulting
+three-dimensional lattice each temporal face has weight
+$k_{\Delta t}(U_p)$ and each spatial face weight
+$\exp[-4\Delta t\,q(U_p)/a^2]$. Temporal links between observations are
+multiplied to give a single link. By a change of temporal frame at
+internal slices, the auxiliary temporal integrations reduce to one
+Haar integration per observed interval. For fixed endpoints the
+remaining step kernel divided by the free transition density is the
+free bridge expectation of the magnetic Riemann-sum weight. It
+converges to the Feynman--Kac ratio by path continuity and bounded
+convergence. The projected densities are dominated by the product
+of the fixed free step densities, so converge in $L^1$. Thus all
+bounded Borel labels on the sampled links can be passed to the limit,
+including tests at a normalization fallback.
+
+Across a coordinate direction put all tangential links of one plane
+in its state space with product Haar measure. Give each boundary
+plane half its within-plane weight. Integrating the normal links of
+an unmarked step implements a plane gauge projection between two
+plane configurations. To see this, fix the crossing links.
+The crossing factors then give central convolutions of the first configuration with the gauge
+transform of the second by the crossing links. Their product
+convolution commutes with simultaneous plane gauge transformations.
+It is positive as an operator. A heat convolution is the square of its half-time convolution.
+For a spatial weight use
+$e^{-4\Delta t/a^2}\exp((2\Delta t/a^2)\tr U)$, whose series has
+nonnegative coefficients multiplying characters of tensor powers.
+A character kernel $\tr(\rho(U)\rho(V)^*)$ is positive by the
+matrix inner product. The commuting projection preserves positivity,
+as does multiplication on the two sides by the same half weight.
+Denote this ordinary transfer by $T_0$. Its kernel is bounded at
+fixed split and counts. The unmarked integral in this direction is
+$\Tr T_0^M$ for $M$ planes. In particular
+\begin{equation}\label{eq:pressure}
+ P(L_1,L_2,L_3)=\frac{\log Z_a(L_1,L_2;L_3)}{L_1L_2L_3}
+ \quad\text{is nonincreasing separately in each length}.
+\end{equation}
+For space, $\log\Tr T_0^M/M$ decreases by monotonicity of the
+$\ell^p$ norm of its eigenvalues, with the transverse configuration
+and mesh fixed, then pass to the limit. Space lengths are integer
+multiples of $a$. For time the same argument uses the physical
+semigroup, or monotonicity of the power sum at positive real times.
+We use only lengths with at least two transfer steps.
+
+A bounded nonnegative mark on a closed rectangular tile is a
+function of the links entirely in that tile, including links lying
+in its boundary. The kernel of a marked interval with a whole
+transverse array of such marks is obtained by integrating its
+interior with the same half boundary convention. Reflection in that
+axis takes the kernel to its adjoint because crossing links reverse,
+face weights are invariant under reversal, and the boundary data
+interchange. In the time direction multiplication of the substep
+links commutes with reversing order and taking inverses.
+Products of adjacent kernels therefore allow arbitrary simultaneous
+marks on their shared plane.
+
+We use trace H\"older in the form
+$|\Tr A_1\cdots A_k|\le\prod\|A_j\|_{p_j}$ when $\sum 1/p_j=1$.
+For reference, in finite dimensions the product of the first $r$
+singular values of the product is bounded by the product of the
+first $r$ singular values of all factors, by the operator norm
+of the $r$-th exterior power. Thus the partial sums of the decreasing
+log singular values satisfy this inequality additively. To exponentiate the inequality, use
+$\sum_i (s_i-t)_+=\max_r(\sum_{i\le r}s_i-rt)$ on each decreasing
+sequence of logarithms. Integrating against $e^t\dd t$ replaces
+each $(s_i-t)_+$ by $e^{s_i}$. Approximate by invertible matrices for zero entries.
+Use $|\Tr A|\le\sum s_i(A)$ and ordinary H\"older on the resulting
+products of singular values. In the applications the kernels are
+Hilbert--Schmidt, with at least two factors. Finite rank compressions
+converge in Hilbert--Schmidt norm and in every required finite
+Schatten norm. All exponents are at least two for equal tiles.
+For a long unmarked gap use the positive power of the transfer
+operator, trace class if its length in steps is at least two. The traces of products converge by
+Cauchy--Schwarz on two factors and operator bounds on the rest.
+
+For an equal rectangular tiling with even tile counts $p_i$,
+apply this inequality in direction one with exponents $p_1$.
+The $p_1$-th power of each norm is the integral of that strip
+repeated by alternating reflection, since
+$\|A\|_{p_1}^{p_1}=\Tr(AA^*)^{p_1/2}$. Apply the same procedure
+to directions two and three. Dividing by $Z$ gives the chessboard
+inequality
+\begin{equation}\label{eq:chess}
+ \E\prod_u f_u\le\prod_u\left(\E\prod_v f_u^{(v)}\right)^{1/J},
+ \qquad J=\prod_i p_i ,
+\end{equation}
+where $f_u^{(v)}$ are copies obtained from $u$ by successive
+reflections. Unmarked tiles use the constant one. All formulas persist
+under the $L^1$ limit.
+
+\subsection{Tiles and their supports}
+At level $i$ a tile consists of eight actual intervals in each axis.
+Its test fails if some plaquette entirely in the closed inner box
+of margin two fails $\rho z_i^\eta$. The eight choices of offsets
+$0,4$ per axis jointly cover every plaquette when counts permit,
+since the intervals $[8a+2,8a+6]$ and $[8a+6,8a+10]$ partition
+an axis with common endpoints. Elsewhere one can simply center a
+single tile on the face. Distinct tiles in one tiling have disjoint
+inner plaquettes.
+
+The test is a closed-tile observable on the microscopic lattice.
+In a uniform composition, the collar in either spatial direction
+is at most the product of the ratios minus one fine step, by the
+geometric sum of the offset ranges. With an unequal initial step,
+the higher offsets stop at least one first interval short of the
+next retained knot. The remaining offset of at most $n-1$ fits
+inside that interval. Coordinate-ordered connectors stay inside the
+same bounding rectangle, and there is no time collar. Reflection
+through a tile face reverses the word of first lengths on that axis.
+At each averaging operation reflect the corresponding offsets and
+use their symmetric laws. Coordinate order is preserved under axis
+sign changes. Reversing the middle direction inverts the path with
+the connectors at its two ends interchanged. Conjugation of unit
+quaternions is linear, normalization commutes with it and the straight
+fallback reverses as well. Thus reflecting one tile produces precisely
+the failed-tile event for the reflected hierarchy. The same description
+works for uniform grids, including reflection through a shifted
+tiling boundary at a retained plane.
+
+\subsection{First induction, on uniform grids}\label{sec:uniformtail}
+Take uniform ratios $m$, all terminal counts divisible by 32.
+At level $i$ let $J_i=v_i/8^3$, and let $p_i$ be the largest
+$J_i$-th root of the probability that every tile fails, over the
+eight tilings. By \eqref{eq:chess} any $k$ specified tile failures
+on one tiling have probability at most $p_i^k$. Choose $K_0$
+so large that $m^{K_0q_*}>16$ and $m^{K_0}\ge 8$.
+Take a maximizing tiling and write $D_i$ for its full failure.
+By \cref{lem:many} it suffices when $i>K_0$ to control the part
+where some earlier face at $k\le i-K_0$ fails.
+
+Take such a face, and a level-$k$ tile having it in the inner box.
+Group the maximizing tiles in blocks of two along each axis, choosing
+one of the two grouping offsets in each axis so the earlier tile
+lies in one block. This is possible since the earlier tile has width
+less than one level-$i$ tile and the two sets of candidate cuts are
+one such width apart. There are $J_i/8$ blocks, with even counts
+in each direction. In all except the exceptional block keep the
+product of the eight failures. In the exceptional block keep just
+the earlier tile failure. Reflecting an ordinary block gives $D_i$.
+Reflecting the exception gives $J_i/8$ distinct earlier tile failures
+on a single earlier tiling because block boundaries are multiples
+of four in earlier units and reflections preserve the chosen offset modulo
+eight. Apply \eqref{eq:chess} on blocks and then on the earlier tiles.
+This gives
+\begin{equation}\label{eq:except}
+ \Prob(D_i\cap\{\text{specified earlier face fails}\})
+ \le \Prob(D_i)^{1-8/J_i}p_k=p_i^{J_i-8}p_k .
+\end{equation}
+Combining with \cref{lem:many} by the union bound yields
+\begin{equation}\label{eq:recur}
+ p_i^{J_i}\le e^{-c_9J_i z_i^{-q_*}}
+      +C p_i^{J_i-8}\sum_{k\le i-K_0} z_k^{-3}p_k
+\end{equation}
+with only the first term needed for $i\le K_0$.
+
+The argument is uniform over all the allowed counts. If
+$p_i>e^{-\kappa z_i^{-q_*}}$ for the first time, $0<\kappa<c_9$,
+divide \eqref{eq:recur} by $p_i^{J_i}$. The resulting upper bound for
+one is
+\[
+ e^{-(c_9-\kappa)J_i z_i^{-q_*}}+
+ C\sum_{k\le i-K_0} z_k^{-3} e^{-\kappa z_k^{-q_*}/2},
+\]
+since $z_k^{-q_*}>16 z_i^{-q_*}$. To see uniform convergence to zero, absorb the fixed power into
+half the exponential. The inequality
+$z_{k-1}^{-q_*}\ge m^{q_*}z_k^{-q_*}$ gives a summable sequence
+bounded by a geometric series for small last spacing. This
+contradiction gives the uniform-grid bound. In particular the union
+of failures costs at most $C v_j e^{-\kappa' z_j^{-q_*}}$
+by summing the level bounds as in \cref{sec:finaltail} below.
+
+\subsection{Pressure oscillation and repeating a rectangular array}
+In the compact range choose $z=a m^i$ maximal below a fixed small
+threshold $z_*$. In the shrinking range use $z_*=x/R_x^2$.
+Here $a\le z_*$ in the comparisons in use. Round each spatial
+length up or down to a multiple of $32z$ and the temporal length
+to a multiple of $32cz$. Choose $z_*$ small enough relative to the
+shortest length for these rounded boxes to lie in a fixed enlargement
+of the allowed range. Both rounded boxes admit the same uniform list
+through $z$. The preceding union estimate gives discarded probability
+below $1/2$ there since $v_z\le C z^{-3}$. By \eqref{eq:density},
+\eqref{eq:12} and the same Haar link ball lower bound as for
+\eqref{eq:24}, both log partition functions per volume are within
+$C z^{-3}\log(2/z)$ of the \emph{same} scalar per volume.
+Equation \eqref{eq:pressure} brackets the original pressure. Consequently
+on the required enlarged compact or shrinking boxes, respectively,
+\begin{equation}\label{eq:osc}
+ \osc P\le C \quad\text{or}\quad
+ \osc P\le C R_x^7/x^3 .
+\end{equation}
+Here $z>z_*/m$ was used. These bounds use only uniform grids.
+Allow a fixed further enlargement when rounding the enlarged boxes.
+
+Consider a Cartesian array of $k_1k_2k_3$ marks, each a copy of one
+closed microscopic tile of widths $w_i\asymp r$ with $r$ a listed
+spacing (fixed time aspect included). Intervals along an axis are
+disjoint in their interiors. Each may be reflected or translated,
+with its orientation fixed independently of the two transverse
+indices. Let $L_i$ be the periods and, for this paragraph only, put
+\[
+ p_i=L_i/w_i,\quad p_i'=4\lfloor p_i/4\rfloor,\quad \ell_i=p_i'w_i .
+\]
+The $p_i$ are large, $p_i'\ge p_i/2$. Denote marked and unmarked
+integrals by $Z_M,Z$. Replace the $i$ direction by alternating
+reflections of one marked strip of width $w_i$, with the transverse
+array kept, giving $Z'_M,Z'$ at period $\ell_i$. At split mesh the
+marked strip operators are $A$ or $A^*$. Trace H\"older with exponent
+$p_i$ for each and exponent $L_i/d$ for each nonempty unmarked gap
+of width $d$ gives
+\[
+ Z_M\le \|A\|_{p_i}^{k_i} Z^{1-k_i/p_i}
+     \le (Z'_M)^{k_i/p_i'} Z^{1-k_i/p_i}.
+\]
+Indeed an unmarked gap is a power of $T_0\ge0$ with the indicated
+norm $Z^{d/L_i}$, and Schatten norms decrease in the exponent.
+In particular the normalization correction is
+\begin{equation}\label{eq:arrayone}
+ \log(Z_M/Z)\le
+ \frac{k_i}{p_i'}\{\log(Z'_M/Z')
+       +\ell_i L_j L_k(P'-P)\},\qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+Take the limit at fixed lattice and all periods, using nonnegative
+integrals before logs if a mass vanishes. Subsequent directions
+still have a Cartesian array. Apply this inequality three times.
+Writing $\Xi=1$ in the compact range and $\Xi=R_x^7$ in the
+shrinking range, \eqref{eq:osc} and the volume upper bound give
+for indicator marks
+\begin{equation}\label{eq:array}
+ \Prob(\text{all indicated marks})\le
+ e^{C\Xi k_1 k_2 k_3}
+ \Prob_{\rm rep}(\text{all reflected marks})^{k_1 k_2 k_3/(p_1'p_2'p_3')}.
+\end{equation}
+More explicitly, let $a_i=k_i/p_i'$ and denote the successive
+corrections inside braces in \eqref{eq:arrayone} by $E_1,E_2,E_3$,
+excluding the repeated log probability. Since
+$\ell_i L_jL_k(P'-P)=\log Z'-(p_i'/p_i)\log Z$, each
+$|E_i|\le C\Xi$ by \eqref{eq:osc} at the \emph{current} transverse
+lengths. The total additive error in the log probability is
+\[
+ a_1 E_1+a_1a_2 E_2+a_1a_2a_3 E_3 .
+\]
+Each $a_i\le2$, so even $14C\Xi$ suffices before using
+$k_i\ge1$. Every period is shortened by less than $4w_i$. The repeated torus
+has a multiple of four tiles per axis and hence a multiple of 32
+retained intervals. This step controls the change of torus even
+for a tile unable to tile the original torus.
+
+\subsection{Second induction, on reflected words}\label{sec:finaltail}
+Fix $a,n,m$ and the spacing list for the induction. Choose
+$L_-<L_+$ with the prescribed lengths strictly inside, with a fixed
+margin in the compact case and a fixed multiple of $x$ as margin in
+the shrinking case. In the latter case $L_-,L_+$ are fixed multiples
+of $x$. Use \eqref{eq:osc} on a fixed enlargement.
+At each $i$ define $P_i^*$ as the largest $J_i$-th root of the full
+failure probability on tori obtained by alternating reflection of
+a single level-$i$ tile, allowing arbitrary admissible first words,
+origins and orientations. Each axis has a multiple of four tiles
+and physical length in
+\[
+ [L_-+A z_i,L_+].
+\]
+$J_i$ denotes the number of tiles in that particular torus.
+The constant $A$ is fixed large enough below. At $i=0$ use the
+microscopic lattice alone. At fixed microscopic parameters the
+possible words and integer lengths form a finite set. The families
+are nonempty for small enough last spacing, for example by uniform
+first lengths and rounding. Reflection of a tile gives a consistent
+word by the collar and symmetry argument above.
+
+Take a maximizing torus. Use \cref{lem:many} and group its level-$i$
+tiles in the same blocks of eight as for \eqref{eq:except}.
+At $k\le i-K_0$ the earlier tile containing the failed face is
+smaller than one level-$i$ tile on every axis even after the factor
+$1+1/n$. Use an appropriate grouping offset. Each axis of the
+level-$i$ tiling has equal microscopic widths, and neighboring
+labels are reflections by construction. Therefore the ordinary
+block repeats to the full original event, also for the shifted
+grouping. The exceptional block repeats to a Cartesian array of
+$J_i/8$ copies of the earlier tile, with disjoint interiors. The
+earlier tile is allowed to sit strictly inside its block, and its
+reflected positions may have gaps. Equation \eqref{eq:array}
+bounds the probability of this array by
+\[
+ e^{C\Xi J_i/8}(P_k^*)^{J_i/8}.
+\]
+Indeed after repeating the array the new periods lose at most
+$C_0 z_k$ each, so they are at least $L_-+A z_k$ if
+$A(m-1)\ge C_0$, since $z_i\ge m z_k$. All intermediate periods
+remain in the enlarged ranges. The original torus also allows this
+shortening for a single tile at any listed level by taking $b$ small
+relative to its margin.
+
+Applying \eqref{eq:chess} on blocks takes the $8/J_i$-th power of
+the exceptional cost. More precisely, for one earlier failed face
+event $F_{k,p}$ this gives
+\[
+ \Prob(D_i\cap F_{k,p})\le
+ \Prob(D_i)^{1-8/J_i}
+       \big(e^{C\Xi J_i/8}(P_k^*)^{J_i/8}\big)^{8/J_i}
+ = (P_i^*)^{J_i-8} e^{C\Xi} P_k^*.
+\]
+The power on $P_k^*$ is exactly one. In particular there is no ratio
+between the old and new numbers of level-$k$ cells in this estimate.
+Summing the earlier possibilities gives
+\[
+ (P_i^*)^{J_i}\le e^{-c_9 J_i z_i^{-q_*}}
+       +C e^{C\Xi}(P_i^*)^{J_i-8}
+                       \sum_{k\le i-K_0} z_k^{-3}P_k^* ,
+\]
+with the sum omitted when $i\le K_0$. The same division argument as
+for \eqref{eq:recur} proves $P_i^*\le e^{-\kappa z_i^{-q_*}}$
+since $\Xi=o(b^{-q_*})$ absorbs the extra factor.
+In the shrinking range this follows from
+$b^{-q_*}\ge e^{q_*R_x} R_x^{2q_*}$. Explicitly, at a first
+violation choose $b$ so small that $C\Xi\le\kappa b^{-q_*}/4$.
+The exponent in each term after division then satisfies
+\[
+ C\Xi+8\kappa z_i^{-q_*}-\kappa z_k^{-q_*}
+ \le -(\kappa/4) z_k^{-q_*}.
+\]
+This leaves a fixed fraction of the gain for summing the earlier
+locations and levels, independently of $J_i$.
+This induction never assumes an unequal-grid pressure estimate
+derived from unequal-grid failure probabilities.
+
+Apply \eqref{eq:array} with just one tile covering the desired
+plaquette on the original torus. Absorb $e^{C\Xi}$ by decreasing
+$\kappa$ once more. This proves
+\begin{equation}\label{eq:fail}
+ \Prob\{d_G((U^i)_p,1)>\rho z_i^\eta\}
+       \le e^{-c_\rho z_i^{-q_*}}.
+\end{equation}
+Finally write $s_i=b/z_i\ge m^{j-i}$. With $v_i\le C v_j s_i^3$,
+\[
+ \sum_{i=0}^j 3 v_i e^{-c_\rho z_i^{-q_*}}
+ \le C v_j\sum_{i=0}^j s_i^3
+       e^{-c_\rho b^{-q_*}s_i^{q_*}}
+ \le C_\rho v_j e^{-c'_\rho b^{-q_*}} .
+\]
+For the last inequality use a part of the exponent to bound
+$s_i^3$, and sum the rest using
+$m^{t q_*}\ge 1+t(m^{q_*}-1)$ for integers $t\ge0$.
+This is the asserted unrestricted union estimate.

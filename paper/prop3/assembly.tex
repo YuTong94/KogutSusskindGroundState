@@ -1,0 +1,618 @@
+\section{Proposition 3 and the two measures on histories}\label{sec:result}
+\begin{theorem}[Draft Proposition 3]\label{thm:3}
+Choose $c>0$ sufficiently small and then the dyadic $m$ sufficiently
+large as in the preceding proofs. Use the exact blocking and terminal
+counts divisible by 32. In the compact range of \cref{sec:ranges}
+take $b$ sufficiently small. In the shrinking range take the manuscript
+plan with $N\ge m^2R_x^2$, $T/x$ in a compact subinterval of $(0,\infty)$,
+and $b$ the largest listed spacing at most $x/R_x^2$.
+For every fixed $0<\rho\le1$ the failure probability of a specified
+plaquette at any listed $r\le b$ is at most
+$\exp(-c_\rho r^{-1/50})$, and that of any such failure is at most
+$C_\rho v_b\exp(-c'_\rho b^{-1/50})$. The threshold for sufficiently
+small spacings can depend on $\rho$.
+
+On imposing ordinary regular histories, the unnormalized terminal
+density on regular $B$ has the form
+\[
+ \exp\{A T-S_b(B)+O(v_b b^4)\}.
+\]
+For fixed spatial data and scale list $A$ is independent of $T$.
+$S_b$ satisfies \eqref{eq:list} and \eqref{eq:12}. In the shrinking
+range $v_b=O(R_x^6)$ and
+\[
+ S_b(B)=b^{-1}\sum_X F_X(\chi_X(B),\chi_X(B))
+                             +O(v_b b^{47/100}).
+\]
+The positive forms, evaluated by the cover prescription, are the
+assigned microscopic Maxwell minima for the linear constraints with
+the spatial averages at the retained times. They obey
+\eqref{eq:cellnorm}--\eqref{eq:celltrace}. On regular histories the density ratio of the
+\emph{unnormalized} microscopic measure to the descending law
+from terminal Haar and the normalized full cubes is also $\exp\{AT-S_b+O(v_b b^4)\}$.
+The reconstruction, Hessian, third derivative and exterior bounds
+of that law are those of \cref{prop:11}.
+\end{theorem}
+
+\begin{proof}
+For the manuscript plan $N_1=32m^j$ is maximal with $mN_1\le N$,
+so $m\le n=\lfloor N/N_1\rfloor<m^2$ once the first reduction exists.
+The last possible spacing $a n m^j$ is at least $x/64$, since
+$nN_1/N\ge1/2$. In the shrinking case the first spacing after $a$
+fits under $x/R_x^2$ by the count assumption, and the last possible
+one exceeds it for $R_x>8$. Thus
+$x/(mR_x^2)<b\le x/R_x^2$ since the next ratio is $m$.
+The spatial and time counts are $O(R_x^2)$ each. For the compact
+case with a fixed small stopping threshold the first step fits for
+all sufficiently large $N$. A list consisting of $a$ alone needs no
+chart, and the preceding bounds at level zero apply directly.
+
+The probability conclusions are \eqref{eq:fail} and its union bound.
+The terminal density is \eqref{eq:density} at $\rho=1$. On regular
+fields \eqref{eq:path} and the exponential coefficient sums bound
+each higher classical degree per root by $C b^{k\eta-1}$ and each
+positive order by $C b^{j-1+k\eta}$. The smallest omitted exponent
+is $3\eta-1=.47$. The cell interpretation follows from
+\cref{cor:cells} and the initial assignment.
+
+For the last assertion use product Haar on all terminal links.
+Given a regular parent $B$, use independent internal Haar gauges and
+the probability kernel on the \emph{full} cube
+\begin{equation}\label{eq:reference}
+ \frac{e^{-S_z(\Phi_B(y))}J_B(y)\dd y}{I_{\mc C}(B)} .
+\end{equation}
+Fix one star parity in each step. The kernel is Borel by the local constructions and parameter
+integration. For definiteness use a fixed probability law on
+nonregular parents. The restriction to histories passing every
+test removes every use of this extension. Since each exact child
+determines its parent and the forest coordinates, all chart variables
+are recovered from a regular history. In the chart coordinates
+write $\varepsilon_0=\log p_a-A_aT+S_a$ on the regular set and
+$\varepsilon_z(B)=\log I_{\mc C}(B)-a_{z,z'}+S_{z'}(B)$
+for each step (the first symbol denotes the microscopic error).
+The log of the microscopic weight divided by the reference weight,
+on a history with all tests passed, is exactly
+\begin{align*}
+ &A_a T-S_a(U^a)+\varepsilon_0
+      +\sum_{z<b}\{S_z(U^z)+\log I_{\mc C}(U^{z'})\}\\
+ &\hspace{15mm}=A_a T+\sum_{z<b}a_{z,z'}-S_b(U^b)
+              +\varepsilon_0+\sum_{z<b}\varepsilon_z(U^{z'}).
+\end{align*}
+Here superscripts $z,z'$ indicate fields at those spacings and
+$U^a$ is the microscopic field. For the normalized microscopic
+law the Radon--Nikodym derivative has the additional factor $1/Z(T)$. All chart Jacobians cancel and the
+sum of errors is $O(v_b b^4)$. The scalar is the same one as in
+\eqref{eq:density}. Restricting both measures further to strict
+histories keeps the identical formula with the same scalar.
+There is no factor for a second conditioning on regular children.
+The error for the ratio may depend on the entire history, whereas
+the pushforward error in \eqref{eq:density} depends only on the
+terminal field. This proves all the claims.
+\end{proof}
+
+\section{Interfaces for subsequent Lean verification}\label{sec:lean}
+This inventory refers to \texttt{KogutSusskindGroundState} at
+\texttt{3528e45}. Names in typewriter font are project declarations
+or module names. Statements about constructing the missing data below
+are mathematical instructions for a proof. They do not declare that
+a Lean term of the indicated type has been built.
+
+\subsection{The linear and integration lemmas}
+\begin{enumerate}
+\item \lean{Uneven.Slab.patterns} and \lean{local_patterns}
+use one common microscopic count and one common output count on the
+two spatial axes, with possibly different words. Their $m$ in the
+spatial types counts output sites. Their $k$ is our $K$, and
+the first pattern pitch is $\ge100$. The finite pulse
+\lean{columnResponse} has fine Euclidean components $hY$, so
+$\sqrt{\sum |hY|^2}$ is \emph{already} the norm in \eqref{eq:slab}.
+In \lean{TemporalBand} the coefficient uses a negative Fourier phase.
+If physical displacement $d$ is synthesized with $e^{+\ii\tau d}$
+and forward symbol $e^{\ii\tau}-1$, take the coefficient at $-d$
+modulo the period, at shift zero. The cyclic bounds are unchanged.
+Use \lean{stationary_pair} and \lean{entry_formula} for
+\eqref{eq:forces}, with the minus sign. The missing bridge from
+the discrete operator to the action is \eqref{eq:slab}--\eqref{eq:Kel}.
+The new analytic inputs after the boundary estimate are
+\cref{lem:mass,lem:smooth}, \eqref{eq:jump}--\eqref{eq:Eint}
+and the Stokes readback. The finite proof path uses
+\cref{lem:pad,sec:finitegreen}. In particular an estimate on the effective
+energy matrix alone cannot be substituted for \cref{thm:29}.
+
+\item \lean{Star.averaged_star}, the determinant in
+\lean{SixDeterminant} and the forest laws handle linear and Haar
+identities. To use them for \eqref{eq:J}, extend the height argument
+to the actual first widths, prove the disjoint-star support property
+and solve the nonlinear inverse on the larger neighborhoods. The
+column being eliminated is the actual reserved group variable.
+The factor $l^{24}$ is its inverse Jacobian at the flat point only.
+
+\item For \lean{Hessian.Comparison} use the classical Hessian, a
+finite label per free scalar and the pullback of the maximum
+spacetime grid distance. The number of labels per cell is bounded
+in terms of $m$. Each cell has free interior edges away from
+the stars since the edges of an interior plaquette cannot all belong
+to a forest.
+Counting boxes gives growth of order three and bounded doubling,
+as in \lean{Hessian.enough_torus}. In \lean{Frames} take $J=I$,
+extend each local orthogonal rotation to all labels, and take the
+perturbation to be the difference from the rotated flat matrix
+restricted on \emph{both} indices to the window, zero elsewhere.
+This proves its supported-vector identity and the small Schur bound.
+The third derivatives give the required Schur Lipschitz bound in
+the supremum norm. Choose the window at least the specified
+\lean{Hessian.radius}, the error and then $LR$ small enough that
+their sum is at most one quarter of the flat gap. Reduce the
+working radius below \lean{cubeSize} and the force at zero below
+\lean{force} by \cref{sec:stationary}. The derivative identities
+are ordinary finite-dimensional derivatives on an open neighborhood
+of the closed cube.
+
+\item For \lean{Comparison.regular_integral} the centered measurable
+sets are $\mc C-u$ and $\mc D_{\rm reg}-u$. Choose the integration
+radius below a quarter of the working radius $R$ and
+$\|u\|_\infty\le R/4$. Both sets then lie inside the required
+$R/2$ cube. Their common inner width is given by \eqref{eq:ball}.
+Reduce the width in $w$ until the inequality involving
+$2\,\lean{rootCost}$ holds. Use $A=\sum z^{j-1}U_j-\log J_B$
+with the sum over $1\le j\le4$ and $W=V$ of \eqref{eq:V}.
+Take the working $R$ small enough inside the preliminary inverse
+chart that the smooth extension agrees on the entire image of
+the centered $R/2$ cube. Its global first derivative bound gives
+\lean{Perturbed.Variation} by integrating a line.
+
+The existential conclusion of \lean{Comparison.regular_integral}
+allows a merely continuous extension. For the explicit smooth $V$,
+follow \lean{Family.all_regions} in \lean{RegularEstimate} starting
+at \lean{Family.regular_mass} with this chosen extension. There are
+two options from here.
+
+\smallskip
+\emph{Variance recursion.} Stop at \lean{accurate} in
+\lean{RegularPartition}. Its full integral $Z$ equals
+$(2\pi z)^{d/2}\E e^{-V(\sqrt z G)}$. Apply \cref{lem:heatflow}
+directly to $-\log Z$. Only one differentiation of a finite Gaussian
+integral and ordinary integration by parts are needed after the
+polynomial and derivative estimates. This route dispenses with the
+construction of a labeled remainder.
+
+\smallskip
+\emph{Normalized recursion.} Continue with \lean{accurate.expand}.
+The pointwise $z$ bound follows from \lean{expansion.error} in
+\lean{RegularRemainder}. This also handles that $V$ itself contains
+powers of $z$.
+The four coefficients before integration in $t$ are polynomials
+in $t$, hence continuous. To supply \lean{Remainder} at fixed $t$
+use the stopping rule of \eqref{eq:ibp} on a finite torus. Root-indexed
+infinite sums defining each smooth function can be grouped first
+into finitely many roots and finite coordinate derivative arrays.
+Normalize each nonzero integral remainder by its uniform bound.
+This yields finitely many terms with coefficient budget $C_m v_z$.
+The cutoff must be uniform in dimension and in the choice of $V$.
+Both required scalar tests
+$4Lz\le b z^\eta$ and $2e^{-b^2 z^{-q_*}/4}\le1/2$ are uniform.
+\end{enumerate}
+
+\subsection{Using the finite ladder on cover tensors}\label{sec:finiteladder}
+The project proves \lean{Local.Ladder.from_sources} for finite
+configuration assignments, and \lean{Local.Ladder.closure} for a
+numerical earlier-entry bound. The cover in this proof has countably
+many relative link slots. Here is a finite reduction for the latter
+theorem that avoids assuming exact composition of naively truncated
+matrices.
+
+\begin{lemma}[Finite truncation for the numerical recursion]\label[lemma]{lem:finite}
+For any finite horizon of the formal recurrence of \cref{sec:iteration},
+one can use common constants in \lean{Ladder.Uniform} and
+\lean{Ladder.Triangular} for all sufficiently large slot cutoffs.
+Only the lower bound on the cutoff may depend on the horizon and the
+particular finite family.
+\end{lemma}
+\begin{proof}
+Use one fundamental set of roots at each level. A link label is its
+integer offset from the current root, orientation and colour, with
+tree slots explicitly zeroed in the row maps. Distances are the
+relative radii, independent of the lift of the root. When identifying
+a child with its parent use the lift inside that particular half-open
+parent cell. Shifting both by a period preserves the offset matrices.
+The number of children and the factor $p^{1-j}$ are exactly those
+of \lean{Transfer.eval}.
+
+Let $P_D$ keep offsets of radius $\le D$. Restrict the one-leg maps
+at input and output, using the finite tensor consisting of the
+restriction of the \emph{true} coefficients at each level. For each
+fixed span compare its product of restricted one-leg maps with the
+restriction of the full product. At the first dropped intermediate
+index insert $I-P_D$. The preceding factors have input and output
+radii bounded by $D$. In the norm on rows
+$\|\mu\|_\alpha=\sum_e e^{\alpha D(e)}|\mu_e|$ all subsequent
+factors have norm at most a fixed $C_m$ by \eqref{eq:diagrow}
+and exponential absorption. Each step before the first drop has
+unweighted absolute row bound $\le C_m(1+D)^2$.
+For the step dropping a radius $>D$ the initial choice of exponent
+allows \eqref{eq:diagrow} at $2\alpha$, giving
+\[
+ \sum_{D(e)>D} e^{\alpha D(e)}|T_{a,e}|
+ \le C_m(1+D)^2 e^{-\alpha D+2\alpha D/l}
+ \qquad(D(a)\le D).
+\]
+For a horizon $H$ the total difference in weighted row norm is
+thus at most $C_{m,H}(1+D)^{2H}e^{-\alpha(1-2/m)D}$, uniformly in
+the retained input. It tends to zero. Choose $D$ large so this is
+at most $(1+\log p)/p^2$ for each of the finitely many nonempty
+spans. Combining with \eqref{eq:diagrow} for the full product gives
+the restricted product both \lean{Rows.plain} and \lean{Rows.rich}
+with an enlarged constant independent of $H$. The count bound is
+unchanged. No conclusion about a fixed small cutoff is used.
+
+Before any uniform-in-depth induction, each fixed horizon has finite
+$\alpha$ norms by the one-step jet bounds and the initial list.
+There are finitely many roots modulo periods and finitely many listed
+ranks. Enlarge $D$ so every discarded coefficient tail at these roots
+has weighted norm at most one. Define the finite source by subtracting
+the finite diagonal applied to the restricted input from the restricted
+output. This makes the recurrence exact. It differs from the restricted
+old source only by the omitted input tensor acted on by the one-step
+diagonal and projected to kept output slots, hence by at most $C_m$
+using the one-step tensor estimate. If all lower finite entries are
+bounded by $b_0$, their full entries are bounded by $b_0+1$.
+Therefore a nondecreasing numerical bound $R_*(r,b_0)$ for the
+original earlier-entry sources gives the finite bound
+$R_*(r,b_0+1)+C_m$, also enlarging it for the initial tensors.
+This supplies the \lean{Triangular.earlier} implication for every
+$b_0\ge0$. The assigned quadratic bound only decreases. Apply
+\lean{Ladder.closure} and let $D\to\infty$ at the fixed horizon.
+Monotone convergence of absolute sums gives the same uniform bound
+for the full coefficients, with no dependence on the required cutoff.
+\end{proof}
+
+
+\subsection{The sampled law and the weak-box hypotheses}\label{sec:weak}
+\lead{Identification of the law.}
+In \lean{Hamiltonian.lean} and \lean{PhysicalPotential.lean},
+the unpinned Hamiltonian is $L_{x,0}$, with multiplication
+$2N^2\sum(2-\tr U_p)/x$. Dividing by $x$ gives exactly $V_0/a^2$.
+The kinetic form in \lean{FormDomain} is the sum of squared strong
+$L^2$ derivatives of one-link left translations, with the factor
+$x/2$ in $L_{x,0}$. These derivatives on smooth functions form an
+orthonormal invariant frame for the stated metric. For the equality
+of form domains, right-convolve on the product group with a smooth
+approximate identity. It commutes with left translations and their
+strong derivatives, so approximates in the graph norm of all the
+generators. Conversely this graph norm is complete by closedness
+of each generator (or integrate its continuous translated derivative
+on an interval and pass to the limit). Thus the form closure is the
+ordinary gradient form, and the magnetic potential is bounded at
+fixed lattice. The unrestricted semigroup agrees with the heat
+evolution of \cref{sec:initial}. Haar averaging commutes with it
+and gives its physical restriction.
+
+In \lean{Projection.fineLaw} place a temporal variable $g_v$ on the
+forward time edge. The later spatial edge $V_{vw}$ is transported
+as $g_v V_{vw}g_w^{-1}$, exactly \lean{Projection.step}. A block
+with $k$ internal planes has $k+1$ temporal steps. Rearranging the
+Haar variables from successive time layers to the retained planes
+and their intervening tuples is a product permutation. The continuous
+kernel in this proof agrees with the project's measurable full heat
+density almost everywhere by uniqueness of an integral kernel
+(test rectangles, then use equality of finite measures). That
+statement survives temporal transport by Haar invariance and Fubini.
+Each sampled edge uses two distinct time slots, so almost-everywhere
+equality suffices simultaneously in the finite product. This explains
+the relevance of the two-or-more-plane condition in \lean{MicroRing}.
+The microscopic mesh in the Lean clock is $c/N=ca/x$. A terminal
+step has duration $cb/x$, so its physical time for $H$ is $cb$.
+
+\lead{Fields of \lean{Microscopic.Regular} and \lean{Microscopic.Tail}.}
+Use the split of \lean{Weak.split_exists} and its last count $L$.
+Let $n_t$ be either \lean{q.periods} at $\delta=cb/x$ or twice
+that count, so $T=x n_t\delta$. The rounding bounds in
+\lean{ReferenceSpectrum} keep $T/x$ in a fixed positive compact
+range. Take the following data in \lean{FineHistory} and
+\lean{FineTests}.
+\begin{itemize}
+\item $V$ is the temporal part of the exact iterated spacetime blocking
+at the retained planes. It is measurable, since taking finite words,
+averaging and the piecewise normalization are Borel. The spatial part
+uses no temporal offset and is exactly \lean{Terminal.last} with this
+$V$. Set \lean{other} to the ordinary full regular-history event.
+The intersection with \lean{passes} is the same event since the
+latter uses the weaker chordal bound at selected planes and does
+not test the terminal level. The one-face event \lean{Weak.test}
+uses \lean{roundDistance}, exactly $d_G$. Thus \eqref{eq:fail}
+multiplied by the unnormalized mass gives \lean{Tail} at every
+retained plane, including the terminal spatial scale.
+\item Set \lean{terminal.good} to the terminal regular set and put
+$\lean{terminal.action}=S_b-\epsilon_j^1$ on it, zero elsewhere.
+This is a Borel version by the chart integrals. The scalar
+$\lean{C}=AT$ gives \lean{formula} exactly by \eqref{eq:density}.
+For $\iota=\lean{Bond}\ L\ n_t$ the cardinality is $3v_b$.
+By \eqref{eq:12} the floor is $-J\#\iota$ for a common $J\ge0$.
+The cap in \lean{Haar.box} has chordal radius $x^2$, hence round
+radius at most $\pi x^2=o(\sqrt b)$. Thus the whole box lies in
+the good set and the ceiling there is $J\#\iota$ after increasing
+$J$. This is precisely the asymmetric pair of bounds in
+\lean{RestrictedAction}.
+\item Use $v_b\le C R_x^6$ from the count proof or
+\lean{GridAt.vertex_bound}. Take \lean{p.A} at least the resulting
+union prefactor and a positive \lean{p.a} no larger than either
+tail exponent. Then the required \lean{loss} is bounded by the total
+mass times $\lean{p.A}\,R_x^6\exp(-\lean{p.a}\,b^{-1/50})$.
+The same $J$ and constants work for both time lengths, with the
+long scalar exactly twice the short scalar. The type of \lean{tails}
+asks for the existence of just one retained index in the long
+experiment. The estimate above permits every index.
+\end{itemize}
+These are the \lean{short}, \lean{long} and \lean{tails} parts of
+\lean{Microscopic.Comparison} or \lean{FiberComparison}. The
+\lean{first}, \lean{second}, \lean{half} fields additionally compare
+a pinned integral to a Gaussian one, including angular coordinates,
+twists and a normalization shift. In the fiber formulation one also
+needs \lean{layers} of type \lean{Conversion}. The scalar $A$ in
+Proposition 3 alone is not the shift of that Gaussian comparison.
+Those tasks belong to the draft's \S6. In particular the precise
+large-count requirement of \lean{Microscopic.WeakInput} in
+\lean{MicroReduction} also fixes one \lean{Threshold}, a positive
+time aspect, a \lean{Constants} record with \lean{chart} and
+\lean{sizes}, $3\,\lean{p.chart.C}\le\lean{p.D}$,
+$2\le\lean{p.K}$ and $J\ge0$. The constants for the regular
+histories can be chosen uniformly after the aspect and the
+threshold are fixed. Enlarging \lean{p.D} and \lean{p.K} to pass
+these two numerical tests and then reducing the allowed $x$ is
+consistent with the bounds above. This leaves the three chart
+comparisons as substantive additional hypotheses.
+
+\section{Compact-box use of the reference law}\label{sec:compact}
+We give the additional mathematical details for translating the
+result to \lean{Microscopic.First} and the reference data in
+\lean{PhysicalReference}. The assertions about matching in this
+section use the existing conditional two-band theorem. The proof
+of \cref{thm:3} was independent of that theorem.
+
+\subsection{Choice of stops and of the two restrictions}
+Fix $0<x_0\le x\le X$. At large enough $N$ take $b_1$ the largest
+spacing below a fixed small $b_*$, so $b_*/m\le b_1\le b_*$
+by reducing the threshold compared with $x_0$ and ensuring the
+first step fits. Take $t=32c b_1\lceil 1/(32c b_1)\rceil\in[1,2]$.
+The fine mesh $\delta=c/N$ and $k+1=t/(ca)$ then give
+$\lean{duration}\ k\ \delta=t/x$. For periods $2t,4t$
+take $\lean{First.regular}=\A_j^1$ through $b_1$ and
+$\lean{block}$ the exact terminal field. Choose the same ordinary
+action prescription as in \cref{sec:weak}, with that period's
+error. The scalar is $2tA$ or $4tA$ respectively. Choose a fixed
+$0<\rho_0\le1$ with $\pi\rho_0^2$ below a sufficiently small
+multiple of $\sqrt{b_*/m}$. For small enough $b_*$ its link box is
+regular and \eqref{eq:12} gives the required floor and ceiling.
+The terminal counts are bounded uniformly in $x,N$, hence so are
+the action allowance and
+$\lean{Haar.boxLoss}(\rho_0,d)=-d\log((\rho_0^2/4)^4)$
+with $d$ terminal links. Choose common upper bounds $w.E,w.B$ and take
+$w.b=128/x_0^2$ for the compact tilt allowance.
+The discarded probability is below $1/2$ by \cref{thm:3} for
+$b_*$ small. This supplies the two first-scale estimates.
+
+At period $2t$ choose a smaller fixed stopping threshold and its
+last spacing $b$. It is bounded below by that threshold divided by
+$m$ for all sufficiently large $N$. All its counts at time $t$
+are integral and divisible by 32 because it precedes $b_1$ in the
+same plan. Choose a strict factor $\rho_s>0$ as specified below.
+For the second stop use $H=\A_b^{\rho_s}$ (subscript here denotes
+the last spacing) and the ordinary set $\A_b^1$ for the terminal
+\lean{First}. Take $b$ small enough to have
+\[
+ 2\Prob(H^c)\le
+ \frac{e^{-64/x_0^2}}
+      {10^6\,\lean{traceCap}(w.E,w.B,128/x_0^2)} .
+\]
+This is possible since the right side is already fixed by the first
+stop. This is the factor two and the tolerance of \lean{CircleEndpoints},
+and uses neither the eventual band cost nor the second terminal
+action bound.
+
+At each descending stage use as state space the group links of the
+current spacetime lattice, a nonempty compact standard Borel space.
+At the initial stage take terminal Haar restricted respectively to
+strict and ordinary fields. At each step push forward the full kernel
+\eqref{eq:reference} times internal Haar, restricted respectively to
+strict or ordinary children. These are subprobability transitions,
+with arbitrary zero extension beyond their parent supports.
+Their products give the source and target measures of
+\lean{Bands.Stage}. All the restrictions made so far are retained.
+The current field determines all earlier, coarser fields by exact
+blocking, so no history variable is lost. At the last stage
+\lean{decode} merely reorders the microscopic links into
+\lean{Projection.Fine}. The log ratio in \cref{thm:3} defines
+\lean{Bands.Change.action} by subtracting that log ratio from $C=2tA_b$
+with $A_b$ the second-stop scalar per time. The density bound is
+uniform in absolute value on the regular domain since $b$ has a fixed
+positive lower bound, $v_b$ is bounded, and \eqref{eq:list} bounds
+$|S_b|$ there. Enlarge a common $E$ to cover both changes and the
+second terminal action, and choose the second terminal box and
+cost $B$ as before. The ordinary and strict changes have the
+\emph{same} $C,E$. Thus $w.U\ge2E+B$, $w.V\ge2E+\log 2$ may be
+chosen as in \lean{ReferenceHistory}. The endpoint reads are the
+spatial planes at times $0,t$.
+
+\subsection{What supplies the analytic chart data}
+Use identical star parities for all three parents in a matching
+comparison. For the energy of the normalized full cube take
+$\mc E=zS_z(\Phi_B(y))-z\log J_B(y)$ before normalization.
+For a global \lean{Neumann.Potential}, compose the formula in a
+larger neighborhood with smooth coordinate cutoffs equal to identity
+on a neighborhood of the closed integration cube. Its first and second derivatives give the global \lean{Slope}
+identities and agree with the original derivatives on the cube.
+The gap and \eqref{eq:deriv} give \lean{Neumann.Regular} for all
+three potentials with common parameters $(\alpha_0,g_*,M_0)$,
+reducing $\alpha_0$ also for the exterior bound. If two parents
+agree within $D$ of index $i$, the triangle inequality and the
+uniform gradient bound give, for every $j$ and every common $y$,
+\[
+ |\partial_j\mc E_B(y)-\partial_j\mc E_{\widetilde B}(y)|
+ \le C_0 e^{-\alpha_0\max(D-d(i,j),0)}.
+\]
+This is \lean{Agreement} with \lean{Remote}. The grid has growth
+$V_0'(1+r)^3$ and the scalar widths have a fixed common upper bound.
+
+The target center required by \lean{Neumann.Center} is the full
+minimum $m_B$ of $\mc E$. The difference of the
+two gradients is $O_m(z)$ per scalar. Applying the same contraction
+used in \cref{sec:stationary} to the full energy gives an interior
+minimum, and \eqref{eq:res} for the averaged Hessian gives
+$\|m_B-u\|_\infty\le C_m z$. Consequently a window about $m_B$
+of width $b_0 z^\eta$ lies in the ordinary child test with a fixed
+positive cube margin, for some $b_0>0$ by \eqref{eq:ball}.
+For a strict parent its full center has size
+$\le C_m(\rho_s z^\eta+z)$ by the gradient estimate at zero,
+and every strict child preimage has free variables of size
+$\le C_m\rho_s z^\eta$. Choose
+\[
+ a_0=\lean{thin}(\alpha_0,g_*,M_0,V_0',3,b_0)
+ =\frac{b_0}{3+2\,\lean{shift}(\alpha_0,g_*,M_0,M_0,V_0',3)} .
+\]
+First choose $\rho_s$ small, then $z$ small, to make
+$C_m(2\rho_s z^\eta+z)\le a_0 z^\eta$. This proves both
+\lean{Source} conditions, even for all coordinates before selecting
+pins. The target and source test sets are Borel preimages in the
+free cube and do not depend on internal gauges. Choose $A_0$ with
+$\lean{decay}(\alpha_0,g_*,M_0)A_0/2\ge5$ and then use
+\lean{Neumann.ready} for the common cutoff at temperature $z$.
+
+Take the two fine bands initially to be the spatial planes at $0,t$.
+For a step with child spacing $z$ enlarge each band on the parent
+by the reconstruction range plus
+$\lceil A_0\log(1/z)\rceil+2$ parent layers on either side, rounding
+outwards the projection of the child band. This adds at most
+$C_m z(1+|\log z|)$ in physical half-width, so the sum through $b$
+is $O_m(b(1+|\log b|))$. For small $b$ the half-widths are below
+$t/8$ and the two sets of required scalar pins are separated in
+parent units by at least $D=A_0\log(1/z)$ with the same agreement
+radius. Use congruent link sets at the two planes. Given matching
+parent bands, select the required right pins first (predicate $p$),
+then the left pins in their complement (predicate $q$ in
+\lean{Neumann.Chart}). The visible gauges are projections of the
+independent Haar array to the disjoint sets of nonanchors needed
+at the two bands. Their joint law is the product and the unused
+gauges integrate to one. The star formulas read each child band
+from its selected variables and the common parent values only.
+These are the three \lean{Decode} identities, using the full internal
+array for the auxiliary probability in each case. Extend the
+readouts measurably off the cube by clipping to it.
+
+Thus the hypotheses of \lean{Neumann.Chart.comparison} are realized
+mathematically. The resulting log cost is bounded by
+\[
+ C_m v_z\big(z^4+e^{-c_m z^{-1/50}}\big),
+\]
+since the number of free scalars is at most $6v_z$ and one may use
+$c_m=g_*a_0^2/8$. In \lean{Bands.Layout} the index $i$ counts steps
+\emph{down} from the coarsest field, and the spacing $a_i$ at a
+transition is its parent spacing $lz$. Take $v(i)=v_z$ there.
+Since $l\le m^2$, $v_z(lz)^3$ is uniformly bounded.
+Monotonicity of the two costs in spacing permits the larger $a_i$,
+and $2a_{i+1}\le a_i$. Unused indices can repeat the final stage
+with zero cost. The last readout projects to the indicated spatial
+configuration, as required by \lean{readStrict} and \lean{readOrdinary}.
+
+
+\subsection{Completing the two coarsest bands}
+For clarity we give the extra existence argument for
+\lean{Bands.Filling.centers}. This is a geometric step beyond the
+statement of Proposition 3. It is needed because an ordinary
+restriction of terminal Haar need not be a product across the bands.
+For $\delta_s=\rho_s b^\eta$ put $D_0=\lfloor\delta_s^{-1/2}\rfloor$.
+It is large and much smaller than every terminal side count and
+than the separation between the bands in lattice units. Each axis
+can be divided into integer intervals of lengths in $[D_0,2D_0]$
+by distributing the remainder among $\lfloor L/D_0\rfloor$
+intervals for an axis of $L$ sites.
+
+\lead{One strict source admits a small-link frame.}
+In each closed rectangular tile take a coordinate tree from the lower
+corner. In its frame every link has distance $\le C D_0\delta_s
+\le C/D_0$ from one, since commuting the single edge past the later
+coordinate runs of the tree path uses at most $4D_0$ squares. To obtain one
+global frame, prescribe identity at the tile corners. Fill tile edges,
+then faces, then interiors, each shared cell just once. In a tile
+frame $g_T$ containing the cell, write the already prescribed gauge
+$g$ as $u g_T$ on its boundary. On adjacent boundary vertices
+$u$ changes by at most $C/D_0$, since both sets of transformed
+boundary links satisfy the small-link estimate. For edges join
+the two prescribed endpoint multipliers by a shortest arc. For
+faces and three-cells the boundary graph distance is at most a
+constant times ambient lattice distance (route via a shared face
+edge, or around one side for opposite faces). Thus the multiplier
+data are Lipschitz with fixed constant after rescaling by $D_0$.
+
+Here is a uniform extension into the cell. A lattice boundary of
+dimension at most two in the rescaled coordinates can be covered
+by $C\epsilon^{-2}$ balls of radius $\epsilon$ centered at boundary
+vertices, by subdividing each face. Its image is covered by that
+many balls of radius $C'\epsilon$ on $S^3$. The doubled balls have
+total volume $O(\epsilon)$ by the three-dimensional ball bound.
+For small fixed $\epsilon$ the image stays a fixed distance from
+some point of $S^3$. Stereographic projection from that point
+gives bounded Lipschitz data in $\R^3$. Extend each component by
+$\inf_y(f(y)+L|x-y|)$ over boundary vertices, clip to the boundary
+range and apply inverse stereographic projection. This agrees exactly
+on the boundary and changes by $O(1/D_0)$ per edge. Transform back
+by $g_T$ in the cell. There are just three extension rounds, so all
+constants remain absolute. This proves the global small-link claim. The filling hypothesis
+requires only existence of a gauge for each field.
+
+\lead{Joining and the Haar patch.}
+Given two individually realizable strict bands, choose one full strict
+extension of each. Use the preceding frames separately. Write the
+small links as $\exp A_e$ with $|A_e|\le C/D_0$. Ordinary signed
+circulation satisfies $|(\curl A)_p|\le C/D_0^2$ by expanding each
+four-link product and using $\delta_s\le D_0^{-2}$. Multiply these
+logs by a time taper equal to one on the respective band and its
+incident vertices with a one-layer collar, decreasing to zero over
+$D_0$ layers. The taper values on a face differ by $O(1/D_0)$,
+so subtracting a common taper in its circulation shows the new curl
+is still $O(1/D_0^2)$. The quadratic product error has the same
+bound. The two supports with a face margin are disjoint. Join them
+by identity links elsewhere. Undo each original frame at the
+vertices of its band, using arbitrary gauge values at other vertices.
+This exactly restores both bands and preserves the plaquette distances.
+They are $\le C/D_0^2\le C'\rho_s b^\eta$, at most $b^\eta/2$ by
+reducing the fixed $\rho_s$ before choosing the second stop.
+
+Any change of each unused link by chordal distance
+$<b^\eta/(16\pi)$ then preserves ordinary regularity by telescoping.
+Use the common product Haar law on one band for the field
+\lean{Filling.m}, all unused links for $\iota$, and $r^2$ at most this
+patch radius. Regrouping product Haar under this partition gives
+the two required projections of the strict and ordinary sets.
+Since the second spacing has a fixed positive lower bound, a common
+positive $r\le1$ and uniform upper bound on
+$\lean{boxLoss}(r,\#\iota)$ exist. This verifies the center and cost
+requirements without a measurable choice of centers.
+
+\lead{Uniform quantifiers.}
+In the terminology of \lean{SpacetimeReduction}, gather the preceding
+data as follows. For each $0<x_0\le X$, take one lower bound $K$
+on $N$ large enough for both first-step fits and for the stated
+period margins throughout $[x_0,X]$. In \lean{Bands.Costs} use
+the first-stop $w.E,w.B,w.b$, the second-stop $w.U,w.V$ and a
+common upper bound $w.D$ for the unused-link box loss. Use the
+second stopping threshold for $w.\mathrm{cutoff}$, an upper bound
+on $v_z(lz)^3$ for $w.\mathrm{volume}$, the preceding positive
+tail exponent for $w.c$, and a nonnegative common upper bound on
+the chart cost multiplier for $w.C$. The last state in the layout
+has spacing $a$. The one-step probability kernels and band
+identities give the \lean{Neumann.Evidence.analytic} alternative.
+These choices give the mathematical data requested by
+\lean{Microscopic.CompactInput.histories} for every $N\ge K$
+of the required type and every $x$ in the interval. They use the
+same $K,w$ throughout. Only the actual times, lattices, state
+spaces, fields and comparison objects need vary with $N,x$.
+
+\lead{Scope of the conclusion.}
+The compact construction uses the first temperature cutoff and action
+bounds before choosing the second cutoff. The later constants for
+filling and comparison do not enter the first trace cap. Formally the
+remaining work includes constructing the geometric maps and analytic
+estimates here on the project's explicit types and checking their
+measure identities. In the shrinking range it also includes the
+separate \S6 comparisons identified in \cref{sec:weak}. The proof of
+Proposition 3 does not assert Theorem 1 or the gate construction.

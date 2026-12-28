@@ -1,0 +1,348 @@
+\section{Microscopic initialization and a pointwise kernel bound}\label{sec:initial}
+Put $q(U)=1-\tfrac12\tr U=\|U-1\|_{\mathbb H}^2/2$,
+$V_0=4\sum_{p\ {\rm spatial}}q(U_p)$ and let $\Delta$ be the product
+group Laplacian, nonpositive. In physical units
+$H=L_{x,0}/x=-\Delta/2+V_0/a^2$, $a=x/N$. We also use this local
+operator on rectangles at the same $a$. At time $ca$ the step is
+$\exp(c(a\Delta/2-V_0/a))$. For $M$ spatial links use Haar probability
+on every link and write its kernel $K_{a,c}(A,B)$. In spacetime $B$
+here means the next spatial slice transported by the temporal links,
+so $d_G(A_e,B_e)$ is the temporal plaquette distance. The insertions
+of Haar gauge averaging at every slice implement the commuting
+projection to the physical subspace. The integrated product is
+$Z(T)=\Tr_{\rm phys}e^{-T H}$. We only use finite products of compact
+manifolds in this section.
+
+\subsection{Elementary one-link bounds}
+For clarity the heat time in this paragraph is for generator $\Delta/2$.
+For small $t>0$ and $r=d_G(U,1)$ one has
+\begin{equation}\label{eq:heat}
+ k_t(U)\le C t^{-3/2}e^{-c_1r^2/t},\qquad
+ k_t(U)\ge c_2 t^{-3/2}e^{-C r^2/t}\quad (r\le r_0).
+\end{equation}
+Here and below $r_0$ can be reduced. To see this put $\theta=r/2$.
+The central kernel is
+\[
+ \frac{16\pi^2 e^{t/8}}{(2\pi t)^{3/2}}
+ \sum_{\ell\in\Z}\frac{\theta+2\pi\ell}{\sin\theta}
+                    e^{-2(\theta+2\pi\ell)^2/t}.
+\]
+Indeed multiplication of the radial heat equation by $\sin\theta$
+reduces it to $\partial_t u=(u''+u)/8$ on $[0,\pi]$. The displayed
+odd periodic numerator solves that equation with zero endpoints
+and has the required unit point mass after dividing by $\sin\theta$,
+by the local Gaussian integral and Haar volume $16\pi^2$. The quotients
+extend smoothly by oddness. On $[0,\pi/2]$ separate the zero term and
+pair $\ell,-\ell$ using the mean value theorem. On $[\pi/2,\pi]$
+pair $\ell,-1-\ell$ at $\pi$. The remainders after division by the
+sine have at most a fixed polynomial loss in $1/t$ times a Gaussian
+at distance bounded away from zero, which can be absorbed by reducing
+the exponent. This proves \eqref{eq:heat}.
+
+A one-link Brownian motion satisfies
+$\Prob(\sup_{s\le t}d_G(U_s,U_0)>r)\le C e^{-c_3r^2/t}$.
+In the embedding as a sphere of radius two the coordinate drifts are
+bounded and each coordinate martingale has bracket at most $t$.
+Apply the exponential martingale inequality to the two signs and use
+comparability of arc and chord, enlarging $C$ for $r=O(t)$.
+For a bridge from $A_e$ to $B_e$ of time $t$, the first half has
+density bounded by $C\exp(C d_G(A_e,B_e)^2/t)$ relative to motion
+from $A_e$, by the remaining transition density and \eqref{eq:heat}.
+Use reversal for the second half. These facts will also be used for
+fields without a regularity restriction.
+
+\subsection{Classical action and transport coefficients}
+For $0<s\le c$ and small linkwise endpoint distances put
+\begin{align}
+ \sigma&=\tfrac12\sum_e d_G(A_e,B_e)^2,\qquad
+ E_s=\min_{U(0)=A,\ U(s)=B}
+       \int_0^s\big(\tfrac12|\dot U|^2+V_0(U)\big)\dd t,\nonumber\\
+ P_{a,s}&=(16\pi^2)^M(2\pi a s)^{-3M/2}
+       \exp\left(-E_s/a+\sum_{j=0}^3a^j b_{j,s}\right). \label{eq:wkb}
+\end{align}
+We give uniform bounds for the coefficients, including the volume
+dependence needed to justify the approximation.
+
+Give every face in $V_0$ its own complex multiplier bounded by $D_0$,
+to be fixed large independently of volume. Use
+$Y_e=\log(A_e^{-1}B_e)$ and $U_e(sv)=A_e\exp X_e(v)$, $0\le v\le1$.
+In a small fixed normal coordinate ball the Euler equation is
+\[
+ X''=-\Gamma(X)[X',X']+s^2\,\operatorname{grad} V_0(X).
+\]
+The metric and Christoffel symbols are analytic there,
+$\Gamma(0)=0$, and the gradient here is written in the same coordinates.
+The functions extend to fixed complex neighborhoods, since the group
+is compact and each face uses only four links with bounded incidence.
+On a linkwise $C^1$ ball of radius $r$ the first nonlinearity has
+Lipschitz bound $Cr^2$ and the second has size and Lipschitz bound
+$Cs^2D_0$. The inverse of the second derivative with zero endpoints
+has bounded norm from $C^0$ to $C^1$, by its interval Green kernel.
+Apply it to the equation for $X-vY$. Choose $r$ small, the endpoint
+radius smaller and then $c$ small. Contraction gives an analytic
+solution (uniform limit of analytic iterates on smaller neighborhoods).
+The geodesic term vanishes on the straight normal coordinate ray, so
+\[
+ \|X-vY\|_{C^1,\infty}\le C D_0 s^2,\qquad
+ |X_e(v)-vY_e|\le C D_0s^2 v(1-v).
+\]
+The second bound uses the two vanishing endpoint values. For the
+physical multipliers this branch gives the minimum. Existence follows
+from weak compactness of a bounded sequence in $H^1$ and uniform
+convergence along a subsequence in one dimension. Replacing a single
+link by its shortest arc costs at most $16s$ in potential since it
+touches two faces. Thus $\int_0^1|U'_e|^2\dd v\le |Y_e|^2+32s^2$.
+This first
+puts the entire path in a normal coordinate ball on each link,
+by Cauchy--Schwarz. The weak Euler equation there makes the
+coordinate momentum $g(X)X'$ absolutely continuous, because the
+metric derivative times $|X'|^2$ and the force are integrable.
+Inverting the metric gives a continuous velocity, and the ordinary
+Euler equation gives smoothness. It bounds the linkwise covariant
+acceleration by $Cs^2$,
+so the speed is uniformly small and the minimizing path lies in
+the contraction chart.
+
+The classical first variation, at fixed initial point and variable
+endpoint and time, gives
+\[
+ \partial_s E_s+\tfrac12|\nabla_B E_s|^2=V_0(B),\qquad
+ \sup_e|\nabla_{B_e}(E_s-\sigma/s)|\le C D_0 s .
+\]
+For the latter use the endpoint velocity and the $C^1$ bound.
+Equivalently the energy decomposes into free link actions and
+corrections of order $O_{D_0}(s)$ per link or face by inserting the
+path. Keep each link kinetic integral and each face potential integral
+at its initial site. This specific rooting matters at degree two.
+
+Put $\T=\partial_s+\nabla_B E_s\cdot\nabla_B$. Define $b_j$ by the transport equations below, integrated along
+the classical path to $B$ with zero initial values.
+\begin{align}
+ \T b_{0,s}&=-\tfrac12(\Delta E_s-3M/s),\nonumber\\
+ \T b_{j,s}&=\tfrac12\left(\Delta b_{j-1,s}
+       +\sum_{i+k=j-1}\nabla b_{i,s}\cdot\nabla b_{k,s}\right),
+                      &&1\le j\le3 . \label{eq:transport}
+\end{align}
+Subpaths are the unique small solutions with their own endpoints,
+so this is the characteristic integration for $\T$. For complex
+multipliers use analytic continuation of the small solutions.
+For the first equation, $\Delta\sigma-3M=O(\sum |Y_e|^2)$, by the
+normal-coordinate expansion. At the intermediate time $sv$ the
+endpoint angles are $O(v)$, cancelling the singularity of $1/(sv)$
+in the integral. The other part of $\Delta E_{sv}$ is $O_{D_0}(Msv)$
+by the analytic estimates and a one-coordinate Cauchy bound.
+These arguments bound $b_{0,s}$ by $C_{D_0}M$ and show it tends to
+zero as $(s,\|Y\|_\infty)\to(0,0)$ at fixed $M$. Iterating the integral
+and Cauchy estimates gives a bound $C_{D_0}(1+M)^b s^j$ for $b_{j,s}$
+through any prescribed fixed derivative order on smaller charts.
+Only finitely many shrinkages occur. In an integration the new endpoint
+satisfies $|X_e(v)|\le v |Y_e|+C D_0s^2v(1-v)$, so the charts can
+be chosen with room for those shrinkages. The bilinear dot products
+in the analytic continuation have no conjugation.
+
+\lead{Improving the volume power by connectedness.}
+Expand in the face multipliers at zero. When only a given set of faces
+is enabled, the path equations split into independent link components
+connected through these faces. The classical energy and all the
+solutions of \eqref{eq:transport} split additively because the
+gradient dot product sums over one common link. Hence a monomial of positive degree
+has connected face support, with adjacency through a shared link.
+For a specified classical kinetic or potential root, the component
+must touch that root. To compute a degree-$d$ coefficient one can
+disable all other faces and discard the decoupled free links.
+At most $4d+O(1)$ links remain. Cauchy's formula in each multiplier
+therefore bounds it by
+$C_{D_0}(1+d)^b D_0^{-d}$, times $s^j$ at order $b_j$.
+For the classical part separate $\sigma/s$ first.
+The number of connected multisets of total degree $d$ touching a
+specified link is at most $C_0^d$. A depth-first walk of at most
+$2(d-1)$ steps in the bounded-degree adjacency graph records the
+support from a face at the link. A composition of $d$ records the
+multiplicities in order of first visit. Fixed endpoint derivatives and
+summing their locations add only polynomial factors. Choose $D_0$
+larger than $C_0$ by a fixed factor before choosing $c$.
+The free terms are one-link terms. For $b_j$ spread each positive-degree
+monomial equally over its support sites. We obtain exponential absolute
+summability in diameter with any fixed finite derivative order, and
+in particular the uniform per-link bounds $O(s^j)$ for derivatives
+of $b_j$. Independent multipliers preserve spatial gauge symmetry on
+the two simultaneously transformed endpoints, and temporal transport
+gives the spacetime symmetry. This proves gauge invariance term by term.
+
+On a torus a connected cluster too small to reach a translate has
+exactly the cover coefficient, by the same local equations with
+other multipliers zero. Fixing a root, an inconsistent lift requires
+at least a constant times the shortest spatial period in sites.
+Thus the discrepancy at fixed $s=c$ is exponentially small in that
+period per root, also on rectangular grids. This is the required
+cover prescription for the initial list.
+
+\subsection{A deterministic barrier for the killed comparison}
+\begin{lemma}[Draft (13)]\label[lemma]{lem:13}
+For $c$ fixed sufficiently small, $a$ sufficiently small and each
+endpoint distance within a fixed sufficiently small radius,
+\[
+ |\log(K_{a,c}(A,B)/P_{a,c}(A,B))|\le C M a^4
+\]
+with $C$ independent of the spatial counts.
+\end{lemma}
+\begin{proof}
+Set $\mc P=\partial_s-(a/2)\Delta+V_0/a$.
+The Hamilton--Jacobi identity cancels the $a^{-1}$ term of
+$\mc P P_{a,s}/P_{a,s}$. At orders zero through three exactly
+\eqref{eq:transport} remains. The first omitted terms are
+$-a^4(\Delta b_3+\sum_{i+k=3}\nabla b_i\cdot\nabla b_k)/2$.
+The per-link derivative bounds, also for the remaining higher orders,
+give
+\begin{equation}\label{eq:residual}
+ |\mc P P_{a,s}/P_{a,s}|\le C M a^4s^3 .
+\end{equation}
+
+First kill on leaving the product of the balls $r_e=d_G(A_e,B_e)<R_0$
+inside the endpoint chart. Write $P=P_{a,s}$ in this proof.
+For a smooth multiplier $f$ one has
+\[
+ P^{-1}\mc P(P f)=fP^{-1}\mc P P+\partial_s f-\mc L_s f,\qquad
+ \mc L_s=(a/2)\Delta+b_s\cdot\nabla,\quad
+ (b_s)_e=-\nabla_e(r_e^2/2)/s+O(s+a).
+\]
+This follows from $b_s=a\nabla\log P$ and the uniform derivative
+bounds above. A direct product subsolution suffices, even though
+$b_s$ depends on all links. Choose $\lambda=1/(4c)$, and let
+$f_e=1-\exp[-\lambda(R_0^2-r_e^2)/a]$. If $g=r_e^2$, then
+\[
+ \mc L_s f_e=-e^{-\lambda(R_0^2-g)/a}
+ \left(\tfrac\lambda2\Delta g+
+       \tfrac{\lambda^2}{2a}|\nabla g|^2+
+       \tfrac\lambda a (b_s)_e\cdot\nabla g\right).
+\]
+Here $|\nabla g|^2=4r_e^2$, $\Delta g$ is bounded, and the last
+dot product before the factor $\lambda/a$ is
+$-2r_e^2/s+O((s+a)r_e)$. On $R_0/2\le r_e<R_0$ the bracket
+is nonpositive by first taking $c$ small and then $a$ small.
+On the inner half, drop the negative drift contribution and use
+$f_e\ge1/2$. Thus $\mc L_s f_e\ge-\delta_a f_e$ with
+$\delta_a\le C a^{-1}e^{-c_4/a}$. The product $f=\prod f_e$ vanishes
+on the boundary and satisfies $\mc L_s f\ge-M\delta_a f$ because
+the second-order part is diagonal between links.
+
+Fix $0<\varepsilon<c/2$. Sub- and supersolutions of $\mc P$ on
+this time interval and product domain are respectively
+\[
+ P_{a,s} f\,\exp[-C M a^4(s^4-\varepsilon^4)-M\delta_a(s-\varepsilon)],
+ \qquad
+ P_{a,s}\,\exp[C M a^4(s^4-\varepsilon^4)]
+ \quad(\varepsilon\le s\le c).
+\]
+Indeed the derivatives of their scalar factors dominate both
+\eqref{eq:residual} and the product error. Write their values at
+$(c,B)$ as $U_-,U_+$. Here $P_{a,s}$ always has first endpoint $A$.
+
+We give the comparison explicitly to avoid any boundary regularity
+assumption on products of balls. Start independent Brownian links
+$X_t$ at $B$ with generator $a\Delta/2$, set $s_0=c-\varepsilon$
+and stop at the first exit time $\tau$ or $s_0$, whichever comes first.
+For either comparison function $U$, It\^o's formula applied to
+\[
+ \exp\left(-a^{-1}\int_0^t V_0(X_u)\dd u\right) U(c-t,X_t)
+\]
+gives drift equal to the same exponential times $-\mc P U$.
+All derivatives are bounded at fixed $a,M,\varepsilon$ up to the stop.
+The lower comparison vanishes at exit and initially at $s=\varepsilon$
+is bounded by $P_{a,\varepsilon}$. The upper one is nonnegative at
+exit and initially equal to that kernel. Hence
+\begin{equation}\label{eq:killed}
+ U_-\le J_\varepsilon:=
+ \E_B\left[\one_{\{\tau>s_0\}}
+  e^{-a^{-1}\int_0^{s_0} V_0(X_u)\dd u}
+        P_{a,\varepsilon}(A,X_{s_0})\right]\le U_+ .
+\end{equation}
+
+For time $s_0\in[c/2,c]$ Feynman--Kac gives the full kernel as
+the product of free transition densities times the expectation of
+the exponential potential weight over independent link bridges of
+Brownian time $as_0$. Take both $B$ and a second endpoint $C$ in
+the smaller product of balls of radius $\rho_0\le R_0/4$ about $A$.
+Under the tilted bridge from $B$ to $C$, condition on all paths
+except link $e$. The conditional log weight has oscillation at most
+$16c/a$ by the two incident faces. Since an exit requires movement
+of at least $3R_0/4$ from either endpoint in one of the two half
+bridges, the conditional probability of exit of this link is at most
+\[
+ C_1\exp\{16c/a+C_2(2\rho_0)^2/(ac)-c_6R_0^2/(ac)\}
+ \le \xi_a:=C_1 e^{-c_7/(ac)}
+\]
+by \eqref{eq:heat} and the motion maximum. Choose $\rho_0$ small
+compared with $R_0$, then $c$ sufficiently small. Successively
+requiring survival of each link now gives conditional survival
+of the entire product at least $(1-\xi_a)^M$. Conditioning on the
+previous survival events is allowed because they concern other
+paths.
+
+At fixed $a,M$, $P_{a,\varepsilon}(A,\cdot)$ restricted to the
+original balls, or to the smaller balls, converges weakly to unit
+mass at $A$. Indeed $E_\varepsilon=\sigma/\varepsilon+O(M\varepsilon)$,
+the transports vanish near the shrinking diagonal as proved above,
+and the leading Gaussian uses the normalized Haar volume. The full
+kernel is jointly continuous for times bounded away from zero.
+For example, expand the bounded potential in the bridge integral.
+After multiplying by the free kernel, the term of order $j$ is
+bounded by the free kernel times $(s_0\|V_0\|_\infty/a)^j/j!$.
+For each term use transition densities at ordered times, rescale
+the time simplex to unit size and integrate the intermediate
+positions first. The semigroup identity gives the same integrable
+majorant on the time simplex, so continuity follows by dominated
+convergence.
+
+Bound $J_\varepsilon$ above by the full convolution on the original
+balls and below by the full convolution on the smaller balls times
+$(1-\xi_a)^M$. With kernel symmetry this gives
+\[
+ (1-\xi_a)^M K_{a,c}(A,B)
+ \le \liminf_{\varepsilon\downarrow0}J_\varepsilon
+ \le \limsup_{\varepsilon\downarrow0}J_\varepsilon
+ \le K_{a,c}(A,B).
+\]
+Combine with \eqref{eq:killed}. For $B$ in the smaller balls
+$-\log f(B)\le CM e^{-c_5/a}$. The log cost of survival is at most
+$2M\xi_a$ for small $a$. Both costs and $M c\delta_a$ are
+$O(Ma^4)$. Together with the residual this proves the lemma,
+including volumes at which the probability of some exit is large.
+\end{proof}
+
+\subsection{The initial list and its quadratic assignment}\label{sec:base}
+Apply the rooted Taylor procedure of \cref{sec:taylorrule} at scale
+$a$ to $E_c$ and the four terms $-b_{j,c}$ with list orders $j+1$.
+For the microscopic cluster functions one can discard first the
+clusters reaching outside the box by the connected bounds. The
+remaining functions are evaluated on the kept links in the tree
+frame. Each discarded tail and each Taylor remainder satisfies
+\eqref{eq:taylor} with ratio one. This reasoning needs endpoint
+closeness only for the edges occurring in the cluster. It applies
+to the gauge-transported endpoints on all regular microscopic
+spacetime fields. The constants, including the prefactor in
+\eqref{eq:wkb}, are extracted on the cover.
+
+At the trivial field the classical stationary path is constant.
+Every kinetic and potential integrand vanishes through first order.
+The differential of its minimizing path solves the linear Euler
+equation with the differentiated boundary data by the contraction
+equation, and is the quadratic minimizer by strict positivity on
+zero-endpoint variations. In this calculation temporal transport
+sets the final angle relative to the initial one by subtracting
+the temporal gradient, equivalently one works with $X'-db$ after
+linear gauge redistribution. Since
+$4q(\exp A)=|A|^2/2+O(|A|^4)$, the rooted second-order term is exactly
+\eqref{eq:slab} for $K=1$, assigned to its link and face starting
+site. This gives the required starting $F_X$, including the factor
+$1/2$. The connected estimates give the other initial coefficient
+bounds with a fixed exponent. Thus all hypotheses on the initial
+list used in \cref{prop:11} hold. For the unnormalized spacetime
+weight on regular microscopic fields we have proved
+\begin{equation}\label{eq:initial}
+ \log p_a=A_a T-S_a+O(v_a a^4),
+\end{equation}
+where $T$ is physical time for $H$. The scalar $A_a$ is fixed per unit time for fixed spatial data.
+On uniform grids, $A_a$ divided by the spatial area is independent
+of all three periods. In \eqref{eq:initial} and below all
+period-independent scalars refer to the chosen cover prescription.

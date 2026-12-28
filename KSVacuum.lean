@@ -22,6 +22,7 @@ import KSVacuum.CompactGap
 import KSVacuum.CompactRange
 import KSVacuum.CompactTransfer
 import KSVacuum.CompressedPath
+import KSVacuum.ConcreteCutoff
 import KSVacuum.Configurations
 import KSVacuum.ConnectorError
 import KSVacuum.ConstantModes
@@ -38,10 +39,14 @@ import KSVacuum.DensityRatio
 import KSVacuum.Derivative
 import KSVacuum.Disintegrate
 import KSVacuum.Doubling
+import KSVacuum.ElectricFloor
+import KSVacuum.ElectricPair
 import KSVacuum.ExperimentGap
+import KSVacuum.FacePolynomial
 import KSVacuum.Fidelity
 import KSVacuum.FiniteHamiltonian
 import KSVacuum.FiniteLevels
+import KSVacuum.FiniteShell
 import KSVacuum.FirstFailure
 import KSVacuum.FixedCount
 import KSVacuum.Flat
@@ -52,6 +57,7 @@ import KSVacuum.FreeAction
 import KSVacuum.FreeKernel
 import KSVacuum.FreeModes
 import KSVacuum.FrequencyCeiling
+import KSVacuum.GaugeBands
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianGradient
 import KSVacuum.GaussianTail
@@ -114,7 +120,9 @@ import KSVacuum.PlaquetteTail
 import KSVacuum.PlaquetteWave
 import KSVacuum.PolynomialDensity
 import KSVacuum.PolynomialDimension
+import KSVacuum.PolynomialEigenvalues
 import KSVacuum.PolynomialSpace
+import KSVacuum.PolynomialWaves
 import KSVacuum.PolynomialWords
 import KSVacuum.PositiveHeat
 import KSVacuum.Potential
@@ -148,6 +156,7 @@ import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
 import KSVacuum.SpectralForm
 import KSVacuum.SpinComparison
+import KSVacuum.SpinPath
 import KSVacuum.SpinProjection
 import KSVacuum.StepEnergy
 import KSVacuum.TemporalTree

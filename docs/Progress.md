@@ -151,6 +151,13 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [PolynomialSpace](../KSVacuum/PolynomialSpace.lean) defines the degree-n space, with a separate limit n on every link. It contains constants and all coordinates for n ≥ 1. Products add degree bounds. [PolynomialDimension](../KSVacuum/PolynomialDimension.lean) expands the real linear factors using the four quaternion components and bounds the complex dimension by (n+1)^(8N²). This counts a spanning set and allows all dependencies from the sphere constraints.
 * [PolynomialDensity](../KSVacuum/PolynomialDensity.lean) proves the union is a star algebra separating points and dense in the uniform norm by Stone–Weierstrass. Its image is dense in the full product Haar L² space.
 
+## The spin floor and the concrete cutoff in §7.3
+
+* [ElectricPair](../KSVacuum/ElectricPair.lean) and [PolynomialWaves](../KSVacuum/PolynomialWaves.lean) put the polynomial bands inside the actual form domain. An integration-by-parts argument represents the electric functional by a vector in the same band. Projection splits the electric energy.
+* [PolynomialEigenvalues](../KSVacuum/PolynomialEigenvalues.lean) tests against a shortest word with a nonzero inner product. The triangular formula identifies the eigenvalue exactly. [FiniteShell](../KSVacuum/FiniteShell.lean) then bounds the electric energy between two finite cutoffs. [ElectricFloor](../KSVacuum/ElectricFloor.lean) passes to the infinite complement by norm convergence. The bound on the complement at twice-spin n is (n+1)(n+3)/4.
+* [GaugeBands](../KSVacuum/GaugeBands.lean) proves the polynomial projections commute with both gauge transformations and link flows. [ConcreteCutoff](../KSVacuum/ConcreteCutoff.lean) proves the spin floor, ceiling and dimension bound in both sectors.
+* [FacePolynomial](../KSVacuum/FacePolynomial.lean) and [SpinPath](../KSVacuum/SpinPath.lean) put the two trial functions inside every cutoff n ≥ 1, including plaquettes crossing a seam. The magnetic multiplier raises n by at most one. `Poly.concrete_path` obtains the compressed gap from the path and spectral inputs and the scalar threshold inequality, with no independent assumptions about the spin construction.
+
 ## Open work
 
 The two gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the diagonalization and heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

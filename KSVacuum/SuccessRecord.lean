@@ -41,7 +41,7 @@ theorem clean_dist (v u : EuclideanSpace ℂ (Record N S)) :
     ‖clean v - clean u‖ ≤ ‖v-u‖ := by rw [← map_sub]; exact clean_norm _
 
 theorem stored_good {p : Record N S} (hS : 2 ≤ S) :
-    (Cells.uniform (grid_pos hS)).good p ↔ ∃ q, store q = p := by
+    (chartGrid hS).good p ↔ ∃ q, store q = p := by
   constructor
   · intro h
     exact ⟨fun i j => ⟨(p (i,j)).val,h (i,j)⟩,by ext i; rfl⟩
@@ -49,7 +49,7 @@ theorem stored_good {p : Record N S} (hS : 2 ≤ S) :
   exact (q i.1 i.2).isLt
 
 theorem kept_norm_eq (hS : 2 ≤ S) (p : Law (Record N S)) :
-    let v := p.kept (Cells.uniform (grid_pos hS)).good
+    let v := p.kept (chartGrid hS).good
     ‖clean v‖ = ‖v‖ := by
   intro v
   apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
@@ -58,7 +58,7 @@ theorem kept_norm_eq (hS : 2 ≤ S) (p : Law (Record N S)) :
   rw [sum_image store_injective.injOn] at t
   apply t
   intro a _ ha
-  have k : ¬ (Cells.uniform (grid_pos hS)).good a := by
+  have k : ¬ (chartGrid hS).good a := by
     rw [stored_good hS]
     simpa using ha
   simp [v,Law.kept,k]

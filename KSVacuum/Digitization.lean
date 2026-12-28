@@ -1,4 +1,4 @@
-import KSVacuum.DigitScale
+import KSVacuum.ShrinkingGrid
 
 /-!
 # Scheduled preparation of the residual cell amplitudes
@@ -19,12 +19,12 @@ variable {m N S : ℕ} {X : ℝ} (hn : 0 < N) (hm : 1 < m) (hX : 0 < X)
   (hS : 2 ≤ S) (hN : N ≤ S)
 
 def prepared : EuclideanSpace ℂ (Record N S) :=
-  let c := uniform (grid_pos hS)
+  let c := chartGrid hS
   let h := scaled_covariance hn hm hX hS hN
   (c.joint h (roundedList hS) univ.toList).kept c.good
 
 def binned : EuclideanSpace ℂ (Record N S) :=
-  ((uniform (grid_pos hS)).rounded (covariance hn hm (initial X S))).amp
+  ((chartGrid hS).rounded (covariance hn hm (initial X S))).amp
 
 theorem prepared_norm : ‖prepared hn hm hX hS hN‖ ≤ 1 := Law.kept_norm _ _
 
@@ -45,11 +45,10 @@ theorem digitization :
       digitConstant (floorConstant m X) / (S:ℝ)^16 := by
   have hs : 1 ≤ (S:ℝ) := by exact_mod_cast (show 1 ≤ S by omega)
   have hp := zero_lt_one.trans_le hs
-  have k := (uniform (grid_pos hS)).sample_vector (scaled_covariance hn hm hX hS hN)
-    (roundedList hS) (by norm_num : (0:ℝ) < 1/8) (uniform_radius _)
+  have k := (chartGrid hS).sample_vector (scaled_covariance hn hm hX hS hN)
+    (roundedList hS) (by positivity : (0:ℝ) < 1/(8*S)) (chart_radius _)
     (by positivity) (list_precision hS)
   apply k.trans
-  rw [grid,Nat.cast_pow]
   exact total_digit_cost (floor_pos hX m) hs (label_count hn hS hN)
 
 set_option maxRecDepth 6000 in

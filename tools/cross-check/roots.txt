@@ -608,3 +608,16 @@ KSVacuum.Physical.Tensor.conversion_error
 KSVacuum.Physical.LocalData.from_cells
 KSVacuum.Physical.cell_schedule
 KSVacuum.Physical.cell_reduction
+KSVacuum.Atlas.logQ_smooth
+KSVacuum.Atlas.angle_rotate
+KSVacuum.Atlas.rotate_angle
+KSVacuum.Atlas.link_box
+KSVacuum.Atlas.haarJac_smooth
+KSVacuum.Atlas.LinkBox.haar
+KSVacuum.Atlas.LinkBox.translated
+KSVacuum.Atlas.LinkBox.wrap_inner
+KSVacuum.Atlas.LinkBox.wrap_mem
+KSVacuum.Initialization.chart_radius
+KSVacuum.Atlas.cell_iff
+KSVacuum.Atlas.cell_volume
+KSVacuum.Atlas.LinkBox.state_ortho

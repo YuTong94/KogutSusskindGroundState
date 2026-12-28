@@ -11,8 +11,8 @@ open Finset Real
 namespace KSVacuum.Initialization
 open Cells
 
-def grid (S : ℕ) := S^100
-def denominator (S : ℕ) := 4*S^118
+def grid (S : ℕ) := S^99
+def denominator (S : ℕ) := 4*S^117
 
 variable {S : ℕ}
 
@@ -36,7 +36,7 @@ theorem list_precision (h : 2 ≤ S) (p : Law (Fin (grid S+1))) :
   rw [Fintype.card_fin,grid,denominator]
   push_cast
   calc
-    _ ≤ 2*((S^100 + (S:ℝ)^100)*(1/(4*S^118))) := by gcongr; exact one_le_pow₀ hs
+    _ ≤ 2*((S^99 + (S:ℝ)^99)*(1/(4*S^117))) := by gcongr; exact one_le_pow₀ hs
     _ = _ := by field_simp; ring
 
 def digitConstant (f : ℝ) := 6*(1+6*√(63/f)*√(1/f)) + 6*63*64
@@ -78,14 +78,14 @@ set_option maxRecDepth 6000 in
 theorem total_digit_cost {f s : ℝ} {d : ℕ} (hf : 0 < f) (hs : 1 ≤ s)
     (hd : (d:ℝ) ≤ 6*s^2) :
     d * cost d (f/s^129) (63/s^124) (1/(8*s^100)) (1/s^18) +
-      d * (63/s^124) / (1/8)^2 ≤ digitConstant f / s^16 := by
+      d * (63/s^124) / (1/(8*s))^2 ≤ digitConstant f / s^16 := by
   have hp := zero_lt_one.trans_le hs
   calc
-    _ ≤ 6*s^2*((1+6*√(63/f)*√(1/f))/s^18) + 6*s^2*(63/s^124)/(1/8)^2 := by
+    _ ≤ 6*s^2*((1+6*√(63/f)*√(1/f))/s^18) + 6*s^2*(63/s^124)/(1/(8*s))^2 := by
       gcongr
       · unfold cost; positivity
       · exact cost_estimate hf hs hd
-    _ = 6*(1+6*√(63/f)*√(1/f))/s^16 + 6*63*64/s^122 := by field_simp; ring
+    _ = 6*(1+6*√(63/f)*√(1/f))/s^16 + 6*63*64/s^120 := by field_simp; ring
     _ ≤ 6*(1+6*√(63/f)*√(1/f))/s^16 + 6*63*64/s^16 := by gcongr; decide
     _ = _ := by rw [digitConstant,add_div]
 

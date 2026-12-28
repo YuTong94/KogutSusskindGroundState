@@ -7,6 +7,7 @@ import KSVacuum.AmplificationError
 import KSVacuum.AngleSlots
 import KSVacuum.AngleWord
 import KSVacuum.AngularLog
+import KSVacuum.AtlasSmooth
 import KSVacuum.AttemptBounds
 import KSVacuum.Average
 import KSVacuum.BackwardEvolution
@@ -23,9 +24,11 @@ import KSVacuum.BoxRange
 import KSVacuum.BranchError
 import KSVacuum.Candidate
 import KSVacuum.CandidateAccuracy
+import KSVacuum.CellBoxes
 import KSVacuum.CellPrefix
 import KSVacuum.CellReduction
 import KSVacuum.CellSeed
+import KSVacuum.CellWaves
 import KSVacuum.ChartComparison
 import KSVacuum.ChartDensity
 import KSVacuum.ChartMeasurable
@@ -154,9 +157,12 @@ import KSVacuum.GroundTrack
 import KSVacuum.HaarBall
 import KSVacuum.HaarBox
 import KSVacuum.HaarClosure
+import KSVacuum.HaarCoordinates
 import KSVacuum.HaarFrame
+import KSVacuum.HaarLinkChart
 import KSVacuum.HaarTransport
 import KSVacuum.HaarTree
+import KSVacuum.HaarWave
 import KSVacuum.HalfSpin
 import KSVacuum.Hamiltonian
 import KSVacuum.HamiltonianPair
@@ -189,6 +195,8 @@ import KSVacuum.LinkBasis
 import KSVacuum.LinkConversion
 import KSVacuum.LinkDegrees
 import KSVacuum.LinkDirections
+import KSVacuum.LinkJacobian
+import KSVacuum.LinkOverlap
 import KSVacuum.LinkPolynomials
 import KSVacuum.LinkProjection
 import KSVacuum.LinkQuadrature
@@ -196,6 +204,7 @@ import KSVacuum.LinkSpin
 import KSVacuum.LinkSubstitution
 import KSVacuum.LocalElectric
 import KSVacuum.LocalEntries
+import KSVacuum.LocalHaarVolume
 import KSVacuum.LocalHamiltonian
 import KSVacuum.LocalMagnetic
 import KSVacuum.LocalMatrix
@@ -323,12 +332,15 @@ import KSVacuum.SearchSchedule
 import KSVacuum.SectorReduction
 import KSVacuum.SeedProjection
 import KSVacuum.SeedScale
+import KSVacuum.ShrinkingGrid
 import KSVacuum.SignedPermutations
 import KSVacuum.SimulationCeiling
 import KSVacuum.SimulationSpeed
 import KSVacuum.SimulationTaylor
 import KSVacuum.SiteSums
 import KSVacuum.SlabMass
+import KSVacuum.SmoothLog
+import KSVacuum.SmoothQuaternion
 import KSVacuum.Smoothing
 import KSVacuum.SpatialControl
 import KSVacuum.SpatialEvents

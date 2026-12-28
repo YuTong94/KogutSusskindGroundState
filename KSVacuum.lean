@@ -28,7 +28,10 @@ import KSVacuum.CellBoxes
 import KSVacuum.CellPrefix
 import KSVacuum.CellReduction
 import KSVacuum.CellSeed
+import KSVacuum.CellSupport
+import KSVacuum.CellTensor
 import KSVacuum.CellWaves
+import KSVacuum.CentralBoxes
 import KSVacuum.ChartComparison
 import KSVacuum.ChartDensity
 import KSVacuum.ChartMeasurable
@@ -141,6 +144,7 @@ import KSVacuum.GaugePoincare
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianGradient
 import KSVacuum.GaussianLaw
+import KSVacuum.GaussianPacket
 import KSVacuum.GaussianTail
 import KSVacuum.GaussianTrace
 import KSVacuum.GeneratorCalculus
@@ -149,6 +153,7 @@ import KSVacuum.GradientComparison
 import KSVacuum.Grid
 import KSVacuum.GridCoordinates
 import KSVacuum.GridPolynomials
+import KSVacuum.GroundExponent
 import KSVacuum.GroundGap
 import KSVacuum.GroundMean
 import KSVacuum.GroundPositive
@@ -206,6 +211,7 @@ import KSVacuum.LocalElectric
 import KSVacuum.LocalEntries
 import KSVacuum.LocalHaarVolume
 import KSVacuum.LocalHamiltonian
+import KSVacuum.LocalLipschitz
 import KSVacuum.LocalMagnetic
 import KSVacuum.LocalMatrix
 import KSVacuum.LocalProduct
@@ -229,9 +235,12 @@ import KSVacuum.MultiplicationEnergy
 import KSVacuum.Multiplier
 import KSVacuum.Multiscale
 import KSVacuum.NominalGrid
+import KSVacuum.NormalDensity
+import KSVacuum.NormalFactor
 import KSVacuum.NormalModes
 import KSVacuum.NormalOverlap
 import KSVacuum.NormalShift
+import KSVacuum.NormalVariation
 import KSVacuum.ObliviousAmplification
 import KSVacuum.Occupations
 import KSVacuum.OrbitCalculus
@@ -240,6 +249,9 @@ import KSVacuum.Oscillator
 import KSVacuum.OscillatorSpace
 import KSVacuum.OutcomeLaw
 import KSVacuum.OuterWell
+import KSVacuum.PacketCongruence
+import KSVacuum.PacketDistance
+import KSVacuum.PacketOverlap
 import KSVacuum.Packing
 import KSVacuum.Padding
 import KSVacuum.PaperReduction
@@ -278,6 +290,7 @@ import KSVacuum.QuadratureSchedule
 import KSVacuum.QuaternionError
 import KSVacuum.QuaternionHaar
 import KSVacuum.RadialBound
+import KSVacuum.RadialSeed
 import KSVacuum.RampBounds
 import KSVacuum.RampGround
 import KSVacuum.RampOperators
@@ -302,12 +315,17 @@ import KSVacuum.RelativeRamp
 import KSVacuum.RelativeResolvent
 import KSVacuum.Replacement
 import KSVacuum.ResidualBasis
+import KSVacuum.ResidualCells
+import KSVacuum.ResidualHaar
 import KSVacuum.ResidualMap
+import KSVacuum.ResidualVolume
+import KSVacuum.ResidualWaves
 import KSVacuum.ResolventChange
 import KSVacuum.ResolventRegularity
 import KSVacuum.RingJensen
 import KSVacuum.RingSlice
 import KSVacuum.RootAmplitudes
+import KSVacuum.RootMeanSquare
 import KSVacuum.RowMass
 import KSVacuum.RowRank
 import KSVacuum.RowVariance
@@ -332,6 +350,7 @@ import KSVacuum.SearchSchedule
 import KSVacuum.SectorReduction
 import KSVacuum.SeedProjection
 import KSVacuum.SeedScale
+import KSVacuum.ShiftVariation
 import KSVacuum.ShrinkingGrid
 import KSVacuum.SignedPermutations
 import KSVacuum.SimulationCeiling
@@ -341,6 +360,8 @@ import KSVacuum.SiteSums
 import KSVacuum.SlabMass
 import KSVacuum.SmoothLog
 import KSVacuum.SmoothQuaternion
+import KSVacuum.SmoothReduction
+import KSVacuum.SmoothSeed
 import KSVacuum.Smoothing
 import KSVacuum.SpatialControl
 import KSVacuum.SpatialEvents
@@ -355,10 +376,18 @@ import KSVacuum.SpinComparison
 import KSVacuum.SpinPath
 import KSVacuum.SpinProjection
 import KSVacuum.SplitStep
+import KSVacuum.StandardDensity
 import KSVacuum.StepEnergy
 import KSVacuum.StepPowers
 import KSVacuum.SuccessRecord
 import KSVacuum.SynthesizedSteps
+import KSVacuum.TaperColumns
+import KSVacuum.TaperDifference
+import KSVacuum.TaperEnergy
+import KSVacuum.TaperExpansion
+import KSVacuum.TaperLoss
+import KSVacuum.TaperScale
+import KSVacuum.TaperShape
 import KSVacuum.TargetAccuracy
 import KSVacuum.TaylorPulse
 import KSVacuum.TaylorSegment
@@ -435,5 +464,6 @@ import KSVacuum.WordAction
 import KSVacuum.WordCasimir
 import KSVacuum.WordIntertwining
 import KSVacuum.WordSymmetry
+import KSVacuum.YMProductDensity
 import KSVacuum.ZeroPoint
 import KSVacuum.ZeroSet

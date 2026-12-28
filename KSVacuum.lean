@@ -12,6 +12,8 @@ import KSVacuum.AngularSpeed
 import KSVacuum.AtlasSmooth
 import KSVacuum.AttemptBounds
 import KSVacuum.Average
+import KSVacuum.AverageUpper
+import KSVacuum.AxisApproximation
 import KSVacuum.AxisLinear
 import KSVacuum.AxisSobolev
 import KSVacuum.BackwardEvolution
@@ -34,6 +36,7 @@ import KSVacuum.BranchError
 import KSVacuum.Candidate
 import KSVacuum.CandidateAccuracy
 import KSVacuum.CellBoxes
+import KSVacuum.CellError
 import KSVacuum.CellPath
 import KSVacuum.CellPrefix
 import KSVacuum.CellReduction
@@ -43,6 +46,8 @@ import KSVacuum.CellTensor
 import KSVacuum.CellWaves
 import KSVacuum.CentralBoxes
 import KSVacuum.ChainIntegral
+import KSVacuum.ChannelApproximation
+import KSVacuum.ChannelSpectrum
 import KSVacuum.ChartComparison
 import KSVacuum.ChartDensity
 import KSVacuum.ChartDescent
@@ -78,6 +83,7 @@ import KSVacuum.CompactEnergy
 import KSVacuum.CompactGap
 import KSVacuum.CompactRange
 import KSVacuum.CompactTransfer
+import KSVacuum.ComplexApproximation
 import KSVacuum.ComplexLift
 import KSVacuum.ComplexPlane
 import KSVacuum.CompositeWeights
@@ -90,6 +96,7 @@ import KSVacuum.ConfigurationSymmetry
 import KSVacuum.Configurations
 import KSVacuum.ConnectorError
 import KSVacuum.ConstantModes
+import KSVacuum.ConstrainedMinimum
 import KSVacuum.ConstrainedStates
 import KSVacuum.ControlledSum
 import KSVacuum.ConversionScale
@@ -112,6 +119,7 @@ import KSVacuum.CutTrace
 import KSVacuum.CutoffSymmetry
 import KSVacuum.Cycle
 import KSVacuum.CycleGradient
+import KSVacuum.CycleParseval
 import KSVacuum.CycleSum
 import KSVacuum.CyclicHeat
 import KSVacuum.DensityRatio
@@ -133,6 +141,7 @@ import KSVacuum.DysonTerms
 import KSVacuum.EdgeDensity
 import KSVacuum.EdgeMotion
 import KSVacuum.EdgeStencil
+import KSVacuum.EdgeUpper
 import KSVacuum.ElectricFloor
 import KSVacuum.ElectricIsometry
 import KSVacuum.ElectricKernel
@@ -204,6 +213,7 @@ import KSVacuum.GaugeHamiltonian
 import KSVacuum.GaugeLift
 import KSVacuum.GaugeLiftEnergy
 import KSVacuum.GaugeOrbitModes
+import KSVacuum.GaugePairing
 import KSVacuum.GaugePoincare
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianFidelity
@@ -270,6 +280,8 @@ import KSVacuum.InfiniteTrials
 import KSVacuum.InitialCovariance
 import KSVacuum.InsertionFields
 import KSVacuum.InterlaceMatrix
+import KSVacuum.InterpolationBound
+import KSVacuum.InterpolationCycle
 import KSVacuum.IntervalPrimitive
 import KSVacuum.InverseDecay
 import KSVacuum.InverseFrequency
@@ -282,6 +294,7 @@ import KSVacuum.JointPins
 import KSVacuum.KernelRows
 import KSVacuum.KineticMetric
 import KSVacuum.KnotCell
+import KSVacuum.KnotInterpolation
 import KSVacuum.Laplacian
 import KSVacuum.LatticeFilter
 import KSVacuum.LayerNorm
@@ -289,6 +302,7 @@ import KSVacuum.LayerTaper
 import KSVacuum.Leakage
 import KSVacuum.LeastEstimate
 import KSVacuum.LemmaTwo
+import KSVacuum.LengthMismatch
 import KSVacuum.LevelGrowth
 import KSVacuum.LiftDifference
 import KSVacuum.LiftedForm
@@ -394,6 +408,7 @@ import KSVacuum.OscillatorGap
 import KSVacuum.OscillatorSpace
 import KSVacuum.OutcomeLaw
 import KSVacuum.OuterWell
+import KSVacuum.PackedDraw
 import KSVacuum.PacketCongruence
 import KSVacuum.PacketDistance
 import KSVacuum.PacketOverlap
@@ -404,6 +419,7 @@ import KSVacuum.PairLaw
 import KSVacuum.PairRectangles
 import KSVacuum.PaperReduction
 import KSVacuum.PatternPeriod
+import KSVacuum.PenaltyPairings
 import KSVacuum.PeriodError
 import KSVacuum.PhaseClose
 import KSVacuum.PhaseResolution
@@ -436,8 +452,10 @@ import KSVacuum.PinSymbol
 import KSVacuum.PinWindow
 import KSVacuum.PinnedTraces
 import KSVacuum.PinnedWellGap
+import KSVacuum.PlaneApproximation
 import KSVacuum.PlaneGradient
 import KSVacuum.PlaneLift
+import KSVacuum.PlaneParseval
 import KSVacuum.PlaquetteKinetic
 import KSVacuum.PlaquetteTail
 import KSVacuum.PlaquetteWave
@@ -464,11 +482,13 @@ import KSVacuum.ProductSobolev
 import KSVacuum.ProductStencil
 import KSVacuum.ProductTrace
 import KSVacuum.ProductWaves
+import KSVacuum.ProjectedCoercivity
 import KSVacuum.ProjectedDerivatives
 import KSVacuum.ProjectedHeat
 import KSVacuum.Pulse
 import KSVacuum.PulseDecomposition
 import KSVacuum.PureState
+import KSVacuum.QuadraticTensor
 import KSVacuum.QuadratureSchedule
 import KSVacuum.QuarterArc
 import KSVacuum.QuaternionError
@@ -492,11 +512,13 @@ import KSVacuum.RealMinimizer
 import KSVacuum.RealModes
 import KSVacuum.RecordAverage
 import KSVacuum.Rectangles
+import KSVacuum.RectangularOperators
 import KSVacuum.ReducedInverse
 import KSVacuum.ReferenceHistory
 import KSVacuum.ReferenceSpectrum
 import KSVacuum.Refinement
 import KSVacuum.RegressionIntegral
+import KSVacuum.RegularAxis
 import KSVacuum.RegularBlock
 import KSVacuum.Regularity
 import KSVacuum.RelativeAdiabatic
@@ -532,6 +554,13 @@ import KSVacuum.RowMass
 import KSVacuum.RowRank
 import KSVacuum.RowVariance
 import KSVacuum.Rows
+import KSVacuum.SaddleEstimate
+import KSVacuum.SaddleInverse
+import KSVacuum.SaddleLifts
+import KSVacuum.SaddleMinimum
+import KSVacuum.SaddleNull
+import KSVacuum.SaddleOperator
+import KSVacuum.SaddleWork
 import KSVacuum.SampledEnergy
 import KSVacuum.SampledModes
 import KSVacuum.SampledTrace
@@ -559,6 +588,7 @@ import KSVacuum.SectionPolynomial
 import KSVacuum.SectorReduction
 import KSVacuum.SeedProjection
 import KSVacuum.SeedScale
+import KSVacuum.SegmentSquare
 import KSVacuum.SemigroupOrder
 import KSVacuum.ShiftComparison
 import KSVacuum.ShiftVariation
@@ -570,7 +600,23 @@ import KSVacuum.SimulationSpeed
 import KSVacuum.SimulationTaylor
 import KSVacuum.SingleSlice
 import KSVacuum.SiteSums
+import KSVacuum.SlabAdjoint
+import KSVacuum.SlabApproximation
+import KSVacuum.SlabBounds
+import KSVacuum.SlabEuclidean
+import KSVacuum.SlabFactor
+import KSVacuum.SlabGradient
+import KSVacuum.SlabHyperbolic
+import KSVacuum.SlabKernel
+import KSVacuum.SlabMaps
 import KSVacuum.SlabMass
+import KSVacuum.SlabNumerator
+import KSVacuum.SlabParameters
+import KSVacuum.SlabSpaces
+import KSVacuum.SlabSplitting
+import KSVacuum.SlabStiffness
+import KSVacuum.SlabTransverse
+import KSVacuum.SlabTriple
 import KSVacuum.SliceConstants
 import KSVacuum.SliceDerivative
 import KSVacuum.SlicePotential
@@ -588,6 +634,7 @@ import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
 import KSVacuum.SpectatorIntegral
+import KSVacuum.SpectralDifference
 import KSVacuum.SpectralFilter
 import KSVacuum.SpectralForm
 import KSVacuum.SpectralLine
@@ -680,6 +727,7 @@ import KSVacuum.TrotterTrace
 import KSVacuum.TwoLevels
 import KSVacuum.TwoPinBands
 import KSVacuum.TwoRamps
+import KSVacuum.UnevenSaddle
 import KSVacuum.UniformCandidate
 import KSVacuum.UniformCells
 import KSVacuum.UniformGap
@@ -693,6 +741,7 @@ import KSVacuum.UnpinnedBox
 import KSVacuum.UnpinnedHistory
 import KSVacuum.UnrestrictedGap
 import KSVacuum.UpperTests
+import KSVacuum.VariationSum
 import KSVacuum.VariationalGap
 import KSVacuum.Velocity
 import KSVacuum.VelocityEstimate
@@ -722,6 +771,7 @@ import KSVacuum.WellTransfer
 import KSVacuum.WellWindow
 import KSVacuum.WindowRank
 import KSVacuum.WindowShift
+import KSVacuum.WindowVariation
 import KSVacuum.WordAction
 import KSVacuum.WordCasimir
 import KSVacuum.WordIntertwining

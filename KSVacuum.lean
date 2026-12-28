@@ -20,10 +20,12 @@ import KSVacuum.Commutator
 import KSVacuum.CompactGap
 import KSVacuum.CompactRange
 import KSVacuum.CompactTransfer
+import KSVacuum.CompressedPath
 import KSVacuum.Configurations
 import KSVacuum.ConnectorError
 import KSVacuum.ConstantModes
 import KSVacuum.CorrectedCurve
+import KSVacuum.CrossTerm
 import KSVacuum.CubeMass
 import KSVacuum.Cubic
 import KSVacuum.Curvature
@@ -35,6 +37,8 @@ import KSVacuum.Disintegrate
 import KSVacuum.Doubling
 import KSVacuum.ExperimentGap
 import KSVacuum.Fidelity
+import KSVacuum.FiniteHamiltonian
+import KSVacuum.FiniteLevels
 import KSVacuum.FirstFailure
 import KSVacuum.FixedCount
 import KSVacuum.Flat
@@ -82,6 +86,8 @@ import KSVacuum.MeanGradient
 import KSVacuum.MeasurableLinks
 import KSVacuum.ModeCount
 import KSVacuum.Moving
+import KSVacuum.MultiplicationEnergy
+import KSVacuum.Multiplier
 import KSVacuum.Multiscale
 import KSVacuum.NominalGrid
 import KSVacuum.NormalModes
@@ -116,6 +122,7 @@ import KSVacuum.RowRank
 import KSVacuum.RowVariance
 import KSVacuum.Rows
 import KSVacuum.SampledTrace
+import KSVacuum.Sandwich
 import KSVacuum.ScaleLoss
 import KSVacuum.Schur
 import KSVacuum.SeedScale
@@ -127,6 +134,8 @@ import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
 import KSVacuum.SpectralForm
+import KSVacuum.SpinComparison
+import KSVacuum.SpinProjection
 import KSVacuum.StepEnergy
 import KSVacuum.TemporalTree
 import KSVacuum.Terminal

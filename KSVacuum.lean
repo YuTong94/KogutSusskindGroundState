@@ -3,6 +3,7 @@ import KSVacuum.AdiabaticSpeed
 import KSVacuum.AdiabaticTransport
 import KSVacuum.AdiabaticVector
 import KSVacuum.AdmissibleBall
+import KSVacuum.AmplificationError
 import KSVacuum.AngleSlots
 import KSVacuum.AngleWord
 import KSVacuum.AngularLog
@@ -49,6 +50,7 @@ import KSVacuum.Configurations
 import KSVacuum.ConnectorError
 import KSVacuum.ConstantModes
 import KSVacuum.ConstrainedStates
+import KSVacuum.ControlledSum
 import KSVacuum.CoordinateEnergy
 import KSVacuum.CoordinateWave
 import KSVacuum.CorrectedCurve
@@ -157,6 +159,7 @@ import KSVacuum.KernelRows
 import KSVacuum.Laplacian
 import KSVacuum.LatticeFilter
 import KSVacuum.LayerNorm
+import KSVacuum.Leakage
 import KSVacuum.LemmaTwo
 import KSVacuum.LevelGrowth
 import KSVacuum.Linear
@@ -185,6 +188,7 @@ import KSVacuum.Multiplier
 import KSVacuum.Multiscale
 import KSVacuum.NominalGrid
 import KSVacuum.NormalModes
+import KSVacuum.ObliviousAmplification
 import KSVacuum.Occupations
 import KSVacuum.OrbitCalculus
 import KSVacuum.Oscillator
@@ -192,6 +196,7 @@ import KSVacuum.OscillatorSpace
 import KSVacuum.OutcomeLaw
 import KSVacuum.OuterWell
 import KSVacuum.Packing
+import KSVacuum.Padding
 import KSVacuum.PeriodError
 import KSVacuum.PhaseClose
 import KSVacuum.PhaseResolution
@@ -217,6 +222,7 @@ import KSVacuum.PotentialVariation
 import KSVacuum.PreparationSchedule
 import KSVacuum.ProjectedDerivatives
 import KSVacuum.Pulse
+import KSVacuum.PulseDecomposition
 import KSVacuum.PureState
 import KSVacuum.QuadratureSchedule
 import KSVacuum.QuaternionError
@@ -282,6 +288,10 @@ import KSVacuum.StepEnergy
 import KSVacuum.StepPowers
 import KSVacuum.SynthesizedSteps
 import KSVacuum.TargetAccuracy
+import KSVacuum.TaylorPulse
+import KSVacuum.TaylorSegment
+import KSVacuum.TaylorSimulation
+import KSVacuum.TaylorWords
 import KSVacuum.TemporalTree
 import KSVacuum.TensorQuadrature
 import KSVacuum.Terminal
@@ -313,6 +323,7 @@ import KSVacuum.UniformGap
 import KSVacuum.UniformOscillator
 import KSVacuum.UniformTail
 import KSVacuum.UnitaryPath
+import KSVacuum.UnitaryWords
 import KSVacuum.UnrestrictedGap
 import KSVacuum.UpperTests
 import KSVacuum.VariationalGap
@@ -330,6 +341,7 @@ import KSVacuum.WeakLevels
 import KSVacuum.WeakSchedule
 import KSVacuum.WeakUniform
 import KSVacuum.WeightedCovariance
+import KSVacuum.WeightedSelection
 import KSVacuum.WellEvidence
 import KSVacuum.WellExpansion
 import KSVacuum.WellIntegrals

@@ -556,3 +556,9 @@ KSVacuum.Simulation.ratio_eventually
 KSVacuum.Simulation.search_budget
 KSVacuum.Physical.Poly.Endpoint.ranked_filter
 KSVacuum.Simulation.search_schedule
+KSVacuum.Physical.Ramp.well_scale
+KSVacuum.Physical.Ramp.well_tail
+KSVacuum.Physical.LocalData.seed_bound
+KSVacuum.Physical.LocalData.projected_eventually
+KSVacuum.Physical.seed_schedule
+KSVacuum.Physical.paper_reduction

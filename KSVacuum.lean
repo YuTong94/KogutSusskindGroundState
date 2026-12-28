@@ -213,6 +213,7 @@ import KSVacuum.OutcomeLaw
 import KSVacuum.OuterWell
 import KSVacuum.Packing
 import KSVacuum.Padding
+import KSVacuum.PaperReduction
 import KSVacuum.PeriodError
 import KSVacuum.PhaseClose
 import KSVacuum.PhaseResolution
@@ -284,9 +285,11 @@ import KSVacuum.ScheduleThreshold
 import KSVacuum.ScheduledOutput
 import KSVacuum.ScheduledRamps
 import KSVacuum.ScheduledScheme
+import KSVacuum.ScheduledWell
 import KSVacuum.Schur
 import KSVacuum.SearchSchedule
 import KSVacuum.SectorReduction
+import KSVacuum.SeedProjection
 import KSVacuum.SeedScale
 import KSVacuum.SignedPermutations
 import KSVacuum.SimulationCeiling
@@ -371,6 +374,7 @@ import KSVacuum.WellEvidence
 import KSVacuum.WellExpansion
 import KSVacuum.WellIntegrals
 import KSVacuum.WellPotential
+import KSVacuum.WellSeed
 import KSVacuum.WellTransfer
 import KSVacuum.WellWindow
 import KSVacuum.WindowRank

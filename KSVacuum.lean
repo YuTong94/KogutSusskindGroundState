@@ -53,6 +53,7 @@ import KSVacuum.MeasurableLinks
 import KSVacuum.ModeCount
 import KSVacuum.Moving
 import KSVacuum.Multiscale
+import KSVacuum.NominalGrid
 import KSVacuum.NormalModes
 import KSVacuum.Occupations
 import KSVacuum.Oscillator
@@ -89,7 +90,11 @@ import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
 import KSVacuum.StepEnergy
+import KSVacuum.TemporalTree
 import KSVacuum.Terminal
+import KSVacuum.TerminalAngles
+import KSVacuum.TerminalGrid
+import KSVacuum.TerminalPin
 import KSVacuum.Tilt
 import KSVacuum.TiltDerivative
 import KSVacuum.TiltVariance
@@ -105,6 +110,7 @@ import KSVacuum.UniformOscillator
 import KSVacuum.Velocity
 import KSVacuum.WeakData
 import KSVacuum.WeakGap
+import KSVacuum.WeakSchedule
 import KSVacuum.WeakUniform
 import KSVacuum.WeightedCovariance
 import KSVacuum.WellExpansion

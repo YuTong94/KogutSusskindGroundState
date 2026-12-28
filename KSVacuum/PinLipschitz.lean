@@ -30,6 +30,17 @@ theorem cost_diff {a b : ℍ} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) :
   rw [sq_sub_sq, abs_mul, abs_of_nonneg (add_nonneg (norm_nonneg _) (norm_nonneg _))]
   exact mul_le_mul hm he (abs_nonneg _) (by norm_num)
 
+theorem Plan.Large.twenty {N M : ℕ} {r : Plan N M} (hr : r.Large) (hn : 0 < N) :
+    (20:ℝ)^r.depth ≤ N := by
+  suffices (20:ℕ)^r.depth ≤ N by exact_mod_cast this
+  induction r with
+  | done => rw [Plan.depth, pow_zero]; exact hn
+  | @step N K M s tail ih =>
+    rw [Plan.Large] at hr
+    rw [Plan.depth, pow_succ]
+    exact (Nat.mul_le_mul (ih hr.2 s.pos) (show 20 ≤ s.pitch by omega)).trans
+      (by rw [mul_comm]; exact Nat.div_mul_le_self N K)
+
 namespace Near
 variable {U V : Links} {ε : ℝ} (h : Near U V ε)
 include h
@@ -113,15 +124,7 @@ theorem pin {N M : ℕ} (r : Plan N M) :
 
 theorem pin_large {N M : ℕ} {r : Plan N M} (hn : 0 < N) (hr : r.Large) :
     |r.pin Smoothing.profile U - r.pin Smoothing.profile V| ≤ 16 * (N:ℝ)^2 * ε := by
-  have hp : (20:ℝ)^r.depth ≤ N := by
-    suffices (20:ℕ)^r.depth ≤ N by exact_mod_cast this
-    induction r with
-    | done => rw [Plan.depth, pow_zero]; exact hn
-    | @step N K M s tail ih =>
-      rw [Plan.Large] at hr
-      rw [Plan.depth, pow_succ]
-      exact (Nat.mul_le_mul (ih s.pos hr.2) (show 20 ≤ s.pitch by omega)).trans
-        (by rw [mul_comm]; exact Nat.div_mul_le_self N K)
+  have hp := hr.twenty hn
   apply (h.pin r).trans
   rw [sq, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right

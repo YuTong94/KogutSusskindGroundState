@@ -157,3 +157,16 @@ KSVacuum.Weak.gap
 KSVacuum.Weak.spacing
 KSVacuum.Weak.spacing_threshold
 KSVacuum.Weak.uniform
+KSVacuum.Plan.nominal_lower
+KSVacuum.Plan.manuscript_cut
+KSVacuum.Weak.grid_exists
+KSVacuum.Weak.GridAt.micro_time
+KSVacuum.Weak.GridAt.vertex_bound
+KSVacuum.Weak.factor_exists
+KSVacuum.Weak.Factors.pin
+KSVacuum.Weak.Factors.agreement
+KSVacuum.Weak.ball_weight
+KSVacuum.Weak.discard
+KSVacuum.Weak.angular_bound
+KSVacuum.Weak.TimeRegular.change
+KSVacuum.Weak.time_log

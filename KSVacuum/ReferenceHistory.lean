@@ -2,6 +2,7 @@ import KSVacuum.FirstStopping
 import KSVacuum.CommonEndpoints
 import KSVacuum.NormalizedChange
 import KSVacuum.HaarCompletion
+import KSVacuum.NeumannStep
 
 /-!
 # Reference laws at the second stopping scale
@@ -32,7 +33,7 @@ theorem First.partition [IsFiniteMeasure ν] (d : First ν C E B) :
 structure Reference (e : Endpoints μ ν) (w : Costs) where
   hierarchy : Layout w Ω
   fill : Filling (hierarchy.X 0) w.D
-  charts : ∀ i, i < hierarchy.n → ChartStep (hierarchy.X i) (hierarchy.X (i+1)) (hierarchy.l i)
+  charts : ∀ i, i < hierarchy.n → Neumann.Evidence (hierarchy.X i) (hierarchy.X (i+1)) (hierarchy.l i)
   C : ℝ
   E : ℝ
   B : ℝ

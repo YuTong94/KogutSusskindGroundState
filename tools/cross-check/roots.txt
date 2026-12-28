@@ -1,0 +1,11 @@
+KSVacuum.pinN_spec
+KSVacuum.Plan.single_well
+KSVacuum.Plan.endpoint_bounds
+KSVacuum.Plan.potential_bounds
+KSVacuum.Plan.period_of_flat
+KSVacuum.Plan.period_gauge
+KSVacuum.Plan.reduce_exact_unitary
+KSVacuum.pureGauge_iff
+KSVacuum.tent_law
+KSVacuum.Plan.first_maximal
+KSVacuum.Plan.manuscript_depth

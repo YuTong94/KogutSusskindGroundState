@@ -1,0 +1,33 @@
+# Kogut–Susskind vacuum preparation in Lean
+
+This repository tracks the formalization of [Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf), the December 2026 research draft. The source PDF has SHA-256 `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
+
+**Theorem 1 remains open in this development.** The classical minimum and the quantum spectral gap are distinct assertions. See [the proof inventory](docs/Progress.md) for the precise scope and remaining assumptions.
+
+## Build and verify
+
+Use [Elan](https://github.com/leanprover/elan) with the pinned Lean 4.37.1 toolchain. The Lake manifest locks mathlib and all transitive package revisions. No sibling repository is required.
+
+```sh
+lake exe cache get
+bash verify.sh
+```
+
+The script builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
+
+## Cross-checks
+
+The following commands export proof terms together with their dependency closure. Run them in an unchanged checkout after the build. Use a new destination for each export.
+
+```sh
+work=$(mktemp -d)
+bash tools/cross-check/export.sh "$work/run"
+bash tools/cross-check/check.sh "$work/run" lean
+bash tools/cross-check/check.sh "$work/run" nanoda
+bash tools/cross-check/check.sh "$work/run" con-ron
+bash tools/cross-check/check.sh "$work/run" con-leche
+```
+
+Each driver includes a valid proof and an intentionally ill-typed control. The strict Lean replay compares the exported project manifest and the three permitted axiom types. The default library has no extra logical axioms. The kernel checks cover the Lean statements, including any explicit hypotheses in their types.
+
+[Source and attribution notes](docs/Sources.md)

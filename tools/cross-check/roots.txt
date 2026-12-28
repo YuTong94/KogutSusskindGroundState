@@ -430,3 +430,13 @@ KSVacuum.Adiabatic.transport_exists
 KSVacuum.Physical.Ramp.Along.both
 KSVacuum.Physical.Ramp.threshold_eventually
 KSVacuum.Physical.Ramp.scheduled_ramps
+KSVacuum.Physical.Poly.commutes
+KSVacuum.Physical.Poly.intertwine
+KSVacuum.Adiabatic.UnitaryPath.intertwine
+KSVacuum.Physical.Ramp.Follows.full
+KSVacuum.Simulation.path_error
+KSVacuum.Simulation.postselect
+KSVacuum.Simulation.Approximation.step
+KSVacuum.Simulation.ramp_error
+KSVacuum.Simulation.Scheme.total
+KSVacuum.Simulation.simulated_output

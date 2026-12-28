@@ -397,3 +397,7 @@ KSVacuum.Physical.vertex_floor
 KSVacuum.Physical.unrestricted_first
 KSVacuum.Physical.charged_sector
 KSVacuum.Physical.unrestricted_gap
+KSVacuum.Physical.Poly.low_fixed
+KSVacuum.Physical.Poly.common_final
+KSVacuum.Physical.Poly.final_vacuum
+KSVacuum.Physical.Poly.uniform_final

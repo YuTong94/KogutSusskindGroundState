@@ -27,6 +27,7 @@ import KSVacuum.CompactEnergy
 import KSVacuum.CompactGap
 import KSVacuum.CompactRange
 import KSVacuum.CompactTransfer
+import KSVacuum.CompressedCharge
 import KSVacuum.CompressedPath
 import KSVacuum.ConcreteCutoff
 import KSVacuum.ConfigurationSymmetry
@@ -58,6 +59,7 @@ import KSVacuum.EndpointEnergy
 import KSVacuum.EndpointGap
 import KSVacuum.EndpointStep
 import KSVacuum.EndpointTail
+import KSVacuum.EndpointVacuum
 import KSVacuum.ExperimentGap
 import KSVacuum.FacePolynomial
 import KSVacuum.Fidelity

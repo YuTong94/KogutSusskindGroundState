@@ -185,6 +185,11 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [Folding](../KSVacuum/Folding.lean) iterates f ↦ |f − ψ/(n+1)| after taking the absolute value of f. For ψ a positive ground state, n(n+1) steps give an L² limit of zero as n tends to infinity. [HorizontalPenalty](../KSVacuum/HorizontalPenalty.lean) deduces nonnegativity of the residual form. This proof uses almost-everywhere positivity and avoids a smoothness hypothesis on f/ψ.
 * [GaugeLift](../KSVacuum/GaugeLift.lean) and [GaugeLiftEnergy](../KSVacuum/GaugeLiftEnergy.lean) put the gauge coefficients on one axis of the Haar product. [GaugePoincare](../KSVacuum/GaugePoincare.lean) combines their 3/4 bounds by projected Parseval and takes a strong limit. [UnrestrictedGap](../KSVacuum/UnrestrictedGap.lean) proves the 3x/64 penalty on the orthogonal complement of the gauge invariants and the full gap bound min(physical gap, 3x/64) for every N ≥ 2, m > 1, x > 0 and u ≥ 0.
 
+## Physical membership of the finite-cutoff output
+
+* [CompressedCharge](../KSVacuum/CompressedCharge.lean) proves that **every** full-cutoff eigenvector below the uncut bottom plus 3x/64 is physical, including a possible degenerate eigenspace.
+* [EndpointVacuum](../KSVacuum/EndpointVacuum.lean) proves independence of the final compressed operator from m. Given a physical path bound g, a single offset c works for every size and precision in the logarithmic cutoff of §8.1. The unrestricted compressed gap is at least min(g, 3X/64)/2. Both vacua are physical, the compressed one is unique up to phase, and their pure-state trace distance is at most ε/8.
+
 ## Open work
 
 The two uniform gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

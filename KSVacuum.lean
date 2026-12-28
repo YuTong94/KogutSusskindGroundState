@@ -31,17 +31,21 @@ import KSVacuum.Derivative
 import KSVacuum.Disintegrate
 import KSVacuum.Doubling
 import KSVacuum.ExperimentGap
+import KSVacuum.Fidelity
 import KSVacuum.FirstFailure
 import KSVacuum.Flat
 import KSVacuum.FockSector
+import KSVacuum.FormTransfer
 import KSVacuum.FreeAction
 import KSVacuum.FreeKernel
 import KSVacuum.FreeModes
+import KSVacuum.FrequencyCeiling
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianGradient
 import KSVacuum.GaussianTail
 import KSVacuum.GaussianTrace
 import KSVacuum.Gradient
+import KSVacuum.GradientComparison
 import KSVacuum.Grid
 import KSVacuum.HaarBall
 import KSVacuum.HaarBox
@@ -52,6 +56,7 @@ import KSVacuum.HaarTree
 import KSVacuum.HeatModes
 import KSVacuum.HeatTrace
 import KSVacuum.Hodge
+import KSVacuum.IMS
 import KSVacuum.InterlaceMatrix
 import KSVacuum.InverseDecay
 import KSVacuum.Joining
@@ -105,6 +110,7 @@ import KSVacuum.Rows
 import KSVacuum.SampledTrace
 import KSVacuum.ScaleLoss
 import KSVacuum.Schur
+import KSVacuum.SeedScale
 import KSVacuum.SiteSums
 import KSVacuum.SlabMass
 import KSVacuum.Smoothing
@@ -112,6 +118,7 @@ import KSVacuum.SpatialControl
 import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
+import KSVacuum.SpectralForm
 import KSVacuum.StepEnergy
 import KSVacuum.TemporalTree
 import KSVacuum.Terminal
@@ -134,6 +141,7 @@ import KSVacuum.TreeChart
 import KSVacuum.TreeGauge
 import KSVacuum.TreeMap
 import KSVacuum.TreeSlots
+import KSVacuum.TwoLevels
 import KSVacuum.UniformOscillator
 import KSVacuum.UniformTail
 import KSVacuum.UpperTests
@@ -144,7 +152,12 @@ import KSVacuum.WeakGap
 import KSVacuum.WeakSchedule
 import KSVacuum.WeakUniform
 import KSVacuum.WeightedCovariance
+import KSVacuum.WellEvidence
 import KSVacuum.WellExpansion
+import KSVacuum.WellIntegrals
+import KSVacuum.WellPotential
+import KSVacuum.WellTransfer
+import KSVacuum.WellWindow
 import KSVacuum.WindowRank
 import KSVacuum.WindowShift
 import KSVacuum.WordAction

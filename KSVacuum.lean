@@ -23,6 +23,7 @@ import KSVacuum.BoxRange
 import KSVacuum.BranchError
 import KSVacuum.Candidate
 import KSVacuum.CandidateAccuracy
+import KSVacuum.CellPrefix
 import KSVacuum.ChartComparison
 import KSVacuum.ChartDensity
 import KSVacuum.ChartMeasurable
@@ -48,6 +49,7 @@ import KSVacuum.CompressedCharge
 import KSVacuum.CompressedPath
 import KSVacuum.CompressionAccuracy
 import KSVacuum.ConcreteCutoff
+import KSVacuum.ConditionalLaw
 import KSVacuum.ConfigurationSymmetry
 import KSVacuum.Configurations
 import KSVacuum.ConnectorError
@@ -67,6 +69,10 @@ import KSVacuum.CutoffSymmetry
 import KSVacuum.Cycle
 import KSVacuum.DensityRatio
 import KSVacuum.Derivative
+import KSVacuum.DigitLaw
+import KSVacuum.DigitScale
+import KSVacuum.DigitTail
+import KSVacuum.Digitization
 import KSVacuum.Disintegrate
 import KSVacuum.Doubling
 import KSVacuum.DysonEvolution
@@ -128,6 +134,7 @@ import KSVacuum.GaugeLiftEnergy
 import KSVacuum.GaugePoincare
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianGradient
+import KSVacuum.GaussianLaw
 import KSVacuum.GaussianTail
 import KSVacuum.GaussianTrace
 import KSVacuum.GeneratorCalculus
@@ -164,6 +171,7 @@ import KSVacuum.InterlaceMatrix
 import KSVacuum.InverseDecay
 import KSVacuum.InverseFrequency
 import KSVacuum.Joining
+import KSVacuum.JointLaw
 import KSVacuum.KernelRows
 import KSVacuum.Laplacian
 import KSVacuum.LatticeFilter
@@ -207,6 +215,8 @@ import KSVacuum.Multiplier
 import KSVacuum.Multiscale
 import KSVacuum.NominalGrid
 import KSVacuum.NormalModes
+import KSVacuum.NormalOverlap
+import KSVacuum.NormalShift
 import KSVacuum.ObliviousAmplification
 import KSVacuum.Occupations
 import KSVacuum.OrbitCalculus
@@ -257,12 +267,14 @@ import KSVacuum.RampSpeed
 import KSVacuum.RankingBounds
 import KSVacuum.RankingTrial
 import KSVacuum.RatioSearch
+import KSVacuum.RationalLaw
 import KSVacuum.ReadoutStates
 import KSVacuum.RecordAverage
 import KSVacuum.Rectangles
 import KSVacuum.ReducedInverse
 import KSVacuum.ReferenceSpectrum
 import KSVacuum.Refinement
+import KSVacuum.RegressionIntegral
 import KSVacuum.RegularBlock
 import KSVacuum.Regularity
 import KSVacuum.RelativeAdiabatic
@@ -276,11 +288,15 @@ import KSVacuum.ResolventChange
 import KSVacuum.ResolventRegularity
 import KSVacuum.RingJensen
 import KSVacuum.RingSlice
+import KSVacuum.RootAmplitudes
 import KSVacuum.RowMass
 import KSVacuum.RowRank
 import KSVacuum.RowVariance
 import KSVacuum.Rows
 import KSVacuum.SampledTrace
+import KSVacuum.Sampler
+import KSVacuum.SamplerError
+import KSVacuum.SamplerStep
 import KSVacuum.SamplingDiagonal
 import KSVacuum.SamplingIsometry
 import KSVacuum.Sandwich
@@ -353,6 +369,7 @@ import KSVacuum.TrialPlane
 import KSVacuum.TwoLevels
 import KSVacuum.TwoRamps
 import KSVacuum.UniformCandidate
+import KSVacuum.UniformCells
 import KSVacuum.UniformGap
 import KSVacuum.UniformOscillator
 import KSVacuum.UniformTail

@@ -67,7 +67,7 @@ The W norm implemented in [SlabParameters](../KSVacuum/SlabParameters.lean) is t
 
 At x = z = 0, testing against g d proves d = 0. [SaddleMinimum](../KSVacuum/SaddleMinimum.lean) proves the exact energy excess identity for every feasible competitor. Equality holds precisely up to gradients of ker M. The linear minimizer vanishes in energy on coarse gradients.
 
-The periodic theorem uses the stated slab symbol as the energy definition. It does not derive the oscillator boundary action from a continuum time integral. The infinite-cover, complex-shift, pointwise and intermediate-scale estimates and nonlinear history integration need separate arguments. In particular, bounding the spatial derivatives of the actual M* by the same reasoning as the smooth surrogate would require justification.
+The periodic theorem uses the stated slab symbol as the energy definition. It does not derive the oscillator boundary action from a continuum time integral. The spatial estimates below use finite tori directly. In particular they do not require any bound on the first spatial derivatives of the actual M*.
 
 ## Temporal decay
 
@@ -76,3 +76,34 @@ The periodic theorem uses the stated slab symbol as the energy definition. It do
 The proof changes the inner product using a fixed positive matrix Q built at angle zero. In this inner product T = Q⁻¹ J is self-adjoint, where J is the saddle matrix. Both T and its inverse are uniformly bounded. A small fixed step applied to T² contracts the error. The exact first-harmonic dependence of J on time makes the nth iterate a trigonometric polynomial of degree at most 2n. The discrete Fourier sum of that polynomial vanishes when the cyclic distance is greater than 2n. The approximation error gives the claimed bound without passing to an infinite cover.
 
 [TemporalDiagonal](../KSVacuum/TemporalDiagonal.lean) uses the same polynomials to compare the time-diagonal block for any two periods and offsets. A polynomial of degree below both periods has exactly the same sampled mean. The remaining error is exponentially small in the shorter period. This comparison concerns the linear inverse, with the spatial torus and pattern held fixed.
+
+## Space and time together
+
+[SlabRows](../KSVacuum/SlabRows.lean) gives `local_patterns` for independent periodic patterns and `local_manuscript` for the grid of the paper. Write B = 3/c₀ + c₁ for a compact aspect interval [c₀,c₁] with c₀ > 0. The length parameters, pattern, number of coarse sites, time period T and frequency offset are arbitrary within these hypotheses. The proof produces γ = jointExponent(B)/2 > 0 and C = rowConstant(B), depending only on B.
+
+Let i and j be oriented coarse links. Use the maximum of the two cyclic spatial distances between their sites, plus the cyclic time distance of d from zero, for D(i,j,d). Write Eᵈⱼᵢ for the d-th finite Fourier coefficient of the complex polarized form of the constrained minimum. Then
+
+* ∑_{d,i} exp(γD(i,j,d)) |Eᵈⱼᵢ| ≤ C for each j, and the corresponding column sum has the same bound.
+* Let S consist of any fine links whose sites lie within KR microscopic steps of the actual knot for output site x, in the maximum metric. For the minimizing response Yᵈᵢ to a unit input i, the sum of exp(γD(i,x,d)) ‖Yᵈᵢ‖₂,S over d and i is at most C exp(spatialExponent(B) R). The fine entries in this norm already include the factor 1/K. The exact convention is in [SlabWindow](../KSVacuum/SlabWindow.lean).
+
+The sign in the first result follows by testing the first saddle equation against the other minimizer. The penalty vanishes. Feasibility then identifies the form with the negative of the corresponding multiplier entry, as proved in [SlabEffective](../KSVacuum/SlabEffective.lean).
+
+### Spatial estimate
+
+For the stiffness F(c,p,t), with t the cosine of the time frequency, [SlabMasses](../KSVacuum/SlabMasses.lean) proves
+
+```text
+F(c,p,t) = ∑_{n≥0} (4/c) (1 + (−1)ⁿ t) / (p² + ((n+1)π/c)²).
+```
+
+[SlabCotangent](../KSVacuum/SlabCotangent.lean) evaluates the partial fractions of cotangent on the imaginary axis. [SlabSeries](../KSVacuum/SlabSeries.lean) separates even and odd frequencies and uses the Basel sum for p = 0. In particular each weight is nonnegative and every mass is at least π/c.
+
+For a positive exponential weight w, conjugate the spatial gradient by w and by 1/w. Suppose both changes in operator norm are at most ε. [SlabShifted](../KSVacuum/SlabShifted.lean) bounds the change of the massive inverse as a relative form error, at most 6εc/π when this number is at most one. [SlabMixture](../KSVacuum/SlabMixture.lean) sums the errors using Cauchy–Schwarz with the positive weights above. [SlabRealInverse](../KSVacuum/SlabRealInverse.lean) identifies the inverse in the actual spatial Fourier variables. This gives control of the magnetic part even when its stiffness becomes small at high frequencies.
+
+[SlabCurlBound](../KSVacuum/SlabCurlBound.lean) combines this estimate with the two electric components. [SlabSystemShift](../KSVacuum/SlabSystemShift.lean) treats the entire saddle form, including the exact scalar average, and [SlabConjugate](../KSVacuum/SlabConjugate.lean) absorbs the resulting relative error using the unweighted estimate. The weights are exp(β dist(z,x)/K) on the fine grid and their values at the actual knots on the coarse grid. The stencil bound of 4K, positivity of the kernels and comparison of knot distances give a uniform admissible β > 0 in [SlabSpatialRate](../KSVacuum/SlabSpatialRate.lean).
+
+[SlabSpacetime](../KSVacuum/SlabSpacetime.lean) interpolates the spatial estimate with the unweighted estimate in cyclic time. Both exponents are halved. Another factor of two makes the shell sums converge uniformly in all the periods. All comparisons take place on finite grids and use real time frequencies.
+
+### Scope
+
+The local square norm here is for Y at the time boundary. A bound on its spatially differentiated and time-interpolated curls, of size u(1+log(1/u)) in a ball of radius u, requires additional analysis. The result does not by itself give the intermediate circulation inequality or a decomposition of the energy among positive cells. The infinite-cover construction and analytic continuation in the draft are also separate claims.

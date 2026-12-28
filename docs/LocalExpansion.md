@@ -35,6 +35,10 @@ up to a level-independent constant. [InteractionGeometric](../KSVacuum/Interacti
 
 A differentiated earlier tensor is allowed polynomial multiplicities for the paths per coefficient and the possible roots per shell at fixed location. [CompressedBound](../KSVacuum/CompressedBound.lean) proves the diameter estimate at 2α under the bound 2D/p+C for the new diameter and pitch p ≥ 5. [LocalContractions](../KSVacuum/LocalContractions.lean) combines these inputs with chart kernels bounded at α. [LocalSources](../KSVacuum/LocalSources.lean) takes finite sums of the resulting connected expressions. A common bound on expression size gives the function R used in the induction.
 
+## The single integration
+
+[Hessian comparison](Hessians.md) gives the quadratic chart, the determinant correction and its change of measure. The [regular integral](RegularIntegral.md) gives the product-ball loss, the interpolation over the correction strength, the labeled integration-by-parts identity and a conditional estimate for the integrated fourth-order remainder. Those results apply to a finite real energy with explicit comparison data.
+
 ## Remaining analytic inputs
 
 Applying this theorem to the manuscript requires the composed minimizing circulation estimates, the assigned quadratic bound, a derivation of the stated recursion from the nonlinear fiber integrals, and the representation of their sources by these connected expressions with uniform chart bounds. The conditional induction does not identify abstract tensors with derivatives of the microscopic density. The Taylor remainder theorem also needs those derivatives to have the asserted locality.

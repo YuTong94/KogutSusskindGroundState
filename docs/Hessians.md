@@ -37,7 +37,7 @@ Use the [radial average](../KSVacuum/RadialControl.lean) H(x) = ∫₀¹ 2(1−t
     −log ∫_{‖x‖≤R/2} exp(−E(u+x)/r − A(u+x)) dx
       = E(u)/r − log ∫_D exp(−∑ᵢwᵢ²/(2r) − A(u+x(w)) + log J(w)) dw.
 
-Both masses are finite and strictly positive. The identity uses the image of the centered cube. It leaves the comparison with the regular domain to a separate estimate.
+Both masses are finite and strictly positive. The identity uses the image of the centered cube. The [regular-domain estimate](RegularIntegral.md) applies to measurable subsets with an interior margin.
 
 ## Boundary of this result
 

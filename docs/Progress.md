@@ -1,6 +1,6 @@
 # Proof inventory
 
-All theorem names in this guide are in the `KSVacuum` namespace. The paper uses even side lengths at least four. Several geometric results hold for every positive length.
+All theorem names in this guide are in the `KSVacuum` namespace. The paper uses even side lengths at least four. Several geometric results hold for every positive length. The sections are grouped by proof development. For the current reductions see [open work](#open-work), the [regular integral](RegularIntegral.md) and the [time-circle comparison](TimeCircle.md).
 
 ## Spatial potential and the classical well
 
@@ -37,7 +37,7 @@ The three main entry points are [lemma_two_linear](../KSVacuum/LemmaTwo.lean), [
 * [AngularLog](../KSVacuum/AngularLog.lean) constructs shortest angular logarithms with uniqueness on the open ball of radius 2π. [TreeGauge](../KSVacuum/TreeGauge.lean) proves the based orbit criterion, residual simultaneous conjugation and the reverse chart on 5N‖A‖ < 2π.
 * [WellExpansion](../KSVacuum/WellExpansion.lean) and [TreeChart](../KSVacuum/TreeChart.lean) prove the classical estimates for the actual transverse coordinate A = B₀⁻¹F. The remainder after subtracting half the stiffness from W is bounded by 6250 N⁹‖A‖³. If 37500 N⁹‖A‖ ≤ 1 then W ≥ ‖A‖²/4. If ‖A‖ ≥ s ≥ 0 then W ≥ s²/(32π²N⁸) for m ≥ 36. A choice of shortest log at the antipode suffices for the latter bound. No smoothness at that point is used.
 
-The tree statements above address the classical potential. They leave the chart measure, kinetic-form comparison and localization of the two physical eigenvalues open.
+The tree statements above address the classical potential. For the chart measure, kinetic-form comparison and physical lower gap bound see [the small-count result](../KSVacuum/FiniteCount.lean) and the sections on localization below.
 
 ## Global regularity and exceptional histories (§§2, 6.3 and 7)
 
@@ -97,7 +97,7 @@ These results use real-space estimates on the actual discrete transverse Hessian
 ## Haar measure in the tree coordinates, §6.1
 
 * [TreeSlots](../KSVacuum/TreeSlots.lean) counts exactly N²−1 tree coordinates and N²+1 remaining spatial coordinates per slice. [HaarFrame](../KSVacuum/HaarFrame.lean) proves preservation of the product measure under left and right translations chosen using other variables. [HaarTree](../KSVacuum/HaarTree.lean) proves the residual law on any number of slices. [HaarTransport](../KSVacuum/HaarTransport.lean) identifies that change with the quaternion tree gauge for a representation sending the original link values to unit quaternions.
-* [HaarClosure](../KSVacuum/HaarClosure.lean) constructs the successive root frames. In a product of Haar probabilities the open root links transform to the identity. The closure and all re-framed nonroot links have joint product Haar law. The integral formula includes no extra multiplicative factor. These are measure identities prior to weighting by the action. The Gaussian determinant and quotient identities require additional arguments.
+* [HaarClosure](../KSVacuum/HaarClosure.lean) constructs the successive root frames. In a product of Haar probabilities the open root links transform to the identity. The closure and all re-framed nonroot links have joint product Haar law. The integral formula includes no extra multiplicative factor. These are measure identities prior to weighting by the action. The [time-circle notes](TimeCircle.md) explain the separate determinant and quotient arguments.
 
 ## Gaussian extension at the terminal grid, §6.1
 
@@ -196,7 +196,7 @@ The sentence on B₁ in “Sizes for digitization and evolution” cannot hold w
 
 * [CircleRestriction](../KSVacuum/CircleRestriction.lean) uses a circle inside one link. Multiplication by z^n on this circle clears all negative powers of the parameter z in cutoff n. The plaquette trace to power n+1 would then have a zero constant term after multiplication by z^(n+1). Its actual constant term is 2^(−n−1).
 * [TopSpin](../KSVacuum/TopSpin.lean) subtracts the lower projection from the trace power, giving a nonzero physical wave at the top cutoff. [RampOperators](../KSVacuum/RampOperators.lean) proves a kinetic operator norm lower bound and differentiates the actual compression. [RampSpeed](../KSVacuum/RampSpeed.lean) gives the midpoint lower bound (X/4) S^472 − (4/X)(8N⁴+16).
-* This disproves an intermediate bound. It leaves open the adiabatic performance of the specified ramp. See [the schedule note](Schedule.md) for the distinction.
+* The counterexample concerns the full operator derivative. The [relative transport estimate](Schedule.md) gives the required adiabatic performance under the path gap hypothesis.
 
 ## Relative adiabatic transport
 
@@ -403,7 +403,7 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 
 * [IrregularAxis](../KSVacuum/IrregularAxis.lean), [CombinedDraw](../KSVacuum/CombinedDraw.lean), [JoinedAverage](../KSVacuum/JoinedAverage.lean) and [CompositeWeights](../KSVacuum/CompositeWeights.lean) identify the two draws, the nodal convolution φ, and the scaled difference of cumulative weights hψ on the cover. This uses the actual lengths and the nominal tents even across a change of length.
 * [TentLeakage](../KSVacuum/TentLeakage.lean), [CommutingLift](../KSVacuum/CommutingLift.lean), [NodalStencil](../KSVacuum/NodalStencil.lean) and [EdgeStencil](../KSVacuum/EdgeStencil.lean) construct a transition inside each interval whose two leakage coefficients are at most 1/5. [StencilInverse](../KSVacuum/StencilInverse.lean) and [AxisSobolev](../KSVacuum/AxisSobolev.lean) prove invertibility on every period and a first-difference estimate.
-* [PlaneLift](../KSVacuum/PlaneLift.lean), [SpatialChannels](../KSVacuum/SpatialChannels.lean) and [UniformLift](../KSVacuum/UniformLift.lean) give simultaneous complex-linear right inverses for M and L with the scaled spatial Sobolev bound and both gradient identities for every complex D. The first pitch is at least 100. The two length patterns are arbitrary. This direct proof avoids the continuous Gram comparison. The energy and decay estimates for the constrained minimizer require additional work.
+* [PlaneLift](../KSVacuum/PlaneLift.lean), [SpatialChannels](../KSVacuum/SpatialChannels.lean) and [UniformLift](../KSVacuum/UniformLift.lean) give simultaneous complex-linear right inverses for M and L with the scaled spatial Sobolev bound and both gradient identities for every complex D. The first pitch is at least 100. The two length patterns are arbitrary. This direct proof avoids the continuous Gram comparison. The following sections treat the energy of the constrained minimizer and temporal decay. Uniform spatial decay of its circulation rows remains open.
 
 ## The unequal-grid constrained minimum, Appendix B
 
@@ -440,6 +440,12 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 * [HessianTorus](../KSVacuum/HessianTorus.lean), [HessianSites](../KSVacuum/HessianSites.lean), [HessianWindows](../KSVacuum/HessianWindows.lean) and [HessianCoercivity](../KSVacuum/HessianCoercivity.lean) give a square partition and a local comparison criterion for a gap over a full cube. The geometric constants apply to any positive rectangular periods and bounded variable multiplicities.
 * [HessianResolvent](../KSVacuum/HessianResolvent.lean), [HessianLog](../KSVacuum/HessianLog.lean), [HessianFunctions](../KSVacuum/HessianFunctions.lean) and [HessianStability](../KSVacuum/HessianStability.lean) give exponential bounds on resolvents, log, square root and inverse square root, with perturbation estimates.
 * [CubeQuadratic](../KSVacuum/CubeQuadratic.lean) proves existence and uniqueness of an interior minimum, the quadratic energy identity, an injective change of coordinates covering a smaller cube, and a finite positive partition function with the exact logarithmic correction. The [hypotheses and proof](Hessians.md) apply to finite real Hessians with local comparison data. The identification with the microscopic constrained energies is open.
+
+## Regular-domain integrals and moments, Appendix A
+
+* [FreeCoordinate](../KSVacuum/FreeCoordinate.lean), [CoordinateMoment](../KSVacuum/CoordinateMoment.lean), [ProductRestriction](../KSVacuum/ProductRestriction.lean) and [ProductMargin](../KSVacuum/ProductMargin.lean) give dimension-independent moment estimates and the extensive log loss at radius a z^(49/100). The argument applies after any measurable restriction on the other coordinates.
+* [BoundedExtension](../KSVacuum/BoundedExtension.lean) supplies the global potential from a representative on the compact image with a variation estimate in the sum of coordinate distances. [PerturbedInterpolation](../KSVacuum/PerturbedInterpolation.lean) and [ConstrainedIntegration](../KSVacuum/ConstrainedIntegration.lean) give the normalized log formula for all measurable regular subsets with the stated interior margin.
+* [GaussianPairing](../KSVacuum/GaussianPairing.lean), [PairingRemainder](../KSVacuum/PairingRemainder.lean) and [SeventhDegree](../KSVacuum/SeventhDegree.lean) treat the differentiated identities for monomials with repeated indices, including the reduction of every degree-seven monomial under continuously differentiable tilts. [RegularRemainder](../KSVacuum/RegularRemainder.lean) bounds the integrated fourth-order error from a finite representation by controlled stopping terms. The [proof notes](RegularIntegral.md) describe this representation and the regularity still needed for the microscopic action.
 
 ## Open work
 

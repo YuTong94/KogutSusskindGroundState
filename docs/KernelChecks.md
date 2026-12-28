@@ -1,0 +1,25 @@
+# Kernel check records
+
+These checks concern the formal statements in the indicated commits. A theorem with hypotheses still needs a mathematical argument providing them before it can be used for a particular Hamiltonian. The [proof inventory](Progress.md) describes the connections that remain open.
+
+## Method
+
+1. Run `bash verify.sh`. This builds the package, scans the source, follows all logical dependencies of the local declarations, checks the registered theorem names and replays the compiled local declarations in a fresh environment initialized with their external imports.
+2. Export every local logical declaration with its transitive dependencies from Lean 4.37.1. Record the source checksums, export checksums, complete local manifest and selected theorem names. The archive excludes generated recursion helpers and runtime-only implementations. The exporter reports the exclusions.
+3. Check that each driver accepts a valid proof of natural-number addition commutativity and rejects a corrupted proof with a type error. Run the checker on the full archive and revalidate its checksums. The strict Lean driver starts from the empty kernel environment, checks the manifest and restricts the logical axioms to `propext`, `Classical.choice` and `Quot.sound`. Nanoda and the two `--verified` drivers read the proof archive independently. Lean's paranoid replay is an additional Lean check.
+
+## Successful checkpoints
+
+The counts below are the numbers reported by each driver on the same input file. The local column includes generated logical declarations. Counts in parentheses are theorem entries. The other columns include dependencies. The raw counts of different drivers need not use the same convention.
+
+| Commit | Modules | Local | Strict Lean | Nanoda | con-ron | con-leche | Paranoid |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [5651591](https://github.com/YuTong94/KogutSusskindGroundState/commit/565159187ef43aa60d3168c457f26a10fa4f9a50) | 56 | 1,705 (1,274) | 49,011 | 49,011 | 47,049 | 47,049 | — |
+| [dc81c56](https://github.com/YuTong94/KogutSusskindGroundState/commit/dc81c566e05878e7399bf25d491a38b2b4041758) | 102 | 2,474 (1,791) | 62,085 | 62,085 | 59,862 | 59,862 | Passed |
+
+The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
+
+| Commit | SHA-256 of the checked archive |
+| --- | --- |
+| 5651591 | `fe5b8940c26fe248026698fb37275a4ce2679a749f1b948473a95a7407c9fb33` |
+| dc81c56 | `f367dbba94aafe3b95893a2671537fae0c514581b91089e85dedf1e73dd12435` |

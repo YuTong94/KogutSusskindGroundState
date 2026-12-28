@@ -26,8 +26,9 @@ bash tools/cross-check/check.sh "$work/run" lean
 bash tools/cross-check/check.sh "$work/run" nanoda
 bash tools/cross-check/check.sh "$work/run" con-ron
 bash tools/cross-check/check.sh "$work/run" con-leche
+bash tools/cross-check/check.sh "$work/run" paranoid
 ```
 
 Each driver includes a valid proof and an intentionally ill-typed control. The strict Lean replay compares the exported project manifest and the three permitted axiom types. The default library has no extra logical axioms. The kernel checks cover the Lean statements, including any explicit hypotheses in their types.
 
-[Source and attribution notes](docs/Sources.md)
+[Kernel check records](docs/KernelChecks.md) · [Source and attribution notes](docs/Sources.md)

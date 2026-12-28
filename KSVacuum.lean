@@ -7,6 +7,7 @@ import KSVacuum.AmplificationError
 import KSVacuum.AngleSlots
 import KSVacuum.AngleWord
 import KSVacuum.AngularLog
+import KSVacuum.AngularSpeed
 import KSVacuum.AtlasSmooth
 import KSVacuum.AttemptBounds
 import KSVacuum.Average
@@ -39,6 +40,7 @@ import KSVacuum.ChainIntegral
 import KSVacuum.ChartComparison
 import KSVacuum.ChartDensity
 import KSVacuum.ChartMeasurable
+import KSVacuum.ChartRoom
 import KSVacuum.ChartScale
 import KSVacuum.ChosenEnsemble
 import KSVacuum.ChosenFilter
@@ -93,6 +95,7 @@ import KSVacuum.Cycle
 import KSVacuum.CyclicHeat
 import KSVacuum.DensityRatio
 import KSVacuum.Derivative
+import KSVacuum.DerivativeCost
 import KSVacuum.DiagonalDensity
 import KSVacuum.DigitLaw
 import KSVacuum.DigitScale
@@ -128,6 +131,7 @@ import KSVacuum.EnergySamples
 import KSVacuum.EnergyTest
 import KSVacuum.EvolutionIntertwining
 import KSVacuum.ExperimentGap
+import KSVacuum.ExtendSlice
 import KSVacuum.FacePolynomial
 import KSVacuum.Fidelity
 import KSVacuum.FilterDistance
@@ -139,6 +143,7 @@ import KSVacuum.FiniteQuadrature
 import KSVacuum.FiniteShell
 import KSVacuum.FirstFailure
 import KSVacuum.FixedCount
+import KSVacuum.FixedPerturbation
 import KSVacuum.FlagReport
 import KSVacuum.FlaggedState
 import KSVacuum.Flat
@@ -225,6 +230,7 @@ import KSVacuum.InverseFrequency
 import KSVacuum.Joining
 import KSVacuum.JointLaw
 import KSVacuum.KernelRows
+import KSVacuum.KineticMetric
 import KSVacuum.Laplacian
 import KSVacuum.LatticeFilter
 import KSVacuum.LayerNorm
@@ -255,6 +261,7 @@ import KSVacuum.LocalMagnetic
 import KSVacuum.LocalMatrix
 import KSVacuum.LocalProduct
 import KSVacuum.LogConvex
+import KSVacuum.LogDifferential
 import KSVacuum.LogThreshold
 import KSVacuum.LowerTests
 import KSVacuum.MajorityTail
@@ -296,7 +303,10 @@ import KSVacuum.ModeCount
 import KSVacuum.ModeGradient
 import KSVacuum.ModeWeights
 import KSVacuum.Motion
+import KSVacuum.MotionContinuity
+import KSVacuum.MotionMatrix
 import KSVacuum.Moving
+import KSVacuum.MovingFrame
 import KSVacuum.MultiplicationEnergy
 import KSVacuum.Multiplier
 import KSVacuum.Multiscale
@@ -376,6 +386,7 @@ import KSVacuum.QuarterArc
 import KSVacuum.QuaternionError
 import KSVacuum.QuaternionHaar
 import KSVacuum.RadialBound
+import KSVacuum.RadialDerivative
 import KSVacuum.RadialSeed
 import KSVacuum.RampBounds
 import KSVacuum.RampGround
@@ -409,6 +420,7 @@ import KSVacuum.ResidualCells
 import KSVacuum.ResidualHaar
 import KSVacuum.ResidualMap
 import KSVacuum.ResidualModes
+import KSVacuum.ResidualVelocity
 import KSVacuum.ResidualVolume
 import KSVacuum.ResidualWaves
 import KSVacuum.ResolventChange
@@ -463,6 +475,10 @@ import KSVacuum.SimulationTaylor
 import KSVacuum.SingleSlice
 import KSVacuum.SiteSums
 import KSVacuum.SlabMass
+import KSVacuum.SliceConstants
+import KSVacuum.SliceDerivative
+import KSVacuum.SlicePotential
+import KSVacuum.SliceSupport
 import KSVacuum.SmoothLog
 import KSVacuum.SmoothQuaternion
 import KSVacuum.SmoothReduction
@@ -486,6 +502,7 @@ import KSVacuum.SquareCompletion
 import KSVacuum.StandardDensity
 import KSVacuum.StepEnergy
 import KSVacuum.StepPowers
+import KSVacuum.StrongTranslation
 import KSVacuum.SuccessRecord
 import KSVacuum.Symbol
 import KSVacuum.SymbolEnergy
@@ -519,6 +536,7 @@ import KSVacuum.TerminalGrid
 import KSVacuum.TerminalHaar
 import KSVacuum.TerminalMass
 import KSVacuum.TerminalPin
+import KSVacuum.TestDensity
 import KSVacuum.ThermalChart
 import KSVacuum.Tilt
 import KSVacuum.TiltDerivative
@@ -537,6 +555,9 @@ import KSVacuum.TreeChart
 import KSVacuum.TreeEmbedding
 import KSVacuum.TreeGauge
 import KSVacuum.TreeMap
+import KSVacuum.TreeParseval
+import KSVacuum.TreeProjection
+import KSVacuum.TreeSection
 import KSVacuum.TreeSlots
 import KSVacuum.TreeSubstitution
 import KSVacuum.TreeWaves
@@ -557,6 +578,7 @@ import KSVacuum.UnrestrictedGap
 import KSVacuum.UpperTests
 import KSVacuum.VariationalGap
 import KSVacuum.Velocity
+import KSVacuum.VelocityEstimate
 import KSVacuum.VertexEnergy
 import KSVacuum.VertexIndex
 import KSVacuum.VertexMotion
@@ -570,6 +592,7 @@ import KSVacuum.WeakLevels
 import KSVacuum.WeakResolvent
 import KSVacuum.WeakSchedule
 import KSVacuum.WeakUniform
+import KSVacuum.WeightField
 import KSVacuum.WeightedCovariance
 import KSVacuum.WeightedSelection
 import KSVacuum.WellEvidence

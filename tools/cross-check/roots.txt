@@ -803,3 +803,12 @@ KSVacuum.Well.square_identity
 KSVacuum.Well.vacuum_energy
 KSVacuum.Well.normal_gap
 KSVacuum.Well.oscillator_gap
+KSVacuum.Physical.Slice.tight_frame
+KSVacuum.Physical.Slice.motion_deriv
+KSVacuum.Physical.Slice.differential_error
+KSVacuum.Physical.Slice.metric
+KSVacuum.Physical.Slice.constants
+KSVacuum.Physical.Slice.Room.jac_cost
+KSVacuum.Physical.Slice.Room.strong_deriv
+KSVacuum.Physical.Slice.Room.potential
+KSVacuum.Physical.Slice.Room.barrier

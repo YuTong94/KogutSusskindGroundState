@@ -2,7 +2,7 @@ import KSVacuum.GaugePoincare
 import KSVacuum.HorizontalPenalty
 
 /-!
-# Section 7.5 — the unrestricted gap
+# Section 7.4 — the unrestricted gap
 
 An exact form-domain bound for all vectors orthogonal to the gauge
 invariants yields a comparison of the full and physical spectral gaps.

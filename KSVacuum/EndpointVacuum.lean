@@ -1,7 +1,7 @@
 import KSVacuum.CompressedCharge
 
 /-!
-# The common final spin compression, §§7.5 and 8.1
+# The common final spin compression, §§7.4 and 8.1
 
 All candidates have the same final operator. A physical gap bound
 suffices for the unrestricted compressed gap, simplicity, physical

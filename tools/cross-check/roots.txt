@@ -401,3 +401,10 @@ KSVacuum.Physical.Poly.low_fixed
 KSVacuum.Physical.Poly.common_final
 KSVacuum.Physical.Poly.final_vacuum
 KSVacuum.Physical.Poly.uniform_final
+KSVacuum.Physical.Poly.face_power_new
+KSVacuum.Physical.Poly.top_spin
+KSVacuum.Physical.Ramp.H_apply
+KSVacuum.Physical.Ramp.scheduled_lower
+KSVacuum.Physical.Ramp.schedule_realized
+KSVacuum.Physical.Ramp.exceeds_claim
+KSVacuum.Physical.Ramp.no_speed_bound

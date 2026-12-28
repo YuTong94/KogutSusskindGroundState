@@ -4,6 +4,8 @@ This repository tracks the formalization of [Vacuum preparation by pinning two s
 
 **Theorem 1 remains open.** The [finite-volume spectral theorem](KSVacuum/PhysicalSpectrum.lean) and [positivity of the gap for each fixed volume](KSVacuum/GroundGap.lean) are proved in both sectors. The [two gap inequalities](KSVacuum/UniformGap.lean) are proved under explicit analytical hypotheses. Their [variational gap](KSVacuum/Hamiltonian.lean) uses the product Haar space and the gauge-invariant domain of the electric derivatives. The main missing step is to construct the analytic data for that Hamiltonian. See [the proof inventory](docs/Progress.md) for the precise scope and remaining assumptions.
 
+**A verified issue in the draft** affects the stated first-derivative estimate on page 20. See [the schedule note](docs/Schedule.md) for the counterexample and the distinction between operator speed and transitions out of the ground state.
+
 ## Build and verify
 
 Use [Elan](https://github.com/leanprover/elan) with the pinned Lean 4.37.1 toolchain. The Lake manifest locks mathlib and all transitive package revisions. No sibling repository is required.

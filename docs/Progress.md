@@ -162,7 +162,7 @@ These results use real-space estimates on the actual discrete transverse Hessian
 
 * [HamiltonianPair](../KSVacuum/HamiltonianPair.lean) derives the weak eigenvalue equation from minimization. [EndpointStep](../KSVacuum/EndpointStep.lean) combines it with the magnetic selection rule and the actual electric floor, testing on the discarded wave.
 * [EndpointTail](../KSVacuum/EndpointTail.lean) proves decay by 1/2 per half-unit of spin above the stated threshold. [EndpointEnergy](../KSVacuum/EndpointEnergy.lean) bounds the retained Rayleigh excess by 2 B times the norm tail bound and proves the variational inequalities.
-* [PureState](../KSVacuum/PureState.lean), [EndpointAccuracy](../KSVacuum/EndpointAccuracy.lean) and [EndpointBits](../KSVacuum/EndpointBits.lean) prove simplicity up to phase, a compressed gap of at least g/2, and pure-state trace distance at most ε/8. For 2^(−p) ≤ ε ≤ 1 it suffices to add 2p + 4(⌊log₂ N⌋ + 1) + c to the threshold in twice-spin. The offset c depends only on x and g. The result applies in either sector given two variational levels separated by g. Section 7.5 below reduces the unrestricted gap input to the physical one.
+* [PureState](../KSVacuum/PureState.lean), [EndpointAccuracy](../KSVacuum/EndpointAccuracy.lean) and [EndpointBits](../KSVacuum/EndpointBits.lean) prove simplicity up to phase, a compressed gap of at least g/2, and pure-state trace distance at most ε/8. For 2^(−p) ≤ ε ≤ 1 it suffices to add 2p + 4(⌊log₂ N⌋ + 1) + c to the threshold in twice-spin. The offset c depends only on x and g. The result applies in either sector given two variational levels separated by g. Section 7.4 below reduces the unrestricted gap input to the physical one.
 
 ## Finite-volume spectral theorem for the actual Hamiltonian
 
@@ -178,7 +178,7 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [ElectricKernel](../KSVacuum/ElectricKernel.lean) proves the 3/4 Poincaré inequality and identifies the zero band with constants. [GroundPositive](../KSVacuum/GroundPositive.lean) deduces that nonzero minimizers are nonzero almost everywhere. [GroundMean](../KSVacuum/GroundMean.lean) rules out a nonzero ground state of mean zero by considering the positive and negative parts of real waves.
 * [GroundGap](../KSVacuum/GroundGap.lean) proves a simple bottom eigenvalue, a positive ground state almost everywhere and a strictly positive gap for every N ≥ 2, m > 1, x > 0 and u ≥ 0, in both sectors. [FixedCount](../KSVacuum/FixedCount.lean) and [BoxRange](../KSVacuum/BoxRange.lean) give a uniform physical lower bound on [x₀,X] × [0,1] for every finite set of lattice sizes with x₀ > 0. This removes the exceptional-size input from `Physical.CompactData`. No lower bound uniform in all sizes follows from this compactness step.
 
-## The unrestricted gap, §7.5
+## The unrestricted gap, §7.4
 
 * [WordIntertwining](../KSVacuum/WordIntertwining.lean) and [ElectricIsometry](../KSVacuum/ElectricIsometry.lean) prove electric invariance on the whole form domain for the link actions needed here. [GaugeHamiltonian](../KSVacuum/GaugeHamiltonian.lean) fixes the full ground state using its mean. [SectorReduction](../KSVacuum/SectorReduction.lean) identifies the common bottom energy and reduces the comparison to gauge differences.
 * [VertexMotion](../KSVacuum/VertexMotion.lean) differentiates the product of four incident link motions. [VertexEnergy](../KSVacuum/VertexEnergy.lean) writes eight times the link energy minus the vertex energy as a sum of squared differences, each contractive under modulus. [HorizontalForm](../KSVacuum/HorizontalForm.lean) subtracts x/16 times the vertex energy and the ground energy from the form. Translation by a ground state preserves this residual form.
@@ -189,6 +189,14 @@ These results use real-space estimates on the actual discrete transverse Hessian
 
 * [CompressedCharge](../KSVacuum/CompressedCharge.lean) proves that **every** full-cutoff eigenvector below the uncut bottom plus 3x/64 is physical, including a possible degenerate eigenspace.
 * [EndpointVacuum](../KSVacuum/EndpointVacuum.lean) proves independence of the final compressed operator from m. Given a physical path bound g, a single offset c works for every size and precision in the logarithmic cutoff of §8.1. The unrestricted compressed gap is at least min(g, 3X/64)/2. Both vacua are physical, the compressed one is unique up to phase, and their pure-state trace distance is at most ε/8.
+
+## A counterexample to the derivative estimate in §7.4
+
+The sentence on B₁ in “Sizes for digitization and evolution” cannot hold with the definition of B₁ from §7.3. [ScheduleObstruction](../KSVacuum/ScheduleObstruction.lean) proves that the derivative of the first affine ramp exceeds every fixed multiple of S^260 for all sufficiently large S, even at one fixed N ≥ 2, m > 1 and X > 0. Every large integer S is attained by ε = (N+1)/S.
+
+* [CircleRestriction](../KSVacuum/CircleRestriction.lean) uses a circle inside one link. Multiplication by z^n on this circle clears all negative powers of the parameter z in cutoff n. The plaquette trace to power n+1 would then have a zero constant term after multiplication by z^(n+1). Its actual constant term is 2^(−n−1).
+* [TopSpin](../KSVacuum/TopSpin.lean) subtracts the lower projection from the trace power, giving a nonzero physical wave at the top cutoff. [RampOperators](../KSVacuum/RampOperators.lean) proves a kinetic operator norm lower bound and differentiates the actual compression. [RampSpeed](../KSVacuum/RampSpeed.lean) gives the midpoint lower bound (X/4) S^472 − (4/X)(8N⁴+16).
+* This disproves an intermediate bound. It leaves open the adiabatic performance of the specified ramp. See [the schedule note](Schedule.md) for the distinction.
 
 ## Open work
 

@@ -9,6 +9,9 @@ import KSVacuum.BasisTrace
 import KSVacuum.Blocking
 import KSVacuum.BoundaryMass
 import KSVacuum.ChartComparison
+import KSVacuum.ChartDensity
+import KSVacuum.ChartMeasurable
+import KSVacuum.ChartScale
 import KSVacuum.ClosureAverage
 import KSVacuum.Collars
 import KSVacuum.Commutator
@@ -27,9 +30,11 @@ import KSVacuum.DensityRatio
 import KSVacuum.Derivative
 import KSVacuum.Disintegrate
 import KSVacuum.Doubling
+import KSVacuum.ExperimentGap
 import KSVacuum.FirstFailure
 import KSVacuum.Flat
 import KSVacuum.FockSector
+import KSVacuum.FreeAction
 import KSVacuum.FreeKernel
 import KSVacuum.FreeModes
 import KSVacuum.GaussianConstant
@@ -97,6 +102,7 @@ import KSVacuum.RowMass
 import KSVacuum.RowRank
 import KSVacuum.RowVariance
 import KSVacuum.Rows
+import KSVacuum.SampledTrace
 import KSVacuum.ScaleLoss
 import KSVacuum.Schur
 import KSVacuum.SiteSums
@@ -114,6 +120,7 @@ import KSVacuum.TerminalCoercivity
 import KSVacuum.TerminalGaussian
 import KSVacuum.TerminalGrid
 import KSVacuum.TerminalPin
+import KSVacuum.ThermalChart
 import KSVacuum.Tilt
 import KSVacuum.TiltDerivative
 import KSVacuum.TiltVariance
@@ -131,6 +138,7 @@ import KSVacuum.UniformOscillator
 import KSVacuum.UniformTail
 import KSVacuum.UpperTests
 import KSVacuum.Velocity
+import KSVacuum.VolumeError
 import KSVacuum.WeakData
 import KSVacuum.WeakGap
 import KSVacuum.WeakSchedule

@@ -18,6 +18,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [dc81c56](https://github.com/YuTong94/KogutSusskindGroundState/commit/dc81c566e05878e7399bf25d491a38b2b4041758) | 102 | 2,474 (1,791) | 62,085 | 62,085 | 59,862 | 59,862 | Passed |
 | [49ccce6](https://github.com/YuTong94/KogutSusskindGroundState/commit/49ccce65b4662a518c75e99279a8549c3db4507e) | 124 | 2,966 (2,099) | 62,713 | 62,713 | 60,464 | 60,464 | Passed |
 | [ded3c5d](https://github.com/YuTong94/KogutSusskindGroundState/commit/ded3c5df9456a238d37900ffb992f37c4bd93deb) | 175 | 4,306 (2,744) | 64,525 | 64,525 | 62,175 | 62,175 | Passed |
+| [d8aa415](https://github.com/YuTong94/KogutSusskindGroundState/commit/d8aa4156af9742943fa3292a3409df9ce257c6cd) | 238 | 5,517 (3,737) | 67,565 | 67,565 | 65,163 | 65,163 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -27,3 +28,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | dc81c56 | `f367dbba94aafe3b95893a2671537fae0c514581b91089e85dedf1e73dd12435` |
 | 49ccce6 | `f062d09d94f2a496821bada00eafc303814bda565313e68ca13820383f0aa607` |
 | ded3c5d | `97d87f8f14548c274316bea397e7488ed60308e2675332638a7cec8a6547d837` |
+| d8aa415 | `1b8f384de3a14981e6f8bf86e194ea8cc15c4293592acc152bc44ab80a85e9b5` |

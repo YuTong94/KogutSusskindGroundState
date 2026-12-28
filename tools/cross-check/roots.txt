@@ -386,3 +386,14 @@ KSVacuum.Physical.Problem.positive_ground
 KSVacuum.Physical.positive_gap
 KSVacuum.Physical.continuous_gap
 KSVacuum.Physical.finite_counts
+KSVacuum.Physical.gauge_form
+KSVacuum.Physical.ground_fixed
+KSVacuum.Physical.same_bottom
+KSVacuum.Physical.eight
+KSVacuum.Physical.horizontal_contract
+KSVacuum.Physical.folded_limit
+KSVacuum.Physical.vertex_penalty
+KSVacuum.Physical.vertex_floor
+KSVacuum.Physical.unrestricted_first
+KSVacuum.Physical.charged_sector
+KSVacuum.Physical.unrestricted_gap

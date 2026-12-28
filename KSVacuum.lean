@@ -29,6 +29,7 @@ import KSVacuum.CompactRange
 import KSVacuum.CompactTransfer
 import KSVacuum.CompressedPath
 import KSVacuum.ConcreteCutoff
+import KSVacuum.ConfigurationSymmetry
 import KSVacuum.Configurations
 import KSVacuum.ConnectorError
 import KSVacuum.ConstantModes
@@ -46,7 +47,9 @@ import KSVacuum.DensityRatio
 import KSVacuum.Derivative
 import KSVacuum.Disintegrate
 import KSVacuum.Doubling
+import KSVacuum.EdgeMotion
 import KSVacuum.ElectricFloor
+import KSVacuum.ElectricIsometry
 import KSVacuum.ElectricKernel
 import KSVacuum.ElectricPair
 import KSVacuum.EndpointAccuracy
@@ -65,6 +68,7 @@ import KSVacuum.FirstFailure
 import KSVacuum.FixedCount
 import KSVacuum.Flat
 import KSVacuum.FockSector
+import KSVacuum.Folding
 import KSVacuum.FormContraction
 import KSVacuum.FormDomain
 import KSVacuum.FormTransfer
@@ -73,6 +77,11 @@ import KSVacuum.FreeKernel
 import KSVacuum.FreeModes
 import KSVacuum.FrequencyCeiling
 import KSVacuum.GaugeBands
+import KSVacuum.GaugeContinuity
+import KSVacuum.GaugeHamiltonian
+import KSVacuum.GaugeLift
+import KSVacuum.GaugeLiftEnergy
+import KSVacuum.GaugePoincare
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianGradient
 import KSVacuum.GaussianTail
@@ -97,6 +106,8 @@ import KSVacuum.HeatClass
 import KSVacuum.HeatModes
 import KSVacuum.HeatTrace
 import KSVacuum.Hodge
+import KSVacuum.HorizontalForm
+import KSVacuum.HorizontalPenalty
 import KSVacuum.IMS
 import KSVacuum.InfiniteTrials
 import KSVacuum.InterlaceMatrix
@@ -120,6 +131,7 @@ import KSVacuum.MeanGradient
 import KSVacuum.MeasurableLinks
 import KSVacuum.MinimizingSequence
 import KSVacuum.ModeCount
+import KSVacuum.Motion
 import KSVacuum.Moving
 import KSVacuum.MultiplicationEnergy
 import KSVacuum.Multiplier
@@ -172,6 +184,7 @@ import KSVacuum.SampledTrace
 import KSVacuum.Sandwich
 import KSVacuum.ScaleLoss
 import KSVacuum.Schur
+import KSVacuum.SectorReduction
 import KSVacuum.SeedScale
 import KSVacuum.SiteSums
 import KSVacuum.SlabMass
@@ -212,9 +225,13 @@ import KSVacuum.TwoLevels
 import KSVacuum.UniformGap
 import KSVacuum.UniformOscillator
 import KSVacuum.UniformTail
+import KSVacuum.UnrestrictedGap
 import KSVacuum.UpperTests
 import KSVacuum.VariationalGap
 import KSVacuum.Velocity
+import KSVacuum.VertexEnergy
+import KSVacuum.VertexIndex
+import KSVacuum.VertexMotion
 import KSVacuum.VolumeError
 import KSVacuum.Wave
 import KSVacuum.WeakBox
@@ -234,5 +251,7 @@ import KSVacuum.WindowRank
 import KSVacuum.WindowShift
 import KSVacuum.WordAction
 import KSVacuum.WordCasimir
+import KSVacuum.WordIntertwining
+import KSVacuum.WordSymmetry
 import KSVacuum.ZeroPoint
 import KSVacuum.ZeroSet

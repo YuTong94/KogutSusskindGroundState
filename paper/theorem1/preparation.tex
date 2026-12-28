@@ -1,0 +1,494 @@
+\section{A computable starting state in spin registers}\label{sec:prep}
+We prove the circuit assertion separately. It is enough to give a
+uniform algorithm for integer $p\ge3$ with error $e_p=2^{-p}$.
+Take $p=\lceil\log_2(1/\varepsilon)\rceil$. Use
+\begin{equation}\label{eq:schedules}
+ S=100(N+p+1),\qquad x_i=\frac{X}{1+X}S^{-128},\qquad
+ J_0=S^{140},\qquad J=S^{236}.
+\end{equation}
+Here $J$ is the spin, so \lean{Ramp.twiceSpin} is $2J$.
+We will run every candidate ratio $d$ that is a power of two
+in $[2,S]$. When $d=m$ from the gap proof we call the candidate
+good. Only this fixed candidate will require a lower gap bound
+along the path. The circuit generating the list does not use $m$.
+All assertions for sufficiently large $S$ below are simultaneous
+in $N,p$ with $S$ as above. We handle the bounded exceptions in
+\cref{sec:finite}. The exponents are chosen to show polynomial
+cost, without an efficiency claim for the constants.
+
+\subsection{Elementary gates and numerical precision}\label{sec:compile}
+Take a fixed finite gate set with reversible Boolean gates, swaps,
+Hadamard, a fixed sufficiently fine inverse-closed net of one-qubit
+special unitaries and their controlled versions. We can take the net
+with algebraic entries, for instance normalized nonzero integer
+four-vectors in a sufficiently large fixed box, viewed as unit
+quaternions. Rounding the components of a large fixed multiple of
+a unit vector and renormalizing proves the net property. A gate
+with a bounded number of Boolean controls may use a clean bit
+for their conjunction. We give details behind two uniform
+compilation facts used below. The bit parameter $b'$ in this
+subsection concerns arithmetic precision.
+
+\begin{lemma}[Compilation with polynomial bit cost]\label[lemma]{lem:compile}
+\begin{enumerate}
+\item Single-qubit special unitaries and their controlled versions
+given to adequate bit precision can be synthesized to operator error
+$2^{-b'}$ with polynomial work and gates in $1+b'$. The same holds
+for a phase on a specified Boolean predicate.
+\item Suppose $F:\C^a\to\C^b$ is an isometry with $a,b\le\poly(S)$
+and entries computable to error $2^{-q}$ in $\poly(S,q)$ time.
+There is a padded unitary circuit sending the designated input
+subspace to within $2^{-b'}$ of $F$ in operator norm, with cost
+$\poly(S,b')$. For a list of polynomially many nonnegative rational
+masses of polynomial bit size summing to one, the vector of their
+square roots can also be prepared conditionally on another register
+whenever the list can be computed reversibly in polynomial time.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We recall the commutator construction for the first assertion to
+specify the precision model. Norm of a difference of two unit
+quaternions equals operator norm of the corresponding two by two
+matrix difference. For a target $U$ and approximation $V$ within
+$\xi\ll1$, write $UV^*=s+w$ with $w$ imaginary,
+$|w|\le\xi$, $s=1+O(\xi^2)$. Choose perpendicular vectors $a,b$
+of length $\sqrt{|w|/2}$ such that $2a\times b=w$, taking zeros
+if $w=0$. Use the quaternion orientation for the cross product.
+Set $A=(1+a)/|1+a|$, $B=(1+b)/|1+b|$. Then
+\[
+ ABA^*B^*-I=(AB-BA)A^*B^*=w+O(\xi^{3/2}).
+\]
+Changing $A,B$ by at most $\xi$ each costs $O(\xi^{3/2})$ in
+the commutator. Indeed $AB-BA$ is the commutator of $A-I,B-I$,
+of norms $O(\sqrt{\xi})$, and the change of the final unitary
+factor costs $O(\xi)$ times $O(\xi)$. Thus three calls at accuracy
+$\xi$ for $V,A,B$, using adjoints of the last two words as well,
+give error $C\xi^{3/2}$ for $U$ with an absolute $C$.
+
+These estimates admit fixed finite guard margins. For example use
+precision levels $\xi_j=2^{-b_j}$ with $b_0$ a large constant
+and $b_{j+1}=\lfloor 4 b_j/3\rfloor$. At the base choose a net
+point using distances accurate to $\xi_0/8$ with mesh $\xi_0/4$.
+At the next level compute the residual vector within $\xi_j^3$.
+If the rounded vector has length below $\xi_j^2$, use identity
+for the correction. Otherwise use it to construct $a,b$, choosing
+a coordinate axis with smallest absolute component in its direction
+and normalizing the perpendicular cross product. The latter norm
+for unit vectors is at least $\sqrt{2/3}$. The resulting targets
+can be rounded to normalized dyadic vectors within $\xi_j^2$,
+at $O(b_j)$ guard bits since the only small direction divisor
+is at least $\xi_j^2$. Base targets too can first be approximated
+by normalized dyadics, allocating half the desired error. The
+norm estimates absorb these roundings. Taking $b_0$ large makes
+$C\xi_j^{3/2}\le \xi_{j+1}$ with room for them. Products of
+approximating words can be evaluated with $O(b_j+\log(\text{word
+length}+1))$ bits up to constant factors by unitarity and telescoping.
+There are $O(\log(2+b'))$ levels, with at most a factor five in
+word length and a constant number of recursive calls per level
+per node. This proves polynomial cost. Conditional versions use
+controlled generators. A phase $e^{\ii t}$ can be realized by
+$\diag(e^{\ii t},e^{-\ii t})$ on a fresh zero bit conditioned
+on the predicate, so relative phases are retained.
+
+For state preparation on a polynomial-size register, round the
+desired amplitudes to dyadics, with Euclidean error below a small
+fraction of the target and normalize. A binary tree of rotations
+splits amplitude according to the sums of squared moduli on its
+two subtrees. At zero total use the identity. Nonzero totals for
+the dyadics have reciprocal of polynomial bit length, and all phases
+can be applied on individual leaves. This construction and the
+analogous tree for rational masses only take polynomial work.
+For coherent classical data compute the needed angles, apply binary
+controlled rotations to the target, and uncompute from the unchanged
+input or prefix registers. Computing an angle to $q$ bits can use
+bisection on a quadrant with sine and cosine evaluated to $O(q)$
+bits, terminating on a small residual since chord and angle there
+are comparable (one can compare both coordinates). Binary
+decomposition of rotations on one axis and the first assertion
+give polynomial cost. The uniform error of a controlled operation
+is the maximum error over the controlling strings. All deterministic
+finite computations used here admit reversible circuits by retaining
+the intermediate bits, copying the outputs and reversing the gates.
+
+For an isometry put disjoint input and output spaces in one padded
+register. The unit vectors
+$v_j=(|{\rm in},j\rangle-|{\rm out},Fj\rangle)/\sqrt2$, where
+$Fj$ denotes column $j$, are orthonormal. The product of the
+reflections $I-2v_jv_j^*$ sends every input column to its specified
+output. Implement each reflection by state preparation, a phase
+flip and inverse preparation. A vector error $\rho$ changes the
+reflection by at most $4\rho$. With precision $b'+O(\log(ab+2))$
+and the corresponding gate budgets the total operator error is
+as required. Padding, subspace labels and their removal on valid
+outputs are reversible relabelings. This argument does not need
+a computable choice of an arbitrary orthogonal complement.
+\end{proof}
+
+We use finite-precision addition and multiplication, positive square
+roots, and elementary functions on arguments of polynomial size.
+For clarity, square roots can be found by bisection, divisions use
+a lower bound on the magnitude of a nonzero divisor, and the
+exponential series after $O(1+|z|+q)$ terms with a large enough
+constant gives absolute error $2^{-q}$ by the factorial bound.
+The total absolute sum is at most $e^{|z|}$, so $O(1+|z|+q)$
+guard bits up to logarithmic overhead suffice. The same applies
+to sine and cosine, and the series with the removable value
+at zero computes sinc. For $\pi$ one may use the arctangent addition
+formula $\pi/4=4\arctan(1/5)-\arctan(1/239)$ and alternating series.
+For fixed computable $X>0$ as in the theorem, positive rational
+lower and upper bounds can be found once by increasing the requested
+precision. Interval approximations then suffice for all uses of
+$X,1/X$. Comparisons in the algorithms below are on rounded
+rational numbers, including tests at thresholds.
+
+\subsection{An explicit one-link basis}
+For $q=0,\ldots,2J$ write $U$ as a two by two special unitary,
+and $0\le r,s\le q$. We use the normalized matrix elements
+\begin{equation}\label{eq:pw}
+ \psi^q_{rs}(U)=
+ \sqrt{(q+1)\binom qs/\binom qr}\,
+ [z^r](U_{00}+U_{10}z)^{q-s}(U_{01}+U_{11}z)^s .
+\end{equation}
+Indeed these are $\sqrt{q+1}$ times the entries of the $q$th
+symmetric power in the normalized occupation basis, as follows by
+expanding the image of the monomial with $s$ second coordinates.
+They are the Peter--Weyl basis at spin $q/2$. Orthogonality for
+probability Haar follows from Schur orthogonality. Equivalently,
+the torus weights in the symmetric power are distinct and the raising
+and lowering operators join adjacent monomials, proving irreducibility.
+Different $q$ have different dimensions. The Casimir is $q(q+2)/4$
+on this space. The identity
+$\operatorname{Sym}^q\otimes\C^2\simeq
+\operatorname{Sym}^{q+1}\oplus\operatorname{Sym}^{q-1}$ for $q>0$
+follows by multiplication of binary forms, whose kernel is the
+alternating two-tensor times the degree $q-1$ forms. For $q=0$
+only the first summand occurs. Since the coordinate functions and
+their conjugates are linear combinations of fundamental entries,
+this proves that degree at most $2J$ in real coordinates spans
+exactly spins at most $J$. This is also the cutoff subspace of
+\lean{Physical.Poly} with argument $2J$. Density follows from
+polynomial density on the sphere. The number of labels is
+$\sum_{q=0}^{2J}(q+1)^2=O((J+1)^3)$.
+
+The supremum of a basis function is at most $\sqrt{q+1}$ by
+unitarity. Its first derivative in a unit direction is at most
+$C(q+1)^{3/2}$ by differentiating the tensor power. Entries and
+products on a fixed number of links can be computed to $q'$ bits
+in polynomial time in $J,q'$. The polynomial expansions have
+polynomially many distinct monomials for fixed real dimension,
+and the sum of magnitudes of coefficients is bounded by
+$\exp(\poly(J))$ by the binomial expansion. Thus polynomial
+guard bits suffice even when values arise by cancellation.
+For exact polynomial integrals over one unit quaternion use
+\begin{equation}\label{eq:moments}
+ \int\prod_{i=1}^4 U_i^{2a_i}\dd U=
+ \frac{\prod_i(2a_i-1)!!}{\prod_{j=0}^{A-1}(4+2j)},\qquad
+ A=\sum_i a_i ,
+\end{equation}
+with $(-1)!!=1$ and zero for any odd power. This follows by
+factoring a standard four-dimensional normal into radius and
+uniform direction, with radial moments from integration by parts.
+In particular the rational moments have polynomial bit length.
+No diagonalization of a matrix on the entire lattice is involved.
+\subsection{The exact comparison state}\label{sec:starting}
+Use the bottom row and then the vertical columns as a rooted tree
+(no wrapping links). For each free edge $e$ with endpoints $v,w$
+set $R_e(U)=f_v U_e f_w^{-1}$, where $f_v$ is the tree word from
+the root to $v$. Pullback by $R$ is the isometry \lean{Tensor.unfix}
+by conditional Haar invariance given the tree. Write $B_0$ for the
+differential of $R$ at identity in angle units. We use the same symbol
+on all links and on $\mc S$ from \cref{sec:micro}. It kills gradients
+and $B_0 T_0=I$, so $B_0\big|_{\mc S}$ has inverse $PT_0$.
+Each row has at most $4N+1$ signed occurrences. In particular all
+singular values on $\mc S$ lie in $[1,CN^2]$ by the inverse bound
+and the sum of squared row norms.
+
+In the following definitions $B$ is evaluated for the candidate
+$d$, and $s=3(N^2+1)$. On the full real link space set
+\begin{equation}\label{eq:cov}
+ M=N^2 d_s^*d_s+B^*B+(I-P),\qquad
+ \Sigma=\tfrac{x_i}{2}B_0 M^{-1/2}B_0^* .
+\end{equation}
+The extension $I-P$ acts on gradients, so the inverse root restricted
+to $\mc S$ is exactly the inverse frequency in
+\lean{Initialization.covariance}. This covariance is for the
+\emph{probability} density, hence the factor $1/2$.
+
+For each real coordinate take $S^{99}$ half-open bins partitioning
+$[-1/(8S),1/(8S))$ of width $w=1/(4S^{100})$, plus a symbol
+for the two tails together. Let $p_z$ be the exact probabilities
+of all joint digit strings for $\mathcal N(0,\Sigma)$. Retain
+strings with no tail symbol. For one triple with cell $C$, write
+\begin{equation}\label{eq:pixel}
+ F_C(e(a))=w^{-3/2}\one_C(a)/\sqrt{\rho(a)},\qquad
+ \rho(a)=\frac1{16\pi^2}\sinc^2(|a|/2),
+\end{equation}
+using $\sinc(t)=\sin(t)/t$ by continuity and extending by zero
+off the chart. The density follows from polar coordinates on the
+radius-two sphere of volume $16\pi^2$. It also equals the normalized
+\lean{Atlas.haarJac} there by equality of the pulled-back measures.
+In particular these columns are orthonormal. For the clean amplitude
+vector $(\sqrt{p_z})_{z\ {\rm retained}}$, take the product of
+these one-link maps followed by pullback by $R$. Call the resulting
+possibly subnormalized vector $\Phi$. It is exactly
+\lean{Tensor.idealCells} with the chart cell map, by
+\lean{Atlas.geometric_bin}, \lean{CellWaves.lean} and
+\lean{TreeWaves.lean}.
+
+\begin{lemma}[Input from the single well]\label[lemma]{lem:seed}
+For the good $d=m$ and all sufficiently large $S$ the uncut
+physical ground vector $\psi_i$ at $(x_i,1)$ obeys
+\[
+ \inf_{|\theta|=1}\|\Phi-\theta\psi_i\|\le S^{-8}+S^{-9}.
+\]
+\end{lemma}
+\begin{proof}
+We spell out which already proved comparison results are being used.
+Fix a link box of radius $d_0>0$ from \lean{Atlas.link_box} and
+the associated constants $K_0,C_0$ from \lean{Slice.constants}.
+Then $1000C_0\ge30000$. Choose the physical spectral diagonal at
+$(x_i,1)$ and put $r=x_i^{1/4}\le S^{-32}$. For $X>0$ and fixed
+$m$ the theorem \lean{Physical.Ramp.well_scale} gives simultaneously
+for $N\le S$, eventually,
+\[
+ \lean{Well.Fits}(1000C_0,m,N,r),\qquad
+ \tfrac{40}7\lean{Well.tolerance}(1000C_0,m,N,r)\le (S^{-9})^2.
+\]
+Here the scale bound arises from $100(1000C_0)(32+64m)N^{12}r
+\le S^{-18}$ eventually. With $N\ge2$, $m\ge36$ and $x_i>0$,
+\lean{Physical.pinned_gaussian} now gives distance up to phase
+at most $S^{-9}$ from the normalized chart Gaussian with the
+radial cutoff of radius $r$. Use \lean{Physical.gaussian_digit_error}
+with this same box and covariance. The additional hypotheses are
+$S\ge8$, $1/(8S)<d_0$, $16(1+X)/X\le S$ and
+$2(1+X)(3+6m)/X\le S$, all eventual. It gives the norm error
+$S^{-8}$ from that normalized vector to $\Phi$. This is the
+triangle inequality in \lean{ScheduledGaussian.lean} up to the
+point preceding any choice of a conversion isometry. A direct
+proof, including the replacement by exact bin masses, is given
+in \cref{sec:well}.
+\end{proof}
+
+\subsection{Computing and preparing the amplitudes}
+The circuit must produce an approximation to $\Phi$. An abstract
+existence result for an isometry or exact rounding of an unknown
+real probability alone would not establish the gate bound.
+
+\begin{lemma}[Uniform numerical bounds]\label[lemma]{lem:numerical}
+For all the candidates $2\le d\le S$ one has
+\begin{equation}\label{eq:covbounds}
+ \tfrac56 I\le M\le C S^2 I,\qquad
+ l I\le\Sigma\le u I,\qquad
+ l=c_X S^{-129},\quad u=C_X S^{-124},
+\end{equation}
+with positive constants independent of $d$. The entries of $\Sigma$
+and all successive one-coordinate regression coefficients and
+conditional variances can be computed to absolute error $2^{-q}$
+in $\poly_X(S,q)$ time.
+\end{lemma}
+\begin{proof}
+On $\mc S$ apply \lean{Oscillator.squared_lower} at strength one,
+valid for any reduction plan. The curl has norm at most $\sqrt8$
+by the four-edge square bound. The two directional bounds of
+\lean{lemma_two_linear} sum to $\|B\|^2\le32d$ for the specified
+plan, including the case of no reductions. This proves the first
+bound, and \eqref{eq:cov} and the bounds on $B_0$ give the second.
+For explicit rational inputs to the quadratures choose
+$0<X_-\le X\le X_+$ rational as in \cref{sec:compile}. One may take
+\[
+ c_X=\frac{X_-}{16(1+X_+)},\qquad C_X=256 .
+\]
+Indeed $\|M\|\le 8N^2+32d+1\le50S^2$ and
+$\|B_0\|^2\le3(N^2+1)(4N+1)^2\le150 N^4$ for $N\ge4$.
+The least singular value of $B_0^*$ is at least one.
+
+All entries of $M$ are rational of polynomial bit length.
+Compute $P=I-D_o(D_o^*D_o)^{-1}D_o^*$ by rational elimination.
+The gradient on based potentials is injective by connectedness.
+Minors of polynomial-size rational matrices of polynomial bit
+length have polynomial bit length by clearing denominators and
+the determinant bound. Compute $B$ by applying the linear word
+averages stage by stage. The derivative of normalization on
+tangents at $1$ is the identity, and the two tent weights have a
+common denominator at each stage. The product of these denominators
+and the product of the word lengths have polynomial bit length.
+This also describes a polynomial algorithm since there are only
+polynomially many stored links and offsets and the intermediate
+words use links of the immediately preceding stage.
+
+Choose a rational $L\ge\|M\|$ of order $S^2$, for example $50S^2$.
+Then
+\[
+ M^{-1/2}=L^{-1/2}\sum_{j\ge0}4^{-j}\binom{2j}j(I-M/L)^j .
+\]
+The coefficients are at most one and the norm ratio is at most
+$1-5/(6L)$. A polynomial number $O(L(q+\log S+1))$ of terms
+suffices, including the factors in \eqref{eq:cov} and conversion
+of entrywise to matrix error. Finite sums may be formed exactly
+over common rational denominators before scalar rounding. Products
+of a polynomial number of such matrices have polynomial bit
+length using the common denominator at each step.
+
+For any earlier coordinate set $A$ in a fixed ordering and next
+coordinate $i$ use the Gaussian conditional mean $a z_A$ and
+variance $v$ given by
+\[
+ a=\Sigma_{iA}\Sigma_{AA}^{-1},\qquad
+ v=\Sigma_{ii}-a\Sigma_{Ai},\qquad
+ l\le v\le u,\quad \|a\|\le \sqrt{u/l}.
+\]
+The residual is uncorrelated with the past and hence independent
+by the joint Gaussian characteristic function. Minimizing the
+variance of $Z_i-bZ_A$ over $b$ gives the two variance bounds.
+Also $a\Sigma_{AA}a^*\le u$ proves the norm bound. Rounding the
+matrix within $l/2$ leaves the principal blocks invertible with
+inverse norm at most $2/l$. The resolvent identity bounds the
+error of each inverse by $2/l^2$ times matrix error. Thus a further
+$O_X(1+\log S)$ bits beyond $q$ suffice for rational elimination
+and the stated precision. The empty prefix gives the ordinary
+one-dimensional marginal.
+\end{proof}
+
+For a prefix of interior digits use its vector of bin centres $z_A$
+to evaluate the next normal. This is a controlled computation on
+the prefix. Conditional on the \emph{digits} of the exact Gaussian
+the next law is a mixture over points in the prefix box. Every such
+point differs from $z_A$ by at most $\sqrt{s}\,w$. Translating a
+normal density of variance $v$ by $h$ changes its $L^1$ norm of
+difference by at most $|h|\sqrt{2/(\pi v)}$, by integrating its
+absolute derivative. Binning contracts this difference. The error
+per prefix in the $\ell^1$ norm of the transition law is therefore
+at most
+\[
+ C\sqrt{u/l}\sqrt{s}\,w/\sqrt{l}\le C_X S^{-31}.
+\]
+
+For implementation compute for each interior interval a nonnegative
+rational lower approximation to its probability under the centre
+law, with deficit at most $S^{-125}$. This can be done uniformly.
+The scalar density has derivative bounded by $C/v\le C_X S^{129}$
+in its argument. A uniform midpoint mesh of size at most $S^{-270}$
+suffices eventually, with ample slack. The density and its first
+derivatives in mean and variance have polynomial bounds where
+$v\ge l/2$, by the explicit formula and boundedness of
+$|t|^j e^{-t^2/2}$ for fixed $j$. The exponent evaluated on this
+bounded input region is of polynomial magnitude by
+\cref{lem:numerical}. Thus interval evaluation with polynomial bit
+precision gives the required lower estimate, clipping below at zero.
+One can use the derivative bound with the known $l$ to choose the
+mesh and subtract the quadrature error. Assign the remainder to the
+tail. This contributes at most $2S^{99-125}$ per step in $\ell^1$.
+Use an absorbing failure record after the first tail in both laws.
+
+By induction the $\ell^1$ error of the joint laws is bounded by
+$s(C_X S^{-31}+2S^{-26})=O_X(S^{-24})$. Indeed extending a law by
+a fixed stochastic kernel is a contraction, and changing the kernel
+costs its worst row error. The retained exact probabilities are
+unchanged by the absorbing convention. Since
+$(\sqrt a-\sqrt b)^2\le |a-b|$, the retained vector has norm
+error $O_X(S^{-12})$. The exact tail probability is at most
+$s u(8S)^2=O_X(S^{-120})$ by the union and second moment bounds.
+Use \cref{lem:compile} at each coordinate, uncomputing the
+probability list after the rotation. Prefixes are never enumerated.
+The state on retained strings has the desired nonnegative square
+roots, up to any further inverse-polynomial error budget.
+\subsection{A polynomial one-link conversion and exact tree words}
+Write $F$ for the isometry with columns \eqref{eq:pixel}. Let
+$\Pi^{(1)}_{J_0}$ be the one-link spin projection. With
+$v_0=S^{-120}<w/2$, replace each indicator on its cube by a product
+of three cutoffs, linear from zero to one on the two boundary strips
+of width $v_0$ in each coordinate and one in the interior. Denote
+the new map by $F_t$. Its columns have disjoint interiors and zero
+boundary values. They belong to the form domain by extension by
+zero. On this patch the metric and density and their necessary
+inverses and first derivatives are uniformly bounded. It follows
+for every coefficient vector $b$ that
+\[
+ \|(F-F_t)b\|\le C\sqrt{v_0/w}\|b\|,\qquad
+ \|\nabla F_t b\|\le C(1+1/v_0)\|b\|.
+\]
+The first estimate uses the volume of six strips, and in both
+estimates disjointness removes any factor of the number of cells.
+As the omitted Casimir is at least $J_0^2$, we obtain
+\begin{equation}\label{eq:pixelerror}
+ \|(I-\Pi^{(1)}_{J_0})F\|
+ \le C\left(\sqrt{v_0/w}+(1+1/v_0)/J_0\right)=O(S^{-10}).
+\end{equation}
+
+Form a rational complex matrix $A$ approximating
+$\Pi^{(1)}_{J_0} F$ in its spin basis within $S^{-12}$ in
+operator norm. For entry $(\psi,C)$ integrate
+$w^{-3/2}\overline{\psi(e(a))}\sqrt{\rho(a)}$ on $C$. This is a
+fixed three-dimensional integral with a polynomial bound on its
+first derivatives by \eqref{eq:pw}. Midpoint quadrature with
+inverse-polynomial mesh and the elementary evaluations above suffice,
+targeting entry error $S^{-12}$ divided by the product of the two
+matrix dimensions. Both dimensions are polynomial in $S$. Even
+though this quadrature cost grows with the inverse tolerance, the
+matrix is formed only at this one tolerance. In particular it is
+unnecessary to compute these integrals to exponential accuracy.
+
+By \eqref{eq:pixelerror}, $\|A-F\|=O(S^{-10})$ after embedding
+in Haar space. Each singular value of $A$ is within this distance
+of one. Therefore
+\[
+ F_{\rm spin}=A(A^*A)^{-1/2},\qquad
+ \|F_{\rm spin}-F\|=O(S^{-10}).
+\]
+Indeed the polar factor changes each singular value to one and
+preserves the two singular bases. Eventually $\|I-A^*A\|\le1/2$,
+so the binomial series as in \cref{lem:numerical} computes this
+specific isometry with polynomial cost in $S$ and the desired
+number of bits. One may check the series condition using a rational
+positive definiteness test, with arbitrary valid fallback on failure.
+Apply \cref{lem:compile} to the matrix. Telescoping over free links
+costs $O(S^{-8})$ in norm by the isometries. This tensor estimate
+also holds on entangled digits.
+
+To implement the pullback by $R$, add constant spin-zero functions
+on all tree links. Each residual word can be made by composing
+two-link pullbacks of the forms
+\[
+ h(U,V)\longmapsto h(U,U^{\pm1}V),\qquad
+ h(U,V)\longmapsto h(U,VU^{\pm1})
+\]
+where $U$ is always a tree link and $V$ a free link. For example
+successive left substitutions by $U_1,U_2$ give
+$h(U_1U_2 V)$ in the target argument, while the right substitutions
+are performed in reverse word order. The other variables stay
+unchanged. Each substitution preserves Haar measure, preserves
+the spin of the target by the representation law, and increases
+the allowed spin on its control by at most the target spin by
+polynomial degree. There are at most $4N(N^2+1)$ substitutions.
+Even charging every one to a single control fits into spin $J$.
+Use the successive upper bounds as input and output spaces of
+two-link isometries. Their entries are integrals over two unit
+quaternions of products of \eqref{eq:pw} with elementary word
+substitutions. Equation \eqref{eq:moments} and the fixed number
+of variables give polynomial bit complexity. Thus
+\cref{lem:compile} implements each of them. No global table for
+the tree isometry is used.
+
+\begin{proposition}[A valid warm register]\label[proposition]{prop:warm}
+There is a polynomial circuit producing a state supported on the
+spin-$J$ tensor space for every candidate. For $d=m$ it is within
+$O_X(S^{-8})$ in trace distance of the uncut initial ground state,
+for all sufficiently large $S$.
+\end{proposition}
+\begin{proof}
+Give all gate approximations in this section combined norm error
+at most $S^{-12}$ by dividing the budget among the polynomially
+many operations. In the ideal computation the retained vector
+after conversion and pullback differs from $\Phi$ by $O_X(S^{-8})$
+and the discarded probability is $O_X(S^{-24})$. The tail flag
+may be measured, replacing its failure branch by a fixed valid
+state. Together with \cref{lem:seed} this proves the estimate,
+since $\|vv^*-ww^*\|_1\le(\|v\|+\|w\|)\|v-w\|$. Finally discard
+work and test the validity of all spin labels, substituting spin
+zero everywhere if any label is invalid. This channel fixes the
+ideal converted state and is contractive in trace distance. Here
+and below trace distance means half the trace norm of the difference.
+Contraction follows by duality against effects $0\le E\le I$ and
+the unital positive adjoint. The same argument bounds the effect of
+finite gate errors using their vector error before discarding work.
+\end{proof}

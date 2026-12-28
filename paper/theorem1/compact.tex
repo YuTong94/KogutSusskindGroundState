@@ -1,0 +1,301 @@
+\section{Positive box sizes and the two infima}\label{sec:compact}
+We now fix $0<x_0\le x\le X$ and $0\le u\le1$. Use physical time,
+writing
+\[
+ H=\LL_{x,u}/x,\qquad
+ Z_H(s)=\Tr_{\phys} e^{-sH},\qquad
+ Q_H(s)=e^{s E_0(H)} Z_H(s).
+\]
+The potential added to $\LL_{x,0}/x$ is between zero and
+$16/x_0^2$. At any of the periods $s$ used below the tilted
+unnormalized sampled measure lies between $e^{-16s/x_0^2}$ times
+the unpinned measure and the unpinned measure, by the positive
+bridge formula on every microscopic interval. Thus for the
+normalized laws the density ratio lies between $e^{-16s/x_0^2}$
+and $e^{16s/x_0^2}$. The gauge average is harmless since both
+potentials are invariant.
+
+\subsection{Two fixed stops and a uniform square norm}
+For $N\ge N_*$ take $b_1$ and a physical time
+$\tau=32cb_1\lceil1/(32cb_1)\rceil\in[1,2]$ as in RH \S11.1.
+The first threshold is fixed small enough so the last possible
+spacing exceeds it and the first reduction fits under it. Thus
+$b_1$ stays between the threshold divided by $m$ and the threshold. We may increase $N_*$ for the
+two stops, keeping it uniform in $x,u$.
+At $2\tau,4\tau$ all terminal counts are multiples of 32.
+Choose the threshold so the probability of an ordinary failure
+through $b_1$ for the unpinned law is below $1/2$. The last
+counts are bounded above, and a fixed product box of small links
+lies inside the regular set with Haar mass bounded below. The
+action floor and upper bound there, and the common scalar of RH,
+give
+\[
+ \log Z_H(s)=sA_{b_1}+O(1),\qquad s=2\tau,4\tau .
+\]
+The bounded tilt changes only the $O(1)$. By spectral positivity
+and monotonicity of the shifted trace,
+\begin{equation}\label{eq:cap}
+ Q_H(2\tau)\le \frac{Z_H(2\tau)^2}{Z_H(4\tau)}\le C_* .
+\end{equation}
+Fix this cap now. In particular if the absolute log errors at both
+periods are at most $L_1$, we can take $C_*=\exp(3L_1)$.
+
+Use a second, smaller threshold, stopping at $b$ on the same list
+at period $2\tau$. It too is bounded below by a positive constant
+once the threshold is fixed and $N$ is sufficiently large. Both
+times $0,\tau$ are retained at every level in use. Let
+$\mu$ be the normalized sampled law with potential $u$ and
+$\mu_h$ its restriction to all plaquette distances at most
+$h r^\eta$ through $b$, with no renormalization.
+Choose the strict factor $h>0$ sufficiently small as in RH
+\S11.2--11.3. For that fixed $h$ decrease the second threshold
+until
+\begin{equation}\label{eq:smallmass}
+ C_*(1-\mu_h(1))\le10^{-6}.
+\end{equation}
+Here $\mu_h(1)$ means its total mass. This follows from RH's
+unrestricted failure probability and the bounded tilt. One
+can simultaneously require the stronger tolerance in RH
+\S11.1 for \lean{Microscopic.Compact}. The later lower bound on
+the probability of matching two bands need not be known to
+meet \eqref{eq:smallmass}.
+
+\subsection{Domination on the two observation planes}
+Let $\pi_i$, $i=1,2$, denote the spatial configurations at $0,\tau$.
+We use the following consequence of the regular history construction.
+\begin{equation}\label{eq:pair}
+  (\pi_1,\pi_2)_*\mu \ \ge\
+  c_*\,(\pi_1)_*\mu_h\otimes(\pi_2)_*\mu_h,\qquad c_*>0
+\end{equation}
+with common $c_*$ for the compact range. We give the argument
+specifying the analytic input from the verified conditional
+comparison. A direct proof of that local estimate from the same
+cube hypotheses appears in \cref{sec:twoband}.
+
+\begin{proof}[Proof of \eqref{eq:pair}]
+Let $\nu$ be the reference probability of RH Theorem 9.1 for this
+second stop. Use $\nu_s,\nu_o$ for its strict and ordinary
+restrictions. On ordinary histories the unnormalized bare weight
+divided by the reference weight is between
+$\exp(2\tau A_b-C)$ and $\exp(2\tau A_b+C)$ since $b$ is in a
+fixed positive interval, the terminal count is bounded, and the
+tensor sum has uniform coefficients. The ordinary ball lower bound,
+discarded mass below $1/2$ in the bare law, and bounded tilt give
+the same two-sided estimate for $Z_H(2\tau)$ after enlarging $C$.
+It suffices to prove \eqref{eq:pair} with $\nu_o$ on the left and
+$\nu_s$ on the right. More precisely fix $L_2\ge0$ such that
+on the ordinary event the normalized law has density relative to
+$\nu$ between $e^{-L_2}$ and $e^{L_2}$. This uses the bound
+on the ratio of \emph{history} measures in RH, since the test
+functions here may depend on the microscopic fields.
+
+Retain bands around the two observation planes. Begin with just
+the two spatial planes at the microscopic level. At a step with
+child spacing $r$, include in each parent band the projection of
+the child band enlarged by the reconstruction range and
+$\lceil A_0\log(1/r)\rceil+2$ parent layers. Band widths in
+physical time sum to at most $C_m b(1+|\log b|)$ since the
+increments are $O_m(r(1+|\log r|))$. They are below $\tau/8$
+for small enough second threshold, including the extra room for
+the two disjoint sets of pins used below.
+
+At the initial, coarsest stage the parent is product Haar.
+RH \S11.3 proves that any two bands separately extendible to
+strict fields admit a common extension whose plaquettes are
+at most $b^\eta/2$ from $1$. The estimate uses a frame with links
+within $C/D$ of identity for $D=\lfloor(h b^\eta)^{-1/2}\rfloor$.
+In this frame the signed curl of the logarithms is $O(D^{-2})$.
+Tapering over $D$ time layers preserves that bound since the change
+in taper on a face is $O(D^{-1})$. Undoing the frames exactly
+on the bands restores the source values. RH gives the frame
+construction using extensions from a boundary of dimension at
+most two into the three-sphere. In particular $h$ is chosen
+independently of the actual widths and of $b$.
+A chordal ball of radius $b^\eta/(16\pi)$ on each unused link
+keeps this extension ordinary by telescoping. The count is
+bounded and the radius bounded below for the fixed second
+threshold, so the conditional Haar mass is at least a common
+$c_0>0$. For example, if $n_h$ bounds the number of unused links
+and $0<r_h\le\min(1,b^\eta/(16\pi))$ is common to all these boxes,
+take
+\[
+                  c_0=(r_h^3/(3\pi^3))^{n_h}.
+\]
+A chord ball contains the round ball of the same radius. In its
+angle coordinates the density is at least $(2/\pi)^2/(16\pi^2)$,
+giving this bound by the Euclidean ball volume. In Fubini's formula the strict band marginal densities
+relative to unrestricted band Haar are at most one and are zero
+where no strict extension exists. This proves domination at this
+stage, with no measurable choice of the extension needed.
+
+For a descending step, fix two strict source parents and an ordinary
+target matching their corresponding bands. The three full-cube
+energies are $r S_r(\Phi_B(y))-r\log J_B(y)$ in the common star
+chart, at temperature $r$. Use the actual strict child restrictions
+for the sources and the ordinary one for the target. The comparison
+\lean{Neumann.Chart.comparison} states that the joint target
+readout dominates the product of the separate source readouts
+with loss $\exp(-l_r)$ given its \lean{Chart} data. We recall
+the hypotheses used here and how RH verifies them.
+\begin{itemize}
+\item There are at most $6v_r$ scalar coordinates. The cube widths
+are bounded. Counting labels in a parent cell gives growth bounded
+by $V_0(1+D)^3$. RH Proposition 3.1 gives the positive Hessian
+gap $g_0$ and exponentially summable derivatives through order
+three on a common enlarged cube. Its exterior gradient bound
+gives a difference at label $j$ bounded by
+$C e^{-\beta(D-d(i,j))_+}$ if the parent agrees to radius $D$
+at $i$. Smooth continuation outside the cube and the agreement
+and separation conditions, with $D=A_0\log(1/r)$, are verified
+in RH \S11.2. The required covariance and pinned marginal estimates
+are the established \lean{Neumann.weighted_covariance},
+\lean{Neumann.lemma_four_pins} and \lean{Neumann.lemma_five}.
+\item The full-energy minimum differs from the classical one by
+$O_m(r)$ in supremum norm from the bounded inverse rows.
+Its ordinary window of radius $b_0 r^\eta$ lies in the cube and
+gives regular children. For each strict source both its minimum
+and the coordinates of every strict preimage have size
+$O_m(h r^\eta+r)$. Choose $h$ so their difference lies in
+the thinner fixed window required by \lean{Neumann.Source}, then
+take the second threshold small. One may also reduce $h$ for
+the coarsest filling above. These constants are chosen from the
+same ordinary chart estimates before the second stop.
+\item The sets of labels needed to reconstruct the two child
+bands are disjoint. The corresponding internal gauges are disjoint
+projections of product Haar and have the product law. The two
+reconstruction functions use only the selected variables and the
+agreed parent bands. This is the \lean{Decode} requirement, with
+the entire internal Haar array as auxiliary space. All restrictions
+are Borel and concern the free coordinates alone, by gauge
+invariance of the tests. For each matching triple the source
+restrictions refer to that triple's two source cubes.
+\end{itemize}
+Taking $A_0$ large enough for the comparison and the common
+temperature cutoff as in RH \S11.2 gives
+\[
+ l_r\le C_m v_r(r^4+e^{-c_m r^{-\kappa}}).
+\]
+The $r^4$ term pays for the marginal estimate
+$r^{-1}e^{-\beta' D}$ after choosing $\beta' A_0\ge5$.
+This is a comparison of subprobability transitions, with no
+renormalization after the tests.
+
+For precision, suppose the target band law already dominates the
+two source band product by a factor $d_0'>0$. Disintegrate the
+three current finite measures over their band readings, using the
+joint reading for the target. These are standard Borel spaces.
+Use the incoming domination to restrict the target band law to
+$d_0'$ times the source product. The target conditional measure
+is defined almost everywhere for this smaller measure. Integrate
+the pointwise transition inequality against its conditional parent
+and the independent source conditionals. On every nonnegative
+child-band test this gives the next domination factor
+$d_0'e^{-l_r}$. Future restrictions enter only on the subsequent
+steps. Since $v_r\le C r^{-3}$ and the spacings are geometric,
+$\sum_{r<b}l_r\le C'$ uniformly. The change of measure costs one
+lower comparison for the joint law and two upper comparisons for
+the separate strict laws. This proves \eqref{eq:pair} with
+\begin{equation}\label{eq:matchconstant}
+                       c_*=c_0 e^{-C'-3L_2}.
+\end{equation}
+The same construction is the evidence used for
+\lean{Microscopic.CompactInput.histories} in RH \S11.
+\end{proof}
+
+\subsection{Extracting a gap without a restricted slab kernel}
+Let $K$ be the kernel of the physical projection composed with
+$e^{-\tau(H-E_0(H))}$, acting on the whole configuration space.
+It is real, symmetric and pointwise nonnegative up to null sets,
+of operator norm one. The heat semigroup law gives density
+$K(U,V)^2/Q_H(2\tau)$ for the left side of \eqref{eq:pair}
+relative to product spatial Haar. Define
+\[
+ H_0(U)=\|K(U,\cdot)\|_2,\qquad
+ H_i(U)^2=Q_H(2\tau)\,\frac{\dd(\pi_i)_*\mu_h}{\dd\Pi_s}(U),
+                 \quad i=1,2
+\]
+with $\Pi_s$ the spatial Haar probability. Both $H_i$ are chosen
+nonnegative. Since the full marginal is $H_0^2/Q_H(2\tau)$,
+$0\le H_i\le H_0$ and
+\[
+ \|H_0-H_i\|_2^2\le\int(H_0^2-H_i^2)
+          =Q_H(2\tau)(1-\mu_h(1))\le10^{-6}.
+\]
+Taking square roots in \eqref{eq:pair} gives the almost-everywhere
+inequality
+\[
+ K(U,V)\ge \sqrt{c_*/C_*}\ H_1(U)H_2(V).
+\]
+This argument needs no factorization of the strict event across
+the observation planes.
+
+Set $\zeta=\exp(-\tau\gap H)$. In the real span of the first two
+physical modes choose a real unit vector $f$ with
+$\|f_+\|_2^2=\|f_-\|_2^2=1/2$, by continuity of the difference
+on a half circle from a vector to its negative. Then
+$\ip{f}{Kf}\ge\zeta$. Suppose $\zeta\ge .99$. Each self-pairing
+$\ip{f_\pm}{K f_\pm}$ is at least $.49$, because the opposite
+self-pairing is at most $1/2$ and the cross term is nonnegative.
+Row Cauchy--Schwarz gives
+$\int f_\pm H_0\ge .49\sqrt2$. Thus
+$\int f_\pm H_i\ge .6$ by the square norm estimate. It follows that
+\[
+ 1-\zeta\ \ge\ \ip{|f|}{K|f|}-\ip{f}{Kf}
+       =4\ip{f_+}{K f_-}\ \ge\ 4(.6)^2\sqrt{c_*/C_*}.
+\]
+Otherwise $1-\zeta>.01$. Since $-\log\zeta\ge1-\zeta$, $\tau\le2$
+and $x\ge x_0$, this gives a uniform positive gap for $xH$.
+
+\subsection{An explicit bound for the other counts}
+The remaining finite set $4\le N<N_*$ could be handled by
+continuity and compactness. We give a lower bound to display the
+dependence on the history estimates. In physical time the kinetic
+operator is $D/2$ and the full multiplier has norm at most
+$B_*=(8N_*^4+16)/x_0^2$. Take time $20$. By the matrix elements
+of \eqref{eq:pw}, the one-link kernel of the free operator differs
+from $1$ by at most
+\[
+ \sum_{q\ge1}(q+1)^2 e^{-20q(q+2)/8}
+ \le\sum_{q\ge1}(4e^{-15/2})^q<1/2 .
+\]
+For the first inequality bound the matrix coefficient kernel at
+spin $q/2$ by the geometric mean of its two diagonal values, both
+$(q+1)^2$. Multiplication over links, the bridge bounds and Haar
+averaging show that the real kernel $K_{20}$ of the projected
+$e^{-20H}$ satisfies
+\[
+       a_*=e^{-20B_*}2^{-2N_*^2}\ \le K_{20}\le\
+       b_*=2^{2N_*^2}.
+\]
+Let $\psi>0$ be its unit ground vector and $\lambda=e^{-20E_0(H)}$.
+With $I_\psi=\int\psi\,\dd\Pi_s$ the eigenvalue equation gives
+$\psi\le b_* I_\psi/\lambda$, and the ground pairing gives
+$\lambda\ge a_* I_\psi^2$. Consequently
+\[
+ K_{20}(U,V)/\lambda\ge \rho\,\psi(U)\psi(V),\qquad
+                         \rho=(a_*/b_*)^2.
+\]
+Subtract this rank-one kernel from $K_{20}/\lambda$. The remainder
+is pointwise nonnegative and sends $\psi$ to $(1-\rho)\psi$.
+Its operator norm is at most $1-\rho$ by the weighted Schur test.
+Indeed bound the absolute quadratic pairing using
+$2|f(U)f(V)|\le |f(U)|^2\psi(V)/\psi(U)+
+|f(V)|^2\psi(U)/\psi(V)$ and symmetry. On the next physical
+eigenfunction the subtracted operator vanishes. Hence
+$e^{-20\gap H}\le1-\rho$.
+
+Combining the two ranges of counts proves
+\begin{equation}\label{eq:compactconstant}
+ \inf_{\substack{x_0\le x\le X,\ 0\le u\le1\\N\ge4\ {\rm even}}}
+ \gap\LL_{x,u}\big|_{\phys}
+ \ \ge\ x_0\min\left\{\frac{\rho}{20},\frac1{200},
+                          \frac{18}{25}\sqrt{c_*/C_*}\right\}>0 .
+\end{equation}
+In particular the matching probability does not enter the choice
+of the discarded-mass tolerance. This expression still depends on
+the RH thresholds and constants. Taking $x_0=\min(X,x_*)$ and
+using \cref{prop:weak} proves both infima in \cref{thm:main}.
+The same input estimates together with \cref{cor:match} are those
+of \lean{Physical.fiber_reduction}. The latter Lean implication
+is conditional. The mathematical constructions of its inputs are
+in these notes and RH.

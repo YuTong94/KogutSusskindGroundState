@@ -1,0 +1,431 @@
+\section{The gap in shrinking boxes}\label{sec:spectrum}
+The same sampled Gaussian ground term occurs at both lengths.
+Its value may be large. It will cancel exactly. This avoids a
+uniform Trotter estimate for an oscillator with an increasing number
+of high frequencies.
+
+\subsection{Sampled frequencies}
+Use $W_0,B,\mc S$ from \cref{sec:micro}. In coordinates where the
+constant fields have values $z_i/N$ on links of direction $i$,
+their Euclidean norm is $|z|$ and $B(z/N)=z$. Also $B$ kills
+spatial gradients, $\|B\|^2\le32m$, and $\operatorname{rank}B\le6$
+by \lean{lemma_two_linear}. The normalization $1/N$ matters
+in the next argument. At nonzero centred momentum $j$ the gradient
+occupies one spatial direction per colour. On the other the frequency
+is
+\[
+  2N\sqrt{\sin^2(\pi j_1/N)+\sin^2(\pi j_2/N)}\ge 4|j|.
+\]
+This follows from the two-component Fourier curl and
+$\sin v\ge2v/\pi$ on $[0,\pi/2]$. Counting complexified dimensions
+counts the correct real multiplicities, including the Nyquist modes.
+
+\begin{lemma}[Linear winding estimates]\label[lemma]{lem:winding}
+For any integer candidate ratio $d\ge2$ used in the draft plan,
+$\|B\|^2\le32d$. On $\mc S$ the squared frequency at strength
+one satisfies
+\[
+ W_0^2+B^*B\ \ge\ \tfrac56 I .
+\]
+\end{lemma}
+\begin{proof}
+In direction one the period is a convex combination of the row
+sums of the horizontal field, and in direction two it is a convex
+combination of the column sums of the vertical field. In fact the
+derivative of normalization on tangents at one is identity.
+The sums of connector derivatives cancel around a period. By
+linearity use the same offset for each segment of that period,
+so the middle paths concatenate, even at the unequal step. Repeat
+for each lower level. This proves the assertion, including
+annihilation of gradients and identity on period coordinates of
+constants.
+
+Write $p_y$ for the resulting distribution of the transverse row
+index. If there is no reduction then $N<32d$ and the squared norm
+of the row functional is $N\sum_y p_y^2\le N$. Otherwise let
+$n_1=\lfloor N/(32d^j)\rfloor$ be the first pitch and $K_1=n_1d^j$.
+In the first output units the sum of the higher offsets has the
+law of the difference of two independent uniform digits from
+$0$ to $d^j-1$, by base-$d$ expansion of each digit. Thus
+its masses are at most $1/d^j$. At each selected knot in
+microscopic units the first offset has weight
+$(n_1-|s|)_+/n_1^2$. Knots are at least $n_1$ apart, so their
+translated tents sum at most $1/n_1$ at each integer (at most
+two nonzero terms, including across the periodic boundary).
+The higher digits have distinct knot indices modulo $32d^j$.
+It follows that $\max p_y\le1/K_1$. Hence
+$N\sum p_y^2\le N/K_1\le32(1+1/n_1)\le32d$. The two functionals
+use disjoint link directions, giving the bound for $B$.
+
+Now write $Y=z/N+Y_f$ with zero-mean $Y_f\in\mc S$. For any
+mean-zero vector sequence on the cycle,
+\[
+ |r_y|^2\le\frac{N^2-1}{12N}\sum_j |r_{j+1}-r_j|^2.
+\]
+Indeed expand $r_y=N^{-1}\sum_j(r_y-r_{y+j})$ by telescoping.
+The coefficients of the differences, after subtracting their
+mean since the differences sum to zero, are up to sign
+$(j-(N-1)/2)/N$. Their squared sum gives the displayed constant.
+Apply this to the row sums of $Y_f$. Their first differences
+are signed row sums of $d_sY_f$ by telescoping in the other
+direction. Cauchy--Schwarz costs a factor $N$. Sum the two
+directional estimates after averaging the rows or columns to obtain
+$|B Y_f|^2\le N^2\|d_sY\|^2/6$. Thus
+\[
+ |z|^2\le\tfrac65 |BY|^2+6 |BY_f|^2,\qquad
+ \|Y_f\|^2\le N^2\|d_sY\|^2/16
+\]
+by the nonzero momentum bound for the last inequality.
+Adding proves the lower bound, with room to spare.
+\end{proof}
+
+\begin{lemma}[Two uniform sampled bounds]\label[lemma]{lem:mesh}
+Put
+\[
+ D_\delta^2=\frac{\sinh(\delta W_0)}{W_0},\qquad
+ A_\delta=\cosh(\delta W_0)+
+          \tfrac{\alpha\delta}{2}D_\delta B^*B D_\delta ,
+ \qquad
+ \lambda_i=\delta^{-1}\operatorname{arcosh} a_i ,
+\]
+where $D_\delta$ is the positive square root, $D_\delta^2=\delta I$
+on the kernel, and $a_i$ are the eigenvalues of $A_\delta$.
+Write $E_\delta(\alpha)=\tfrac12\sum_i\lambda_i$ and
+$e_f=\tfrac12\Tr W_0$. For $0<\delta\le1$ and $1/2\le\alpha\le1$
+there exist constants $\gamma>0,C$ depending only on $m$ such that
+\[
+ \min_i\lambda_i\ge\gamma,\qquad
+ e_f\le E_\delta(\alpha)\le e_f+C .
+\]
+If $96m\delta^2\le1$ we can take $\gamma=2/5$. In that case
+for $n\delta\ge t_*=40$ one has
+\begin{equation}\label{eq:meshlog}
+ |\log Z_n^{\rm G}(\alpha)+n\delta E_\delta(\alpha)|
+ \le \log(11/10).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We include a proof to make explicit the uniformity in the
+microscopic ultraviolet cutoff. We have
+\[
+ A_\delta-I=\tfrac\delta2 D_\delta
+    \left(\tfrac{2W_0}{\delta}\tanh(\delta W_0/2)
+                     +\alpha B^*B\right)D_\delta .
+\]
+On a positive frequency $\omega\ge4$ the first operator in
+parentheses is at least $8\tanh(2)$ since $\tanh(v)/v$ decreases
+for $v>0$. For $Y=z/N+Y_f$ in the orthogonal splitting one has
+$|z|\le |B Y|+\|B\|\|Y_f\|$. Consequently the parentheses dominate
+$c_m I$ and $D_\delta^2\ge\delta I$. Since
+$\cosh(\gamma\delta)-1\le\delta^2(\cosh\gamma-1)$ for
+$\delta\le1$, a sufficiently small $\gamma$ works.
+
+We can get the explicit floor without losing powers of $N$.
+Write $B_f$ for $B$ on the nonconstant transverse subspace, and on
+that subspace put $W=W_0$ and $D=(2W/\delta)\tanh(\delta W/2)$.
+Then
+\[
+ D^{-1}\le W^{-2}+\tfrac\delta2 W^{-1}
+\]
+by $\coth u=1+2/(e^{2u}-1)\le 1+1/u$. From \cref{lem:winding}
+and its proof, $\|B_f W^{-1}\|^2\le1/6$ and $\|B_f\|^2\le32m$.
+Thus
+\[
+ \|B_f D^{-1/2}\|^2\le
+ \tfrac16+\tfrac\delta2\sqrt{32m/6}\le\tfrac13,\qquad
+ \|D^{-1}\|\le \tfrac1{16}+\tfrac{\delta}8\le\tfrac3{16}
+\]
+when $96m\delta^2\le1$. For the middle term in the first bound
+use $\|B_f W^{-1} B_f^*\|\le\|B_f W^{-1}\|\|B_f\|$.
+Since $z=BY-B_fY_f$,
+\[
+ \|Y\|^2\le 2|BY|^2+(\tfrac23+\tfrac3{16})\ip{Y_f}{D Y_f}
+ \le 4\left(\alpha|BY|^2+\ip{Y_f}{D Y_f}\right).
+\]
+Hence $A_\delta-I\ge\delta^2 I/8$. This implies $\lambda_i\ge2/5$
+because $\cosh(2/5)-1<1/8$, as is seen from its positive series.
+
+Order both spectra increasingly. By min--max
+$\lambda_i\ge\omega_i$ and the lower energy bound follows.
+For the upper bound increase $A_\delta$ by
+$(\cosh\delta-1)P_0$, where $P_0$ is the constant projection.
+Concavity and monotonicity of $\operatorname{arcosh}$ on $[1,\infty)$
+give an upper bound on its trace by summing the function on the
+diagonal of this increased matrix in the free eigenbasis. Indeed
+each diagonal is a convex combination of the eigenvalues and
+the coefficients sum to one down every column as well. Take
+the tangent at $\cosh(\delta\omega_i')$ where $\omega_i'=\omega_i$
+for $\omega_i>0$ and $1$ otherwise. Its derivative equals
+$1/\sinh(\delta\omega_i')$. Dividing by $2\delta$ gives
+\[
+ E_\delta(\alpha)\le e_f+3+
+ \frac{\alpha}{4}\sum_i |B e_i|^2
+ \begin{cases}
+    1/\omega_i,&\omega_i>0,\\
+    \delta/\sinh\delta,&\omega_i=0,
+ \end{cases}
+ \le e_f+3+\tfrac14\operatorname{Tr}(B^*B).
+\]
+The last trace is at most $6\|B\|^2$. This bound does not estimate
+$D_\delta$ by its largest eigenvalue.
+
+For the partition function symmetrize the pin in
+\eqref{eq:amplitude} and set $y_j=D_\delta z_j$ on each slice.
+The determinant cancels the free widths, leaving coefficient
+$(2\pi)^{-s/2}$ per slice. The pair exponent, before its negative
+sign, is
+\[
+ \tfrac12\left(z_j^T A_\delta z_j+
+ z_{j+1}^T A_\delta z_{j+1}-2 z_j^T z_{j+1}\right).
+\]
+Both $D_\delta$ and $A_\delta$ commute with $O$. In a common
+frequency space of dimension $d_\lambda$ the kernel is Mehler
+with frequency $w=\sinh(\delta\lambda)>0$ and time parameter
+$\delta\lambda/w$. After $n$ steps the hyperbolic argument is
+$n\delta\lambda$. For the rotation $O_\lambda$ on this space,
+integrating with last argument $O_\lambda z_0$ gives
+\[
+ \frac{\exp(-n\delta\lambda d_\lambda/2)}
+      {\det(I-e^{-n\delta\lambda}O_\lambda)} .
+\]
+In detail, Gaussian integration cancels the factors
+$w/\sinh(n\delta\lambda)$ and gives the inverse square root of
+the determinant of $2\cosh(n\delta\lambda)I-O_\lambda-O_\lambda^T$.
+Factor this matrix as $e^{n\delta\lambda}(I-r O_\lambda)^T
+(I-r O_\lambda)$, $r=e^{-n\delta\lambda}$. The determinant of
+$I-rO_\lambda$ is positive by continuity from $r=0$.
+Its log has absolute value at most $-d_\lambda\log(1-r)$.
+
+Consequently the error in the log of every twisted integral and
+in the log of their Haar average is bounded for $u=n\delta$ by
+\[
+ -6\log(1-e^{-u\gamma})
+ -3\sum_{j\in\Z^2\setminus\{0\}}\log(1-e^{-4u|j|}).
+\]
+Use the floor on the first six sorted eigenvalues and the
+free lower bounds on all others. For the small mesh use $\gamma=2/5$. At time one the sum of the
+corresponding exponentials is at most
+$6+24\sum_{j\ge1} j e^{-4j}$ by counting square shells. This is
+below \lean{Oscillator.heatCap} at one, namely
+\[
+ C_{\rm heat}=512\sum_{j\ge0}(j+1)^2e^{-j}
+              =512\,\frac{1+e^{-1}}{(1-e^{-1})^3}<4096.
+\]
+For each frequency lower bound $w\ge2/5$ use
+\[
+ -\log(1-e^{-u w})\le
+ \frac{e^{-(u-1)2/5}}{1-e^{-2/5}}\,e^{-w}.
+\]
+Thus the log error is bounded by the logarithm of
+\lean{Oscillator.envelope} at $(1,2/5,u)$. For $u\ge40$ the latter
+logarithm is at most $4\cdot4096(2/5)^{15}<1/16$, since
+$e>5/2$ and $1-e^{-2/5}>1/4$. As $e^{1/16}\le16/15<11/10$,
+this proves \eqref{eq:meshlog} and verifies the specific
+\lean{Oscillator.Threshold}. The corresponding formal estimates are
+\lean{Mesh.floor}, \lean{Mesh.energy_ge}, \lean{Mesh.energy_le},
+\lean{Mesh.sampled_bounds} and \lean{ReferenceSpectrum.lean}.
+The standalone file \lean{theorem1/Threshold.lean} constructs
+the time $40$ as \lean{TheoremOne.forty} in this exact type.
+\end{proof}
+
+\subsection{A single slice under the tilted physical law}
+Write $P=P_N/x$. On a slice of the original lattice let $E_r$ be
+the event that some spatial plaquette fails the regular threshold
+at level $r$ of the group-valued exact blocking. Use only the
+levels $r\le b$. In angular tangent norm the following pointwise
+inequality holds with fixed constants.
+\begin{equation}\label{eq:exgradient}
+ x|\nabla P|^2\le C_m P+
+             \frac{C_m}{x}\sum_{r\le b}(x/r)^{C_m}\one_{E_r}.
+\end{equation}
+\begin{proof}
+For a regular prefix the differential of a step on tangents
+modulo gauge directions has norm at most $1+C_m r^\eta$ at regular
+uniform steps and at most $C_m$ at the initial one. For completeness,
+take left variations of each word in the averaged transport.
+Subtract an output gauge variation whose generator at an anchor is
+the weighted mean of the outgoing connector variations. In the
+returning connector term replace transport by the word by transport
+by the normalized mean link. Its operator error is $C_m r^\eta$
+since word and mean are that close by filling. The same bound
+handles the tangent projection and length normalization on
+comparing the straight middle variations in the output frame.
+All local errors have bounded stencil overlap. The remaining block
+of isometric transports is majorized by the matrix of nonnegative
+straight weights. For a uniform pitch $d$ its row sum is $d$ and
+column sum $1/d$ by the translated transverse tent sum and the
+tiling of each shifted row. Its square-norm bound is one. For
+the unequal step both sums are bounded in terms of $m$. The estimate
+passes to the quotient by minimizing over input representatives
+because of equivariance. This is the argument quantified in
+\lean{LemmaTwo.lean}.
+
+Before a first failure the product of these bounds is bounded since
+$\sum_{r\le b}r^\eta\le C b^\eta$. If there is no failure, curvatures
+at the remaining $O_m(1+\log R)$ inputs stay at most $C R^C b^\eta$.
+Indeed a sufficiently small input bound is multiplied at most by
+$C_m$ by a local filling and normalization, and the proposed upper
+bound tends to zero. Their sum also tends to zero. Apply the
+quotient bound through the end. At the final bounded lattice
+the differential of the squared distances costs at most
+$C_m\sqrt{P_N}$, and kills the simultaneous conjugation directions.
+If the first failure is at $r$, the subsequent scalar function is
+still gauge invariant and its full derivative costs at most a
+fixed constant per remaining step times a bounded terminal derivative,
+because the smoothed links stay in the closed unit ball.
+There are $O_m(1+\log(x/r))$ remaining steps, and the preceding
+bounded product acts on the quotient. This gives the other term
+in \eqref{eq:exgradient} after squaring and rescaling. This proof
+uses no smoothness of exact blocking at a zero average on a failed
+step. The corresponding formal first-failure bound is
+\lean{physicalPin_failure_bound}.
+\end{proof}
+\subsection{Refining just the longer trace}
+Write $Z(u)=\Tr_{\phys} e^{-u\LL_{x,1}}$ and take $u=2t$ for now.
+At refinement $j$ use $2^{j+1}\ell$ observations with mesh
+$\delta_j=2^{-j}\delta$. Write $L_j(\alpha)$ for the log of
+\eqref{eq:sample} with these parameters and let $\E_{j,\alpha}$
+be expectation at one marked observation in its normalized ring.
+For any $j$ and $\alpha\ge0$,
+\begin{equation}\label{eq:double}
+ 0\le L_j(\alpha)-L_{j+1}(\alpha)\le
+ \frac{u\alpha^2\delta_j^2}{16}\,
+        \E_{j,\alpha}\big[x|\nabla P|^2\big].
+\end{equation}
+This is \lean{Physical.Problem.doubling} for the bare problem.
+Here are details of the argument including the one-sided derivative.
+Work on the physical space and put $H=\LL_{x,0}$, $d=\delta_j$,
+$l=u/d$, $D_1=e^{-d\alpha P/2}$. At fixed $N,x$ the multiplier is
+bounded $C^4$, $H\ge0$ and the heat operator is trace class at all
+positive times. For $0\le s\le d$ write
+\[
+ F(s)=\Tr[(D_1 e^{-sH}D_1 e^{-(d-s)H})^l]
+ =\|e^{-sH/2}D_1 e^{-(d-s)H/2}\|_{2l}^{2l},
+\]
+using the Schatten norm and cyclicity. It is positive and symmetric
+under $s\mapsto d-s$. Its logarithm is convex. In finite spectral
+compressions of the operator inside the norm, the complex parameter
+$s+\ii t$ contributes left and right unitary factors. Apply the
+scalar three-lines inequality between any two vertical lines
+against a norm-one dual functional attaining the norm at the
+desired intermediate real point. This gives log convexity there.
+The finite compressions converge in the indicated norm by the
+heat factor of positive length, including at both endpoints.
+Pass to the limit. Thus $0\le\log F(0)-\log F(d/2)
+\le-(d/2)F'(0+)/F(0)$.
+
+Let $T=e^{-dH}$. The right derivative under the trace is legitimate.
+In fact $HD_1(H+1)^{-1}$ is bounded by the product rule since
+$\|\nabla f\|^2\le(2/x)\ip f{Hf}$ and the multiplier has bounded
+first two derivatives. Hence $HD_1 T$ is trace class. For any $C$
+with $C,HC$ trace class and range in the operator domain,
+$(e^{-sH}-I)C/s\to-HC$ in trace norm by averaging $-e^{-vH}HC$
+over $0\le v\le s$ and approximating $HC$ by finite rank operators.
+The other heat factor differentiates in trace norm at positive
+time by its spectral series. Splitting the product difference
+with $D_1T$ held fixed in the first term proves the claim.
+Differentiation and cyclicity now give
+\[
+ F'(0+)=-\tfrac l2\Tr\big([D_1,[H,D_1]]\,T(D_1^2 T)^{l-1}\big).
+\]
+Indeed the traces with $H D_1^2$ and $D_1^2 H$ in the commutator
+expansion coincide. Move the initial $H$ in $H(D_1^2T)^l$ to
+the end by taking diagonals in the $H$ eigenbasis. Both products
+are trace class. Commute $H$ through $T$ and rotate the last factor
+cyclically. The product rule gives the bounded multiplication
+$[D_1,[H,D_1]]=x|\nabla D_1|^2=x d^2\alpha^2 D_1^2|\nabla P|^2/4$.
+Consequently the tangent bound is exactly \eqref{eq:double} since
+$F(0)$ and $F(d/2)$ are the two successive traces.
+
+At fixed $N,x$, $L_j(1)\to\log Z(u)$ by
+\lean{Physical.Problem.trotter} with $d\downarrow0$ and $ld=u$.
+Equivalently put the commuting gauge average at closure. Conditional
+on endpoints the heat bridges for the kinetic term have continuous
+paths. Keep the bare potential weight throughout and pass to the
+limit in the Riemann sums for $P$. All weights are bounded by one
+under the finite free loop measure with that gauge closure, so
+dominated convergence and the bridge formula give the trace.
+The same monotonicity and limit hold for the short trace.
+
+Let $D_j=L_0(1)-L_j(1)$, and first suppose $D_j\le1$. Convexity
+of $L_j$ in $\alpha$, differentiation of the bounded insertions and
+cyclic symmetry imply
+\begin{align*}
+ \tfrac u2\E_{j,1}P
+ &\le L_j(1/2)-L_j(1)
+ \le L_0(1/2)-L_0(1)+D_j \\
+ &\le u\big(E_\delta(1)-E_\delta(1/2)\big)
+                +2\log(11/10)+o(1)+D_j\le C_{m,t_*}.
+\end{align*}
+The common $A$ of \cref{cor:match} cancels between strengths.
+In the unpinned measure the marked slice has the same distribution
+at every refinement by the heat semigroup law. It agrees with a
+spatial slice of the long RH history by taking that slice as origin.
+Thus $\Prob_{\rm bare}(E_r)\le C(x/r)^2\exp(-c_1 r^{-\kappa})$.
+The extra nonnegative pin costs can only decrease an unnormalized
+integral, and the worst ratio of normalizations is
+$\exp(C R^7+D_j)$ by \eqref{eq:target}. Consequently the expectation
+of the second term of \eqref{eq:exgradient} is at most
+\[
+ \frac{C_m}{x}e^{C R^7+1}
+ \sum_{r\le b}(x/r)^{C_m+2}e^{-c_1 r^{-\kappa}}=o(1).
+\]
+To check uniformity, $r^{-1}\ge b^{-1}$ and the fixed powers
+of $r^{-1}$ can be absorbed in half of the exponential. The remaining
+terms are summable with total at most $C\exp(-c_2 b^{-\kappa})$
+since $r^{-\kappa}$ grows by a factor at least $m^\kappa$ going
+backwards. Finally $b^{-\kappa}\ge e^{\kappa R}R^{2\kappa}$. No
+union over the increasing number of insertions is taken.
+
+By \eqref{eq:double}, $D_{j+1}-D_j\le C_{m,t_*}\delta^2 4^{-j}$
+as long as $D_j\le1$. Choose $x$ so the infinite sum is below one.
+Induction from $D_0=0$ and then the trace limit give the pair of
+one-sided estimates
+\[
+ \log Z(2t)\ge\log Z_{2\ell}(1)-O(\delta^2),\qquad
+ \log Z(t)\le\log Z_\ell(1).
+\]
+The second inequality requires no short-time half-strength comparison.
+
+\begin{proposition}[Weak-box gap]\label[proposition]{prop:weak}
+For the chosen $m$ there is $x_*>0$ independent of $N$ such that
+\[
+ \gap\LL_{x,1}\big|_{\phys}\ \ge\ \frac{\log 2}{41}>\frac1{60}
+ \qquad (0<x\le x_*,\ N\ge4\text{ even}).
+\]
+The numerical bound is in the units of $\LL$. The threshold $x_*$
+is not evaluated numerically.
+\end{proposition}
+\begin{proof}
+For counts in \eqref{eq:count}, use \eqref{eq:target} and
+\eqref{eq:meshlog} at the identical mesh. Both $A$ and $E_\delta(1)$
+drop out of the ratio, giving
+\[
+ 1+e^{-t\gap\LL_{x,1}}
+ \le e^{t E_0}Z(t)
+ \le \frac{Z(t)^2}{Z(2t)}
+ \le (11/10)^3 e^{o(1)}<3/2 .
+\]
+The middle inequality follows by summing
+$e^{-2t(E_i-E_0)}\le e^{-t(E_i-E_0)}$. Thus the gap is at least
+$\log(2)/(t_*+1)$. For the rational comparison use
+$\log 2=2\operatorname{arctanh}(1/3)>2(1/3+1/81)>41/60$.
+The formal version
+\lean{Physical.MatchData.gap} uses the same three comparisons with
+log tolerance $1/100$, and $1/20$ as a bound on the refinement loss.
+These tolerances hold after decreasing the threshold for $x$.
+
+For $N<m^2R^2$ we use \lean{Physical.small_count} in
+\lean{FiniteCount.lean}. It says for fixed $1<m$, $m\ge36$ and
+all sufficiently small positive $x$, every $N\ge2$ in that strict
+range has physical gap at least $7/10$. Its Hamiltonian uses the
+same profile and the same nominal plan, including an empty plan.
+This is the established single-well estimate and is independent
+of the history comparison. For a direct proof see
+\eqref{eq:independentwell}. Taking the smaller gap and a common
+smaller $x_*$ proves the assertion, including equality in the count
+threshold by the first case. The standalone Lean lemma
+\lean{TheoremOne.small_box_of_fiber} verifies the numerical conclusion
+given \lean{FiberInput} at this time. It leaves the construction of
+that input as a hypothesis.
+\end{proof}

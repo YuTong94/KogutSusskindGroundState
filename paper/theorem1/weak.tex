@@ -1,0 +1,454 @@
+\section{The statement and the terminal chart}\label{sec:weak}
+Use unit quaternions for $G=\su$, with Haar probability and metric
+of the round sphere of radius two. A vector $a\in\R^3$ is identified
+with a pure imaginary quaternion and
+$e(a)=\exp(a/2)$ has distance $|a|$ from $1$ when $|a|\le 2\pi$.
+On the $N$ by $N$ periodic square use the positive spatial bonds and
+let $D$ be the sum of their positive Casimirs. Let $V$ be the sum
+of $2-\tr U_p$ over the spatial plaquettes. Write
+\[
+ \LL_{x,u}=\tfrac x2 D+x^{-1}(2N^2 V+uP_N),\qquad
+ P_N=2\sum_{i=1}^2 |Y_i-1|^2 .
+\]
+Here $Y_i$ are the draft's two straight periods after the successive
+averages. Use first count $32m^j$ maximal with $32m^{j+1}\le N$,
+knots $\lfloor iN/(32m^j)\rfloor$, and then $j$ reductions by $m$.
+If the first count does not exist, use no reduction. The first
+pitch is the floor of the ratio of the two counts. Each reduction
+of pitch $d$ averages the transports from an anchor $v$ to its
+next anchor $w$ along $v,v+s,w+s,w$. Use coordinate order on
+the outgoing connector, the straight middle path and the reversed
+outgoing connector at $w$. The spatial offsets are independent
+with masses $(d-|s_i|)_+/d^2$, and there is no time offset.
+All averages are quaternion vector averages.
+
+For the pin send each mean $q$ to $q/h(|q|)$, using conjugation
+on reversed links. Use \lean{Smoothing.profile}, the explicit
+$C^4$ denominator of \lean{Smoothing.lean}. It equals $1/2$ for
+$t\le9/20$ and $t$ for $t\ge11/20$. For $9/20\le t\le11/20$
+write $v=10t-9/2$ and put
+\[
+ h(t)=\tfrac12+\tfrac1{10}\sum_{j=0}^{10}
+       \binom{10}{j}v^j(1-v)^{10-j}(j/10-1/2)_+ .
+\]
+Convexity gives $h(t)\ge\max(1/2,t)$. At the left endpoint the
+nonconstant terms vanish to order six, and at the right endpoint
+the difference from the linear rule does likewise by symmetry.
+This is an allowed smoothing of draft \S2. The spacetime measure
+uses exact normalization to unit length with the straight fallback
+at a zero mean, as in RH \S3.2. We will prove agreement of the two
+rules on regular histories through the stopping scale.
+
+\begin{theorem}[Draft Theorem 1]\label{thm:main}
+There is a sufficiently large dyadic $m$ such that, for every fixed
+$X>0$, on the vertex-gauge-invariant subspace of product Haar $L^2$,
+\[
+ \inf_{\substack{N\ge4\ {\rm even}\\0<x\le X}}\gap\LL_{x,1}>0,
+ \qquad
+ \inf_{\substack{N\ge4\ {\rm even}\\0\le u\le1}}\gap\LL_{X,u}>0 .
+\]
+For fixed polynomial-time computable $X$, a circuit family prepares
+the vacuum of $\LL_{X,0}$ to trace distance $\varepsilon$, conditional
+on a success flag of probability at least $2/3$. For
+$0<\varepsilon<1/4$ the elementary gate count, classical work,
+workspace and Peter--Weyl spin cutoff are polynomial in $N$ and
+$1+\log(1/\varepsilon)$, with constants allowed to depend on $X$.
+The output is compared in the uncut space. The algorithm needs no
+energy oracle.
+\end{theorem}
+
+Fix the time aspect $0<c\le1/4$ sufficiently small for RH and
+then a dyadic $m\ge36$ sufficiently large there. All limits below
+are for fixed $m,c$. The high powers of these fixed constants in
+error bounds will cause no difficulty. The finite-volume spectral
+theory, simplicity of the ground state, and the identification of
+the electric form are as in \lean{PhysicalSpectrum.lean},
+\lean{GroundGap.lean} and RH \S10.3. In particular the unrestricted
+ground state is positive, simple and physical. Energies are in units
+of $\LL$ unless a physical time $T$ is specified.
+
+For clarity, at fixed $N,x$ the kinetic operator has a tensor
+eigenbasis with polynomial one-link multiplicities as in
+\eqref{eq:pw}. It has compact resolvent and finite heat trace for
+every positive time. Bounded real multiplication preserves the
+form domain, compact resolvent and trace bound up to an exponential
+factor by min--max. Its heat kernel lies between positive constant
+multiples of the kinetic heat kernel at fixed time by the bridge
+formula of RH \S6. The latter is strictly positive, for example by
+chaining short steps using its local lower bound. A real ground
+vector cannot have nonzero parts of both signs since taking its
+absolute value would then strictly increase its heat pairing.
+Such a vector of one sign is strictly positive up to sign by the
+kernel equation, ruling out orthogonal real ground vectors.
+The operator is real, so the complex ground line is simple too.
+Every gauge action preserves its positive unit vector. Haar
+averaging therefore leaves the bottom unchanged and computes
+the orthogonal projection onto the physical subspace.
+
+\subsection{Which traces have to match}
+Set $\eta=49/100$, $\kappa=1-2\eta=1/50$ and $R=\log(1/x)$.
+For now take $x\downarrow0$ and
+\begin{equation}\label{eq:count}
+ N\ge m^2R^2,\quad a=x/N,\quad
+ \frac{x}{mR^2}< b\le\frac{x}{R^2},\quad
+ K=b/a,\quad \sigma=c/N,\quad \delta=K\sigma=cb/x .
+\end{equation}
+Here $b$ is the largest such listed spacing below or equal to the
+upper threshold, and $L$ is its spatial count. RH Theorem 9.1, or
+\lean{Weak.split_exists}, supplies this split into fine and remaining
+plans. In particular $L\le mR^2$, since intervals are at least nominal
+length. The first pitch is between $m$ and $m^2$, and at least one
+reduction has been made. The number of microscopic steps between
+observations is exactly $K$, also for unequal spatial pitches.
+
+Choose $t_*=40$ and put
+\[
+ \ell=32\left\lceil\frac{t_*}{32\delta}\right\rceil,\quad
+ t=\ell\delta,\qquad n=k\ell,\quad k=1,2 .
+\]
+The proof of \cref{lem:mesh} checks this choice against
+\lean{Oscillator.Threshold}. For sufficiently small $x$,
+$t_*\le t<t_*+32\delta\le t_*+1$ and $96m\delta^2\le1$. Physical time in RH is $T=xkt$.
+Both torus sizes meet the hypotheses there with one spatial grid
+and one list. Write $v_b=nL^2\le C R^6$. Take $1/2\le\alpha\le1$,
+and denote the sampled trace by
+\begin{equation}\label{eq:sample}
+ Z_n(\alpha)=\Tr_{\phys}
+          (e^{-\delta\alpha P_N/x}e^{-\delta\LL_{x,0}})^n .
+\end{equation}
+The trace is an integral of the indicated multipliers at the retained
+planes against the unnormalized RH law. This uses composition at
+fixed endpoints and the commuting gauge projection. There are $nK$
+microscopic intervals and no extra normalization at closure.
+Let $I_{k,\alpha}$ denote the part of this integral on histories
+passing all RH tests, with both final periods within quaternion
+distance $x^\eta$ of $1$ at all $n$ observations.
+
+Our target in the first three sections is a common number $A$ with
+\begin{equation}\label{eq:target}
+ \log Z_n(\alpha)=kt A+\log Z_n^{\rm G}(\alpha)+o(1),\qquad
+ \log Z_n(\alpha)\ge\log Z_n(0)-C R^7 .
+\end{equation}
+The Gaussian trace $Z_n^{\rm G}$ uses the \emph{same} mesh and will
+be specified in \cref{sec:micro}. All errors are uniform in
+\eqref{eq:count}, in the two lengths, and in the indicated strengths.
+In fact we will only need $(k,\alpha)=(1,1),(2,1),(2,1/2)$.
+
+\subsection{Restricting the integral}
+Let $\mc U_b$ be the set of regular fields at the last level, and
+write $\Pi$ for product Haar there, on $3v_b$ links. RH Theorem 9.1
+and RH (the restricted density identity of \S7.1) give the contribution
+with all tests through $b$ as
+\[
+ \one_{\mc U_b}\exp(C_k-S_{*,k})\,\dd\Pi,\qquad
+ C_k=k C_1,\qquad
+ |S_{*,k}-S_b|\le C v_b b^4 \quad\text{on }\mc U_b.
+\]
+The constant is $C_1=xt A_b$ for the RH rate $A_b$. Here
+$S_{*,k}$ includes the actual logarithmic error. We take a Borel
+gauge-invariant version. Indeed the regular pushforward is invariant
+under all terminal gauges since they lift to microscopic gauges at
+the anchors, and the straight fallback is equivariant. First clamp
+a Borel density on the regular set to the displayed lower and upper
+bounds and set it to zero elsewhere. This changes it only on a null
+set. Average it over terminal gauges. By Fubini it represents
+the same measure, is invariant at every field, and lies between
+the same two positive pointwise bounds on $\mc U_b$ by invariance
+of $S_b$. Take its negative log after removing $C_k$ there, and set
+$S_{*,k}=0$ off $\mc U_b$. This choice avoids comparing different
+versions of a density on a tree section of zero product measure.
+
+In the notation of RH Corollary 2.4 write $F_{b,X}$ for the
+\emph{dimensionless} positive cell form at $X$. We use its extension
+by the same scalar kernel on each of the three colours. With the
+cutoff tree logarithms $\chi_X$ of RH, the estimates needed here are
+\begin{align}
+ S_{*,k}&\ge-C v_b\quad\text{on }\mc U_b,\qquad
+ S_{*,k}\le C v_b\quad\text{on the link ball of radius }\pi x^2 ,
+ \label{eq:floor}\\
+ \left|S_{*,k}-b^{-1}\sum_X F_{b,X}(\chi_X,\chi_X)\right|
+ &\le C v_b b^{47/100}\quad\text{on }\mc U_b .\label{eq:rhquad}
+\end{align}
+For the ball use $\pi x^2=o(\sqrt b)$ and RH (12). In particular
+the chordal box of radius $x^2$ in \lean{Haar.box} is included.
+Enlarge $J\ge0$ to use $J(3v_b)$ in both bounds of \eqref{eq:floor}.
+
+On the restricted histories the normalized averages up to $b$ are
+exactly the smoothed ones for $P_N$. Indeed every contributing word
+on each small stencil is within $C_m r^\eta$ of the straight word
+at spacing $r$ by filling, so the average is in the upper linear
+part of the denominator. Thus each observation uses only the
+remaining spatial plan $r_b$ starting at $b$. Its depth is
+$O_m(1+\log R)$ and every single step has bounded first three
+derivatives and bounded overlap, with the bound allowed to depend
+on $m$. The resulting derivatives of orders up to three cost
+$C_m R^{C_m}$ in the maximum norm by the chain rule. This also
+holds along straight angle segments in the small terminal chart.
+Hence on the link ball of radius $x^2$ the total sampled cost is
+$O(R^C x^3)$ and the periods pass the cuts. Integrating over this
+ball, whose Haar probability is at least $(c_1 x^6)^{3v_b}$, gives
+$I_{k,\alpha}\ge \exp(C_k-C R^7)$.
+
+The unpinned integral with regular histories is at most
+$\exp(C_k+C v_b)$ and is at least half the full unpinned integral
+by RH. Thus $I_{k,\alpha}/Z_n(0)\ge e^{-C R^7}$. A failed period
+cut costs at least $2\alpha\delta x^{-\kappa}$ in the exponent of a
+nonnegative insertion. The unrestricted unpinned failure probability
+for any RH test is at most $C R^6 e^{-c_2 b^{-\kappa}}$. Consequently
+\begin{equation}\label{eq:discard}
+ 0\le\frac{Z_n(\alpha)-I_{k,\alpha}}{I_{k,\alpha}}
+ \le e^{C R^7}\left(C R^6 e^{-c_2 b^{-\kappa}}+
+                         e^{-\delta x^{-\kappa}}\right)=o(1).
+\end{equation}
+The estimate uses only the cost of a single failed cut, independent
+of which cut failed. In particular it is a relative estimate even
+if the pinned trace is a very small fraction of the unpinned trace.
+
+\subsection{Exact Haar coordinates at the terminal scale}\label{sec:haar}
+On each slice use the spatial tree of \lean{Haar.onTree} with the
+horizontal row from the origin, omitting its wrap, and the upward
+vertical columns without their wraps. Its transport change of variables
+takes tree links to independent Haar gauges at the nonroot sites.
+Conditional on these, all other links still have product Haar law
+after tree fixing, by translations. Denote the temporal root links
+after this operation by $h_0,\ldots,h_{n-1}$. Set $g_0=1$ and
+$g_{j+1}=g_j h_j$ up to $j=n-2$. Conjugate slice $j$ by $g_j$
+and transform temporal links by left and right endpoint multiplication.
+Now the root links are $1$ except for the last, which is
+$\Omega=h_0\cdots h_{n-1}$. The change to $g_1,\ldots,g_{n-1},\Omega$
+is triangular for Haar, so $\Omega$ has precisely probability Haar
+measure. The integrand is independent of all removed gauges.
+
+Write $\tau j=j+1\bmod n$, $w_j=1$ for $j<n-1$ and
+$w_{n-1}=\Omega$. Conditional on the root variables the nontree
+spatial links and the nonroot temporal links after right multiplication
+by $w_j^{-1}$ are independent Haar variables before weighting.
+Use coordinates $z=(A_j,u_j)_{j<n}$ by writing the spatial links as
+$e(A_j)$ and the temporal links as $e(u_j)w_j$, setting $A_j=0$ on
+the tree and $u_j(o)=0$ at the origin. There are $L^2+1$ free
+spatial triples and $L^2-1$ temporal triples per slice, giving
+$6v_b$ real variables. Restrict each triple to the open ball
+of radius $2\pi$, discarding only a Haar-null antipode. Write
+$U_\Omega(z)$ for the reconstructed field and $\mc D_\Omega$ for
+the points in this product with $U_\Omega(z)\in\mc U_b$ passing the
+two cuts in every slice. This is precisely \lean{Weak.domain}. Put
+\[
+ S_\Omega(z)=S_{*,k}(U_\Omega(z)),\quad
+ V_\alpha(z)=\frac{\alpha\delta}{x}\sum_j P_{r_b}(e(A_j)),\qquad
+ W(z)=-\sum_{a\ {\rm free\ triple}}\log\sinc^2(|a|/2).
+\]
+Here $\sinc u=\sin(u)/u$ with value one at zero. The spatial pin
+$P_{r_b}$ uses the remaining plan. The volume of the radius-two
+three-sphere is $16\pi^2$ and its exponential Jacobian is
+$\sinc^2(|a|/2)$. Hence, as an exact identity,
+\begin{equation}\label{eq:physical}
+ I_{k,\alpha}=e^{kP_*}\int_G\int_{\mc D_\Omega}
+     e^{-S_\Omega(z)-V_\alpha(z)-W(z)}\dd z\dd\Omega,\qquad
+ P_*=C_1-2\ell L^2\log(16\pi^2).
+\end{equation}
+In particular there is no factor for choosing a conjugacy class
+of $\Omega$. This also explains why dividing by the group volume
+an extra time at the temporal seam would change the gap argument.
+
+\begin{lemma}[Two inclusions]\label[lemma]{lem:domain}
+Uniformly in $\Omega$, with the maximum over free triples,
+\[
+ \{\|z\|_\infty\le x^{99/200}\}\subset\mc D_\Omega
+ \subset\{\|z\|_\infty\le d_0\},\qquad
+ d_0=4\pi L^4 x^\eta .
+\]
+\end{lemma}
+\begin{proof}
+For the first inclusion the plaquettes are products of at most four
+small rotations after transporting across the seam. Their distances
+are at most $4x^{99/200}=o(b^\eta)$. The remaining plan on a
+constant identity input gives identity periods. Its derivative bound
+gives a displacement at most $C R^C x^{99/200}=o(x^\eta)$.
+
+For the second inclusion the spatial tree-gauge bounds are
+\lean{Retained.space_bound} and \lean{Retained.time_bound} in
+\lean{UpperTests.lean}. Their hypotheses are the open logarithm
+chart, a large remaining plan (all reductions have ratio at least
+$m$), unit $w_j$, and $0<b\le x$. They give the displayed spatial
+bound and $2\pi L x^\eta$ for the temporal variables.
+
+Here is a direct estimate for this range of parameters. Each
+terminal interval has length at most $(1+1/m)b$, by summing the
+initial intervals. Thus $R^2/(1+1/m)\le L\le mR^2$. The remaining
+plan has only uniform steps. Set $\Delta=b^\eta$ and let $p$ be the
+product of their pitches so far, starting at $p=1$. At count $L/p$
+the plaquette bound is at most $p^3\Delta$. Indeed the one-step
+filling estimate in \cref{sec:well} changes a blocked link from
+the straight line by at most $C m^2p^3\Delta$ in round distance,
+and increases the curvature bound by at most $m^3$. The smallness
+needed for exact normalization holds since $L^3\Delta=o(1)$.
+Straight segments concatenate around the old winding. Hence one
+step changes it by at most
+\[
+ \frac{L}{pm}\,C m^2p^3\Delta=C L m p^2\Delta .
+\]
+Summing over the geometric list $p\le L/m$ costs at most
+$C_m L^3\Delta$. The winding cuts therefore bound both original
+root windings in round distance by $\pi x^\eta+C_m L^3\Delta$.
+A spatial tree path closed by an edge has length at most $4L+1$.
+Ordering its steps on the cover costs $O(L^2)$ plaquettes and
+leaves bounded powers of the two windings. Thus every spatial
+angle is at most $C_m L^3 x^\eta\le4\pi L^4x^\eta$ eventually.
+Along each tree edge both spatial transports are one, so the mixed
+plaquette bounds propagate the temporal root value in round
+distance by at most $2L\Delta$ along the entire tree path. The
+principal chart identifies these distances with angle norms.
+\end{proof}
+\subsection{Unwrapping the seam and the word estimate}\label{sec:words}
+Put $O=\Ad\Omega$ on the imaginary quaternions, extending by the
+identity on real scalars. Extend $Z=(A,u)$ periodically in space and
+by $Z_{j+qn}=O^q Z_j$ in time. Indeed the change of frame by
+$\Omega^q$ on layer $j+qn$, $0\le j<n$, removes $w$ from the
+last edge of each period. It changes all angles in that period by
+$O^q$. For reversed edges in this frame use the negative of the
+forward angle. A rooted loop of RH is closed on the cover itself,
+so its product in this frame at a root in the original period is
+the actual group product there. This applies even to a loop passing
+through many translates of that period.
+
+Let $\pi_X$ be the RH linear tree projection on the cover. Define
+\begin{align}
+ F_\Omega(z)&=b^{-1}\sum_{X\bmod\Lambda} F_{b,X}(Z,Z)
+   =b^{-1}\sum_{X\bmod\Lambda}F_{b,X}(\pi_X Z,\pi_X Z),\label{eq:linear}\\
+ Q_{\Omega,\alpha}(z)&=F_\Omega(z)+
+         \frac{\alpha\delta}{2x}\sum_{j=0}^{n-1}|B_b A_j|^2,\label{eq:q}\\
+ J_b(\Omega,\alpha)&=\int_{\R^{6v_b}}e^{-Q_{\Omega,\alpha}(z)}\dd z .
+ \label{eq:jb}
+\end{align}
+Here $\Lambda$ denotes the periods, and $B_b$ is the linear period map
+of $r_b$. The second equality of \eqref{eq:linear} uses that the
+difference from $\pi_X$ is a gradient of at most polynomial growth,
+annihilated by the absolutely summable cell form (RH Corollary 2.4).
+All terms on the right converge absolutely. In particular the
+field in this formula is extended with the twist \emph{before}
+applying the form.
+
+\begin{lemma}[The fields \lean{maxwell} and \lean{words}]\label[lemma]{lem:half}
+For some fixed $C_0$ and integer $p\ge 8$, for example $p=34$
+after increasing $C_0$, put $d=C_0 R^p x^\eta$. Then
+\begin{equation}\label{eq:maxwell}
+ \sum_j\big(\|\curl_s A_j\|^2+
+   \|A_j+d_{\rm v}u_j-O_j A_{\tau j}\|^2\big)\le C_0 x F_\Omega(z)
+\end{equation}
+on the whole space, with $O_j=\Ad w_j$ and $d_{\rm v}$ the forward
+spatial gradient in angle units. On $\mc D_\Omega$ there is a
+countable family of bilinear forms $f_i$ and pairs of lists $u_i',v_i'$
+of pure imaginary letters of norm at most $d$ such that, writing
+$h_i=1+\#u_i'+\#v_i'$ and $\mathfrak l(u)=\operatorname{angularLog}
+(\prod_{a\in u}e(a))$,
+\begin{align}
+ \sum_i\|f_i\| h_i^3&\le C_0 R^p,\qquad
+ F_\Omega=b^{-1}\sum_i f_i\left(\sum u_i',\sum v_i'\right),\label{eq:terms}\\
+ \left|S_\Omega-b^{-1}\sum_i f_i(\mathfrak l(u_i'),\mathfrak l(v_i'))\right|
+ &\le \tfrac12 C_0 R^p x^{47/100}.\label{eq:halfwords}
+\end{align}
+\end{lemma}
+\begin{proof}
+Apply RH Corollary 2.4 to the bounded lifted field. Summing its
+local trace inequality over one period costs bounded multiplicity
+even across the seam, since a simultaneous colour rotation preserves
+the cell value. Its right side is $C b F_\Omega$. The mixed curl
+in \eqref{eq:maxwell} has the opposite sign to RH's temporal curl,
+with the same squared norm. Use $b\le x$. Also $F_\Omega$ is a
+continuous quadratic form with $F_\Omega(z/2)=F_\Omega(z)/4$,
+which completes \lean{Weak.Maxwell}.
+
+Use one index $i=(X,e,f)$ per root and pair of lifted edge slots
+of its nontree tensor. Extend each bilinear form to quaternions by
+first projecting onto the imaginary part. Take the two lists of
+transported signed angles along the corresponding tree loops. These
+are the data of \lean{Weak.Terms}. Their sums are exactly the
+entries of $\pi_X Z$. The word lengths are $O(1+D)$ for the maximum
+of the two slot radii $D$. RH's exponential sum implies the third
+moment in \eqref{eq:terms} is at most $C v_b$. By \cref{lem:domain}
+each letter has norm at most $d_0\le C_m R^8 x^\eta$.
+
+The RH cutoff log equals the chosen shortest angular log when
+$h_i d_0$ is below a fixed small constant. Otherwise both are
+bounded in norm by a fixed constant, so their bilinear evaluations
+differ by at most $C\|f_i\|(h_i d_0)^3$. This handles antipodes
+without choosing a continuous logarithm there. It follows from
+\eqref{eq:rhquad} that the cost in \eqref{eq:halfwords} is at most
+\[
+ C v_b b^{47/100}+ C v_b d_0^3/b
+ \le C_m(R^6+R^{32}) x^{47/100}.
+\]
+Here the letter bound used to prove the estimate is $d_0$, independent
+of the choice of $p$. This allows the \emph{same} $p$ to control
+both the radius and the residual. Increase $C_0$ and then decrease
+the threshold for $x$. This gives \lean{Weak.HalfWords} including
+its factor $1/2$.
+\end{proof}
+
+\begin{proposition}[Relative comparison on the terminal space]\label[proposition]{prop:relative}
+Uniformly in the stated parameters,
+\begin{equation}\label{eq:relative}
+ I_{k,\alpha}=e^{kP_*}\left(\int_G J_b(\Omega,\alpha)\dd\Omega\right)
+                    \exp(o(1)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a list with letter norms $\le d_0$ and length $h$,
+$\|\mathfrak l(u)-\sum u\|\le C(hd_0)^2$ and
+$\|\mathfrak l(u)\|\le h d_0$. For small total length this follows
+by expanding the exponentials and then the logarithm through
+first order, with the tail bounded by the exponential series.
+For large total length use the triangle inequality and the shortest
+log. Thus replacing both angular logs by sums in \eqref{eq:terms}
+costs at most $C v_b d_0^3/b$. This is the estimate in
+\lean{WordAction.lean}. The pin has no constant or linear term
+at the identity and its quadratic term is $|B_b A_j|^2/2$, because
+$Y_i=1+(B_b A_j)_i/2+O(\|A_j\|_\infty^2)$ to first order with
+a polynomial-in-$R$ remainder coefficient. More precisely
+\lean{Weak.pin_term} gives a total error at most
+$2n\delta L^6 d_0^3/x=o(1)$. Also $0\le W\le 2v_b d_0^2=o(1)$
+by the small-angle sinc bound. Together these estimates give a
+uniform $o(1)$ difference of exponents throughout $\mc D_\Omega$.
+
+For unrestricted $z$ the tree inequality
+\lean{Weak.Layers.coercive} gives
+\[
+ \|z\|_2^2\le 60 L^6\sum_j\left(\|\curl_s A_j\|^2+
+ \|A_j+d_{\rm v}u_j-O_j A_{\tau j}\|^2+|B_b A_j|^2\right).
+\]
+Its hypotheses hold by the tree zeros, root zeros, spatial periodicity,
+purely imaginary angles and the isometries $O_j$. To obtain the
+same powers with a constant $C_m$, let $Y$ be the orthogonal
+projection of $A_j$ off the spatial gradients, and write
+$Y=z_c/L+Y_f$ with $Y_f$ of mean zero. Use the Fourier estimate
+and \cref{lem:winding} at count $L=32m^h$ with the remaining $h$
+uniform steps. They give
+\[
+ \|Y_f\|\le (L/4)\|\curl_s A_j\|,\qquad
+ |z_c|\le |B_b A_j|+\sqrt{32m}\,\|Y_f\| .
+\]
+To recover $A_j$ from $Y$ take the signed sums along the tree
+loops, since they annihilate the removed gradient. Each row has
+at most $4L+1$ occurrences and there are $3(L^2+1)$ free rows.
+The operator norm is at most $CL^2$ by Cauchy--Schwarz, giving
+\[
+ \|A_j\|^2\le C_m\big(L^4|B_b A_j|^2+L^6\|\curl_s A_j\|^2\big).
+\]
+On tree edges the mixed curl is exactly the temporal difference
+$d_{\rm v}u_j$. Sum along at most $2L$ tree edges from the zero
+root and then over $L^2$ sites to obtain
+$\|u_j\|^2\le 2L^3\|A_j+d_{\rm v}u_j-O_j A_{\tau j}\|^2$.
+
+With \eqref{eq:maxwell}, $\delta\ge c/(mR^2)$ and $\alpha\ge1/2$,
+the displayed bound gives $\|z\|_2^2\le C x R^{14} Q_{\Omega,\alpha}$.
+Thus the Gaussian is positive definite, has covariance at most
+$C x R^{14}I$, and lies outside the inner ball of \cref{lem:domain}
+with probability at most
+$C v_b\exp[-c_3 x^{-1/100}/R^{14}]=o(1)$ by the scalar normal
+tail on the $6v_b$ coordinates. The Gibbs integrals are therefore
+compared multiplicatively at every $\Omega$. The quadratic coefficients
+vary continuously with $\Omega$ by uniform absolute summability of
+the weighted words, so the positive finite Gaussian integral is a
+measurable function of $\Omega$ (indeed continuous). Integrate the
+uniform bounds and use \eqref{eq:physical}.
+\end{proof}

@@ -1,0 +1,327 @@
+\section{Precision by selection at the common endpoint}\label{sec:precision}
+The endpoint Hamiltonian no longer depends on the candidate.
+We use this fact twice. First its full gap permits certified
+comparison to a high-spin compression. Then independent preparations
+and repeated energy estimates let us select a register with
+exponentially small missing ground weight. We will discard internal
+records and always set the success bit.
+
+\subsection{Full gap and exponential spin tail}
+Let $H_f=\LL_{X,0}$, $E_0$ its lowest energy, $\psi$ its unit
+positive ground state and $F_f=2N^2 V/X$. By
+\lean{Physical.unrestricted_gap}, valid for $N\ge2$, $X>0$,
+$d>1$, $u\ge0$ and in particular at $u=0$, a lower bound for
+the full gap at the endpoint is
+\[
+ g_f=\min(g,3X/64)>0 .
+\]
+Here $g$ is the physical bound for the good candidate. We include
+the mechanism. At each fixed $N$ the ground vector has a smooth
+representative bounded away from zero. Indeed the half-step tail
+recursion in the proof of \cref{lem:endpoint} below uses only the
+eigenvalue equation and $E_0\le8N^4/X$, independently of any gap.
+It gives exponential decay of the $L^2$ norms on successive spin
+shells. For fixed $N$ the number of basis elements on each shell
+and the supremum norms of any fixed number of their derivatives
+are bounded by polynomials in the cutoff, by differentiating the
+tensor powers in \eqref{eq:pw}. Thus the differentiated series
+converge uniformly by Cauchy--Schwarz. The lower heat-kernel bound
+at time $20$ in \cref{sec:compact}, used at this single $N$,
+gives a positive lower bound by the ground equation.
+
+Take smooth $f=\psi h$ orthogonal to invariant functions. The
+orbit average of $f$ is zero, so that of $h$ is zero as well
+by invariance and positivity of $\psi$. Testing the ground
+equation against $\psi|h|^2$ cancels its potential and the
+terms involving derivatives of $\psi$ in the energy of $f$,
+giving
+\[
+ \ip f{(H_f-E_0)f}=\tfrac X2\int\psi^2|\nabla h|^2 .
+\]
+On the product of vertex groups the Poincaré constant in gap units
+is $3/4$, by the first nonconstant spin and tensor products.
+Apply that inequality to the orbit function of $h$ and integrate
+against $\psi^2$ times Haar measure. At each vertex the derivative
+is a sum of four link derivatives transported by isometries.
+Squaring costs at most four, and each link has two endpoints.
+Thus $(3/4)\|f\|^2\le8\int\psi^2|\nabla h|^2$. Smooth functions
+suffice by form closure and averaging over the gauge group.
+This proves the charged bound. Together with the invariant sector
+bound and commutation it gives $g_f$.
+
+\begin{lemma}[Endpoint approximation]\label[lemma]{lem:endpoint}
+For all sufficiently large $S$, $H_f^J=\Pi_J H_f\Pi_J$ on the
+full cutoff has a simple lowest eigenvalue, gap at least $g_f/2$
+and a ground line of trace distance at most $e_p/8$ from $\psi$.
+\end{lemma}
+\begin{proof}
+Put $B_f=8N^4/X$ and $Q_j=I-\Pi_j$ for half-integers $j\ge0$.
+Then $0\le E_0\le B_f$ and $\|F_f\|\le B_f$.
+A plaquette uses four distinct links since $N\ge4$, and multiplication
+by a fundamental entry changes spin by at most $1/2$ from
+\eqref{eq:pw} and the tensor product rule. Thus
+$Q_jF_f\Pi_{j-1/2}=0$. For $j\ge j_*=\lceil\sqrt{6B_f/X}\rceil+1$
+apply $Q_j$ to the eigenvalue equation and invert the kinetic
+energy minus $E_0$ there. This gives
+\[
+ \|Q_j\psi\|\le
+ \frac{B_f}{Xj^2/2-E_0}\|Q_{j-1/2}\psi\|
+ \le\tfrac12\|Q_{j-1/2}\psi\|.
+\]
+The kinetic floor holds as soon as \emph{one} link exceeds $j$.
+Iteration in half steps gives $\|Q_J\psi\|\le 2^{-2(J-j_*)}$ for
+$J\ge j_*$. For $J\ge j_*+1$ the normalized $\Pi_J\psi$ has
+Rayleigh excess
+\[
+ -\frac{\Re\ip{\Pi_J\psi}{F_f Q_J\psi}}{\|\Pi_J\psi\|^2}
+ \le 2B_f\,2^{-2(J-j_*)}.
+\]
+Eventually this is at most $g_f e_p^2/64$, since $j_*=O_X(S^2)$,
+$p\le S$ and $J=S^{236}$. The second compressed eigenvalue is
+at least $E_0+g_f$ by min--max. This proves the gap and simplicity.
+The same Rayleigh excess bound applies to the compressed ground
+vector, so its squared overlap with $\psi$ is at least $1-e_p^2/64$.
+\end{proof}
+
+\subsection{Controlled evolution at high accuracy}\label{sec:taylor}
+The inverse-polynomial product formula in
+\cref{sec:circuits} was only used for a warm state. We give
+the high-accuracy argument for the local endpoint separately.
+It is the truncated Taylor construction of Berry, Childs, Cleve,
+Kothari and Somma as cited in draft \S8, with the relevant
+block calculation included here.
+
+\begin{lemma}[High precision simulation]\label[lemma]{lem:controlled}
+For a specified time $\tau$ of polynomial size computable to $b$
+bits in $\poly_X(S,b)$ work, the controlled exponential of
+$H_f^J$ has an implementation with vector error at most $2^{-b}$
+on clean ancillary inputs, uniformly on the system including any
+reference, with cost $\poly_X(S,b)$.
+\end{lemma}
+\begin{proof}
+A link label takes $O(\log S)$ bits. Pad each term by zero on
+invalid labels of its own support. This extension of the Hamiltonian
+preserves the valid subspace. Each kinetic or plaquette term is
+on at most four links, hence on a space of polynomial dimension.
+Entries are computable to any specified bits by \eqref{eq:pw}
+and \eqref{eq:moments}, with the bounded four-link trace expanded
+into products and $X$ evaluated to enough bits. Expand each padded
+term in tensor products of the four one-qubit Pauli matrices.
+A coefficient is the normalized trace against that Pauli, real
+by Hermiticity and bounded in magnitude by the term norm. Thus the
+number of coefficients and their absolute sum are polynomial.
+These are local expansions, tensoring identity elsewhere.
+
+Take rational approximations to all the real coefficients and to
+$\tau$ such that their total contribution to the exponential error
+is at most $2^{-b}/8$. Indeed the Hamiltonian norm perturbation is
+at most the sum of the coefficient errors and the exponential
+perturbation is at most $|\tau|$ times this norm plus the time
+error times the rounded norm. This takes $b+O_X(1+\log S)$ bits
+of target precision. Write the rounded operator as
+$\widetilde H=\sum_\nu c_\nu U_\nu$ with signs absorbed in the
+Paulis and $c_\nu\ge0$. Adding cancelling signed identities if
+needed makes $\Lambda=\sum c_\nu\ge1$. Split the rounded time
+into $r=O(1+\Lambda|\widetilde\tau|)$ equal segments of length
+$s_0$ with $\Lambda|s_0|\le1/2$.
+
+For one such segment the Taylor polynomial
+\[
+ D_k=\sum_{a=0}^k\frac{(-\ii s_0)^a}{a!}\widetilde H^{\,a}
+\]
+has remainder at most $\sigma$ in norm with
+$k=O(1+\log(1/\sigma))$, by the scalar majorant. Its expansion
+has absolute weight $\mu=\sum_{a=0}^k(\Lambda|s_0|)^a/a!<2$.
+Supply two extra terms $\pm I$ of equal weight $(2-\mu)/2$.
+Prepare a length register with the square roots of the length
+weights divided by two inside the root, including the two extra
+terms. Use $k$ coefficient registers with probabilities $c_\nu/\Lambda$.
+On the length-$a$ branch apply the first $a$ selected Paulis in
+the specified product order with the Taylor phase, ignoring the
+unused registers. On each extra branch apply its signed identity.
+Unprepare. This is a unitary $U$ whose zero-work block is $A=D_k/2$.
+Only the polynomial length and coefficient lists are enumerated.
+The required rational weights have bit lengths polynomial in $S,k,b$.
+They can be prepared by \cref{lem:compile}.
+
+Let $P_0$ project onto zero work. By expansion and $U^*U=UU^*=I$
+the zero-work block of
+\[
+ -U(I-2P_0)U^*(I-2P_0)U
+\]
+is $3A-4AA^*A$. At $A=e^{-\ii s_0\widetilde H}/2$ this equals
+the desired unitary. Since $\|A\|\le1$, telescoping the cubic
+shows block error at most $8\sigma$ for the truncated series.
+Unitarity then bounds the norm of the orthogonal leakage on any
+unit input by $4\sqrt{\sigma}$ for small $\sigma$. The resulting
+vector bound includes entanglement with an arbitrary reference
+by the operator norm estimate on the input subspace. In the
+controlled version the leading minus sign is a controlled phase.
+Take, for example, $\sigma=(2^{-b}/(100r))^2$. Telescoping with
+fresh zero work for each segment gives the stated precision with
+room for synthesizing all controlled operations to combined norm
+error $2^{-b}/4$. The gate set may include controlled versions
+of its fixed elementary gates, or use conjunctions of controls
+and \cref{lem:compile} for the variable rotations. The final
+or intermediate validity labels need no postselection.
+\end{proof}
+\subsection{Selecting a state without a spectral oracle}
+Choose a known rational $B\ge1$ bounding $\|H_f^J\|$, for instance
+$1+X_+ N^2 J(J+1)+8N^4/X_-$ with rational $0<X_-<X<X_+$.
+For an eigenvalue $E$ use phase
+$\varphi(E)=1/4+E/(4B)\in[1/4,1/2]$. Take $M_1$ the least power of
+two at least $1024 BS$. Prepare the uniform clock on
+$0,\ldots,M_1-1$, apply to each time $j$ the phase
+$e^{2\pi\ii j\varphi(H_f^J)}$ using controlled powers, apply the
+inverse discrete Fourier transform, and read $y$. Output the
+energy estimate $4B(y/M_1-1/4)$. The total evolution time is
+$O(M_1/B)=O(S)$, and even the entire clock dimension is polynomial
+in $S$. Thus the clock transform can use \cref{lem:compile}.
+
+Conditional on an eigenstate, with $\Delta$ the circular distance
+from $y/M_1$ to $\varphi(E)$, the probability at $y$ is
+\[
+ \left|\frac1{M_1}\sum_{j=0}^{M_1-1}
+       e^{2\pi\ii j(\varphi(E)-y/M_1)}\right|^2
+ \le\frac1{4M_1^2\Delta^2}\qquad(\Delta>0)
+\]
+by the geometric sum and $\sin(\pi\Delta)\ge2\Delta$. Each annulus
+$k\le M_1\Delta<k+1$ contains at most four labels.
+Consequently $\Prob(\Delta>1/(4BS))\le\sum_{k\ge256}k^{-2}<1/32$.
+On the complement there is no wraparound and the energy error
+is at most $1/S$. Ideal repetitions on one eigenstate leave it
+unchanged and give independent estimates.
+
+Use the following procedure on fresh systems and discard all
+registers except the selected one and the success flag.
+\begin{enumerate}
+\item For every candidate prepare $4p+20$ independent outputs as
+in \cref{cor:candidate}, including any replacements. Denote the
+total number of registers by $A_0$.
+\item For each register perform $r_0$ energy estimates on that
+same register and compute the median. Take the smallest odd $r_0$
+at least $2p+\lceil\log_2 A_0\rceil+12$.
+\item Keep the register having the smallest median, breaking
+ties by a fixed order. Check the validity of the output labels,
+replace any invalid output by a valid one, and set success to one.
+\end{enumerate}
+
+\begin{proposition}[Trace distance of the selected register]\label[proposition]{prop:select}
+For all sufficiently large $S$ this procedure, with combined
+implementation error at most $e_p/16$ in the energy tests, gives
+trace distance less than $e_p$ to the uncut vacuum.
+\end{proposition}
+\begin{proof}
+First use ideal energy tests on the actual warm outputs. By
+\cref{lem:endpoint,cor:candidate}, for all sufficiently large
+$S$ each good preparation has weight at least $1/2$ in the
+unique compressed ground line. Indeed the trace distance bounds
+control the expectation of its projection. The good candidate
+occurs since $m$ is fixed.
+
+Here is the precise classical experiment for computing the final
+ground weight. Draw an energy on each register according to its
+spectral probabilities, then draw the repeated estimates from
+the corresponding eigenstate laws and perform the selection.
+To prove the assertion, a fixed string of ideal clock outcomes
+has a Kraus operator on one register of the form
+$\sum_E a_E P_E$ for the spectral projections $P_E$ of $H_f^J$.
+The coefficient is the product of the corresponding clock
+amplitudes. For a joint outcome string, the effect of asking if
+the selected register is in the ground line is obtained by inserting
+that projection on the chosen factor and identity on the others
+between the Kraus operator and its adjoint in the trace. All
+off-diagonal energy blocks vanish by cyclicity and orthogonality.
+What remains is exactly the indicated probability. This proves
+the assertion for mixed inputs and arbitrary degeneracy above
+the ground, without assuming the output density matrix itself
+diagonal in energy.
+
+The probability of no ground draw among the good copies is at most
+$2^{-4p-20}$. Conditional on any energy draw, a median fails to
+be within $1/S$ with probability at most
+$2^{r_0}(1/32)^{r_0/2}\le2^{-r_0}$ by summing over bad subsets.
+If any ground draw occurs and no median fails, then the winner
+is a ground draw as soon as $g_f/2>2/S$. Thus the ground
+weight missing from the selected register after forgetting all
+records is at most
+\[
+ 2^{-4p-20}+A_0\,2^{-r_0}\le e_p^2/100.
+\]
+For any state $\rho$ and unit vector $v$, its distance to $vv^*$
+is at most $\sqrt{1-\ip v{\rho v}}$, by decomposing $\rho$ into
+pure states and using concavity of the square root. The ideal
+output is therefore within $e_p/10$ of the compressed ground state.
+
+By \cref{lem:controlled,lem:compile} the total implementation error
+can be made at most $e_p/16$ in trace distance. For example keep
+clock records coherently, use reversible median and selection
+followed by controlled swaps, then trace out the records.
+Divide the budget among the polynomially many controlled evolutions
+and clock operations. This costs $O_X(p+\log S)$ target bits with
+polynomial guard work. The vector error on purifications bounds
+trace distance including after the validity channel. Finally
+\cref{lem:endpoint} costs at most $e_p/8$. The sum is below $e_p$.
+\end{proof}
+
+\subsection{Quantifiers and the bounded exceptions}\label{sec:finite}
+The preceding construction for large $S$ uses no values of $m$,
+$g$, $g_f$, or $E_0$ in its instructions. Its number of gates,
+qubits and classical operations is polynomial in $S$ at fixed
+polynomial-time computable $X$. All sufficient-size conditions
+are simultaneous for all $N,p$ with $S$ as in \eqref{eq:schedules}.
+In the existence statement for fixed $X$ we can therefore fix
+one integer $S_X$ above all the thresholds. This proof gives no
+numerical calibration of $S_X$. One can use the same construction
+on every input by padding the working size to
+$100(N+p+1+S_X)$. Indeed all error bounds used only $N,p\le S$
+and sufficiently large $S$, and this new size is still linear in
+$N+p+1$ at fixed $X$. This gives a single uniform circuit generator
+for each fixed $X$ with one fixed integer in its code.
+For a version with a single integer independent of $X$, see
+\cref{cor:padding}.
+
+Alternatively, to keep exactly \eqref{eq:schedules}, here is how
+to handle $S<S_X$ without any oracle or list of exceptional states.
+
+For those inputs perform a finite spectral search on the endpoint.
+For integers $j\to\infty$ apply \eqref{eq:compression} there with
+$J=j$, $x_i$ replaced by $X$, $B_*$ by $B_f$ and $\zeta=1/j$.
+If the first two unrestricted cutoff eigenvalues are $e_0^j,e_1^j$,
+then for $i=0,1$ the uncut levels satisfy
+\[
+ \min\{e_i^j-1/j,\ Xj^2/2-j B_f^2\}\ \le E_i\le e_i^j .
+\]
+This is min--max for the lower direct sum in \eqref{eq:compression}.
+The first two compressed levels are bounded above at fixed $N$
+by testing in any fixed two-dimensional low-spin space. Hence
+the intervals shrink to the true levels.
+
+For each $j$ use rigorous numerical enclosures of width at most
+$1/j$ for both compressed levels and a unit vector with Rayleigh
+quotient within $1/j$ of the lower one. These finite tasks always
+terminate. For example approximate the explicit Hermitian matrix
+by rational intervals and search a dense enumeration of unitaries
+(obtained by orthonormalizing nonsingular rational complex matrices)
+and real rational diagonals in increasing order. Accept when a
+certified norm bound for the error of this diagonalization is
+strictly below $1/(4j)$, using a Frobenius upper bound and
+dovetailing precisions. Existence follows from finite-dimensional
+diagonalization and continuity. Min--max gives enclosures and the
+first column has the required Rayleigh bound. Compute rational
+outward bounds for the lower direct-sum levels as well, with
+additional errors at most $1/j$. Stop when the lower bound on
+$E_1$ minus the upper bound on $E_0$ is a positive $\gamma$ and
+the trial Rayleigh upper bound minus the lower bound on $E_0$
+is less than $e_p^2\gamma/16$. This occurs by the positive
+fixed-volume gap and convergence. The trial state is within
+$e_p/4$ of the uncut vacuum. Synthesizing it to error $e_p/4$
+by finite vector preparation suffices. The work and cutoff in
+this branch have a finite maximum for fixed $X$ because only
+finitely many pairs $(N,p)$ use it.
+
+This proves the circuit assertion in \cref{thm:main} with success
+probability one for the output register with private records
+discarded. The asymptotic statement is about the specified
+finite-lattice ground state. It supplies neither a practical resource
+bound nor a continuum discretization error estimate.

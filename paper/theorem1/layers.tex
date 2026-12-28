@@ -1,0 +1,537 @@
+\section{The Gaussian identity at a fixed temporal closure}\label{sec:layers}
+The scalar in \eqref{eq:physical} is only one of the normalizations
+in \eqref{eq:target}. We now compute the Gaussian conversion in the
+opposite direction, from the microscopic angle integral to the
+coarse one. We retain the actual determinants until the last step.
+No inversion of $1-O$ occurs.
+
+\subsection{Quotient coordinates and internal gradients}
+For each listed spacing $r\le b$, let $N_r$ denote the spatial
+count and let $n_r=n b/r$ be the number of time steps. Write
+$v_r=n_r N_r^2$ and $\Lambda_r$ for the periods. In this section
+all link variables are \emph{angles}. Boundary conditions are
+ordinary in space, twisted by $O$ in time on every edge type.
+Put $O_j=I$ except on the last step, where $O_j=O$, at each scale.
+Let $\mc V_r$ be the real vector space of all such links. On it
+consider the positive semidefinite action
+\[
+ \mc E_r(Z)=r^{-1}\sum_{X\bmod\Lambda_r} F_{r,X}(Z,Z).
+\]
+At the observation times add $\alpha\delta/(2x)$ times the sum of
+squared linear periods obtained by the remaining spatial reductions
+from that scale. Write $\mc B_r$ for this addition, so
+$\mc E_b+\mc B_b=Q_{\Omega,\alpha}$ on the terminal tree section.
+
+The redundant parameters at level $r$ act by
+\begin{equation}\label{eq:red}
+ (\phi_j(v),s_j),\qquad \phi_j(o)=0,\qquad
+ (A_j,u_j)\longmapsto
+ (A_j+d_{\rm v}\phi_j,\ u_j+O_j\phi_{\tau j}-\phi_j+s_j).
+\end{equation}
+Here $s_j$ is one colour triple constant in space and $\tau$ is
+successor at that scale. This action is free, since the spatial
+differences first determine $\phi$ and the temporal root then
+determines $s$. Each $F_{r,X}$ annihilates the added field. Indeed
+on the cover the constant temporal additions are gradients of the
+partial sums of the extended $s_j$, of at most linear growth, and
+RH Corollary 2.4 applies. The pin annihilates spatial gradients.
+Use product coordinate volume on parameters and the spatial tree
+and root-zero section $\mc Z_r$ as at the terminal scale. Ordinary
+Lebesgue measure on $\mc V_r$ is the product of these two volumes.
+In the reserved rows of the map from parameters and section to
+$\mc V_r$, tree differences of based potentials have determinant
+of magnitude one by ordering from the root, and root temporal
+entries are the $s_j$. All other entries have identity derivative
+in the section. This is the linear content of
+\lean{QuotientVolume.Circle.split_law}.
+
+For a step $r\to r'=dr$ let $Q_r$ be the differential of the
+\emph{full} exact blocking at identity, using the above parallel
+frames. It is the average of the signed angle sums of the entire
+paths including connectors. On the redundant parameters it sends
+$\phi$ to its anchor values and the temporal constants to the sum
+over each successive interval of $d$ fine steps. The first statement
+is path telescoping. For the second, all temporal edges in a
+coarse interval lie in one period with their initial vertices
+in the chosen frame, even in the interval ending at the seam.
+Thus $Q_r$ maps the redundant directions onto the coarse ones.
+Since the pin uses no time offsets and its linear periods kill
+spatial gradients, one has exactly
+\begin{equation}\label{eq:pinpush}
+                  \mc B_r=\mc B_{r'}\circ Q_r .
+\end{equation}
+
+\begin{lemma}[Volume of the lost parameters]\label[lemma]{lem:lost}
+In the kernel of this map of parameters the shifts
+\eqref{eq:red} are precisely the gradients of fine vertex fields
+zero on all coarse anchors. Furthermore fine parameter volume
+factors into ordinary volume on those internal vertex values and
+coarse parameter volume.
+\end{lemma}
+\begin{proof}
+On an interval starting at $j_0$, replace its $d$ temporal constants
+by their total and the $d-1$ partial sums $p_h=\sum_{i=0}^{h-1}
+s_{j_0+i}$, $1\le h<d$. The absolute determinant is one.
+Use $p_0=0$ and keep as the coarse based potentials the values
+of $\phi_{j_0}$ on the anchors. For the kernel put
+\[
+ \psi_{j_0+h}(v)=\phi_{j_0+h}(v)+p_h,\qquad 0\le h<d .
+\]
+Then $\psi$ is zero at the retained vertices and its gradient gives
+exactly the shifts since $p_d=0$ in the kernel. In the seam step
+the endpoint value is $O\phi_0$, with no twisted partial sum to
+add. Conversely read off $p_h$ at the root, take differences with
+endpoints zero, and subtract these root values to recover $\phi$.
+The change from nonroot values to their sums with the root value
+is triangular of determinant one, also on the intermediate slices.
+On retained slices the unkept values are simply free.
+
+For the full splitting choose a linear section of coarse parameters
+by extending coarse based values constantly over each half-open cell
+and putting the temporal total on the final step of each interval.
+Subtract this section first. The preceding kernel coordinates are
+then changed only by translations depending on the coarse variables.
+This proves the volume assertion. These are the maps in
+\lean{Interval.internal_gradients} and \lean{Interval.subtract_lift}
+of \lean{QuotientVolume}.
+\end{proof}
+
+\subsection{The quotient Jacobian}
+Choose the RH black stars and forest at this step, with one fixed
+parity on the time cover. Let $y$ denote the free off-forest,
+unreserved coordinates after subtracting the forest-fixed linear
+reference of the output. The reference before forest fixing places
+the output angle on crossings between adjacent half-open cells and
+zero elsewhere. If a field changes by \eqref{eq:red}, its change
+minus the change of this reference is an internal gradient.
+For the spatial part of the parameter section in \cref{lem:lost}
+the gradient is supported on crossings and is precisely the reference
+of the coarse gradient. For the temporal part its last-step placement
+is the reference of the coarse constants. The rest is in the kernel.
+Thus the free $y$ are well defined on the quotient.
+
+\begin{lemma}[Jacobian on the actual quotient]\label[lemma]{lem:jac}
+The map from $\mc Z_r$ to $\mc Z_{r'}\times\R^{6(v_r-v_{r'})}$
+given by the coarse section representative of $Q_r Z$ and $y$
+is a linear isomorphism. In volume integrals,
+\begin{equation}\label{eq:jac}
+ \dd Z_{\mc Z_r}
+       = d^{24v_{r'}/2}\dd Z_{\mc Z_{r'}}\dd y .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the full space first separate internal gradients by the forest.
+Tree differences have determinant of magnitude one in the internal
+parameters and the remaining entries have identity derivatives.
+When a lifted path crosses a seam, use a frame based at its anchor.
+All individual frame changes are orthogonal. Alternatively, a
+tree ordered from its root has one diagonal orthogonal block per
+new vertex, so no seam changes the absolute determinant.
+
+With forest fixed, solve the reserved links from the coarse outputs
+holding the actual other links fixed. The stars are disjoint and
+the determinant of each six by six map in one real colour is
+$d^{-8}$, as computed in RH \S3.2 and \lean{Star.averaged_star}.
+Indeed the two spatial differences have eigenvalues $1/d$, the
+two spatial sums have eigenvalues $1,d^{-2}$, and the remaining
+two diagonal entries are $d^{-2}$. This computation is in the
+local frame at the black vertex. A consistent lift of its bounded
+stencil exists even when an edge crosses the seam. Therefore there
+are $v_{r'}/2$ identical absolute determinants $d^{-24}$. Subtract
+the reference at fixed output, a shear. The free dimension is
+$3(3v_r-(v_r-v_{r'})-3v_{r'})=6(v_r-v_{r'})$.
+
+Finally split the output into coarse parameters and section. The
+map just computed on the full space, in fine parameter and section
+coordinates, has zero block from fine parameters to $(\mc Z_{r'},y)$.
+Its block from the fine parameters to the coarse parameters and
+the internal forest variables has determinant of magnitude one
+by \cref{lem:lost} and the forest ordering. In coordinates of that
+lemma the block fixes coarse parameters and adds to the internal
+variables a linear function of coarse ones, up to the sign convention
+for removing a tree potential. The complementary diagonal block
+therefore has the full absolute determinant $d^{-24v_{r'}/2}$. This
+proves bijectivity and \eqref{eq:jac} by finite-dimensional determinants,
+without cancelling infinite volumes of noncompact fibers.
+\end{proof}
+\subsection{An exact stationary identity and its time-cover Hessian}
+For reference write $Z=L B+U y$ in forest gauge for the inverse
+chart at fixed full output $B$. Here $L,U$ stand for the two
+finite-range linear maps at this step. They can be formed on the
+cover first, since they use only the fixed forest, the star inverse,
+and the reference. On one real colour let $H$ be the Hessian in
+$y$ of $r\mc E_r(LB+Uy)$. It is independent of $B$. Take the
+spatial quotient by summing the spatial images, leaving time on
+$\Z$. The entries are translation covariant by \emph{two} parent
+layers because of the star parity. Group a pair of successive
+parent layers into one time cell. There are
+\begin{equation}\label{eq:layersizes}
+ T_r=\frac{\ell b}{2r'},\qquad
+ D_r=4(dN_r^2-N_{r'}^2)
+\end{equation}
+cells on the short circle and free entries per cell per colour,
+respectively. The count uses two parent layers, $2d$ child
+layers and $2(v_r-v_{r'})$ variables per colour in the full period.
+In particular $3 k T_r D_r=6(v_r-v_{r'})$.
+
+Write $H(m)$ for the real $D_r$-square block from column time $s+m$
+to row time $s$. We suppress $r$ when no confusion results. The
+following constants can all be fixed before selecting $x,N,k$.
+\begin{lemma}[Uniform symbol and the twisted minimum]\label[lemma]{lem:hessian}
+For some $\lambda,M,h_-,h_+>0$,
+\begin{align}
+ H(-m)&=H(m)^{\mathsf T},\qquad
+ \sup_a\sum_{b',m}e^{\lambda |m|}|H(m)_{a b'}|\le M,
+       \label{eq:hrow}\\
+ h_- I&\le \widehat H(\theta):=\sum_{m\in\Z} e^{\ii m\theta} H(m)
+          \le h_+ I \qquad(\theta\in\R).\label{eq:hspec}
+\end{align}
+On $T=k T_r$ cells the three-colour Hessian is
+\begin{equation}\label{eq:image}
+ H_T^O[(a,s),(b',s')]=
+     \sum_{q\in\Z} H(s'-s+qT)_{a b'} O^q .
+\end{equation}
+It satisfies the same positive spectral bounds. For each fixed
+coarse $B$ the minimum of $\mc E_r$ in the chart is exactly
+$\mc E_{r'}(B)$, including the individual half-open cell assignments
+after grouping.
+\end{lemma}
+\begin{proof}
+The one-colour Hessian is $U^{\mathsf T}$ times the Hessian of
+the sum of the child forms times $U$. On the spatial and temporal
+cover, the exponential row bound follows from RH Corollary 2.4.
+Indeed, for an observed child edge sum over the possible roots
+of a slot containing it. A root at distance $D$ costs $C e^{-\gamma D}$
+before weakening the exponent, with a polynomial number of roots per
+shell. Keep a smaller exponent on the separation of the two slots
+by the triangle inequality. Multiplication by $U,U^{\mathsf T}$
+has bounded range and bounded absolute row and column sums with
+constants depending only on $m,c$. Spatial periodization preserves
+this bound, and grouping time in pairs gives \eqref{eq:hrow}.
+Symmetry follows from polarization. For finite spatial quotients
+and arbitrary finitely supported free fields on the time cover
+we have the lower bound
+\[
+ \|y\|_2^2\le C_m\sum_P |(\curl Uy)_P|^2
+         \le C'_m \ip{y}{H y}.
+\]
+The first inequality is the zero-output loop filling of RH \S3.3,
+which uses the actual reserved-star constraints. For the second
+one sum the RH local trace inequality over space modulo the periods
+and over time. All sums converge, either by the row bounds or by
+finite supports and positivity. The estimate applies to complex
+vectors by taking real and imaginary parts. The upper bound is
+Schur's estimate from \eqref{eq:hrow}. Test both bounds on
+$y_s=e^{\ii s\theta}w$ for $-j\le s\le j$, zero elsewhere, and
+divide by $2j+1$. The term of displacement $m$ has the additional
+factor $(1-|m|/(2j+1))_+$, so dominated convergence proves
+\eqref{eq:hspec} for every real $\theta$.
+
+For a field with $y_{s+T}=O y_s$ the row action is \eqref{eq:image}
+by substitution. It really is the Hessian of the sum of assigned
+terms over one period. To differentiate such a sum at a fixed slot,
+translate each occurrence of that slot to its chosen lift, moving
+the root as well. The derivative of a translated input brings the
+transpose of its rotation, exactly cancelled by expressing the
+gradient in the translated frame. The other slot is then summed
+over all its images. Absolute summability justifies regrouping.
+This gives \eqref{eq:image}, including the sign of the image
+exponent in \lean{CircleLog.portion}. Diagonalize $O$ over $\C$.
+For an eigenvalue $e^{\ii\theta_0}$ use the $T$ waves at frequencies
+$(2\pi j+\theta_0)/T$, $0\le j<T$. They form an orthogonal basis
+in that channel and their matrices are $\widehat H$ at these
+frequencies, proving the bounds on the circle.
+
+We detail why minimization on this quotient introduces no error.
+On the full cover the free Hessian has the same gap on $\ell^2$
+and the same exponential bound, by the preceding proof without
+periodization. Its inverse has exponentially summable rows and
+columns by conjugation with truncated exponential weights
+(RH \S3.4). For clarity, the change in operator norm is $O(\beta)$
+for weight $\exp(\beta\min(\dist(\cdot,i),D))$ by Schur's test.
+Choose $\beta$ with this error below $h_-/2$, apply the inverse
+series, then send $D$ to infinity. Summing the resulting pointwise
+exponential estimate at a smaller exponent uses only polynomial
+growth of grid balls. Thus the stationary map
+\[
+ y_*(B)=-H^{-1}U^{\mathsf T}\big(\nabla^2(r\mc E_r)\big)L B
+\]
+is a local summable matrix on bounded lifted inputs, interpreting
+the full-cover expression by its rows. It commutes with colour
+rotations and period translations. Acting on the twisted extension
+it solves the actual finite equations by the same regrouping as
+above. The gap proves that it gives the unique minimum in the chart.
+
+For this map the grouped child value equals the assigned coarse
+value at each root on periodically repeated data, by RH Theorem 1.1
+and Corollary 2.4. The forest and the use of the full paths only
+change the gauge representative of that minimum. For arbitrary
+bounded data on the cover choose larger and larger periodic repetitions
+of boxes of the data, with periods multiple of the pattern and the
+star parity. At each fixed slot their stationary fields converge
+by the row estimate and have one common supremum bound. At a fixed
+root the cell values converge by the absolute coefficient bound.
+This proves the rooted identity on all bounded inputs, in particular
+on the twisted extension. The change of prefactor is already
+included in $\mc E_r,\mc E_{r'}$. Summing the identity over the
+coarse period proves the last assertion.
+\end{proof}
+
+\subsection{The stack of Gaussian factors}
+Let $J_r$ be the integral of $\exp(-\mc E_r-\mc B_r)$ in the section
+$\mc Z_r$, with $k,\Omega,\alpha$ suppressed. At $b$ it is
+\eqref{eq:jb}. Apply \cref{lem:jac,lem:hessian} and
+\eqref{eq:pinpush}. Translating the free coordinates by $y_*(B)$
+does not change their measure. The remaining exponent in them is
+$-\ip{y}{H_{kT_r}^O y}/(2r)$. Thus
+\begin{align}
+ J_r&=\mathcal G_r(k,O)J_{r'},\nonumber\\
+ \mathcal G_r(k,O)
+ &=\big(d^{24 N_{r'}^2}\big)^{kT_r}
+   \frac{(2\pi r)^{3 k T_r D_r/2}}{\sqrt{\det H_{kT_r}^O}} .
+ \label{eq:factor}
+\end{align}
+There are $N_{r'}^2$ black stars per two-layer cell. The identity
+also proves integrability back to the microscopic lattice.
+All factors are independent of the insertion strength.
+
+\lead{A determinant-only verification of \eqref{eq:factor}.}
+There is also a finite matrix formulation useful for checking this
+step. Include the insertion in the fine and coarse Hessians $D,D'$
+on their tree sections. Let $C=(R,S)$ be the linear isomorphism of
+\cref{lem:jac}, with $R$ the blocked section reading and $S$ the free
+reading. Put $U_0=C^{-1}(0,I)$ for the injection of free variables.
+Then
+\begin{equation}\label{eq:schur}
+ (D')^{-1}=R D^{-1}R^{\mathsf T},\qquad
+ \det D=(\det C)^2\,\det D'\,\det(U_0^{\mathsf T}D U_0).
+\end{equation}
+Indeed assume first $D'>0$, starting at $b$ by
+\cref{prop:relative}. Write
+\[
+ C^{-\mathsf T}D C^{-1}=
+ \begin{pmatrix} A_0 & B_0 \\ B_0^{\mathsf T} & H_0\end{pmatrix},
+ \qquad H_0=U_0^{\mathsf T}D U_0=r^{-1}H_{kT_r}^O .
+\]
+The last identity follows since the pin is constant on the fiber
+and the change from a forest to a tree representative adds only
+redundant directions. Thus the free Hessian can be built directly
+by setting the forest to zero and solving the reserved equations
+at output zero. The block $H_0$ is positive by \cref{lem:hessian}.
+Completing the square in its variables gives
+$A_0-B_0H_0^{-1} B_0^{\mathsf T}=D'$ by the minimum identity and
+\eqref{eq:pinpush}. This proves $D>0$ for the next step. The same
+triangular shear has determinant one, giving the second identity
+in \eqref{eq:schur}. Solving the block equation against a vector
+with second component zero gives the first identity by taking the
+upper left block of $C D^{-1} C^{\mathsf T}$. The usual positive
+Gaussian formula now gives precisely \eqref{eq:factor}. One should
+include the pin when inverting $D$ since at trivial closure the
+unpinned form still has the constant modes.
+
+\begin{lemma}[One slope for the two lengths]\label[lemma]{lem:slope}
+There exists $z_*$ depending on the list, $x,N$ and the short
+length, independent of $k,\Omega,\alpha$, such that
+\begin{equation}\label{eq:slope}
+ \left|\log\prod_{r<b}\mathcal G_r(k,O)-k z_*\right|\le C x.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is a direct determinant proof. For a fixed step
+$\widehat H(\theta)$ is analytic in a strip by \eqref{eq:hrow}.
+In a smaller strip its norm difference from the value on the real
+axis is at most $C|\Im\theta|$ by the same bound on rows and
+columns. The symbol $U=I-\widehat H/h_+$ has norm at most
+$1-h_-/(2h_+)$ there by \eqref{eq:hspec}. Thus
+\[
+ f(\theta)=D_r\log h_+-\sum_{j\ge1}\frac{\Tr U(\theta)^j}{j}
+\]
+is analytic, $2\pi$-periodic and bounded by $C D_r$. It equals
+$\log\det\widehat H$ on the real axis. Its Fourier coefficients are
+bounded by $C D_r e^{-\beta |j|}$ by shifting the integration line
+a fixed distance inside the strip. Averaging at the $T$ frequencies
+in one colour channel retains the constant coefficient and multiples
+of $T$ with unit phases. By \eqref{eq:image}
+\[
+ |\log\det H_T^O-3T f_0|\le C T D_r e^{-\beta T},\qquad
+ f_0=(2\pi)^{-1}\int_0^{2\pi} f(\theta)\dd\theta.
+\]
+Use $3T f_0$ in \eqref{eq:factor} and sum the resulting logs for
+$k=1$ to define $z_*$. This inference is also supplied with explicit
+constants by \lean{CircleLog.Layer.slope}. It needs no uniform bound
+on $\log r$.
+
+Number steps backwards, $i=0$ for the step ending at $b$.
+Then $b/r'\ge m^i$ and
+\[
+ T_r\ge \frac{t_*}{2c}R^2 m^i\ge R^2+i,\qquad
+ 3T_r D_r\le C_m T_r^3 .
+\]
+Indeed $N_r\le x/r=d x/r'$ and $T_r=t x/(2c r')$.
+This proves both \lean{CircleLog.Periods} bounds, including the
+weaker one with an additional $x^2$ on the left. The sum of the
+errors at $k=1,2$ is at most
+$C\sum_{i\ge0}\exp[-\beta(R^2+i)/2]=O(x)$, since $R=\log(1/x)$.
+No bound on the number of microscopic reductions is used.
+\end{proof}
+\subsection{The microscopic factor and the six constant directions}\label{sec:micro}
+On one spatial slice of the microscopic lattice let
+$D_o:\R^\nu\to\R^{6N^2}$ be the gradient on based vertex triples,
+$\nu=3(N^2-1)$. Let $\mc S=(\operatorname{ran}D_o)^\perp$,
+$s=\dim\mc S=3(N^2+1)$, with its Euclidean volume, and orthogonal
+projection $P$. Let $T_0:\R^s\to\R^{6N^2}$ put nontree entries in
+the spatial links with zeros on the tree. Write
+\[
+ W_0^2=N^2 d_s^*d_s\big|_{\mc S},\qquad W_0\ge0,\qquad
+ B=\text{the two linear periods of the entire spatial plan}.
+\]
+Here $d_s$ is the unscaled spatial curl. All these maps intertwine
+the simultaneous colour rotations, with $B$ taking values in
+$\R^6$. Write $\omega_i$ for the eigenvalues of $W_0$, including
+six zeros, in an orthonormal basis. The six-dimensional kernel is
+the constant subspace by spatial Fourier transform. Equivalently a
+closed form is the sum of a periodic gradient and a constant fixed
+by its periods.
+
+Define
+\[
+ C_v=\prod_{i=1}^s
+   \left(\frac{\omega_i}{2\pi\sinh(v\omega_i)}\right)^{1/2},
+ \qquad
+ L_v(y,y')=\sum_i
+  \frac{\omega_i\{\cosh(v\omega_i)(y_i^2+(y_i')^2)-2y_i y_i'\}}
+       {2\sinh(v\omega_i)} .
+\]
+The ratios $\omega_i/\sinh(v\omega_i)$ are $1/v$ at zero. The
+kernel $K_v=C_v e^{-L_v}$ is the free oscillator transfer on
+$\mc S$, with the particle kernel in each zero mode. The desired
+amplitude and sampled Gaussian trace are
+\begin{align}
+ \mathcal A_n(\Omega,\alpha)&=
+ \int_{\mc S^n}\prod_{j=0}^{n-1}
+ \left[e^{-\alpha\delta |B y_j|^2/2}
+       K_\delta(y_j,y_{j+1})\dd y_j\right],
+       \quad y_n=O y_0,\label{eq:amplitude}\\
+ Z_n^{\rm G}(\alpha)&=\int_G\mathcal A_n(\Omega,\alpha)\dd\Omega .
+ \label{eq:gaussian}
+\end{align}
+The closure acts in the chosen basis of $\mc S$. Invariance of
+$|By|^2$ allows the pin to be split equally between the two
+adjacent intervals also at $j=0$. This is \lean{Mesh.twist_pin}.
+Thus \eqref{eq:amplitude} agrees exactly with \lean{Weak.amplitude},
+using \lean{Oscillator.basis} at strength zero. It involves the
+actual $N$ frequencies and the actual microscopic period map.
+
+\begin{proposition}[Exact fixed-closure identity]\label[proposition]{prop:fixed}
+Define
+\[
+ c_a=(2\pi ca)^{\nu/2}\,x^{s/2}/C_\sigma,
+ \qquad M_*=-\ell K\log c_a .
+\]
+For every $\Omega$,
+\begin{equation}\label{eq:fixed}
+ \mathcal A_n(\Omega,\alpha)=
+ e^{k M_*}\left(\prod_{r<b}\mathcal G_r(k,O)\right)
+ J_b(\Omega,\alpha).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At the microscopic scale use variables $A_j=T_0 z_j$ and
+$u_j(o)=0$ in the quotient. Put $A_j=Y_j+D_o\phi_j$ with
+$Y_j=P A_j$. The square matrix $[T_0,D_o]$ has absolute determinant
+one by elimination on the spatial tree. In orthonormal coordinates
+on $\mc S\oplus\operatorname{ran}D_o$ it is block triangular, with
+lower right block of absolute determinant
+$\Delta_o=\sqrt{\det D_o^{\mathsf T}D_o}$. Therefore
+\[
+ |\det(P T_0)|=\Delta_o^{-1},\qquad
+ \dd z_j=\Delta_o\,\dd Y_j .
+\]
+Use \eqref{eq:red} to remove the $D_o\phi_j$, translating the
+temporal variables to $\tilde u_j=u_j-O_j\phi_{\tau j}+\phi_j$.
+The root stays zero and the triangular translation costs one.
+The pin is unchanged. At microscopic times the spatial part of
+$Q_r$ is exactly the full spatial linear blocking on that time
+slice, so its composition with the remaining periods is $B$.
+
+In physical time the dimensionful one-interval minimum in $\mc E_a$
+is the minimum of
+\begin{equation}\label{eq:microaction}
+ \frac12\int_0^{ca}
+ \left(\left|\dot Y-D_o\tilde u_j/(ca)\right|^2+
+                            a^{-2}|d_s Y|^2\right)\dd\tau
+\end{equation}
+from $Y_j$ to $O_jY_{\tau j}$. This follows from the microscopic
+quadratic assignment in RH \S6, with the integrated temporal angle
+redistributed at constant speed. Both endpoints are transverse.
+The gradient path component has zero endpoints, hence zero integrated
+cross term against the constant $D_o\tilde u_j/(ca)$. Its minimum
+is attained at zero. The longitudinal cost is
+$|D_o\tilde u_j|^2/(2ca)$ and integration contributes
+$(2\pi ca)^{\nu/2}/\Delta_o$. In particular the tree determinant
+cancels \emph{on every slice}, uniformly in the closure.
+
+Set $\tau=xv$, $Y=\sqrt x\, y$. The transverse integral becomes
+$\tfrac12\int_0^\sigma (|y'|^2+|W_0 y|^2)\dd v$, whose minimum
+is $L_\sigma$ by solving $y_i''=\omega_i^2 y_i$ and evaluating
+the endpoint term. At $\omega_i=0$ use the straight segment.
+The volume contributes $x^{s/2}$ and writing $e^{-L_\sigma}$
+as $K_\sigma/C_\sigma$ gives the remaining factors of $c_a$.
+On retained planes $\alpha\delta|B Y_j|^2/(2x)$ becomes the
+pin of \eqref{eq:amplitude}. Composing the $K$ consecutive
+kernels in each interval gives $K_\delta$, by completing the
+square for each mode, including convolution of ordinary Gaussians
+when $\omega_i=0$ (\lean{Mesh.free_interval}). This calculation
+uses only nonnegative kernels. Thus $J_a=c_a^{nK}\mathcal A_n$.
+Combine this equality with \eqref{eq:factor} at every step.
+\end{proof}
+
+\begin{corollary}[Matching and the Lean comparison records]\label[corollary]{cor:match}
+Equation \eqref{eq:target} holds with $A=(P_*-M_*-z_*)/t$.
+The data above give the estimates in \lean{Microscopic.FiberInput}.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:slope} inside the positive closure integral in
+\eqref{eq:fixed}. This compares $\int_G J_b$ with
+$e^{-k(M_*+z_*)} Z_n^{\rm G}(\alpha)$ to a log error $O(x)$.
+Now \eqref{eq:discard} and \eqref{eq:relative} prove the claim about
+the traces. An additive constant per \emph{circle} has nowhere been
+discarded.
+
+For the second assertion we spell out the quantifiers for
+\lean{FiberReduction.lean}.
+\begin{enumerate}
+\item Use the one threshold $t_*$ and $c$ fixed above. In
+\lean{ChartScale} take $p=34$ and $C_0$ large enough in
+\cref{lem:half}, increasing it also to dominate
+$4\pi m^4,4m/c,2(t_*+1),2(t_*+1)m^3/c$. These last three
+inequalities give \lean{SizeBounds}. Choose the record's
+$D\ge3 C_0$, $K_{\rm rec}\ge2$, $J\ge0$, tail prefactor and
+positive tail exponent by RH \S10.3 and \eqref{eq:floor}, with
+one choice at both lengths. All thresholds imposed by
+\lean{Weak.split_exists}, \lean{chart_ready} and the subsequent
+small-$x$ estimates can be imposed together after these choices.
+\item For \lean{short}, \lean{long} and \lean{tails} use RH
+\S10.3 with the invariant version of the action above. In the
+\lean{Conversion} record take $P_*,M_*$ for \lean{physical} and
+\lean{microscopic}. Use the consecutive reverse indices of the
+steps ending at or below $b$, and the data of
+\eqref{eq:layersizes}--\eqref{eq:factor}. At unused indices one
+may repeat the data at index zero. Take the uniform parameters
+$\lambda,M,h_-,h_+$ from \cref{lem:hessian} and the nonnegative
+volume constant from \cref{lem:slope}. This proves all the
+\lean{layers} requirements without a fixed upper bound on depth.
+\item Use \cref{sec:haar} and \cref{lem:half} for $\tau,w,O_j,S,F$
+and the physical identity. The \lean{closure} function is continuous
+as noted after \eqref{eq:relative}. For every step use the matrix of
+$\Ad\Omega$ on the three colours in \lean{twist}, and
+\cref{prop:fixed} for \lean{quadratic}. This supplies
+\lean{first}, \lean{second}, \lean{half} at the three specified
+pairs with the same layers. The \lean{HalfWords} reserve is enough
+for the small constant shift made by \lean{FiberChart.thermal},
+since $O(x)=o(R^p x^{47/100})$. That shift preserves
+\eqref{eq:physical} by adding the same number to $S$ and its
+outside log constant. This explains the distinction between the
+exact identities in the record and the asymptotic trace comparison.
+\end{enumerate}
+\end{proof}

@@ -1,0 +1,233 @@
+\section{Uniform choice of the size parameter}\label{sec:parameters}
+This appendix is optional for the fixed-$X$ statement. We show how
+to replace the $X$-dependent existential threshold in
+\cref{sec:finite} by one universal integer and an explicit, very
+large function of rational bounds on $X$. This requires tracking
+the volume dependence in RH. The theorem of RH for a fixed compact
+interval, taken by itself, would not imply the estimate below.
+We keep the same $c,m$ throughout.
+
+\begin{proposition}[Dependence on a box interval]\label[proposition]{prop:boxuniform}
+Let $\kappa=1/50$. Fix positive integers $A,B,H$ satisfying
+\[
+ A\kappa>9,\qquad B\kappa>3+3A,\qquad H>4B+6 .
+\]
+For example one can take $500,80000,320010$, respectively.
+For all sufficiently large $Y$, on the physical space,
+\begin{align}
+ \inf_{\substack{0<x\le Y\\ N\ge4\ {\rm even}}}
+     \gap\LL_{x,1}&\ge e^{-Y^H}, \nonumber\\
+ \inf_{\substack{Y^{-1}\le x\le Y,\ 0\le u\le1\\ N\ge4\ {\rm even}}}
+     \gap\LL_{x,u}&\ge e^{-Y^H} .\label{eq:uniformbox}
+\end{align}
+The constants behind the threshold are independent of $Y$.
+\end{proposition}
+
+\begin{proof}
+Take $Y$ so large that $1/Y\le x_*$ in \cref{prop:weak}.
+It suffices to prove the second assertion. Use
+\[
+ z_{\rm p}=Y^{-2},\qquad z_1=Y^{-A},\qquad z_2=Y^{-B},\qquad
+ N_*=\lceil 2m^2 Y^{B+1}\rceil .
+\]
+The first scale is for bounding pressure oscillation using
+uniform grids. The other two are the thresholds of the two stops
+in \cref{sec:compact}. For $N\ge N_*$ the microscopic spacing
+$a=x/N$ satisfies $m^2 a\le z_2/2$. The very first reduction fits
+under both stops and the last possible scale is at least $x/64$.
+Thus $z_i/m<b_i\le z_i$ for the two actual stops $i=1,2$, with
+$b_2=b$. Both use the same time $\tau$ as in \cref{sec:compact}.
+The periods $2\tau,4\tau$ are in $[2,8]$. In particular all three
+physical lengths are in $[1/Y,Y]$.
+
+\lead{Local estimates on the enlarged rectangles.}
+Allow each of the three lengths to range independently between
+$1/(4Y)$ and $4Y$. At any listed scale $r\le z_{\rm p}$,
+\[
+ P_{\min}(r)\ge \frac{c_1}{Yr}\ge c_1 r^{-1/2},\qquad
+ v_r\le C Y^3 r^{-3}\le C r^{-9/2}.
+\]
+Here $P_{\min}$ is the shortest count and $v_r$ the number of
+sites. The bounds use only the aspect $c$ and the width ratio at
+most $1+1/m$. On any one rectangle, for $r\le s$ in the list,
+$v_r/v_s\le C(s/r)^3$, by cancelling the physical volume. The
+same inequalities apply to the uniform grids.
+
+In particular, as $Y\to\infty$, the period condition of RH
+\S3 holds uniformly, since $r^{-1/2}/\log(1/r)\to\infty$.
+The linear bounds of RH \S\S1--2 are independent of the periods
+and words. The local chart bounds, flat gap, weighted inverse
+bounds and list coefficients in RH \S\S3--5 use fixed local
+patterns and counts of labels in a ball, bounded by $C(1+D)^3$
+at radius $D$. The localization windows fit by the shortest
+count. Every error from a nontrivial identification on the cover
+is paid by $e^{-c_2 P_{\min}}$ per root, which suffices for any
+fixed power of $r$. The restriction loss in RH \S4.2 is bounded
+\emph{in the logarithm} by $C v_r e^{-c_3 r^{-\kappa}}$,
+without a smallness condition on its product with the volume.
+The one-step kernel error of RH \S6 is per spatial link,
+and the coefficient tail there uses the same shortest count.
+Thus the local constants are unchanged in these estimates.
+In the telescope of RH \S7.1 one only needs the displayed count
+ratio. The total error at a stop $s$ is at most $C v_s s^4$.
+In particular we do not assume that $v_s s^4$ tends to zero
+on the enlarged rectangles.
+
+\lead{Tails and pressure.}
+We check the two inductions of RH \S8 in their original order.
+Fix a test factor, either one or the small fixed $h$ below.
+The moment bounds of RH \S7 cost $C v_r\log(2/r)$ in the
+exponent. The coercive estimate and the product cap volume give
+this bound per site independently of the lengths. For the bounded
+number of preceding levels in RH Lemma 7.1, the count ratio is
+bounded independently of $Y$. Hence the simultaneous-failure
+estimate still has exponent $-c_4 J_r r^{-\kappa}$ with fixed
+$c_4>0$, where $J_r=v_r/8^3$. In the first, uniform-grid
+induction of RH \S8.3 the number of earlier faces at scale $s$
+can now be charged as $C s^{-5}$ in place of $Cs^{-3}$.
+After division by the first violating power the sum to absorb is
+at most
+\[
+            C\sum_{s\le r} s^{-5} e^{-c_5 s^{-\kappa}} .
+\]
+This tends to zero uniformly for $r\le z_{\rm p}$ by absorbing
+the fixed power and summing over geometric scales. Thus the
+uniform-grid tail holds up to $z_{\rm p}$, including a discarded
+probability below $1/2$ at the last uniform scale.
+
+For a fixed $a$ use $z=a m^i$ maximal below or equal to $z_{\rm p}$.
+In the pressure comparison this is the \emph{same} $z$ for all
+lengths, with $z_{\rm p}/m<z\le z_{\rm p}$. Rounding each length
+up or down to multiples of $32z$ in space and $32cz$ in time
+changes it by $O(Y^{-2})$. Starting in $[1/(2Y),2Y]$, the rounded
+periods fit in the enlarged rectangles. The uniform-grid common
+scalar per volume, the terminal Haar cap and the preceding tail
+give the pressure oscillation of RH \S8.4 bounded by
+\[
+                   C z^{-3}\log(2/z)\le C Y^6\log Y.
+\]
+The factor $z^{-3}$ follows by dividing $v_z$ by the actual
+physical volume. In repeating a rectangular array, the correction
+in braces for each axis in RH \S8.4 multiplies this oscillation
+by at most $C Y^3$. Thus the log cost per indicated mark is at
+most $C Y^9\log Y$.
+
+Now restrict to lists with last spacing at most $z_1$.
+In the reflected-word induction use the side range
+$[1/(2Y)+C_0 r,2Y]$ at each scale $r$, with the same fixed
+margin coefficient $C_0$ as in RH \S8.5. Each shortening costs
+$O(s)$ at the earlier scale $s$ and stays in the range for $s$,
+by $r\ge m s$ in a strict descent. The original lengths have room
+for the first shortening since $z_1=o(1/Y)$. The intermediate
+pressure comparisons therefore use the lengths just considered.
+The extra log cost in the exceptional block after taking its
+block root is at most $C Y^9\log Y$, uniformly in the number
+of tiles. By $A\kappa>9$ this is $o(z_1^{-\kappa})$.
+The same geometric sum with a reduced $c_5$ consequently closes
+the second induction, including the last single-mark comparison.
+This proves an unrestricted failure bound
+$C v_r\exp(-c_6 r^{-\kappa})$ through either actual stop, with
+constants independent of $Y$.
+\lead{Estimating the two stops.}
+The log trace errors at $b_1$ are bounded by
+\[
+ L_1\le C\big(1+Y^2+v_{b_1}\log(2/b_1)\big)
+             \le C' Y^{3+3A}\log Y .
+\]
+Indeed the tilt has log cost at most $128Y^2$, the action on
+a link box of round radius a fixed multiple of $\sqrt{b_1}$
+is at most $C v_{b_1}$, and this box costs at most
+$C v_{b_1}\log(2/b_1)$ in negative log volume. For the upper
+bound use the action floor and failure probability below $1/2$.
+Take the larger count bound for the two periods. Since
+$B\kappa>3+3A$,
+\[
+ \exp(3L_1+128Y^2)\,C v_b e^{-c_6 b^{-\kappa}}=o(1).
+\]
+This proves \eqref{eq:smallmass}. At $b$ the absolute action on
+the entire regular set is at most $C v_b/b$ directly by the
+cutoff and tensor bound. The history ratio error, the analogous
+terminal trace estimate and the tilt therefore give
+$L_2\le C Y^{3+4B}$.
+
+The local constants in \cref{sec:twoband}, including the choice
+of the source window, are independent of $Y$. In its last union
+estimate one can again use $v_r\le C r^{-5}$. The total loss
+$C'$ in \eqref{eq:matchconstant} is at most $C Y^3$, by summing
+$C Y^3 r^{-3}(r^4+e^{-c_7r^{-\kappa}})$ over the steps.
+The coarsest extension uses $O(b^{-\eta/2})$ layers, smaller than
+the shortest count of order at least $b^{-1/2}$. The logarithmic
+bands occupy $O_m(b(1+|\log b|))$ in physical time, and the
+separation is bounded below. Thus one fixed $h>0$ suffices,
+chosen by the local windows and the extension constants before
+the tail comparisons. In the coarsest Haar estimate one may use
+$n_h\le C Y^{3+3B}$ and $r_h=c_8 Y^{-B\eta}$ with fixed
+$c_8>0$. Hence $-\log c_0\le C Y^{3+3B}\log Y$.
+
+Finally for the smaller counts the potential bound of
+\cref{sec:compact} is $B_*\le C Y^{4(B+1)+2}$ and
+$-\log\rho\le C Y^{4B+6}$. Substituting all these bounds in
+\eqref{eq:compactconstant} gives a lower bound
+$Y^{-1}\exp(-C Y^{4B+6})$ after increasing $C$.
+The strict choice $H>4B+6$ proves \eqref{eq:uniformbox}.
+\end{proof}
+
+\begin{corollary}[One universal threshold]\label[corollary]{cor:padding}
+There is a single integer $Y_*$ independent of $X$ with the
+following property. Given rational bounds $0<X_-<X<X_+$ and
+a polynomial-time evaluation algorithm for $X$, set
+\[
+ Y=\max\{Y_*,\lceil 1/X_-\rceil,\lceil X_+\rceil\},\qquad
+ S=100\big(N+p+1+2^{Y^{H+1}}\big).
+\]
+Use the explicit example of $A,B,H$ above. With this $S$ the
+large-size branch in \cref{sec:prep,sec:circuits,sec:precision}
+works on every input. The cost statement is polynomial in $N,p$
+for fixed $X$ and fixed rational bounds.
+\end{corollary}
+\begin{proof}
+We verify that the earlier thresholds can all be met together.
+The good dyadic $m$ is fixed, so increase $Y_*$ to include it.
+By \eqref{eq:uniformbox} we can use $g=e^{-Y^H}$ for both ramps.
+Since $3X/64\ge3/(64Y)$, the very same bound works for $g_f$
+after increasing $Y_*$. Neither value is needed by the circuit.
+For any fixed $C,D,d>0$,
+\[
+ C Y^D e^{D Y^H} S^{-d}\longrightarrow0
+       \quad(Y\to\infty)
+\]
+uniformly over these $S$. This pays for any fixed polynomial in
+$Y,g^{-1}$ multiplying a negative power of $S$.
+
+For clarity, $x_i^{-1}\le(1+Y)S^{128}$ and the inverse covariance
+lower bound costs at most $16Y(1+Y)S^{129}$. Thus the Gaussian
+moments, regression errors, quadrature accuracies and warm-state
+comparison have at most polynomial losses in $Y$, using the
+direct estimate in \cref{sec:well}. The single-link maps, their
+taper and the spin bookkeeping require only universal bounds or
+the fixed $m$. The energy compression needs the domination of
+$O((1+Y)^2 S^{288})+O((1+Y) S^{132})+1$ by
+$S^{344}/(2(1+Y))$ and $\zeta\ll g$. The adiabatic constants
+are polynomial in $1/g$ by the formulas for $R',P',Y'$ in
+\cref{lem:adiabatic}, where $Y'$ there denotes a matrix derivative.
+The derivative and grid bounds have polynomial dependence on
+$1+Y$, and the synthesis budgets are chosen directly. All these
+conditions follow from the displayed limit.
+
+In \cref{lem:endpoint}, $B_f\le8Y S^4$, $j_*\le C(1+Y)S^2$.
+Taking logarithms of the required Rayleigh estimate costs at most
+$C(1+p+\log S+\log Y+Y^H)$, dominated by $J-j_*$ since $p\le S$.
+Also $g_f/2>2/S$ eventually. These estimates ensure the ground
+weight and resolution used for selection. The remaining rounding
+and compilation procedures compute the required finite precisions
+from their budgets and the rational bounds on $X$. Their running
+time may depend on the evaluation algorithm for $X$, which
+does not enter any spectral or accuracy threshold.
+This proves the simultaneous assertion.
+\end{proof}
+
+The padding is only an existence bound. Even this refinement does
+not assign a numerical value to the universal integer $Y_*$. Its
+purpose is to isolate the dependence on $X$ and to make explicit
+which constants are independent of the input. There is no claim
+of polynomial complexity as $X$ varies.

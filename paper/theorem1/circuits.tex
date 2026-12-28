@@ -1,0 +1,329 @@
+\section{Compression, adiabatic transport and a nonlocal multiplier}\label{sec:circuits}
+Write $\Pi_J$ for the projection imposing spin at most $J$ on
+\emph{each} link. It commutes with all gauge actions since left
+and right translations preserve the spin spaces. We use the full
+tensor cutoff for the computation and its physical subspace for
+the transport estimate. Write $W=2N^2 V+uP_N$, $F=W/x$ and
+$H_J=\Pi_J\LL_{x,u}\Pi_J$ on its range. Two affine paths with
+parameter $0\le z\le1$ are used in succession,
+\[
+ (x_i+(X-x_i)z,1),\qquad (X,1-z).
+\]
+Use real time $T=S^{1000}$ on each. This intentionally generous
+choice allows a direct estimate by the full operator derivatives.
+
+\subsection{The low eigenvalues and the transport error}
+For both paths, every candidate and all $z$,
+\[
+ 0\le F\le B_*=(8N^4+16)/x_i=O_X(S^{132}).
+\]
+Let $\zeta=S^{-24}$ and split a form vector into $v+q$ in the
+range and kernel of $\Pi_J$. There is no kinetic cross term.
+Completing a square gives
+\begin{equation}\label{eq:compression}
+ \ip{v+q}{\LL_{x,u}(v+q)}
+ \ge\ip v{H_J v}-\zeta\|v\|^2+
+ \left(\tfrac{x_i}2 J^2-B_*^2/\zeta\right)\|q\|^2 .
+\end{equation}
+The last coefficient exceeds $B_*+1$ eventually, since the positive
+term has order $S^{344}$ and the subtraction is $O_X(S^{288})$.
+This calculation applies on either the full or the physical space.
+The constant function is in both cutoff spaces and has Rayleigh
+quotient at most $B_*$. By \eqref{eq:compression} the compressed
+first energy lies between the uncut first energy and that energy
+plus $\zeta$. Its second energy is no smaller than the corresponding
+uncut second by min--max.
+
+For the good candidate fix a positive common physical gap bound
+$g$ from \cref{sec:compact}. Thus the compressed physical gap is
+at least $g/2$ eventually. Its normalized ground vector lies within
+trace distance $\sqrt{\zeta/g}$ of the uncut one. In fact its
+weight off the uncut ground line is at most its Rayleigh excess
+divided by $g$, and two unit vectors have trace distance
+$\sqrt{1-|\ip vw|^2}$ by diagonalizing their difference of
+projections on their span.
+
+\lead{The derivative on the first ramp.}
+Write $K=\Pi_J D\Pi_J$ and $W_J=\Pi_J W\Pi_J$. With primes denoting
+$z$-derivatives on that ramp one has
+\[
+ H_J'=\tfrac{x'}2 K-\tfrac{x'}{x^2} W_J,\qquad
+ H_J''=\tfrac{2(x')^2}{x^3}W_J.
+\]
+On the other ramp the derivative is $-\Pi_J P_N\Pi_J/X$ and the
+second derivative is zero. Since $\|K\|\le 2N^2 J(J+1)$, admissible
+bounds for either path are
+\begin{equation}\label{eq:speeds}
+ \sup\|H_J\|\le C_X S^{474},\qquad
+ B_1=\sup\|H_J'\|\le C_X S^{474},\qquad
+ B_2=\sup\|H_J''\|\le C_X S^{388}.
+\end{equation}
+The $O_X(S^{260})$ estimate in draft \S7.4 misses the kinetic
+term of the full first derivative. Even at fixed $N$ the physical
+cutoff contains the character of spin $J$ on a single plaquette,
+nonzero by conditional Haar and invariant by conjugation. It has
+spin $J$ on each of the four links by the representation law.
+Hence the reverse triangle inequality at $z=1/2$ gives a lower
+bound $XJ^2/4-4(8N^4+16)/X$ for large $S$. This is the obstruction
+of \lean{Physical.Ramp.no_speed_bound}.
+
+\begin{lemma}[Adiabatic estimate in the physical cutoff]\label[lemma]{lem:adiabatic}
+For the good candidate let $P_z$ be the compressed physical
+ground projection, and $U'=-\ii T H_J U$ with $U(0)=I$ on the
+physical cutoff. Then for either ramp
+\[
+ \|U(1)^*P_1 U(1)-P_0\|
+ \le C_g(B_1+B_1^2+B_2)/T=O_X(S^{-52}).
+\]
+Here and below constants in estimates for the good candidate may
+depend on that fixed candidate.
+\end{lemma}
+\begin{proof}
+Suppress subscripts on the physical restriction $H$ and the
+rank-one projection $P$. Write $E$ for its eigenvalue and
+$R=(H-E)^{-1}$ on $P^\perp$, extended by zero. These functions
+are $C^2$ by the local circle formula for $P$ (diagonalize at
+each point and integrate the resolvent on a fixed small circle
+enclosing the eigenvalue locally), $E=\Tr(HP)$ and
+$R=(H-E+P)^{-1}-P$. We have $\|R\|\le2/g$. Differentiating
+$P^2=P$, $(H-E)P=0$ and $R(H-E)=I-P$, $RP=0$ gives
+\[
+ |E'|\le B_1,\qquad
+ P'=-RH'P-PH'R,\qquad
+ R'=-R(H'-E')R-RP'-P'R .
+\]
+For the first bound sandwich the differentiated eigenvalue equation
+with $P$. The other two formulas follow by splitting into $P$ and
+$I-P$ blocks. In particular $\|P'\|+\|R'\|\le C_g B_1$.
+Put $Y=PH'R^2-R^2H'P$. Multiplying by $H-E$ gives $[H,Y]=P'$,
+and the product rule gives
+$\|Y\|\le C_g B_1$, $\|Y'\|\le C_g(B_1^2+B_2)$. Therefore
+\[
+ \frac{\dd}{\dd z}\big[U^*(P+\ii Y/T)U\big]
+                  =\ii U^*Y'U/T .
+\]
+Integrate over $[0,1]$ and bound both boundary terms. This proves
+the lemma using \eqref{eq:speeds}.
+\end{proof}
+
+The norm of the difference of rank-one projections is their pure
+state trace distance. Thus the result controls transport from
+the exact cutoff ground state. No gap for charged states along
+the first ramp is needed.
+
+\lead{Recovering the shorter ramp.}
+The same argument also proves the alternative in
+\lean{Physical.Ramp.scheduled_ramps} and \texttt{docs/Schedule.md}.
+Write $H'=a H+V_1$ with $a=x'/x$, $V_1=-2x'W_J/x^2$ on the first
+ramp and $a=0$, $V_1=H'$ on the second. Bounds $b,M,K_2$ for
+$|a|,\|V_1\|,\|V_1'\|$ have orders $S^{128},S^{260},S^{388}$
+respectively. Set $L=2/g$. Sandwiching with $P$ gives
+$H'-E'=a(H-E)+V_1-s I$ with $|s|\le M$. In $P'$ one can replace
+$H'$ by $V_1$ since $RHP=PHR=0$. In $R'$ the additional term
+is $-aR$ since $R(H-E)R=R$. Thus
+\[
+ \|P'\|\le 2LM,\qquad \|R'\|\le bL+6ML^2 .
+\]
+Take $Y=PV_1R^2-R^2V_1P$. Then $[H,Y]=P'$ still, and by
+differentiating the three types of factors,
+\[
+ 2\sup\|Y\|+\sup\|Y'\|
+ \le 4ML^2+28M^2L^3+4MbL^2+2K_2 L^2 .
+\]
+Dividing by $S^{530}$ gives $O_X(S^{-10})$. This recovers the
+draft's ramp time using a corrected derivative estimate. We keep
+the larger $T$ for the main proof so that \cref{lem:adiabatic}
+alone suffices.
+
+\subsection{Positive quadrature for a tensor compression}\label{sec:quadrature}
+A polynomial algorithm evaluating $F$ at a configuration does
+not by itself exponentiate $\Pi_J F\Pi_J$. We first approximate
+this compression by a pullback of a diagonal matrix. In the next
+subsection we give dynamics that stay in the code to the required
+accuracy.
+
+Use coordinates on the unit three-sphere
+\[
+ (\sqrt t\, e^{2\pi\ii a},\sqrt{1-t}\,e^{2\pi\ii b})\in\C^2,
+ \qquad (t,a,b)\in[0,1]^3 .
+\]
+Uniform cube volume gives Haar probability. Indeed in two
+independent complex standard Gaussians the angles are uniform and
+the two squared radii are independent equal-rate exponentials.
+Their first fraction of the sum is uniform by the change of
+variables to sum and fraction. Divide each of the three axes
+into $M_0=S^{4800}$ equal parts. Call the midpoints of the product
+boxes, mapped to the sphere, $U_\beta$. Each image box has chord
+diameter at most $C M_0^{-1/2}$. Let $D_J$ be the one-link spin
+dimension and set
+\[
+ A_{\beta j}=M_0^{-3/2}\psi_j(U_\beta),\qquad
+ W_1=A(A^*A)^{-1/2}\colon\C^{D_J}\to\C^{M_0^3}.
+\]
+The positive square root will be well defined by the next bound.
+For a scalar function $f$ on one link write $C(f)$ for its exact
+compression, $D(f)$ for the diagonal of sampled values.
+
+\begin{lemma}[Single and many link estimates]\label[lemma]{lem:quadrature}
+With $\operatorname{Lip}$ taken in chord distance, one has
+\[
+ \|W_1^*D(f)W_1-C(f)\|
+ \le C(J+1)^5 M_0^{-1/2}
+                   (\|f\|_\infty+\operatorname{Lip} f).
+\]
+For a real function on $n_e$ links the same estimate holds with
+$W_1^{\otimes n_e}$ and an extra factor $n_e$, using the largest
+of the one-variable Lipschitz constants with all other links fixed.
+\end{lemma}
+\begin{proof}
+Each $\overline{\psi_i}\psi_j$ has sup norm $O(J+1)$ and Lipschitz
+constant $O((J+1)^2)$ by the derivative bound and comparability
+of chord and shorter arc. Integrating the variation over each
+box bounds the entry error for $A^*D(f)A$. Multiplication by
+$D_J=O((J+1)^3)$ bounds the operator norm. The case $f=1$ gives
+$\|A^*A-I\|=O((J+1)^5 M_0^{-1/2})=o(1)$. Thus $W_1$ exists,
+and the same order bounds $\|W_1-A\|$ by singular values.
+Inserting the two polar factors proves the first assertion.
+
+The two one-link maps on functions are integration against positive
+operator-valued measures of total mass $I$. For the exact rule
+the density is $(\overline{\psi_i}\psi_j)_{ij}$ and for the new
+rule the atoms are $W_1^*|\beta\rangle\langle\beta|W_1$.
+Telescope replacing one measure at a time. At fixed values of all
+other variables the error in that coordinate is bounded in order
+between $\pm\lambda I$ by the single-link estimate. Tensoring
+with the positive densities or atoms of the other measures and
+integrating gives the very same order bound on the tensor space,
+since those measures have mass $I$. Summing gives the claimed
+factor. There is no exponential dimension factor.
+\end{proof}
+For the present $F$ there is a useful estimate uniform even over
+unsuccessful candidates. The smoothing denominator is $1$-Lipschitz.
+On the transition interval its rescaled polynomial is the degree-ten
+Bernstein average of $(j/10-1/2)_+$, $0\le j\le10$. Differentiating
+the Bernstein basis gives ten times consecutive differences averaged
+in degree nine, between zero and one. The affine pieces have this
+property as well. Thus the radial map $q\mapsto q/h(|q|)$ for that
+denominator $h$ is $4$-Lipschitz, since $h\ge1/2$ and
+$|q|/h(|q|)\le1$. Quaternion products in the unit ball telescope.
+A reduction of pitch $r\ge2$ uses words of length at most $6r$,
+so its maximum-link Lipschitz factor is at most $24r$. If there
+are $k$ reductions and the last count is $L$, then
+$L\prod r\le N$ and $k\le\log_2 N$, including unequal first pitches.
+The final period has factor at most $N24^k\le N^6$. Squaring
+the two distances costs only an absolute factor. Each plaquette
+trace has constant Lipschitz bound in maximum distance. We have
+proved
+\[
+ \sup\|F\|_\infty+\sup\operatorname{Lip} F
+ \le C_X S^{134}
+\]
+even using maximum-link distance. In particular, on $n_e=2N^2$
+links, writing $W_{\rm grid}=W_1^{\otimes n_e}$,
+\begin{equation}\label{eq:xi}
+ \|W_{\rm grid}^*D(F)W_{\rm grid}-\Pi_J F\Pi_J\|
+ \le C_X S^{2+1180+134-2400}=C_X S^{-1084}
+ \le \xi=S^{-1040}
+\end{equation}
+eventually and uniformly in ramp time.
+
+The matrix $W_1$ is available to any $q$ bits in time polynomial
+in $S,q$ by \eqref{eq:pw} and the binomial series. In this use
+$A$ has computable entries. For clarity, one can truncate the series
+for $A^*A$ with $\|I-A^*A\|\le 1/2$ after $O(q+\log S+1)$ terms.
+Approximating the preliminary matrix by dyadics preserves a ratio
+at most $3/4$ with adequate guard bits. For the perturbation one
+can sum $j(3/4)^{j-1}$ times the perturbation norm by telescoping
+the powers. This proves bit stability of the computed isometry.
+The circuit in \cref{lem:compile} implements a local extension and
+its inverse. To evaluate $F$ coherently on a tuple of grid labels,
+form the link values and use the local word averages in successive
+arrays. Each stage has polynomially many entries, with polynomially
+many offsets per entry. Work with the denominator as the continuous
+piecewise polynomial above, evaluating at a rounded radius, so
+no exact boundary decision is required. Square roots at zero can
+use twice the requested bit precision in their arguments. Errors
+can be bounded by projecting each rounded result back to the unit
+ball (or rounding slightly towards zero with a certified margin).
+Such a rounding costs at most a constant times the requested
+absolute accuracy because the exact output is in that ball.
+The preceding product bound propagates the errors with polynomial
+loss. The affine ramp coefficients and the division by $x\ge x_i$
+also have polynomial precision costs. Consequently the phase of
+a diagonal entry can be computed to $q$ bits in $\poly_X(S,q)$
+work. Separate binary controlled rotations and uncomputation use
+\cref{lem:compile}. At no point do we form a table indexed by
+whole lattice configurations.
+
+\subsection{Dynamics on the encoded subspace}
+Let $C_0$ now denote the projection onto valid tensor spin labels
+with zero padding and work for the ideal grid isometry. Use a
+unitary extension $W_{\rm ext}$ of $W_{\rm grid}$ there, supplied
+locally by the reflection construction. Extend the grid diagonal
+by zero outside grid labels. On the larger space define
+\[
+ R_c=2C_0-I,\qquad G=W_{\rm ext}^*D(F)W_{\rm ext},\qquad
+ G_{\rm diag}=\tfrac12(G+R_c G R_c).
+\]
+The cross blocks of $G_{\rm diag}$ cancel, and its restriction to
+$C_0$ is $W_{\rm grid}^*D(F)W_{\rm grid}$. The reflection is a
+Boolean validity and padding test. Extend $xK/2$ diagonally, for
+example by zero off $C_0$, and denote it by $K_x$. Thus
+$K_x+G_{\rm diag}$ preserves the code, has norm at most $C_X S^{474}$
+and approximates the desired restriction there within \eqref{eq:xi}.
+
+For each ramp take time steps of length $h=S^{-2048}$ in
+\emph{real} time, with $T/h=S^{3048}$ steps. Freeze coefficients
+at the left end of each step. Use the unitary
+\begin{equation}\label{eq:step}
+ e^{-\ii h K_x}\,e^{-\ii hG/2}R_c e^{-\ii hG/2}R_c .
+\end{equation}
+For bounded self-adjoint summands $A_j$ the error in replacing
+the exponential of the sum by the product over a step is at most
+$h^2(\sum\|A_j\|)^2$. Indeed the values and first derivatives in
+$h$ agree at zero and the sum of the two second derivative bounds
+is at most twice the square of this norm sum by unitarity. Apply
+this to $K_x,G/2,R_c G R_c/2$. The exact compressed propagator on
+the step differs from the one frozen at its start by at most
+$h^2 B_1/(2T)$, by differentiation of the relative propagator and
+integration. Changing the frozen generator on the code by at most
+$\xi$ costs $h\xi$ in the same way. Therefore the total norm error
+on code inputs in a ramp, with each step compiled within $S^{-3100}$,
+is bounded by
+\begin{equation}\label{eq:simulation}
+ C_X(T h S^{948}+hS^{474})+T\xi+S^{3048-3100}=O_X(S^{-40}).
+\end{equation}
+This telescope uses exact code-preserving reference vectors and
+unitary approximate steps, so it also bounds leakage. Padding need
+not be postselected at every step. All terms of \eqref{eq:step}
+are available as just shown, with the kinetic phases computed by
+summing the individual spin eigenvalues. Allocate the step error
+among the local isometries, their adjoints and phases. This needs
+only $O_X(1+\log S)$ bits of target accuracy up to polynomial
+arithmetic guard costs. Additional clean work can be supplied
+fresh if necessary, still at polynomial total cost.
+
+For the shorter ramp just proved, keep the same quadrature and
+use $T=S^{530}$, $h=S^{-1500}$, $\xi=S^{-540}$ and step synthesis
+error $S^{-2040}$. The four terms in \eqref{eq:simulation} then
+have powers $-22,-1026,-10,-10$ respectively, so these choices
+also suffice for the following corollary.
+
+\begin{corollary}[One good candidate]\label[corollary]{cor:candidate}
+For all sufficiently large $S$, the two simulated ramps on the
+input of \cref{prop:warm}, with the final validity test and
+replacement there, output a valid state for every candidate. For
+$d=m$ its trace distance to the uncut endpoint ground state tends
+to zero uniformly in $N,p$.
+\end{corollary}
+\begin{proof}
+Compare the input to the compressed physical ground state by
+\cref{prop:warm} and \eqref{eq:compression}. The exact full cutoff
+evolution agrees on physical states with the physical evolution.
+Apply \cref{lem:adiabatic} on each ramp, whose meeting ground
+lines agree at $(X,1)$. Use \eqref{eq:simulation}, contraction
+under the final channel, and \eqref{eq:compression} at $(X,0)$.
+The total trace error is $O_X(S^{-8}+S^{-12}+S^{-52}+S^{-40})$.
+The comparisons never require a physicality test on a numerical
+state.
+\end{proof}

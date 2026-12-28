@@ -1,0 +1,125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{xcolor,booktabs,array,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{163E60}
+\definecolor{teal}{HTML}{00675F}
+\usepackage[colorlinks,linkcolor=ink,urlcolor=teal,citecolor=teal,
+ pdftitle={The fixed-box gap and vacuum preparation. Proof notes for Theorem 1}]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{The fixed-box gap and vacuum preparation}}
+\fancyhead[R]{\small\textcolor{ink}{Theorem 1 \enspace / \enspace proof notes}}
+\fancyfoot[C]{\small\thepage}
+\setlength\parindent{1.2em}
+\setlength\parskip{2pt}
+\setlength\emergencystretch{2em}
+\setlist{topsep=3pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\su}{\mathrm{SU}(2)}
+\newcommand{\g}{\mathfrak{su}(2)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\lean}[1]{\textcolor{teal}{\texttt{\detokenize{#1}}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ppr}[1]{\textnormal{(#1)}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\phys}{\mathrm{phys}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\sffamily\bfseries MATHEMATICAL PROOF NOTES \hfill DECEMBER 2026}\par
+\bigskip
+\noindent{\LARGE\bfseries The fixed-box gap and vacuum preparation\par}
+\smallskip
+\noindent{\large Completing the argument for Theorem 1 in \texttt{KS\_vacuum.pdf}\par}
+\medskip
+\noindent
+\textbf{Scope.}
+We give a proposed mathematical proof of both uniform gap bounds
+and of polynomial vacuum preparation at fixed polynomial-time computable $X$ as
+specified in \cref{thm:main}. The short-distance input is the companion
+\emph{Regular histories for the $\su$ Hamiltonian}
+(\texttt{Proposition3Audit.pdf}, abbreviated RH). The proof depends
+on that mathematical argument. The references to \texttt{KSVacuum}
+at \texttt{17f43ea} identify results and hypotheses for verification.
+The included Lean check verifies the numerical threshold and a
+conditional weak-box estimate. Theorem 1 remains open in Lean.
+The \emph{draft} is \emph{Vacuum preparation by pinning two
+smoothed holonomies}.
+
+\lead{Gap.}
+The main normalization is the identity at a fixed temporal closure
+in \cref{prop:fixed}. It leaves one common energy shift for both
+time lengths and both strengths. We obtain a pinned gap of at least
+$\log(2)/41$ at all sufficiently small $x$, uniformly in $N$.
+For box sizes bounded away from zero, \eqref{eq:pair} compares
+the two observed planes and gives \eqref{eq:compactconstant}.
+Appendices A and B prove the single-well and two-band estimates.
+
+\lead{Circuit.}
+We correct the full derivative estimate of draft \S7.4 and allow
+a longer polynomial ramp. A comparison of median energies across
+independent outputs achieves precision $2^{-p}$ with polynomial
+cost in $N,p$. The schedule needs no gap or energy input. The optional
+\hyperref[sec:parameters]{Appendix C} replaces the fixed-$X$ threshold of
+\cref{sec:finite} by one universal threshold and explicit padding.
+This universal threshold is not evaluated numerically.
+\medskip
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+\input{theorem1/weak}
+\input{theorem1/layers}
+\input{theorem1/spectrum}
+\input{theorem1/compact}
+\input{theorem1/preparation}
+\input{theorem1/circuits}
+\input{theorem1/precision}
+\appendix
+\input{theorem1/well}
+\input{theorem1/bands}
+\input{theorem1/parameters}
+\end{document}

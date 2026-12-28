@@ -1,0 +1,256 @@
+\section{An independent single-well estimate}\label{sec:well}
+This appendix supplies a second proof of the small-count input in
+\cref{prop:weak} and of the precision needed from \cref{lem:seed}.
+It explains the use of tree coordinates and the power of the
+initial coupling. All norms below on real coordinate spaces are
+Euclidean unless marked as maximum norms. Constants may depend on
+the fixed good $m$. We take this dyadic ratio large enough also
+for the absolute single-step estimates below. This only imposes
+a fixed lower bound on $m$.
+
+\subsection{One chart contains every sufficiently low potential}
+Write $W=2N^2V+P_N$ for the numerator at strength one,
+$\Delta_0=\max_p d_G(U_p,1)$, and $R_e$ for the residual word of
+\cref{sec:starting}. Since $2-\tr U=|U-1|^2$ and $d_G(U,1)\le
+\pi |U-1|$, we have
+\[
+ \Delta_0\le C\sqrt{W}/N,\qquad |Y_i-1|\le\sqrt{W/2}.
+\]
+There is a uniform global bound
+\begin{equation}\label{eq:globaltree}
+ \max_e d_G(R_e(U),1)\ \le\ C_m N^5\sqrt{W(U)} .
+\end{equation}
+To prove it, suppose first $\Delta_0\le c_0 N^{-3}$, with $c_0$
+a small absolute constant. At one pitch $r$ the signed word for
+a detour followed by the reversed straight line encloses a filling
+of at most $C r^2$ elementary squares on the cover, by interchanging
+adjacent steps and cancelling reversals. Thus for input plaquette
+bound $\Delta$ each detour lies within $Cr^2\Delta$ of the straight
+line. When this is sufficiently small the smoothed reduction agrees
+with normalization. Its result is within $C' r^2\Delta$ of the
+straight line in round distance, by the chord comparison and the
+normalization estimate in \cref{sec:quadrature}. Each new plaquette
+then has distance at most $C''r^2\Delta$, by the four link errors
+and the filling of the straight rectangle. The lengths $r,r+1$
+both obey these estimates. Choose $m$ large enough to have
+$C''r^2\le r^3$ for all $r\ge m$. Inductively the current bound is
+at most $(\prod_{\rm past}r)^3\Delta_0$. Since the product of all
+pitches is at most $N$, the smallness prerequisite holds throughout.
+
+The change of a root winding in one step is bounded by $CNr^2\Delta$
+because consecutive straight segments give the old winding.
+Consequently the accumulated change over at most $N$ steps is at
+most $C N^5\Delta_0$. In the absence of reductions the change is
+zero. Every residual word is a loop of length at most $4N+1$.
+Commute adjacent steps in its lift to the cover at cost
+$C N^2\Delta_0$ to put it into coordinate order and cancel opposite
+steps. The resulting runs have lengths divisible by $N$ and are
+bounded powers of the two original windings. The triangle
+inequality gives \eqref{eq:globaltree}. If $\Delta_0>c_0N^{-3}$
+the initial plaquette bound makes $N^5\sqrt W$ bounded below by
+an absolute positive constant, so the group diameter suffices.
+
+Fix a small angle radius $a_0>0$ and use the chart
+\[
+ R_e=e(z_e),\quad |z_e|<a_0,\qquad
+ A=PT_0 z\in\mc S,\quad z=B_0 A .
+\]
+For all sufficiently small $s_0>0$ with $C N^2 s_0$ small, the
+whole ball $|A|\le 2s_0$ lies in the chart by the row bound on
+$B_0$. Conversely if a configuration is off the chart or has
+$|A|\ge s_0$, then
+\begin{equation}\label{eq:outerwell}
+                  W(U)\ge c_m s_0^2 N^{-12}.
+\end{equation}
+Indeed off the chart one residual has distance at least $a_0$.
+On it $|A|\le |z|\le\sqrt{N^2+1}\max_e d_G(R_e,1)$.
+Apply \eqref{eq:globaltree} in each case.
+
+\subsection{Pullback of the physical form}
+Gauge fixing identifies invariant functions with functions of $R$
+invariant under simultaneous conjugation. For smooth functions this
+follows by transforming to the tree representative and observing
+the remaining constant gauges. The general assertion follows by
+density and the exact Haar product law. In the chart a physical
+function is $f(A)$ invariant under simultaneous colour rotations.
+The natural unitary change to flat volume is $F(A)=J(A)^{1/2}f(A)$,
+where
+\[
+ J(A)=|\det(B_0|_{\mc S})|\prod_e\rho((B_0 A)_e).
+\]
+There are only free links in this product. In particular
+\begin{equation}\label{eq:metric}
+ \|\nabla_A\log J(A)\|\le C N^4 s_0,\qquad
+ \|G(A)-I\|\le C N^4 s_0\qquad(|A|\le2s_0)
+\end{equation}
+provided $CN^4s_0\le1$, where $G$ is the matrix for the squared
+link gradient on these functions.
+
+Here are the details of the second assertion. Compute the differential
+$L_U$ of $U\mapsto PT_0(\operatorname{angularLog} R_e(U))_e$ in
+orthonormal left-translation frames at a tree representative.
+This suffices for the integrated physical energy, since based
+gauge changes are isometries and do not change $R$. The squared
+link gradient has matrix $G=L_U L_U^*$. At identity
+$L_1=PT_0 B_0=P$ as a map onto $\mc S$. At the representative all
+tree links equal one and each residual word has just its free link
+possibly different from one. In an individual derivative, matrices
+are products of isometries of left and right translation and the
+derivative of the local logarithm. At each occurrence the change
+from the identity-field matrix has norm at most $C\max_e |z_e|$,
+by bounded second derivatives on the fixed link ball. The number
+of occurrences in any row is at most $4N+1$. Summing the row norm
+bounds in squares over $3(N^2+1)$ output rows before applying
+$PT_0$ gives
+$\|L_U-L_1\|\le C N^2\max_e|z_e|\le C N^4s_0$. This yields
+\eqref{eq:metric} for $G$. For the density use
+$|\nabla\log\rho(z_e)|\le C|z_e|$ and $\|B_0\|\le CN^2$ twice.
+
+There is also the estimate
+\begin{equation}\label{eq:wellcubic}
+ \left|W(U)-\tfrac12\ip A{M A}\right|\le C_m N^{12}|A|^3 ,
+                   \qquad |A|\le2s_0 ,
+\end{equation}
+with $M$ as in \eqref{eq:cov} for $d=m$. To check the powers, in
+maximum-link norm derivatives of orders $k=1,2,3$ of one reduction
+of pitch $r$ are bounded by $(C r)^k$. Differentiate the products
+of at most $6r$ unit-ball factors and use the fixed smooth radial
+map, whose derivatives through order three are bounded on the ball.
+If the previous derivative bounds are $L^k$, the next bounds are
+$(C' r L)^k$ by the chain rule through order three, with an absolute
+$C'$. Take $m\ge C'$ and use $\prod r\le N$. The final two periods
+have length $32$ in the reduced case and length less than $32m$
+in the other. The corresponding bounds for $P_N$ as a function
+of unblocked angles are $C_m N^{2k}$, including the angular
+exponential in the input. The third derivative of $2N^2 V$ is
+bounded by $C N^4$ on the same space. Substitution of $T_0 B_0 A$
+in the angle representative costs at most $(C N^2)^3$ in the
+third derivative. The constant and first derivatives vanish, and
+the quadratic term is $\tfrac12(N^2\|d_s A\|^2+|B A|^2)$, since
+$T_0B_0 A-A$ is a gradient and the differential of $e$ divides
+angles by two. This proves \eqref{eq:wellcubic}.
+
+Write $q$ for the physical energy form at $(x,1)$ and
+\[
+ q_0[F]=\int_{\mc S}
+ \left(\tfrac x2|\nabla F|^2+\tfrac1{2x}\ip A{M A}|F|^2\right)\dd A .
+\]
+For $f$ supported in $|A|\le2s_0$ extend $F$ by zero outside that
+region. Then
+\begin{equation}\label{eq:wellcompare}
+ |q[f]-q_0[F]|\le \lambda(q_0[F]+\|F\|^2),
+             \qquad \lambda=C_m N^{12}s_0
+\end{equation}
+for $0<x\le1$ and $N^{12}s_0$ sufficiently small. Indeed use
+\cref{lem:winding} for the relative potential error in
+\eqref{eq:wellcubic}. The kinetic integrand is $x/2$ times the
+squared $G$-norm of $\nabla F-\tfrac12F\nabla\log J$. Inserting
+\eqref{eq:metric} and $2|F||\nabla F|\le|F|^2+|\nabla F|^2$
+gives the remaining error. The computations for smooth functions
+extend to the form domain by smooth density, gauge averaging and
+a smooth cutoff inside the chart.
+\subsection{Two eigenvalues and the Gaussian vector}
+Take $s_0=x^{1/4}$. The following bounds hold when $N^{15}s_0$
+is sufficiently small depending on $m$. On flat volume the unit
+ground vector of $q_0$ and its energy are
+\[
+ G_0(A)=\text{const.}\,\exp\big(-\ip A{M^{1/2}A}/(2x)\big),
+ \qquad E_{\rm osc}=\tfrac12\Tr_{\mc S} M^{1/2}\le C_m N^3 ,
+\]
+where the positive constant is chosen for unit norm. It is colour
+invariant. The first excitation is at least
+$\gamma_0=\sqrt{5/6}$ above the ground by \cref{lem:winding}.
+For instance diagonalize $M$ and rescale each coordinate. In one
+dimension the normalized Gaussian times polynomials orthogonal
+for its square density give the eigenbasis. Conjugating by the
+Gaussian gives $-\tfrac12\partial^2+t\partial$ after subtracting
+the ground energy and dividing by the frequency. It preserves
+degree with leading eigenvalue the degree. Symmetry gives the
+orthogonal polynomial eigenfunctions. Completeness follows since
+a function orthogonal to all polynomials in Gaussian $L^2$ has
+zero entire Laplace transform against that density by its Taylor
+series, hence zero Fourier transform. Tensor products give the claim.
+For the energy bound use the norm estimate on $B$ and the curl
+bound in \cref{lem:numerical} with $d=m$ fixed.
+
+Choose a smooth angle function $\beta(|A|/s_0)$ equal to zero
+up to radius $s_0$ and $\pi/2$ from $2s_0$ onwards. Put
+$\chi=\cos\beta$, $\chi_{\rm out}=\sin\beta$, extending by zero
+and one respectively off this chart. These are smooth invariant
+cutoffs. The squared gradients in configuration space sum to at
+most $C/s_0^2$ by \eqref{eq:metric}. Expanding the two kinetic
+squares, the cross terms cancel by differentiation of the sum of
+squared cutoffs. Hence
+\[
+ q[f]\ge q[\chi f]+q[\chi_{\rm out} f]-C s_0^2\|f\|^2 .
+\]
+For the outer term use the floor $c_m N^{-12}s_0^{-2}$ from
+\eqref{eq:outerwell}, which exceeds $E_{\rm osc}+2$ under the
+stated smallness condition. On the inner term use
+\eqref{eq:wellcompare}. For a lower bound on the second level
+impose the single linear condition
+$\ip{G_0}{J^{1/2}\chi f}=0$. Min--max now yields for the physical
+levels, with a fixed $C_m$,
+\[
+ E_0\ge E_{\rm osc}-C_mN^{15}s_0,\qquad
+ E_1\ge E_{\rm osc}+\gamma_0-C_mN^{15}s_0 .
+\]
+
+For an upper trial use $J^{-1/2}\chi G_0$ and normalize. Its
+squared norm before normalizing is at least $1-C N^2s_0^2$
+because $\E_{G_0^2}|A|^2=\tfrac x2\Tr_{\mc S}M^{-1/2}\le Cx N^2$.
+The eigenfunction identity tested against $\chi^2G_0$ yields
+\[
+ q_0[\chi G_0]=E_{\rm osc}\|\chi G_0\|^2
+                     +\tfrac x2 \int G_0^2|\nabla\chi|^2\dd A .
+\]
+The second term is $O(s_0^2)$. Equation \eqref{eq:wellcompare}
+therefore gives upper trial energy $E_{\rm osc}+C_m N^{15}s_0$.
+It follows that
+\begin{equation}\label{eq:independentwell}
+ \gap\LL_{x,1}\big|_{\phys}\ge\gamma_0-C_m N^{15}x^{1/4},\qquad
+ \inf_{|\theta|=1}\|\text{unit trial}-\theta\psi_i\|
+ \le C_m (N^{15}x^{1/4})^{1/2},
+\end{equation}
+where $\psi_i$ here denotes the physical ground at $x$. For the
+vector bound divide the Rayleigh excess by the gap, and use
+$2(1-|\ip vw|)\le2(1-|\ip vw|^2)$ for unit vectors. This gives
+the claimed $7/10$ for $N<m^2 R^2$ eventually. At $x=x_i$ of
+\eqref{eq:schedules} the vector error is $O_m(S^{-17/2})$.
+
+\subsection{Direct comparison with the retained cells}
+For $x=x_i$ the image of $G_0^2\dd A$ under $z=B_0 A$ is
+$\mathcal N(0,\Sigma)$ by \eqref{eq:cov}. Let $\Gamma$ be the
+positive square root of its density in $z$. The unitary change
+from flat $A$ to flat $z$ sends $G_0$ to $\Gamma$, and the chart
+conversion back to Haar divides by the square root of the product
+of the one-link densities. In particular the determinant of $B_0$
+does not remain in a relative normalization of the two vectors.
+
+Remove the cutoff and normalization of the trial in flat $z$
+space at norm cost $O(Ns_0)=O_X(S^{-31})$ by the second moment
+above. On every retained product bin $C$ replace $\Gamma$ by its
+root mean square $b_C=(|C|^{-1}\int_C\Gamma^2)^{1/2}$. Let
+$a_C$ be its mean. Since $0\le a_C\le b_C$,
+\[
+ \int_C|\Gamma-b_C|^2
+ \le 2\int_C|\Gamma-a_C|^2
+ \le 2w^2\int_C|\nabla\Gamma|^2 .
+\]
+The last inequality follows by telescoping the successive
+coordinate averages in $L^2(C)$. The differences are orthogonal
+since these are commuting orthogonal projections. In one coordinate
+subtract the average and integrate the fundamental theorem of
+calculus followed by Cauchy--Schwarz to obtain the bound with $w^2$.
+By \eqref{eq:covbounds},
+$\int|\nabla\Gamma|^2=\Tr(\Sigma^{-1})/4=O_X(S^{131})$.
+The mass of omitted cells is $O_X(S^{-120})$ by the second moment
+as in \cref{sec:starting} and the following subsection.
+Thus the norm cost of this replacement and omission is
+$O_X(S^{-69/2}+S^{-60})$. Both the original trial and the retained
+piecewise constant vector are supported in the angular chart,
+even though $\Gamma$ itself is used on all of Euclidean space for
+this comparison. The latter vector maps exactly to $\Phi$ by
+\eqref{eq:pixel}. With \eqref{eq:independentwell} this gives
+$\inf_{|\theta|=1}\|\Phi-\theta\psi_i\|=O_X(S^{-17/2})$.
+This also implies the eventual bound of \cref{lem:seed}.

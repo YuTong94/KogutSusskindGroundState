@@ -1,0 +1,265 @@
+\section{A direct proof of the two-band estimate}\label{sec:twoband}
+This appendix proves the local probability comparison used in
+\eqref{eq:pair} directly from the RH derivative and window bounds.
+It also shows why the restriction to regular children can be
+kept in the target. Constants in this appendix are uniform over
+the steps and the admitted parents. The exponent may be reduced
+a fixed number of times.
+
+\subsection{Covariance on a box with prescribed coordinates}
+Let $I$ be a finite label set with distance $d$ such that balls
+of radius $a$ have size at most $V(1+a)^3$. Labels at one site
+may have distance zero. On a closed product box
+$\mc C=\prod_{i\in I}[l_i,h_i]$ of positive widths at most $R_0$,
+let $U$ be smooth on a neighborhood, with $H=U''$ satisfying
+\begin{equation}\label{eq:cubehyp}
+ H\ge g_0 I,\qquad
+ \sup_i\sum_j e^{\alpha d(i,j)}\sup_{\mc C}|H_{ij}|\le M,\qquad
+ \sup_i\sum_{j,k}\sup_{\mc C}|\partial_{ijk}U|\le M
+\end{equation}
+for $g_0,\alpha>0$. Use $\mu_U$ for normalized
+$e^{-U/r}\dd y$ on $\mc C$, $r>0$. Every conditioning on prescribed
+values of a subset of coordinates has the same bounds by restriction
+to a principal submatrix and by using the original distances.
+Use the continuous conditional densities also on faces of the box.
+
+For a fixed label $i$ in the original set let $D$ be diagonal on
+the remaining labels, with $D_{jj}=e^{\pm\theta d(i,j)}$. At a
+sufficiently small fixed $\theta>0$,
+\begin{equation}\label{eq:conjugate}
+ \|D H D^{-1}-H\|\le g_0/2 .
+\end{equation}
+Indeed each change of factor is bounded by
+$\theta d(j,k)e^{\theta d(j,k)}$. The first row sum in
+\eqref{eq:cubehyp} and symmetry control rows and columns of the
+difference by $C\theta$. The bound persists for segment averages
+of these Hessians.
+
+\begin{lemma}[Weighted covariance]\label[lemma]{lem:weighted}
+For smooth real $f,h$ on the box and either choice of sign,
+\[
+ |\operatorname{Cov}_{\mu_U}(f,h)|
+ \le \frac{2r}{g_0}
+ \big(\E_{\mu_U}|D\nabla f|^2\big)^{1/2}
+ \big(\E_{\mu_U}|D^{-1}\nabla h|^2\big)^{1/2}.
+\]
+It also holds with $D=I$ and for every conditional box as above.
+\end{lemma}
+\begin{proof}
+Suppress $\mu_U$ in expectations. Solve the weak Neumann problem
+\[
+ r\,\E(\nabla u\cdot\nabla v)=\E[(f-\E f)v]\qquad(v\in H^1).
+\]
+Existence modulo constants follows by Hilbert space representation
+using the gradient norm. At fixed dimension and $r$ the density
+is bounded above and below by positive constants, and the
+unweighted box inequality follows by successive interval averaging
+as in \cref{sec:well}. No uniformity is needed for existence.
+
+We justify differentiating despite the corners of the box.
+Testing with the inverse density times a test function gives the
+ordinary weak Neumann equation
+$-r\Delta u=f-\E f-\nabla U\cdot\nabla u\in L^2$.
+Expand in the tensor product cosine basis of the intervals. At
+each nonconstant multi-index the coefficient of the right side is
+$r$ times the corresponding nonnegative Laplace eigenvalue times
+the coefficient of $u$. Thus cosine truncations converge in $H^2$.
+The right side now belongs to $H^1$, so they converge in $H^3$
+as well. In detail the $H^1$ cosine coefficient norm with weight
+one plus the eigenvalue is finite by even reflection in the faces
+and the periodic Fourier identity. Multiplying the coefficient
+equation by these weights gives summability of the squared $u$
+coefficients with weight one plus the cubed eigenvalue. Taking
+the derivatives of finite cosine sums gives the asserted convergence
+by orthogonality of each resulting sine and cosine family.
+The solution is also the weak solution for weighted integration
+by parts with $\mathcal L=-r\Delta+\nabla U\cdot\nabla$.
+
+For each cosine truncation $u_0$ differentiate $\mathcal L u_0$
+in coordinate $j$. This gives
+$\mathcal L(\partial_j u_0)+\sum_k H_{jk}\partial_k u_0$.
+Integrate against $D_{jj}^2\partial_j u_0$ and sum. There is no
+boundary term. On a $j$-face the test function is zero, and on
+every other face the normal derivative of $\partial_j u_0$ is zero.
+Passing to the $H^3$ limit gives
+\[
+ \E\ip{D\nabla u}{D\nabla f}
+ =r\sum_{j,k}D_{jj}^2\E|\partial_{jk}u|^2
+       +\E\ip{D\nabla u}{D H D^{-1}D\nabla u}.
+\]
+Here $\mathcal L u=f-\E f$ in $H^1$. By \eqref{eq:conjugate}
+the last term is at least $(g_0/2)\E|D\nabla u|^2$, regardless
+of the possible asymmetry of the conjugate. Apply Cauchy--Schwarz,
+then use the weak equation with $v=h$ and the opposite weights.
+This proves the lemma, including the assertion after conditioning.
+For an empty free set the covariance vanishes.
+\end{proof}
+
+Two consequences will be useful. First for any coordinate $j$,
+\begin{equation}\label{eq:subgaussian}
+ \operatorname{Var} y_j\le 2r/g_0,\qquad
+ \Prob(|y_j-\E y_j|\ge t)\le 2 e^{-g_0 t^2/(4r)} .
+\end{equation}
+The variance bound holds also after tilting by $e^{s y_j}$ for
+arbitrary real $s$ since a linear term leaves the Hessian unchanged.
+The second derivative of the log moment generating function is that
+tilted variance. Integrate twice, subtract the tangent and optimize
+the exponential Markov inequality for both tails.
+
+Second, consider $U,\widetilde U$ satisfying \eqref{eq:cubehyp}
+and agreeing in the following sense near each $i$ of a set $A$,
+for a common distance $D_0\ge0$,
+\begin{equation}\label{eq:near}
+ |\partial_j(U-\widetilde U)|\le C e^{-\alpha(D_0-d(i,j))_+}
+             \quad(j\in I)
+\end{equation}
+uniformly on the box. Let $\rho_A^U$ and $\rho_A^{\widetilde U}$
+be the normalized marginal densities on $A$. Then
+\begin{equation}\label{eq:marginal}
+ \left|\log(\rho_A^U/\rho_A^{\widetilde U})\right|
+            \le C' |A|\,r^{-1}e^{-\beta D_0}
+\end{equation}
+with fixed $\beta>0$. To see this interpolate $U_t=(1-t)U+t\widetilde U$
+and condition on the coordinates of $A$. For $i\in A$ the
+$i$-derivative of the log marginal is $-r^{-1}\E_t(\partial_i U_t)$
+under that conditional measure. The $t$-derivative of the expectation
+is
+\[
+ \E_t\partial_i(\widetilde U-U)
+ -r^{-1}\operatorname{Cov}_t(\partial_i U_t,\widetilde U-U).
+\]
+Use \cref{lem:weighted} with positive exponent about $i$.
+The first weighted gradient norm is bounded by the Hessian rows.
+The second is at most $C e^{-\beta D_0}$, by
+\eqref{eq:near} and polynomial ball growth. In fact with
+$\beta=\theta/2$ and $\theta\le\alpha$ one can reserve
+$e^{-\theta d(i,j)/2}$ for square summation. Integrating gives
+the asserted per-coordinate derivative bound for the log ratio.
+The box widths bound its oscillation, and the two densities both
+integrate to one. This proves \eqref{eq:marginal}.
+\subsection{Interior concentration and the cost of restricting the target}
+We will use a mean estimate uniform in the number of remaining
+coordinates. Suppose $U$ has a critical point $m$ at distance at
+least $a_*>0$ from each coordinate face. Then
+\begin{equation}\label{eq:mean}
+                         \|\E y-m\|_\infty\le C r
+\end{equation}
+for $r$ sufficiently small. The same holds with prescribed
+coordinates whenever the conditional minimum in the remaining box
+has this margin. To prove it write $\bar y=\E y$, $v=\bar y-m$,
+$H_1=\int_0^1 U''(m+t v)\dd t$. Taylor expansion of the gradient
+about $\bar y$ and \eqref{eq:subgaussian} give
+\[
+ \E\partial_j U=(H_1 v)_j+e_j,\qquad |e_j|\le C r .
+\]
+Indeed the linear fluctuation has mean zero. Each product of
+absolute fluctuations has expectation at most $2r/g_0$, and the
+third derivative sum is bounded. Integration in coordinate $j$
+also gives
+\[
+ \E\partial_j U=r(\rho_j(l_j)-\rho_j(h_j)),
+\]
+where $\rho_j$ is the one-coordinate density. We only need an
+upper bound after multiplying this identity by $v_j$. If $v_j\ge0$,
+the lower face is at least $a_*$ from the mean. The gradient is
+bounded by $MR_0$ from the Hessian row sum and criticality, so
+$|(\log\rho_j)'|\le MR_0/r$. Thus the inward interval of length
+$r$ at that face has mass at least $r e^{-MR_0}\rho_j(l_j)$.
+By \eqref{eq:subgaussian} this is at most $2e^{-c/r}$ when
+$r\le a_*/2$. For $v_j<0$ use the upper face in the same way.
+It follows that $v_j \E\partial_j U\le C|v_j|e^{-c/r}$.
+
+For any chosen remaining label $i$ take $D$ with negative exponent
+about $i$. Then $\sum_j D_{jj}^2\le C$ by polynomial ball growth.
+By \eqref{eq:conjugate} and the estimates just proved,
+\[
+ \tfrac{g_0}2\|Dv\|^2\le \ip{Dv}{D H_1 v}
+ \le C(r+e^{-c/r})\sum_j D_{jj}^2 |v_j|
+ \le C' r\|Dv\| .
+\]
+This gives \eqref{eq:mean} by taking the $i$-coordinate. In
+particular there is no loss proportional to the square root of
+the total volume.
+
+We record two stability estimates for minima. If $U,\widetilde U$
+have interior minima $m,\widetilde m$, then \eqref{eq:near}
+implies
+\begin{equation}\label{eq:centeragree}
+             |m_i-\widetilde m_i|\le C e^{-\beta D_0},\qquad i\in A .
+\end{equation}
+Subtract the two gradient equations and use the averaged Hessian
+of $U$ on the joining segment. Its conjugate with negative weight
+about $i$ has inverse norm at most $2/g_0$ by \eqref{eq:conjugate},
+and the weighted gradient difference at $\widetilde m$ is bounded
+as in \eqref{eq:marginal}.
+
+For the second estimate fix a set $A$ of coordinates at values
+$z$ within $\epsilon$ of $m_A$ in maximum norm. On $F=I\setminus A$
+let $m(z)$ be the constrained minimizer on the closed box. Then
+\begin{equation}\label{eq:move}
+                   \|m(z)-m_F\|_\infty\le C_1\epsilon .
+\end{equation}
+At $(z,m_F)$ every free gradient component has size at most
+$M\epsilon$. Write $w=m(z)-m_F$. First-order optimality in the
+direction of $m_F$ separately in each free coordinate gives
+$w_j\partial_j U(z,m(z))\le0$. Expand about $(z,m_F)$ using
+the segment Hessian. The same negative-weight inequality as for
+\eqref{eq:mean} gives
+$(g_0/2)\|Dw\|^2\le C M\epsilon \|Dw\|$ at every chosen free
+label. This proves \eqref{eq:move} without assuming the conditional
+minimum is interior in advance. If $C_1\epsilon\le a_*/2$ it has
+margin $a_*/2$ and \eqref{eq:mean} applies.
+
+\subsection{Comparison of the subprobabilities}
+Use $U$ for the target parent potential and $U_1,U_2$ for the
+two source potentials, with minima $m,m_1,m_2$ of fixed margin.
+Let $A,B$ be the respective pin sets for the two readings, with
+$d(A,B)\ge D_0$. Assume \eqref{eq:near} for $(U,U_1)$ at $A$
+and $(U,U_2)$ at $B$. For any two values $z,z'$ of the $B$
+coordinates the restrictions of $U$ at $z,z'$ obey
+\eqref{eq:near} at $A$ on the remaining box. Indeed the change
+at gradient $j$ is bounded by
+$R_0\sum_{k\in B}\sup|H_{jk}|$, and
+$d(j,k)\ge(D_0-d(i,j))_+$ for $i\in A$. Thus
+\eqref{eq:marginal} compares the conditional densities on $A$
+given $B=z$ and $B=z'$. Average the second over $z'$ using the
+target marginal. Multiplying by the target $B$ density and
+comparing both separate marginals to the corresponding sources
+gives
+\begin{equation}\label{eq:jointbound}
+ \rho^U_{A\cup B}\ge e^{-C|I|r^{-1}e^{-\beta D_0}}\,
+                    \rho^{U_1}_A\,\rho^{U_2}_B .
+\end{equation}
+Empty pin sets give the same inequalities with their trivial laws.
+
+Suppose the ordinary target event contains
+$\|y-m\|_\infty\le b_0 r^\eta$. Suppose the two strict events
+force their respective pins within $a_1 r^\eta$ of their own
+minima in maximum norm. Choose $a_1$ with
+$2(1+C_1)a_1\le b_0/4$. Take $D_0=A_0\log(1/r)$ with
+$\beta A_0\ge5$. For small $r$, \eqref{eq:centeragree} shows that
+all joint pin values in the two strict supports lie within
+$2a_1 r^\eta$ of the target values. By \eqref{eq:move}, the target
+conditional minimum stays in the inner quarter of the window,
+and has fixed margin in the remaining coordinates. By
+\eqref{eq:mean} its mean is in the inner half for small $r$.
+Thus the conditional probability of the ordinary target event
+is at least $1-2|I|e^{-c r^{-\kappa}}$ by \eqref{eq:subgaussian}.
+As $|I|\le6v_r\le C r^{-3}$ this is at least
+$\exp(-4|I|e^{-c r^{-\kappa}})$ eventually.
+
+The unrestricted source marginal densities in \eqref{eq:jointbound}
+dominate their strict restrictions, since the latter are
+subprobabilities. Multiply the joint marginal by the conditional
+ordinary probability just estimated on the strict supports.
+The total log cost is at most
+$C v_r(r^4+e^{-c r^{-\kappa}})$ as used in \cref{sec:compact}.
+For the RH cubes the margin $a_*$ is fixed before taking $r$
+small. The strict pin bound with any such $a_1$ follows from
+$C_m(h r^\eta+r)$ by choosing $h$ first and then taking small
+$r$. The separation and agreement parameters can be increased
+by enlarging the logarithmic bands as in \cref{sec:compact}.
+Visible independent gauges tensor onto this measure inequality
+and the agreed reconstruction maps push it forward. This completes
+the direct argument for the same estimate used from
+\lean{Neumann.Chart.comparison}.

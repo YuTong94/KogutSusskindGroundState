@@ -76,6 +76,7 @@ import KSVacuum.EndpointTail
 import KSVacuum.EndpointVacuum
 import KSVacuum.EnergyChange
 import KSVacuum.EnergyDerivative
+import KSVacuum.EnergyTest
 import KSVacuum.EvolutionIntertwining
 import KSVacuum.ExperimentGap
 import KSVacuum.FacePolynomial
@@ -93,6 +94,8 @@ import KSVacuum.Folding
 import KSVacuum.FormContraction
 import KSVacuum.FormDomain
 import KSVacuum.FormTransfer
+import KSVacuum.FourierChord
+import KSVacuum.FourierTable
 import KSVacuum.FreeAction
 import KSVacuum.FreeKernel
 import KSVacuum.FreeModes
@@ -153,10 +156,12 @@ import KSVacuum.LinkSpin
 import KSVacuum.LogConvex
 import KSVacuum.LogThreshold
 import KSVacuum.LowerTests
+import KSVacuum.MajorityTail
 import KSVacuum.MarginalScore
 import KSVacuum.Matching
 import KSVacuum.MeanGradient
 import KSVacuum.MeasurableLinks
+import KSVacuum.MedianEnergy
 import KSVacuum.MinimizingSequence
 import KSVacuum.ModeCount
 import KSVacuum.Motion
@@ -170,10 +175,12 @@ import KSVacuum.Occupations
 import KSVacuum.OrbitCalculus
 import KSVacuum.Oscillator
 import KSVacuum.OscillatorSpace
+import KSVacuum.OutcomeLaw
 import KSVacuum.OuterWell
 import KSVacuum.Packing
 import KSVacuum.PeriodError
 import KSVacuum.PhaseClose
+import KSVacuum.PhaseResolution
 import KSVacuum.PhysicalGradient
 import KSVacuum.PhysicalPotential
 import KSVacuum.PhysicalSpectrum

@@ -471,3 +471,13 @@ KSVacuum.Simulation.Candidate.contract
 KSVacuum.Simulation.Candidate.accuracy
 KSVacuum.Simulation.candidate_accuracy
 KSVacuum.Simulation.candidate_eventually
+KSVacuum.Measurement.Law.iid_mean
+KSVacuum.Measurement.majority_tail
+KSVacuum.Measurement.majority_bits
+KSVacuum.Measurement.median_range
+KSVacuum.Measurement.median_estimate
+KSVacuum.Measurement.Detector.ground_response
+KSVacuum.Measurement.Detector.excited_response
+KSVacuum.Measurement.Fourier.orthogonal
+KSVacuum.Measurement.Fourier.amplitude_mass
+KSVacuum.Measurement.Fourier.accuracy

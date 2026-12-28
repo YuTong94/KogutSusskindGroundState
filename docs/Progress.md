@@ -235,6 +235,11 @@ The sentence on B₁ in “Sizes for digitization and evolution” cannot hold w
 * [LinkDegrees](../KSVacuum/LinkDegrees.lean), [GridCoordinates](../KSVacuum/GridCoordinates.lean) and [GridPolynomials](../KSVacuum/GridPolynomials.lean) build the actual polynomial in the word filtration and prove degree ≤ 4k per link. [PotentialVariation](../KSVacuum/PotentialVariation.lean) proves L ≤ 1088 (1+X)/X S^134 for every m > 1, using the coarser pin bound and this metric.
 * [QuadratureSchedule](../KSVacuum/QuadratureSchedule.lean) proves `Quadrature.table_eventually`. With coordinate degree k = S^1360, one product rule gives `Simulation.Nodes` uniformly in all reduction candidates and both ramps for N ≤ S and sufficiently large S. Explicitly, S ≥ 2 and S^4 ≥ 34816 (1+X)/X suffice. There are at most (4S^1360 + 4S^236 + 1)^4 + 1 rows per link.
 
+## A fixed successful candidate through the uncut endpoint, §§7.3–7.4
+
+* [PhaseClose](../KSVacuum/PhaseClose.lean) and [TargetAccuracy](../KSVacuum/TargetAccuracy.lean) compare the chosen compressed ground vectors with the uncut ones in norm after phase alignment. [Candidate](../KSVacuum/Candidate.lean) constructs the ideal lists of successful contractions. It also allows any implementation meeting the per-step error and contraction bounds.
+* [CandidateAccuracy](../KSVacuum/CandidateAccuracy.lean) and [UniformCandidate](../KSVacuum/UniformCandidate.lean) prove `Simulation.candidate_eventually`. Assume X > 0, a physical path bound g and a full-band seed within C/S^5 in norm of the **uncut** initial vacuum up to phase. For all sufficiently large S and all allowed N ≤ S, the successful branch has squared norm ≥ 1−2A/S^5 and normalized pure-state distance ≤ (1+4A)/S^5 from the **uncut** final vacuum. Here A is the explicit `Simulation.cost X g C`. This includes the spin, grid and two-ramp errors. It remains necessary to supply the seed and to implement the lists efficiently.
+
 ## Open work
 
 The two uniform gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

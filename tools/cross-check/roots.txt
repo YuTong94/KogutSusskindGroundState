@@ -466,3 +466,8 @@ KSVacuum.Quadrature.symbol_lipschitz
 KSVacuum.Quadrature.approximate_symbol
 KSVacuum.Quadrature.rows
 KSVacuum.Quadrature.table_eventually
+KSVacuum.Physical.Ramp.target_close
+KSVacuum.Simulation.Candidate.contract
+KSVacuum.Simulation.Candidate.accuracy
+KSVacuum.Simulation.candidate_accuracy
+KSVacuum.Simulation.candidate_eventually

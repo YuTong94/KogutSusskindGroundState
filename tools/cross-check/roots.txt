@@ -839,3 +839,16 @@ KSVacuum.Physical.Microscopic.clock_eq
 KSVacuum.Physical.Microscopic.one_plane
 KSVacuum.Physical.Microscopic.slice_of_tail
 KSVacuum.Physical.Microscopic.WeakInput.weak_gap
+KSVacuum.Haar.RestrictedAction.estimate
+KSVacuum.Physical.Microscopic.first_trace
+KSVacuum.Transfer.Endpoints.lower
+KSVacuum.Physical.Problem.pair_preserving
+KSVacuum.Physical.Problem.pair_rectangle
+KSVacuum.Physical.Problem.edge_normalized
+KSVacuum.Physical.Problem.pair_normalized
+KSVacuum.Physical.Problem.endpoint_loss
+KSVacuum.Physical.Microscopic.circle_loss
+KSVacuum.Bands.Change.compare
+KSVacuum.Physical.Microscopic.Reference.target
+KSVacuum.Physical.Microscopic.Compact.bare
+KSVacuum.Physical.spacetime_reduction

@@ -1,3 +1,4 @@
+import KSVacuum.ActionMass
 import KSVacuum.AdiabaticPowers
 import KSVacuum.AdiabaticSpeed
 import KSVacuum.AdiabaticTransport
@@ -24,6 +25,7 @@ import KSVacuum.Blocking
 import KSVacuum.BottomSpace
 import KSVacuum.BoundaryMass
 import KSVacuum.BoundaryReadout
+import KSVacuum.BoundedChange
 import KSVacuum.BoxRange
 import KSVacuum.BranchError
 import KSVacuum.Candidate
@@ -47,6 +49,7 @@ import KSVacuum.ChartRoom
 import KSVacuum.ChartScale
 import KSVacuum.ChosenEnsemble
 import KSVacuum.ChosenFilter
+import KSVacuum.CircleEndpoints
 import KSVacuum.CircleRestriction
 import KSVacuum.Clipping
 import KSVacuum.ClippingEnergy
@@ -60,6 +63,7 @@ import KSVacuum.Collars
 import KSVacuum.ColorIdentity
 import KSVacuum.ColourRotation
 import KSVacuum.ColourTwist
+import KSVacuum.CommonEndpoints
 import KSVacuum.Commutator
 import KSVacuum.CompactEnergy
 import KSVacuum.CompactGap
@@ -111,6 +115,7 @@ import KSVacuum.Disintegrate
 import KSVacuum.Doubling
 import KSVacuum.DysonEvolution
 import KSVacuum.DysonTerms
+import KSVacuum.EdgeDensity
 import KSVacuum.EdgeMotion
 import KSVacuum.ElectricFloor
 import KSVacuum.ElectricIsometry
@@ -118,6 +123,7 @@ import KSVacuum.ElectricKernel
 import KSVacuum.ElectricPair
 import KSVacuum.EndpointAccuracy
 import KSVacuum.EndpointBits
+import KSVacuum.EndpointBounds
 import KSVacuum.EndpointEnergy
 import KSVacuum.EndpointGap
 import KSVacuum.EndpointLCU
@@ -132,6 +138,7 @@ import KSVacuum.EnergyCoordinates
 import KSVacuum.EnergyDerivative
 import KSVacuum.EnergySamples
 import KSVacuum.EnergyTest
+import KSVacuum.EventFraction
 import KSVacuum.EvolutionIntertwining
 import KSVacuum.ExactEvents
 import KSVacuum.ExperimentGap
@@ -150,6 +157,7 @@ import KSVacuum.FiniteLevels
 import KSVacuum.FiniteQuadrature
 import KSVacuum.FiniteShell
 import KSVacuum.FirstFailure
+import KSVacuum.FirstStopping
 import KSVacuum.FixedCount
 import KSVacuum.FixedPerturbation
 import KSVacuum.FlagReport
@@ -343,6 +351,7 @@ import KSVacuum.NormalModes
 import KSVacuum.NormalOverlap
 import KSVacuum.NormalShift
 import KSVacuum.NormalVariation
+import KSVacuum.NormalizedChange
 import KSVacuum.ObliviousAmplification
 import KSVacuum.Occupations
 import KSVacuum.OrbitCalculus
@@ -359,6 +368,8 @@ import KSVacuum.PacketOverlap
 import KSVacuum.Packing
 import KSVacuum.Padding
 import KSVacuum.PairEval
+import KSVacuum.PairLaw
+import KSVacuum.PairRectangles
 import KSVacuum.PaperReduction
 import KSVacuum.PeriodError
 import KSVacuum.PhaseClose
@@ -371,6 +382,7 @@ import KSVacuum.PhysicalHeat
 import KSVacuum.PhysicalObservation
 import KSVacuum.PhysicalPotential
 import KSVacuum.PhysicalRankOne
+import KSVacuum.PhysicalReference
 import KSVacuum.PhysicalRings
 import KSVacuum.PhysicalSlab
 import KSVacuum.PhysicalSpectrum
@@ -437,6 +449,7 @@ import KSVacuum.RealModes
 import KSVacuum.RecordAverage
 import KSVacuum.Rectangles
 import KSVacuum.ReducedInverse
+import KSVacuum.ReferenceHistory
 import KSVacuum.ReferenceSpectrum
 import KSVacuum.Refinement
 import KSVacuum.RegressionIntegral
@@ -504,6 +517,7 @@ import KSVacuum.SeedScale
 import KSVacuum.SemigroupOrder
 import KSVacuum.ShiftComparison
 import KSVacuum.ShiftVariation
+import KSVacuum.ShiftedPlanes
 import KSVacuum.ShrinkingGrid
 import KSVacuum.SignedPermutations
 import KSVacuum.SimulationCeiling
@@ -522,6 +536,7 @@ import KSVacuum.SmoothReduction
 import KSVacuum.SmoothSeed
 import KSVacuum.Smoothing
 import KSVacuum.SpacetimeLaw
+import KSVacuum.SpacetimeReduction
 import KSVacuum.SpatialControl
 import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail

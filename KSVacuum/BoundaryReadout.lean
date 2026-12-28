@@ -39,7 +39,8 @@ theorem Stage.read_dominates {X : Stage T B} {a : ℝ≥0∞} (h : X.Dominates a
   rw [smul_apply,Measure.map_apply (X.read hf).mp hA,Measure.map_apply (X.read hf).mb hA]
   exact b
 
-structure Matching (w : Costs) (r : Rows μ) (Q : ℝ) where
+/-- The hierarchy of reference laws and their projections onto the fine planes. -/
+structure Tower (w : Costs) (Ω : Type) [MeasurableSpace Ω] where
   T : ℕ → Type
   B : ℕ → Type
   [mt : ∀ i, MeasurableSpace (T i)]
@@ -61,6 +62,11 @@ structure Matching (w : Costs) (r : Rows μ) (Q : ℝ) where
   loss : ∀ i < n, l i ≤ w.C * v i * (a i^4 + tail w.c (a i))
   fill : (X 0).Dominates (discount w.D)
   matchBands : ∀ i, i < n → (X i).Descent (X (i+1)) (discount (l i))
+
+attribute [instance] Tower.mt Tower.st Tower.ne Tower.mb Tower.eq
+
+/-- Connection of a hierarchy to normalized heat-kernel events. -/
+structure Matching (w : Costs) (r : Rows μ) (Q : ℝ) extends Tower w Ω where
   left : ∀ A, MeasurableSet A → r.marginal A / Q ≤
     exp w.U * (X n).source.real ((plane ∘ (X n).left) ⁻¹' A)
   right : ∀ A, MeasurableSet A → r.marginal A / Q ≤
@@ -70,11 +76,6 @@ structure Matching (w : Costs) (r : Rows μ) (Q : ℝ) where
 
 theorem Matching.joins {w : Costs} {r : Rows μ} {Q : ℝ} (h : Matching w r Q) (hq : 0 < Q) :
     r.Joins Q w.factor := by
-  let := h.mt
-  let := h.mb
-  let := h.st
-  let := h.ne
-  let := h.eq
   have hj : (h.X h.n).Dominates (discount w.joinLoss) :=
     iterate h.X h.n h.fill h.matchBands (losses h.n w.hC w.hvol w.hc h.spacing h.coarse
       h.step h.volume h.loss)

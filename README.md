@@ -6,7 +6,7 @@ This repository tracks the formalization of [Vacuum preparation by pinning two s
 
 * [Physical.small_count](KSVacuum/FiniteCount.lean) proves a physical gap of at least 7/10 in the weak-coupling region N < m²R(x)². The coupling threshold is uniform in N for fixed m ≥ 36.
 * [Physical.register_ground](KSVacuum/ScheduledGaussian.lean) proves that the digitized starting register after the one-link conversion is within 11/S⁷ of the physical ground vector up to phase. [Physical.from_path](KSVacuum/CellPath.lean) gives the mathematical preparation and selection guarantee assuming a uniform path gap for the chosen dyadic m. A uniform polynomial gate implementation remains open.
-* [Physical.history_reduction](KSVacuum/HistoryReduction.lean) reduces the two uniform gap inequalities and preparation to the large-count and compact-coupling history estimates. See [the proof inventory](docs/Progress.md) for the scope of those hypotheses.
+* [Physical.spacetime_reduction](KSVacuum/SpacetimeReduction.lean) reduces the uniform gap inequalities and preparation to two sets of history and chart estimates on the [explicit microscopic spacetime measure](KSVacuum/MicroRing.lean). See [the proof inventory](docs/Progress.md) for the scope of those hypotheses.
 
 **A verified issue in the draft** affects the stated first-derivative estimate on page 20. See [the schedule note](docs/Schedule.md) for the counterexample and the distinction between operator speed and transitions out of the ground state.
 

@@ -449,3 +449,11 @@ KSVacuum.Simulation.step_length
 KSVacuum.Simulation.split_power
 KSVacuum.Simulation.simulation_power
 KSVacuum.Simulation.scheduled_output
+KSVacuum.Quadrature.hull
+KSVacuum.Quadrature.positive
+KSVacuum.Quadrature.rule_exists
+KSVacuum.Quadrature.Rule.integrate
+KSVacuum.Quadrature.Rule.inner_exact
+KSVacuum.Quadrature.Rule.exact_pair
+KSVacuum.Quadrature.Rule.accuracy
+KSVacuum.Quadrature.Rule.scheduled_nodes

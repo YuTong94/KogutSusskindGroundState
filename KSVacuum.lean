@@ -35,6 +35,7 @@ import KSVacuum.CompactRange
 import KSVacuum.CompactTransfer
 import KSVacuum.CompressedCharge
 import KSVacuum.CompressedPath
+import KSVacuum.CompressionAccuracy
 import KSVacuum.ConcreteCutoff
 import KSVacuum.ConfigurationSymmetry
 import KSVacuum.Configurations
@@ -77,6 +78,7 @@ import KSVacuum.FacePolynomial
 import KSVacuum.Fidelity
 import KSVacuum.FiniteHamiltonian
 import KSVacuum.FiniteLevels
+import KSVacuum.FiniteQuadrature
 import KSVacuum.FiniteShell
 import KSVacuum.FirstFailure
 import KSVacuum.FixedCount
@@ -139,6 +141,7 @@ import KSVacuum.LevelGrowth
 import KSVacuum.Linear
 import KSVacuum.LinearBound
 import KSVacuum.LinkDirections
+import KSVacuum.LinkQuadrature
 import KSVacuum.LinkSpin
 import KSVacuum.LogConvex
 import KSVacuum.LogThreshold
@@ -180,6 +183,7 @@ import KSVacuum.PolynomialWaves
 import KSVacuum.PolynomialWords
 import KSVacuum.PositiveHeat
 import KSVacuum.Potential
+import KSVacuum.PotentialNodes
 import KSVacuum.ProjectedDerivatives
 import KSVacuum.Pulse
 import KSVacuum.PureState
@@ -211,6 +215,8 @@ import KSVacuum.RowRank
 import KSVacuum.RowVariance
 import KSVacuum.Rows
 import KSVacuum.SampledTrace
+import KSVacuum.SamplingDiagonal
+import KSVacuum.SamplingIsometry
 import KSVacuum.Sandwich
 import KSVacuum.ScaleLoss
 import KSVacuum.ScheduleObstruction
@@ -242,6 +248,7 @@ import KSVacuum.StepEnergy
 import KSVacuum.StepPowers
 import KSVacuum.SynthesizedSteps
 import KSVacuum.TemporalTree
+import KSVacuum.TensorQuadrature
 import KSVacuum.Terminal
 import KSVacuum.TerminalAngles
 import KSVacuum.TerminalCoercivity

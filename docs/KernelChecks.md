@@ -16,7 +16,7 @@ The Lean4Lean driver starts with the external imports of the library preloaded a
 
 ## Lean4Lean and the regular Lean checker
 
-The clean checkout of `b01da24` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 17,467 declarations in 1,038 modules, with 11,822 theorem entries and 22 repeated proofs. The exclusions were 36 generated recursion helpers and five runtime entries.
+The clean checkout of `04ab7d2` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 18,405 declarations in 1,110 modules, with 12,559 theorem entries and 23 repeated proofs. The exclusions were 36 generated recursion helpers and 5 runtime entries.
 
 ## Successful checkpoints
 
@@ -43,6 +43,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [79fe990](https://github.com/YuTong94/KogutSusskindGroundState/commit/79fe9904a9964cc6700085abdfd273eb684b3726) | 931 | 16,331 (11,020) | 89,459 | 89,459 | 86,516 | 86,516 | Passed |
 | [ebcb3e8](https://github.com/YuTong94/KogutSusskindGroundState/commit/ebcb3e8bd0a835b9b817ce568e15607d11db0f42) | 966 | 16,566 (11,193) | 89,755 | 89,755 | 86,794 | 86,794 | Passed |
 | [b01da24](https://github.com/YuTong94/KogutSusskindGroundState/commit/b01da24f9040cebc177c222a40a83e4a358facfe) | 1,038 | 17,467 (11,822) | 90,766 | 90,766 | 87,776 | 87,776 | Passed |
+| [04ab7d2](https://github.com/YuTong94/KogutSusskindGroundState/commit/04ab7d2c24b9a3ade09b9be46835b6527f6740df) | 1,110 | 18,405 (12,559) | 93,292 | 93,292 | 90,272 | 90,272 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -67,3 +68,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | 79fe990 | `8a4d2eb4beabd575c177895dce206ad3f258af36a3c1586502afda71534bfa99` |
 | ebcb3e8 | `1e567dc3d351374227ea53c72de2d75836038e21624ce265caec4072d9da5c29` |
 | b01da24 | `75ed047ea81758b6dd830d1c3d1279f73d061230072bc3c7e09349d4d883ca80` |
+| 04ab7d2 | `324aef765725228add749638069b5bb8f0d48840a984551f501e2d49e65cbe8e` |

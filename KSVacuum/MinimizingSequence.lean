@@ -1,4 +1,4 @@
-import KSVacuum.ConstrainedStates
+import KSVacuum.RealMinimizer
 
 /-!
 # The Rayleigh sequence in a fixed finite volume
@@ -31,7 +31,7 @@ abbrev State := States p.pos p.j
 abbrev Q := form p.pos p.hm p.j p.x p.u
 
 def select (f : Fin n → p.State) :=
-  Classical.choose (exists_minimum p.hN p.hm p.hx p.hu f)
+  Classical.choose (preferred_minimum p.hN p.hm p.hx p.hu f)
 
 def vector (n : ℕ) : p.State :=
   p.select (n := n) (fun i => vector i.val)
@@ -45,8 +45,15 @@ theorem minimal (n : ℕ) :
       ∀ w, Feasible (fun i : Fin n => p.vector i.val) w → p.level n ≤ p.Q w := by
   unfold level
   rw [vector]
-  exact Classical.choose_spec (exists_minimum p.hN p.hm p.hx p.hu
-    (fun i : Fin n => p.vector i.val))
+  exact (Classical.choose_spec (preferred_minimum p.hN p.hm p.hx p.hu
+    (fun i : Fin n => p.vector i.val))).1
+
+theorem real_vector (n : ℕ) : IsReal (p.vector n) := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rw [vector]
+    exact (Classical.choose_spec (preferred_minimum p.hN p.hm p.hx p.hu
+      (fun i : Fin n => p.vector i.val))).2 (fun i => ih i.val i.isLt)
 
 theorem unit (n : ℕ) : ‖p.vector n‖ = 1 := (p.minimal n).1.1
 
@@ -66,25 +73,14 @@ theorem ordered : Monotone p.level := by
 
 theorem nonneg (n : ℕ) : 0 ≤ p.level n := nonnegative _ _ p.hx p.hu _
 
-theorem scale (c : ℂ) (w : p.State) : p.Q (c • w) = ‖c‖^2 * p.Q w := by
-  apply Complex.ofReal_injective
-  rw [Complex.ofReal_mul,← pair_diag,← pair_diag,pair_smul,pair_scale,← mul_assoc,
-    Complex.mul_conj,Complex.normSq_eq_norm_sq]
+theorem scale (c : ℂ) (w : p.State) : p.Q (c • w) = ‖c‖^2 * p.Q w :=
+  form_scale p.hm p.x p.u c w
 
 def Beyond (n : ℕ) (w : p.State) := ∀ i, i < n → ⟪p.vector i,w⟫_ℂ = 0
 
 theorem lower {w : p.State} (h : p.Beyond n w) :
     p.level n * ‖w‖^2 ≤ p.Q w := by
-  by_cases hw : w = 0
-  · rw [hw,norm_zero,zero_pow (by decide : 2 ≠ 0),mul_zero]
-    exact nonnegative _ _ p.hx p.hu _
-  have hu : Feasible (fun i : Fin n => p.vector i.val) (unitVector w) := by
-    refine ⟨unitVector_unit hw,fun i => ?_⟩
-    rw [unitVector,inner_smul_right (𝕜 := ℂ) (p.vector i.val) w,h i.val i.isLt,mul_zero]
-  have e := (p.minimal n).2 _ hu
-  rw [unitVector,p.scale,norm_inv,Complex.norm_real,Real.norm_of_nonneg (norm_nonneg _),
-    inv_pow,inv_mul_eq_div] at e
-  exact (le_div_iff₀ (pow_pos (norm_pos_iff.mpr hw) _)).mp e
+  exact Minimal.lower (p.minimal n) w fun i => h i.val i.isLt
 
 end Problem
 end KSVacuum.Physical

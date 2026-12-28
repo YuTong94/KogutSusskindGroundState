@@ -22,12 +22,6 @@ def modulus : Contraction where
     rw [← dist_eq_norm]
     exact dist_norm_norm_le z w
 
-def reflect : Contraction where
-  f z := conj z
-  zero := map_zero _
-  lip := LipschitzWith.of_dist_le_mul fun z w => by
-    simp [dist_eq_norm,← map_sub]
-
 namespace Problem
 variable {N m : ℕ} (p : Problem N m) {v : p.State}
 
@@ -71,23 +65,11 @@ theorem ground_mem : p.vector 0 ∈ p.bottom := p.eigen 0
 
 theorem bottom_act (h : v ∈ p.bottom) (c : Contraction) (f : ∀ z, ‖c.f z‖ = ‖z‖) :
     c.act v ∈ p.bottom := by
-  have e : ∀ᵐ U ∂law N, ‖(c.act v).val U‖ = ‖v.val U‖ := by
-    filter_upwards [c.act_value v] with U he
-    rw [he,f]
-  have hn : ‖c.act v‖^2 = ‖v‖^2 := by
-    change ‖(c.act v).val‖^2 = ‖v.val‖^2
-    rw [← amplitude_mass,← amplitude_mass]
-    exact integral_congr_ae (e.mono fun _ he => congrArg (·^2) he)
-  have k (g : Config N → ℝ) : expectation g (c.act v).val = expectation g v.val := by
-    apply integral_congr_ae
-    filter_upwards [e] with U he
-    rw [he]
+  obtain ⟨hn,hq⟩ := constant_modulus c f p.hx p.hm p.u v
   apply p.bottom_iff.mpr
   refine le_antisymm ?_ (p.lower (by intro i hi; omega))
   rw [hn,← p.bottom_iff.mp h]
-  unfold Q form
-  rw [k (mag p.pos),k (pin p.pos p.hm)]
-  exact add_le_add_left (mul_le_mul_of_nonneg_left (c.bound v) (half_pos p.hx).le) _
+  exact hq
 
 theorem abs_mem (h : v ∈ p.bottom) : modulus.act v ∈ p.bottom :=
   p.bottom_act h _ fun z => by simp [modulus]

@@ -40,24 +40,6 @@ theorem mean_modulus {v : States hn j} (h : v ≠ 0) : mean hn j (modulus.act v)
   apply h
   exact ae_zero (k.mono fun _ he => norm_eq_zero.mp he)
 
-def IsReal (v : States hn j) := ∀ᵐ U ∂law N, conj (v.val U) = v.val U
-
-theorem real_sum (v : States hn j) : IsReal (v + reflect.act v) := by
-  unfold IsReal
-  rw [Submodule.coe_add]
-  filter_upwards [Lp.coeFn_add v.val (reflect.act v).val,reflect.act_value v] with U k e
-  rw [k,Pi.add_apply,e]
-  simp [reflect,add_comm]
-
-theorem real_difference (v : States hn j) : IsReal (Complex.I • (v - reflect.act v)) := by
-  unfold IsReal
-  rw [Submodule.coe_smul_of_tower,Submodule.coe_sub]
-  filter_upwards [Lp.coeFn_smul Complex.I (v.val - (reflect.act v).val),
-    Lp.coeFn_sub v.val (reflect.act v).val,reflect.act_value v] with U k e f
-  rw [k,Pi.smul_apply,smul_eq_mul,e,Pi.sub_apply,f]
-  simp [reflect]
-  ring
-
 theorem sign_choice {z : ℂ} (e : conj z = z) : (‖z‖:ℂ) + z = 0 ∨ (‖z‖:ℂ) - z = 0 := by
   rw [← Complex.conj_eq_iff_re.mp e,Complex.norm_real,Real.norm_eq_abs]
   rcases le_total 0 z.re with l|l

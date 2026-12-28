@@ -143,3 +143,17 @@ KSVacuum.Oscillator.reference_trace
 KSVacuum.Oscillator.threshold_exists
 KSVacuum.Oscillator.Threshold.allowed
 KSVacuum.Oscillator.Threshold.small
+KSVacuum.Weak.eventual_decay
+KSVacuum.Weak.eventual_tail
+KSVacuum.Weak.tilted_penalty
+KSVacuum.Weak.continuation
+KSVacuum.Weak.fail_site
+KSVacuum.Weak.Marginal.first
+KSVacuum.Weak.control
+KSVacuum.Weak.RandomLinks.event
+KSVacuum.Weak.PhysicalSlice.gradient
+KSVacuum.Weak.GaussianSlice.gradient
+KSVacuum.Weak.gap
+KSVacuum.Weak.spacing
+KSVacuum.Weak.spacing_threshold
+KSVacuum.Weak.uniform

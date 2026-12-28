@@ -16,6 +16,7 @@ import KSVacuum.CorrectedCurve
 import KSVacuum.CubeMass
 import KSVacuum.Cubic
 import KSVacuum.Curvature
+import KSVacuum.CurvatureBudget
 import KSVacuum.Cycle
 import KSVacuum.DensityRatio
 import KSVacuum.Derivative
@@ -44,9 +45,11 @@ import KSVacuum.Linear
 import KSVacuum.LinearBound
 import KSVacuum.LinkDirections
 import KSVacuum.LogConvex
+import KSVacuum.LogThreshold
 import KSVacuum.MarginalScore
 import KSVacuum.Matching
 import KSVacuum.MeanGradient
+import KSVacuum.MeasurableLinks
 import KSVacuum.ModeCount
 import KSVacuum.Moving
 import KSVacuum.Multiscale
@@ -61,6 +64,7 @@ import KSVacuum.PhysicalGradient
 import KSVacuum.PinLabels
 import KSVacuum.PinLipschitz
 import KSVacuum.PinRows
+import KSVacuum.PlaquetteTail
 import KSVacuum.Potential
 import KSVacuum.QuaternionError
 import KSVacuum.RadialBound
@@ -70,6 +74,7 @@ import KSVacuum.Refinement
 import KSVacuum.RegularBlock
 import KSVacuum.Regularity
 import KSVacuum.RingJensen
+import KSVacuum.RingSlice
 import KSVacuum.RowMass
 import KSVacuum.RowRank
 import KSVacuum.RowVariance
@@ -79,6 +84,9 @@ import KSVacuum.Schur
 import KSVacuum.SiteSums
 import KSVacuum.SlabMass
 import KSVacuum.Smoothing
+import KSVacuum.SpatialControl
+import KSVacuum.SpatialEvents
+import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
 import KSVacuum.StepEnergy
 import KSVacuum.Terminal
@@ -95,6 +103,9 @@ import KSVacuum.TreeGauge
 import KSVacuum.TreeMap
 import KSVacuum.UniformOscillator
 import KSVacuum.Velocity
+import KSVacuum.WeakData
+import KSVacuum.WeakGap
+import KSVacuum.WeakUniform
 import KSVacuum.WeightedCovariance
 import KSVacuum.WellExpansion
 import KSVacuum.WindowRank

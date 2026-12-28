@@ -28,3 +28,7 @@ No original source files or compiled objects in a sibling directory are accessed
 ## Unitary phases
 
 [UnitaryPhases](../KSVacuum/UnitaryPhases.lean) adapts the continuous functional calculus argument for the exponential of the argument in [Mathlib.Analysis.CStarAlgebra.Unitary.Connected](https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/CStarAlgebra/Unitary/Connected.lean). Copyright © 2025 Jireh Loreaux. All rights reserved. [Apache 2.0 license](../third_party/OpenAI-YM-20261028/third_party_licenses/Mathlib-LICENSE.txt). The finite spectrum permits the eigenvalue −1.
+
+## Additional checker
+
+The [Lean4Lean subset](../third_party/lean4lean/README.md) comes from [digama0/lean4lean at d0d21c1](https://github.com/digama0/lean4lean/tree/d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436). Its [Apache 2.0 license](../third_party/lean4lean/LICENSE) is included. The compatibility changes for Lean 4.37.1 and the scope of the local replay are listed with the checker. This is a separate Lake package and is never imported by the proof library.

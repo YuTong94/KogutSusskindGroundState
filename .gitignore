@@ -3,3 +3,4 @@
 *.olean*
 *.ilean
 *.profraw
+/third_party/lean4lean/.lake/

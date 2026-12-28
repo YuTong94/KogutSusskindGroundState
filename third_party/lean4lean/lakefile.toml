@@ -1,0 +1,14 @@
+name = "lean4lean"
+defaultTargets = ["lean4lean"]
+
+[[require]]
+name = "batteries"
+path = "../../.lake/packages/batteries"
+
+[[lean_lib]]
+name = "Lean4Lean"
+
+[[lean_exe]]
+name = "lean4lean"
+root = "Main"
+supportInterpreter = true

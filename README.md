@@ -42,4 +42,6 @@ bash tools/cross-check/check.sh "$work/run" paranoid
 
 Each driver includes a valid proof and an intentionally ill-typed control. The strict Lean replay compares the exported project manifest and the three permitted axiom types. The default library has no extra logical axioms. The kernel checks cover the Lean statements, including any explicit hypotheses in their types.
 
+For a separate replay of the local compiled declarations, run `bash tools/lean4lean.sh` after `bash verify.sh`. This builds the included [Lean4Lean implementation](third_party/lean4lean/README.md) and runs it with only external declarations preloaded.
+
 [Kernel check records](docs/KernelChecks.md) · [Source and attribution notes](docs/Sources.md)

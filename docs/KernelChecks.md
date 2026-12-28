@@ -8,6 +8,12 @@ These checks concern the formal statements in the indicated commits. A theorem w
 2. Export every local logical declaration with its transitive dependencies from Lean 4.37.1. Record the source checksums, export checksums, complete local manifest and selected theorem names. The archive excludes generated recursion helpers and runtime-only implementations. The exporter reports the exclusions.
 3. Check that each driver accepts a valid proof of natural-number addition commutativity and rejects a corrupted proof with a type error. Run the checker on the full archive and revalidate its checksums. The strict Lean driver starts from the empty kernel environment, checks the manifest and restricts the logical axioms to `propext`, `Classical.choice` and `Quot.sound`. Nanoda and the two `--verified` drivers read the proof archive independently. Lean's paranoid replay is an additional Lean check.
 
+## Reproducibility at ebcb3e8
+
+Two separate checkouts produced identical SHA-256 values for every file in the export checksum list. This included the 776,997,158-byte proof archive, the declaration manifest and both control cases. The regular Lean checker also accepted the archive. The additional [Lean4Lean driver](../third_party/lean4lean/README.md) passed both type-checking controls and replayed 16,566 local declarations in 966 modules. That run included 11,193 theorem entries and 20 repeated proofs. It excluded 36 generated recursion helpers and four runtime entries.
+
+The Lean4Lean driver starts with the external imports of the library preloaded and rechecks local declarations in dependency order. It shares algorithms with Lean's implementation. The independent archive readers in the table below check the imported logical dependencies too.
+
 ## Successful checkpoints
 
 The counts below are the numbers reported by each driver on the same input file. The local column includes generated logical declarations. Counts in parentheses are theorem entries. The other columns include dependencies. The raw counts of different drivers need not use the same convention.
@@ -31,6 +37,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [4950595](https://github.com/YuTong94/KogutSusskindGroundState/commit/4950595c6399577341547df7e397005fa612d629) | 827 | 14,995 (10,192) | 83,405 | 83,405 | 80,618 | 80,618 | Passed |
 | [1101018](https://github.com/YuTong94/KogutSusskindGroundState/commit/110101865730a1917f5b08f0c30558b0e90f1198) | 882 | 15,829 (10,650) | 86,397 | 86,397 | 83,530 | 83,530 | Passed |
 | [79fe990](https://github.com/YuTong94/KogutSusskindGroundState/commit/79fe9904a9964cc6700085abdfd273eb684b3726) | 931 | 16,331 (11,020) | 89,459 | 89,459 | 86,516 | 86,516 | Passed |
+| [ebcb3e8](https://github.com/YuTong94/KogutSusskindGroundState/commit/ebcb3e8bd0a835b9b817ce568e15607d11db0f42) | 966 | 16,566 (11,193) | 89,755 | 89,755 | 86,794 | 86,794 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -53,3 +60,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | 4950595 | `52a4daa3bb5277cdcde813823be95681e6aa60298cb9d976b1187fd73aaf91d8` |
 | 1101018 | `21d434f547a094effd4badf8f26128d2b0259f22249b27584244bf8d47e01897` |
 | 79fe990 | `8a4d2eb4beabd575c177895dce206ad3f258af36a3c1586502afda71534bfa99` |
+| ebcb3e8 | `1e567dc3d351374227ea53c72de2d75836038e21624ce265caec4072d9da5c29` |

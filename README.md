@@ -2,7 +2,11 @@
 
 This repository tracks the formalization of [Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf), the December 2026 research draft. The source PDF has SHA-256 `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
 
-**Theorem 1 remains open.** The [finite-volume spectral theorem](KSVacuum/PhysicalSpectrum.lean) and [positivity of the gap for each fixed volume](KSVacuum/GroundGap.lean) are proved in both sectors. The [two gap inequalities](KSVacuum/UniformGap.lean) are proved under explicit analytical hypotheses. Their [variational gap](KSVacuum/Hamiltonian.lean) uses the product Haar space and the gauge-invariant domain of the electric derivatives. The main missing step is to construct the analytic data for that Hamiltonian. See [the proof inventory](docs/Progress.md) for the precise scope and remaining assumptions.
+**Theorem 1 remains open.** The [finite-volume spectral theorem](KSVacuum/PhysicalSpectrum.lean) and [positivity of the gap for each fixed volume](KSVacuum/GroundGap.lean) are proved in both sectors. The [physical gap](KSVacuum/Hamiltonian.lean) uses the product Haar space and the gauge-invariant domain of the electric derivatives.
+
+* [Physical.small_count](KSVacuum/FiniteCount.lean) proves a physical gap of at least 7/10 in the weak-coupling region N < m²R(x)². The coupling threshold is uniform in N for fixed m ≥ 36.
+* [Physical.register_ground](KSVacuum/ScheduledGaussian.lean) proves that the digitized starting register after the one-link conversion is within 11/S⁷ of the physical ground vector up to phase. [Physical.from_path](KSVacuum/CellPath.lean) gives the mathematical preparation and selection guarantee assuming a uniform path gap for the chosen dyadic m. A uniform polynomial gate implementation remains open.
+* [Physical.history_reduction](KSVacuum/HistoryReduction.lean) reduces the two uniform gap inequalities and preparation to the large-count and compact-coupling history estimates. See [the proof inventory](docs/Progress.md) for the scope of those hypotheses.
 
 **A verified issue in the draft** affects the stated first-derivative estimate on page 20. See [the schedule note](docs/Schedule.md) for the counterexample and the distinction between operator speed and transitions out of the ground state.
 

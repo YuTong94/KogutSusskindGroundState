@@ -158,6 +158,12 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [GaugeBands](../KSVacuum/GaugeBands.lean) proves the polynomial projections commute with both gauge transformations and link flows. [ConcreteCutoff](../KSVacuum/ConcreteCutoff.lean) proves the spin floor, ceiling and dimension bound in both sectors.
 * [FacePolynomial](../KSVacuum/FacePolynomial.lean) and [SpinPath](../KSVacuum/SpinPath.lean) put the two trial functions inside every cutoff n ≥ 1, including plaquettes crossing a seam. The magnetic multiplier raises n by at most one. `Poly.concrete_path` obtains the compressed gap from the path and spectral inputs and the scalar threshold inequality, with no independent assumptions about the spin construction.
 
+## Exponential endpoint accuracy, §8.1
+
+* [HamiltonianPair](../KSVacuum/HamiltonianPair.lean) derives the weak eigenvalue equation from minimization. [EndpointStep](../KSVacuum/EndpointStep.lean) combines it with the magnetic selection rule and the actual electric floor, testing on the discarded wave.
+* [EndpointTail](../KSVacuum/EndpointTail.lean) proves decay by 1/2 per half-unit of spin above the stated threshold. [EndpointEnergy](../KSVacuum/EndpointEnergy.lean) bounds the retained Rayleigh excess by 2 B times the norm tail bound and proves the variational inequalities.
+* [PureState](../KSVacuum/PureState.lean), [EndpointAccuracy](../KSVacuum/EndpointAccuracy.lean) and [EndpointBits](../KSVacuum/EndpointBits.lean) prove simplicity up to phase, a compressed gap of at least g/2, and pure-state trace distance at most ε/8. For 2^(−p) ≤ ε ≤ 1 it suffices to add 2p + 4(⌊log₂ N⌋ + 1) + c to the threshold in twice-spin. The offset c depends only on x and g. The result applies in either sector given two variational levels separated by g. The existence of a uniform unrestricted gap is a separate input.
+
 ## Open work
 
 The two gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the diagonalization and heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

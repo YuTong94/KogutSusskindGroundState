@@ -357,3 +357,11 @@ KSVacuum.Physical.Poly.embed_bound
 KSVacuum.Physical.Poly.magnetic_step
 KSVacuum.Physical.Poly.endpoint_step
 KSVacuum.Physical.Poly.concrete_path
+KSVacuum.Physical.weak_equation
+KSVacuum.Physical.Poly.tail_step
+KSVacuum.Physical.Poly.exponential_tail
+KSVacuum.Physical.Poly.rayleigh
+KSVacuum.Physical.Poly.endpoint_accuracy
+KSVacuum.Physical.Poly.offset_exists
+KSVacuum.Physical.Poly.logarithmic_cutoff
+KSVacuum.TwoLevels.simple

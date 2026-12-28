@@ -146,6 +146,11 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [OrbitCalculus](../KSVacuum/OrbitCalculus.lean) proves the translation group law and skew symmetry of its infinitesimal generators on the form domain. [GeneratorCalculus](../KSVacuum/GeneratorCalculus.lean) proves the product and integration-by-parts formulas for continuous test functions with strong derivatives in the uniform norm.
 * [ColorIdentity](../KSVacuum/ColorIdentity.lean), [CoordinateWave](../KSVacuum/CoordinateWave.lean) and [CoordinateEnergy](../KSVacuum/CoordinateEnergy.lean) compute the derivatives, electric energy and contraction of coordinate pairs. [PolynomialWords](../KSVacuum/PolynomialWords.lean) and [WordCasimir](../KSVacuum/WordCasimir.lean) prove triangularity on arbitrary words. The leading coefficient is the sum of p(p+2)/4 over the links with p appearances. Every other term is strictly shorter, with no increase in degree on any link.
 
+## Finite-dimensional approximation in product Haar L²
+
+* [PolynomialSpace](../KSVacuum/PolynomialSpace.lean) defines the degree-n space, with a separate limit n on every link. It contains constants and all coordinates for n ≥ 1. Products add degree bounds. [PolynomialDimension](../KSVacuum/PolynomialDimension.lean) expands the real linear factors using the four quaternion components and bounds the complex dimension by (n+1)^(8N²). This counts a spanning set and allows all dependencies from the sphere constraints.
+* [PolynomialDensity](../KSVacuum/PolynomialDensity.lean) proves the union is a star algebra separating points and dense in the uniform norm by Stone–Weierstrass. Its image is dense in the full product Haar L² space.
+
 ## Open work
 
 The two gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the diagonalization and heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

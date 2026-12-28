@@ -112,6 +112,9 @@ import KSVacuum.PinRows
 import KSVacuum.PlaquetteKinetic
 import KSVacuum.PlaquetteTail
 import KSVacuum.PlaquetteWave
+import KSVacuum.PolynomialDensity
+import KSVacuum.PolynomialDimension
+import KSVacuum.PolynomialSpace
 import KSVacuum.PolynomialWords
 import KSVacuum.PositiveHeat
 import KSVacuum.Potential

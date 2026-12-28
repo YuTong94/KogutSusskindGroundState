@@ -339,3 +339,10 @@ KSVacuum.Physical.Test.cross_coord
 KSVacuum.Physical.Test.value_cons
 KSVacuum.Physical.Test.cross_lower
 KSVacuum.Physical.Test.laplace_lower
+KSVacuum.Physical.Test.cut_mul
+KSVacuum.Physical.Test.laplace_mem
+KSVacuum.Physical.Test.box_bound
+KSVacuum.Physical.Test.cut_dimension
+KSVacuum.Physical.Test.separates
+KSVacuum.Physical.Test.dense
+KSVacuum.Physical.Test.dense_waves

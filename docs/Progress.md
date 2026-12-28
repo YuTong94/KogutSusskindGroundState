@@ -18,6 +18,17 @@ All theorem names in this guide are in the `KSVacuum` namespace. The paper uses 
 
 The finite torus is represented by periodic fields on the integer cover. The magnetic sum uses exactly N² representatives. The proof of the zero set first constructs a frame on the cover and then proves its periodicity from the two root windings. It does not give a quantitative estimate near the minimum.
 
+## Lemma 2
+
+The three main entry points are [lemma_two_linear](../KSVacuum/LemmaTwo.lean), [pinN_cubic](../KSVacuum/Cubic.lean) and [lemma_two_gradient](../KSVacuum/LemmaTwo.lean). These statements quantify over the actual reduction plan and every admissible radial profile. The quaternion lift uses the half-angle convention of the draft.
+
+* [Smoothing](../KSVacuum/Smoothing.lean) and [Regularity](../KSVacuum/Regularity.lean) give one explicit piecewise-polynomial smoothing on [9/20, 11/20] and prove C⁴ regularity of the full finite-array pin. The denominator is at least both 1/2 and the input radius.
+* [Derivative](../KSVacuum/Derivative.lean) differentiates the nonlinear products for skew quaternion inputs. [Linear](../KSVacuum/Linear.lean) constructs B as a real linear map, proves cancellation on periodic gradients and gives exact response on constant fields. [Rows](../KSVacuum/Rows.lean) proves that the longitudinal offset drops out, including the unequal stage. [Packing](../KSVacuum/Packing.lean) and [LinearBound](../KSVacuum/LinearBound.lean) prove the squared operator bound 32m per direction.
+* [QuaternionError](../KSVacuum/QuaternionError.lean) and [Cubic](../KSVacuum/Cubic.lean) bound the remainder after subtracting half the sum of the two squared linearized periods by 6144 N¹⁵ ε³ whenever each input angle has norm at most ε. The same estimate holds with the total Euclidean norm as ε.
+* [Curvature](../KSVacuum/Curvature.lean) and [RegularBlock](../KSVacuum/RegularBlock.lean) bound detours by filling rectangles, prove that regular inputs activate exact normalization and control the resulting coarse curvature.
+* [Velocity](../KSVacuum/Velocity.lean), [ConnectorError](../KSVacuum/ConnectorError.lean) and [Moving](../KSVacuum/Moving.lean) track differentiable curves with arbitrary infinitesimal gauge corrections. [SiteSums](../KSVacuum/SiteSums.lean) and [StepEnergy](../KSVacuum/StepEnergy.lean) sum the resulting bounds with leading constant one in a uniform step.
+* [Multiscale](../KSVacuum/Multiscale.lean), [Gradient](../KSVacuum/Gradient.lean) and [LemmaTwo](../KSVacuum/LemmaTwo.lean) iterate the bounds. If the round distances on the exact inputs are at most δⱼ with 4m⁴δⱼ ≤ 1/4, the squared gradient is at most 128m exp((8+16m⁴) 4m⁴ Σδⱼ) P. The squared gradient is defined by duality as the supremum of squared derivatives over periodic angular directions of energy at most one. The inequalities in `pinN_gradient` also apply individually to directions of arbitrary norm.
+
 ## Open work
 
 The regular-history, spectral and circuit statements of the draft are still unproved here. In particular no claim about a uniform quantum gap follows solely from the classical zero set.

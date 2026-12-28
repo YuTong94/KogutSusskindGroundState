@@ -9,3 +9,17 @@ KSVacuum.pureGauge_iff
 KSVacuum.tent_law
 KSVacuum.Plan.first_maximal
 KSVacuum.Plan.manuscript_depth
+KSVacuum.pinN_contDiff
+KSVacuum.period_derivative
+KSVacuum.pin_quadratic_limit
+KSVacuum.Linear.B_gradient
+KSVacuum.Linear.B_period_units
+KSVacuum.Linear.row_block
+KSVacuum.Grid.tent_sum
+KSVacuum.Linear.B_uniform
+KSVacuum.pinN_cubic
+KSVacuum.Grid.block_curvature
+KSVacuum.Plan.History.final_rate
+KSVacuum.pinN_gradient
+KSVacuum.lemma_two_linear
+KSVacuum.lemma_two_gradient

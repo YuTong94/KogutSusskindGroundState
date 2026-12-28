@@ -39,6 +39,23 @@ The three main entry points are [lemma_two_linear](../KSVacuum/LemmaTwo.lean), [
 
 The tree statements above address the classical potential. They leave the chart measure, kinetic-form comparison and localization of the two physical eigenvalues open.
 
+## Global regularity and exceptional histories (§§2, 6.3 and 7)
+
+* [RadialBound](../KSVacuum/RadialBound.lean) proves that the chosen denominator is 1-Lipschitz and the resulting quaternion normalization is 4-Lipschitz. [PinLipschitz](../KSVacuum/PinLipschitz.lean) propagates this through actual word products and averages. In the maximum link norm the pin has Lipschitz constant at most 16N² for m ≥ 36, and at most 512N⁶ for every m ≥ 2.
+* [Laplacian](../KSVacuum/Laplacian.lean) proves the local double-commutator formula for a sum of second derivatives along curves. [LinkDirections](../KSVacuum/LinkDirections.lean) constructs all 6N² angular directions, proves their energy identity and obtains a sum of squared partial derivatives by duality. [PhysicalGradient](../KSVacuum/PhysicalGradient.lean) connects this calculation to the actual smooth P = P_N/x with κ = x.
+* [CorrectedCurve](../KSVacuum/CorrectedCurve.lean) implements gauge corrections by time-dependent frames. In [FirstFailure](../KSVacuum/FirstFailure.lean), `physicalPin_failure_bound` charges a term C k⁴/x at the first failed input count k, with C = 128 exp(growth(m²) Σδ). The remaining term is C m P. These tests use chordal plaquette thresholds and the normalization criterion. The expectation of the penalty in [SpatialTilt](../KSVacuum/SpatialTilt.lean) is a sum of weighted event probabilities at just one time. The unpinned probability estimates and selection of thresholds for the terminal part still require proof.
+
+## Sampled and continuous traces (§§4–6)
+
+[HeatTrace](../KSVacuum/HeatTrace.lean) defines a countable ordered spectrum with a summable heat trace for each positive time. Multiplicity is retained and no gap is assumed. It proves both shifted-trace inequalities using infinite sums.
+
+The following parts of the insertion argument are verified.
+
+* [TracePower](../KSVacuum/TracePower.lean) and [LogConvex](../KSVacuum/LogConvex.lean) give a real-variable proof of log convexity of even trace powers along symmetric matrix paths with H′ = CH + HC. The proof diagonalizes at a single point and controls off-diagonal terms by a polynomial inequality.
+* [InterlaceMatrix](../KSVacuum/InterlaceMatrix.lean) constructs the symmetric dilation of the two-sided exponential. [Commutator](../KSVacuum/Commutator.lean) computes the tangent at zero, including reversal of the real trace. The log convexity and tangent results hold for arbitrary real symmetric matrices of finite size, with nonzero insertion. [TraceLimit](../KSVacuum/TraceLimit.lean) transfers the inequality under convergence of the two sampled traces and the endpoint commutator trace. This latter convergence for the physical model remains an input.
+* [Doubling](../KSVacuum/Doubling.lean) derives the factor 1/16 from the interlaced trace and its derivative and proves the geometric bootstrap under the condition Dⱼ ≤ 1. [Tilt](../KSVacuum/Tilt.lean) proves the strength comparison for integrable ring weights and the cost of an exceptional term under a tilted measure. [Refinement](../KSVacuum/Refinement.lean) gives explicit mesh-squared error bounds assuming the insertion steps, tilt comparison and convergence of the sampled traces to the continuous ones.
+* [Matching](../KSVacuum/Matching.lean) proves the conditional result `Matched.gap`. A common scalar in the sampled comparisons at t and 2t cancels. With t ≤ T, a reference shifted trace at most 1.1 and combined log errors at most 3/20, the physical gap is at least log(2)/T. It suffices to control the upper error at the shorter time and the lower error at the longer one.
+
 ## Open work
 
-The regular-history, spectral and circuit statements of the draft are still unproved here. In particular no claim about a uniform quantum gap follows solely from the classical zero set.
+The spectral statements above reduce the gap problem to explicit inputs. They leave the regular-history estimates, identification of the relevant heat kernels, trace matching, compact-volume minorization, semiclassical localization and circuit construction open.

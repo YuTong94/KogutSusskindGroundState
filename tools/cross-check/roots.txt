@@ -797,3 +797,9 @@ KSVacuum.Physical.MatchData.gap
 KSVacuum.Physical.DirectHistories.large_count
 KSVacuum.Physical.DirectHistories.uniform
 KSVacuum.Physical.direct_reduction
+KSVacuum.Gaussian.spin_law
+KSVacuum.Gaussian.poincare
+KSVacuum.Well.square_identity
+KSVacuum.Well.vacuum_energy
+KSVacuum.Well.normal_gap
+KSVacuum.Well.oscillator_gap

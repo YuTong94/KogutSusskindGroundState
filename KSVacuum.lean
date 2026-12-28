@@ -75,6 +75,7 @@ import KSVacuum.ConversionScale
 import KSVacuum.CoordinateEnergy
 import KSVacuum.CoordinateWave
 import KSVacuum.CorrectedCurve
+import KSVacuum.CorrelatedGap
 import KSVacuum.CovarianceScale
 import KSVacuum.CrossTerm
 import KSVacuum.CubeMass
@@ -99,6 +100,7 @@ import KSVacuum.DigitTail
 import KSVacuum.Digitization
 import KSVacuum.DirectGap
 import KSVacuum.DirectReduction
+import KSVacuum.DirectionalMoment
 import KSVacuum.Disintegrate
 import KSVacuum.Doubling
 import KSVacuum.DysonEvolution
@@ -166,7 +168,9 @@ import KSVacuum.GaussianGradient
 import KSVacuum.GaussianInsertions
 import KSVacuum.GaussianLaw
 import KSVacuum.GaussianPacket
+import KSVacuum.GaussianPoincare
 import KSVacuum.GaussianRing
+import KSVacuum.GaussianRotation
 import KSVacuum.GaussianTail
 import KSVacuum.GaussianTrace
 import KSVacuum.GeneratorCalculus
@@ -180,7 +184,9 @@ import KSVacuum.GroundGap
 import KSVacuum.GroundMean
 import KSVacuum.GroundPositive
 import KSVacuum.GroundResolvent
+import KSVacuum.GroundScore
 import KSVacuum.GroundTrack
+import KSVacuum.GroundTransform
 import KSVacuum.HaarBall
 import KSVacuum.HaarBox
 import KSVacuum.HaarClosure
@@ -287,6 +293,7 @@ import KSVacuum.MinimizingSequence
 import KSVacuum.MixedEnergy
 import KSVacuum.MixedTrace
 import KSVacuum.ModeCount
+import KSVacuum.ModeGradient
 import KSVacuum.ModeWeights
 import KSVacuum.Motion
 import KSVacuum.Moving
@@ -305,6 +312,8 @@ import KSVacuum.Occupations
 import KSVacuum.OrbitCalculus
 import KSVacuum.OrthonormalSum
 import KSVacuum.Oscillator
+import KSVacuum.OscillatorForm
+import KSVacuum.OscillatorGap
 import KSVacuum.OscillatorSpace
 import KSVacuum.OutcomeLaw
 import KSVacuum.OuterWell
@@ -363,6 +372,7 @@ import KSVacuum.Pulse
 import KSVacuum.PulseDecomposition
 import KSVacuum.PureState
 import KSVacuum.QuadratureSchedule
+import KSVacuum.QuarterArc
 import KSVacuum.QuaternionError
 import KSVacuum.QuaternionHaar
 import KSVacuum.RadialBound
@@ -398,6 +408,7 @@ import KSVacuum.ResidualBasis
 import KSVacuum.ResidualCells
 import KSVacuum.ResidualHaar
 import KSVacuum.ResidualMap
+import KSVacuum.ResidualModes
 import KSVacuum.ResidualVolume
 import KSVacuum.ResidualWaves
 import KSVacuum.ResolventChange
@@ -437,6 +448,7 @@ import KSVacuum.ScheduledWell
 import KSVacuum.Schur
 import KSVacuum.SchurVariance
 import KSVacuum.SearchSchedule
+import KSVacuum.SecantEnergy
 import KSVacuum.SectorReduction
 import KSVacuum.SeedProjection
 import KSVacuum.SeedScale
@@ -470,6 +482,7 @@ import KSVacuum.SpinComparison
 import KSVacuum.SpinPath
 import KSVacuum.SpinProjection
 import KSVacuum.SplitStep
+import KSVacuum.SquareCompletion
 import KSVacuum.StandardDensity
 import KSVacuum.StepEnergy
 import KSVacuum.StepPowers

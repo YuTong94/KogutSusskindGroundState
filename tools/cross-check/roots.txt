@@ -1155,3 +1155,14 @@ KSVacuum.Uneven.Slab.entry_columns
 KSVacuum.Uneven.Slab.local_rows
 KSVacuum.Uneven.Slab.local_patterns
 KSVacuum.Uneven.Slab.local_manuscript
+KSVacuum.Uneven.Slab.Elliptic.equation
+KSVacuum.Uneven.Slab.Elliptic.Equation.coupled
+KSVacuum.Uneven.Slab.Elliptic.dominated
+KSVacuum.Uneven.Slab.Elliptic.sup_bound
+KSVacuum.Uneven.Slab.Elliptic.slope
+KSVacuum.Uneven.Slab.Elliptic.Frame.slope
+KSVacuum.Uneven.Slab.Elliptic.Frame.away
+KSVacuum.Uneven.Slab.Elliptic.green_series
+KSVacuum.Uneven.Slab.Elliptic.logarithmic
+KSVacuum.Uneven.Slab.Elliptic.green_point
+KSVacuum.Uneven.Slab.Elliptic.green_global

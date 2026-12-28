@@ -68,3 +68,11 @@ The W norm implemented in [SlabParameters](../KSVacuum/SlabParameters.lean) is t
 At x = z = 0, testing against g d proves d = 0. [SaddleMinimum](../KSVacuum/SaddleMinimum.lean) proves the exact energy excess identity for every feasible competitor. Equality holds precisely up to gradients of ker M. The linear minimizer vanishes in energy on coarse gradients.
 
 The periodic theorem uses the stated slab symbol as the energy definition. It does not derive the oscillator boundary action from a continuum time integral. The infinite-cover, complex-shift, pointwise and intermediate-scale estimates and nonlinear history integration need separate arguments. In particular, bounding the spatial derivatives of the actual M* by the same reasoning as the smooth surrogate would require justification.
+
+## Temporal decay
+
+[TemporalDecay](../KSVacuum/TemporalDecay.lean) works on every positive period and allows an arbitrary offset in the sampled angles. The statement uses cyclic distance to the forcing time and the maximum of the three Euclidean component norms. The compact aspect interval fixes a number ρ strictly between zero and one. At distance d, the inverse coefficient applied to a fixed forcing is bounded by a constant times ρᵈ times the norm of that forcing.
+
+The proof changes the inner product using a fixed positive matrix Q built at angle zero. In this inner product T = Q⁻¹ J is self-adjoint, where J is the saddle matrix. Both T and its inverse are uniformly bounded. A small fixed step applied to T² contracts the error. The exact first-harmonic dependence of J on time makes the nth iterate a trigonometric polynomial of degree at most 2n. The discrete Fourier sum of that polynomial vanishes when the cyclic distance is greater than 2n. The approximation error gives the claimed bound without passing to an infinite cover.
+
+[TemporalDiagonal](../KSVacuum/TemporalDiagonal.lean) uses the same polynomials to compare the time-diagonal block for any two periods and offsets. A polynomial of degree below both periods has exactly the same sampled mean. The remaining error is exponentially small in the shorter period. This comparison concerns the linear inverse, with the spatial torus and pattern held fixed.

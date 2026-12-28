@@ -916,3 +916,11 @@ KSVacuum.Uneven.Slab.minimizes
 KSVacuum.Uneven.Slab.uniform_minimum
 KSVacuum.Uneven.Slab.patterns
 KSVacuum.Uneven.Slab.manuscript
+KSVacuum.Uneven.Slab.saddle_symm
+KSVacuum.Uneven.Slab.graph_compare
+KSVacuum.Uneven.Slab.contraction
+KSVacuum.Uneven.Slab.harmonic_family
+KSVacuum.Uneven.Slab.polynomial_range
+KSVacuum.Uneven.Slab.polynomial_uniform
+KSVacuum.Uneven.Slab.temporal_decay
+KSVacuum.Uneven.Slab.image_bound

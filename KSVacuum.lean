@@ -32,6 +32,7 @@ import KSVacuum.BoundaryMass
 import KSVacuum.BoundaryReadout
 import KSVacuum.BoundedChange
 import KSVacuum.BoxRange
+import KSVacuum.BracketEstimate
 import KSVacuum.BranchError
 import KSVacuum.Candidate
 import KSVacuum.CandidateAccuracy
@@ -179,6 +180,7 @@ import KSVacuum.FineHistory
 import KSVacuum.FineTests
 import KSVacuum.FiniteCount
 import KSVacuum.FiniteHamiltonian
+import KSVacuum.FiniteHarmonics
 import KSVacuum.FiniteLevels
 import KSVacuum.FiniteQuadrature
 import KSVacuum.FiniteShell
@@ -233,6 +235,8 @@ import KSVacuum.GibbsPins
 import KSVacuum.GibbsTest
 import KSVacuum.Gradient
 import KSVacuum.GradientComparison
+import KSVacuum.GramControl
+import KSVacuum.GraphDescent
 import KSVacuum.Grid
 import KSVacuum.GridCoordinates
 import KSVacuum.GridPolynomials
@@ -258,6 +262,9 @@ import KSVacuum.HaarWave
 import KSVacuum.HalfSpin
 import KSVacuum.Hamiltonian
 import KSVacuum.HamiltonianPair
+import KSVacuum.HarmonicRecovery
+import KSVacuum.HarmonicSaddle
+import KSVacuum.HarmonicSymbol
 import KSVacuum.HeatClass
 import KSVacuum.HeatComparison
 import KSVacuum.HeatComposition
@@ -514,6 +521,7 @@ import KSVacuum.RecordAverage
 import KSVacuum.Rectangles
 import KSVacuum.RectangularOperators
 import KSVacuum.ReducedInverse
+import KSVacuum.ReferenceGram
 import KSVacuum.ReferenceHistory
 import KSVacuum.ReferenceSpectrum
 import KSVacuum.Refinement
@@ -572,6 +580,8 @@ import KSVacuum.SamplingIsometry
 import KSVacuum.Sandwich
 import KSVacuum.ScalarAction
 import KSVacuum.ScaleLoss
+import KSVacuum.ScaledFamily
+import KSVacuum.ScaledInverse
 import KSVacuum.ScheduleObstruction
 import KSVacuum.ScheduleThreshold
 import KSVacuum.ScheduledGaussian
@@ -605,7 +615,9 @@ import KSVacuum.SlabApproximation
 import KSVacuum.SlabBounds
 import KSVacuum.SlabEuclidean
 import KSVacuum.SlabFactor
+import KSVacuum.SlabFrequencyChange
 import KSVacuum.SlabGradient
+import KSVacuum.SlabGraphNorm
 import KSVacuum.SlabHyperbolic
 import KSVacuum.SlabKernel
 import KSVacuum.SlabMaps
@@ -617,6 +629,7 @@ import KSVacuum.SlabSplitting
 import KSVacuum.SlabStiffness
 import KSVacuum.SlabTransverse
 import KSVacuum.SlabTriple
+import KSVacuum.SlabUniformNorm
 import KSVacuum.SliceConstants
 import KSVacuum.SliceDerivative
 import KSVacuum.SlicePotential
@@ -658,6 +671,7 @@ import KSVacuum.Symbol
 import KSVacuum.SymbolEnergy
 import KSVacuum.SymbolMoments
 import KSVacuum.SynthesizedSteps
+import KSVacuum.SystemPair
 import KSVacuum.TaperColumns
 import KSVacuum.TaperDifference
 import KSVacuum.TaperEnergy
@@ -673,7 +687,10 @@ import KSVacuum.TaylorPulse
 import KSVacuum.TaylorSegment
 import KSVacuum.TaylorSimulation
 import KSVacuum.TaylorWords
+import KSVacuum.TemporalBand
+import KSVacuum.TemporalDecay
 import KSVacuum.TemporalDensity
+import KSVacuum.TemporalDiagonal
 import KSVacuum.TemporalGauge
 import KSVacuum.TemporalTree
 import KSVacuum.TensorCut
@@ -700,6 +717,8 @@ import KSVacuum.ThermalChart
 import KSVacuum.Tilt
 import KSVacuum.TiltDerivative
 import KSVacuum.TiltVariance
+import KSVacuum.TimeHarmonic
+import KSVacuum.TimePolynomial
 import KSVacuum.TopSpin
 import KSVacuum.TraceLimit
 import KSVacuum.TracePower

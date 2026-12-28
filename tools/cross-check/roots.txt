@@ -828,3 +828,14 @@ KSVacuum.Physical.register_ground
 KSVacuum.Physical.cell_schedule_of_path
 KSVacuum.Physical.from_path
 KSVacuum.Physical.history_reduction
+KSVacuum.Physical.Projection.heat_average
+KSVacuum.Physical.Projection.step_identity
+KSVacuum.Physical.Projection.spatial_marginal
+KSVacuum.Physical.Projection.spacetime_mass
+KSVacuum.Physical.Problem.heatFactor_add
+KSVacuum.Physical.Projection.coarse_step
+KSVacuum.Physical.Projection.fine_marginal
+KSVacuum.Physical.Microscopic.clock_eq
+KSVacuum.Physical.Microscopic.one_plane
+KSVacuum.Physical.Microscopic.slice_of_tail
+KSVacuum.Physical.Microscopic.WeakInput.weak_gap

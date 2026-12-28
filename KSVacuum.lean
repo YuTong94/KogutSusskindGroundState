@@ -133,6 +133,7 @@ import KSVacuum.EnergyDerivative
 import KSVacuum.EnergySamples
 import KSVacuum.EnergyTest
 import KSVacuum.EvolutionIntertwining
+import KSVacuum.ExactEvents
 import KSVacuum.ExperimentGap
 import KSVacuum.ExtendSlice
 import KSVacuum.FacePolynomial
@@ -140,6 +141,9 @@ import KSVacuum.Fidelity
 import KSVacuum.FilterDistance
 import KSVacuum.FilterEndpoint
 import KSVacuum.FilterProtocol
+import KSVacuum.FineGrid
+import KSVacuum.FineHistory
+import KSVacuum.FineTests
 import KSVacuum.FiniteCount
 import KSVacuum.FiniteHamiltonian
 import KSVacuum.FiniteLevels
@@ -166,11 +170,14 @@ import KSVacuum.FreeKernel
 import KSVacuum.FreeModes
 import KSVacuum.FrequencyCeiling
 import KSVacuum.FullRamps
+import KSVacuum.GaugeAverage
 import KSVacuum.GaugeBands
 import KSVacuum.GaugeContinuity
+import KSVacuum.GaugeFubini
 import KSVacuum.GaugeHamiltonian
 import KSVacuum.GaugeLift
 import KSVacuum.GaugeLiftEnergy
+import KSVacuum.GaugeOrbitModes
 import KSVacuum.GaugePoincare
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianFidelity
@@ -213,6 +220,7 @@ import KSVacuum.Hamiltonian
 import KSVacuum.HamiltonianPair
 import KSVacuum.HeatClass
 import KSVacuum.HeatComparison
+import KSVacuum.HeatComposition
 import KSVacuum.HeatExpansion
 import KSVacuum.HeatIteration
 import KSVacuum.HeatModes
@@ -307,10 +315,17 @@ import KSVacuum.MeshCoordinates
 import KSVacuum.MeshIntegral
 import KSVacuum.MeshKernel
 import KSVacuum.MeshVolume
+import KSVacuum.MicroBridge
+import KSVacuum.MicroIntegral
+import KSVacuum.MicroMatch
+import KSVacuum.MicroPath
+import KSVacuum.MicroReduction
+import KSVacuum.MicroRing
 import KSVacuum.MinimizingSequence
 import KSVacuum.MixedEnergy
 import KSVacuum.MixedTrace
 import KSVacuum.ModeCount
+import KSVacuum.ModeFiniteness
 import KSVacuum.ModeGradient
 import KSVacuum.ModeWeights
 import KSVacuum.Motion
@@ -343,6 +358,7 @@ import KSVacuum.PacketDistance
 import KSVacuum.PacketOverlap
 import KSVacuum.Packing
 import KSVacuum.Padding
+import KSVacuum.PairEval
 import KSVacuum.PaperReduction
 import KSVacuum.PeriodError
 import KSVacuum.PhaseClose
@@ -393,6 +409,7 @@ import KSVacuum.ProductSegment
 import KSVacuum.ProductTrace
 import KSVacuum.ProductWaves
 import KSVacuum.ProjectedDerivatives
+import KSVacuum.ProjectedHeat
 import KSVacuum.Pulse
 import KSVacuum.PulseDecomposition
 import KSVacuum.PureState
@@ -442,10 +459,12 @@ import KSVacuum.ResolventChange
 import KSVacuum.ResolventMinimum
 import KSVacuum.ResolventOrder
 import KSVacuum.ResolventRegularity
+import KSVacuum.RestrictedAction
 import KSVacuum.Retention
 import KSVacuum.ReverseSlice
 import KSVacuum.RingChain
 import KSVacuum.RingDistortion
+import KSVacuum.RingExtension
 import KSVacuum.RingJensen
 import KSVacuum.RingMeasure
 import KSVacuum.RingSlice
@@ -502,6 +521,7 @@ import KSVacuum.SmoothQuaternion
 import KSVacuum.SmoothReduction
 import KSVacuum.SmoothSeed
 import KSVacuum.Smoothing
+import KSVacuum.SpacetimeLaw
 import KSVacuum.SpatialControl
 import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail
@@ -538,6 +558,8 @@ import KSVacuum.TaylorPulse
 import KSVacuum.TaylorSegment
 import KSVacuum.TaylorSimulation
 import KSVacuum.TaylorWords
+import KSVacuum.TemporalDensity
+import KSVacuum.TemporalGauge
 import KSVacuum.TemporalTree
 import KSVacuum.TensorCut
 import KSVacuum.TensorError
@@ -549,6 +571,7 @@ import KSVacuum.TerminalAngles
 import KSVacuum.TerminalBounds
 import KSVacuum.TerminalCoercivity
 import KSVacuum.TerminalExperiment
+import KSVacuum.TerminalField
 import KSVacuum.TerminalGaussian
 import KSVacuum.TerminalGrid
 import KSVacuum.TerminalHaar

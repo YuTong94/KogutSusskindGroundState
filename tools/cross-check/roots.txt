@@ -543,3 +543,16 @@ KSVacuum.Physical.Tensor.label_count
 KSVacuum.Physical.Tensor.mass_bound
 KSVacuum.Physical.Tensor.pulse_count
 KSVacuum.Physical.Tensor.simulate_endpoint
+KSVacuum.Measurement.Law.marginal
+KSVacuum.Measurement.Trial.expected
+KSVacuum.Measurement.Trial.chosen_lower
+KSVacuum.Measurement.Branches.normalized_mass
+KSVacuum.Measurement.Readout.marked_loss
+KSVacuum.Measurement.Spectrum.ranking_ground
+KSVacuum.Measurement.Spectrum.ranking_loss
+KSVacuum.Measurement.Spectrum.selected_bound
+KSVacuum.Measurement.Branches.close
+KSVacuum.Simulation.ratio_eventually
+KSVacuum.Simulation.search_budget
+KSVacuum.Physical.Poly.Endpoint.ranked_filter
+KSVacuum.Simulation.search_schedule

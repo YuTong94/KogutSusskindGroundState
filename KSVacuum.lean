@@ -12,6 +12,8 @@ import KSVacuum.Balanced
 import KSVacuum.BandEvidence
 import KSVacuum.BandStep
 import KSVacuum.BasisTrace
+import KSVacuum.BernsteinSampling
+import KSVacuum.BinomialGrid
 import KSVacuum.Blocking
 import KSVacuum.BottomSpace
 import KSVacuum.BoundaryMass
@@ -108,6 +110,8 @@ import KSVacuum.GeneratorCalculus
 import KSVacuum.Gradient
 import KSVacuum.GradientComparison
 import KSVacuum.Grid
+import KSVacuum.GridCoordinates
+import KSVacuum.GridPolynomials
 import KSVacuum.GroundGap
 import KSVacuum.GroundMean
 import KSVacuum.GroundPositive
@@ -140,6 +144,7 @@ import KSVacuum.LemmaTwo
 import KSVacuum.LevelGrowth
 import KSVacuum.Linear
 import KSVacuum.LinearBound
+import KSVacuum.LinkDegrees
 import KSVacuum.LinkDirections
 import KSVacuum.LinkQuadrature
 import KSVacuum.LinkSpin
@@ -184,9 +189,11 @@ import KSVacuum.PolynomialWords
 import KSVacuum.PositiveHeat
 import KSVacuum.Potential
 import KSVacuum.PotentialNodes
+import KSVacuum.PotentialVariation
 import KSVacuum.ProjectedDerivatives
 import KSVacuum.Pulse
 import KSVacuum.PureState
+import KSVacuum.QuadratureSchedule
 import KSVacuum.QuaternionError
 import KSVacuum.QuaternionHaar
 import KSVacuum.RadialBound

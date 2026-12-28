@@ -457,3 +457,12 @@ KSVacuum.Quadrature.Rule.inner_exact
 KSVacuum.Quadrature.Rule.exact_pair
 KSVacuum.Quadrature.Rule.accuracy
 KSVacuum.Quadrature.Rule.scheduled_nodes
+KSVacuum.Quadrature.binomial_error
+KSVacuum.Quadrature.total_deviation
+KSVacuum.Quadrature.sample_approximation
+KSVacuum.Quadrature.tensor_degree
+KSVacuum.Quadrature.polynomial_approximation
+KSVacuum.Quadrature.symbol_lipschitz
+KSVacuum.Quadrature.approximate_symbol
+KSVacuum.Quadrature.rows
+KSVacuum.Quadrature.table_eventually

@@ -229,6 +229,12 @@ The sentence on B₁ in “Sizes for digitization and evolution” cannot hold w
 * [TensorQuadrature](../KSVacuum/TensorQuadrature.lean) proves exactness for all lattice words of degree ≤ d per link by product integration. [SamplingIsometry](../KSVacuum/SamplingIsometry.lean) recovers the continuous representative of each L² band vector and proves the square-root-weighted evaluation map is an isometry. [SamplingDiagonal](../KSVacuum/SamplingDiagonal.lean) proves exact matrix elements of multipliers of degree k when d ≥ k+2n for band degree n.
 * [CompressionAccuracy](../KSVacuum/CompressionAccuracy.lean) and [PotentialNodes](../KSVacuum/PotentialNodes.lean) prove the general 2η operator error estimate for uniform error η and apply it to the physical symbol (magnetic numerator + u times winding pin)/x. The actual diagonal uses these node values. The hypothesis `Quadrature.Good` asks for uniform polynomial approximation.
 
+## Verifying the proposed quadrature degree, §§7.3–7.4
+
+* [BinomialGrid](../KSVacuum/BinomialGrid.lean) proves the marginal and first absolute moment bounds via the binomial variance. [BernsteinSampling](../KSVacuum/BernsteinSampling.lean) samples a nearest point on the compact configuration space. This gives error ≤ 2 L times the number of coordinates divided by √k, using the sum of coordinate distances.
+* [LinkDegrees](../KSVacuum/LinkDegrees.lean), [GridCoordinates](../KSVacuum/GridCoordinates.lean) and [GridPolynomials](../KSVacuum/GridPolynomials.lean) build the actual polynomial in the word filtration and prove degree ≤ 4k per link. [PotentialVariation](../KSVacuum/PotentialVariation.lean) proves L ≤ 1088 (1+X)/X S^134 for every m > 1, using the coarser pin bound and this metric.
+* [QuadratureSchedule](../KSVacuum/QuadratureSchedule.lean) proves `Quadrature.table_eventually`. With coordinate degree k = S^1360, one product rule gives `Simulation.Nodes` uniformly in all reduction candidates and both ramps for N ≤ S and sufficiently large S. Explicitly, S ≥ 2 and S^4 ≥ 34816 (1+X)/X suffice. There are at most (4S^1360 + 4S^236 + 1)^4 + 1 rows per link.
+
 ## Open work
 
 The two uniform gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

@@ -104,6 +104,20 @@ For a positive exponential weight w, conjugate the spatial gradient by w and by 
 
 [SlabSpacetime](../KSVacuum/SlabSpacetime.lean) interpolates the spatial estimate with the unweighted estimate in cyclic time. Both exponents are halved. Another factor of two makes the shell sums converge uniformly in all the periods. All comparisons take place on finite grids and use real time frequencies.
 
+### Intermediate scales
+
+The [revised regular-history argument](../paper/prop3/linear.tex) works directly with the forcing in the stationarity equation. For a fine source bounded by (H/K) exp(α dist(z,x)/K), [green_physical](../KSVacuum/EllipticLocal.lean) gives
+
+```text
+‖1_{dist(z,·) ≤ KR} d G₀(P) v‖₂ ≤ C(B) R (1 + log(1/R)) H,   1/K ≤ R ≤ 1.
+```
+
+Here G₀(p) = tanh(cp)/(2p), with G₀(0) = c/2. The proof splits the source on the square of twice the radius. On the outside, a weighted maximum principle and the gradient bound on a source-free square yield the logarithm after summation over odd masses. The inside uses the global square estimate and counts distinct residues, so the square may wrap around either period.
+
+For a multiplier T the [row bound](../KSVacuum/EllipticRow.lean) means the sum over x of |T(z,x)| exp(α dist(z,x)/K) is bounded uniformly in z. Positivity and the exponential barrier bound every finite product of mixtures of the identity and the normalized resolvents a²/(a²+P²). The cost depends on the sum of inverse squared masses. The [limit argument](../KSVacuum/EllipticLimit.lean) applies to each matrix entry. It gives a bound for Sₜ(p) = sinh(tcp)/sinh(cp) with Sₜ(0) = t, uniform for 0 ≤ t ≤ 1.
+
+[EllipticQuotients](../KSVacuum/EllipticQuotients.lean) proves row estimates after a spatial derivative on (1−A)/p² and (t−Sₜ)/p², where A(p) = cp/sinh(cp). The finite telescoping sum is grouped according to the first resolvent retained in each term. This controls the derivative even as t approaches 1. The definitions include the zero mode.
+
 ### Scope
 
-The local square norm here is for Y at the time boundary. A bound on its spatially differentiated and time-interpolated curls, of size u(1+log(1/u)) in a ball of radius u, requires additional analysis. The result does not by itself give the intermediate circulation inequality or a decomposition of the energy among positive cells. The infinite-cover construction and analytic continuation in the draft are also separate claims.
+Applying these bounds to the time-interpolated electric and magnetic curls, the intermediate circulation inequality and the decomposition of energy among positive cells remain open. The infinite-cover construction and analytic continuation are also separate claims.

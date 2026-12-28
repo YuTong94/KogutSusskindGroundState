@@ -2,7 +2,7 @@
 
 Read the [PDF](../Theorem1Audit.pdf) or build the [LaTeX master](../Theorem1Audit.tex). The short-distance argument is in the [Proposition 3 companion](../Proposition3Audit.pdf), called RH, with its own [proof guide](../prop3/README.md). The target is Theorem 1 on page 1 of [KS_vacuum.pdf](../KS_vacuum.pdf). The manuscript SHA-256 is `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
 
-This is a proposed mathematical proof for review and later formalization. It depends on the regular-history estimates proved in RH. **Theorem 1 remains open in Lean.** The standalone Lean check imports the library at revision `17f43ea316cad743552e263f95e6a03a98fea4a5`. No change to the manuscript or proof sources in `KSVacuum/` is required to read these notes.
+This is a proposed mathematical proof for review and later formalization. It depends on the regular-history estimates proved in RH. **Theorem 1 remains open in Lean.** The numerical threshold has since been integrated into the library. No change to the manuscript or proof sources in `KSVacuum/` is required to read these notes.
 
 ## What is proved in the notes
 
@@ -13,7 +13,7 @@ This is a proposed mathematical proof for review and later formalization. It dep
 
 ## Standalone Lean check
 
-[Threshold.lean](Threshold.lean) proves the time-40 estimate directly against the project's oscillator envelope, constructs `KSVacuum.TheoremOne.forty`, and verifies log(2)/41 > 1/60. Its last theorem `small_box_of_fiber` gives the log(2)/41 conclusion **assuming** a `FiberInput` with this time and 36 ≤ m. The file is outside the library's root imports. After building the project, run this from the repository root.
+[TheoremOneThreshold.lean](../../KSVacuum/TheoremOneThreshold.lean) proves the time-40 estimate directly against the project's oscillator envelope, constructs `KSVacuum.TheoremOne.forty`, and verifies log(2)/41 > 1/60. Its theorem `small_box_of_fiber` gives the log(2)/41 conclusion **assuming** a `FiberInput` with this time and 36 ≤ m. The companion [Threshold.lean](Threshold.lean) checks the public statements. After building the project, run this from the repository root.
 
 ```sh
 lake env lean -DwarningAsError=true paper/theorem1/Threshold.lean

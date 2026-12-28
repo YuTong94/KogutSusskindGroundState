@@ -491,3 +491,11 @@ KSVacuum.Measurement.Ensemble.attempt_bounds
 KSVacuum.Measurement.Spectrum.measured
 KSVacuum.Measurement.Protocol.filter
 KSVacuum.Measurement.Protocol.output
+KSVacuum.Physical.Poly.endpoint_exists
+KSVacuum.Physical.Poly.spin_sufficient
+KSVacuum.Physical.Poly.endpoint_eventually
+KSVacuum.Physical.Poly.Endpoint.overlap
+KSVacuum.Physical.Poly.Endpoint.lattice_filter
+KSVacuum.Simulation.constant_accuracy
+KSVacuum.Simulation.filtered_candidate
+KSVacuum.Simulation.precision_schedule

@@ -1,5 +1,5 @@
 import KSVacuum.StepPowers
-import KSVacuum.SimulationSpeed
+import KSVacuum.MainCutoff
 
 /-!
 # Scheduled splitting schemes on the actual Hamiltonians
@@ -22,8 +22,8 @@ variable {N m S : ℕ} {hn : 0 < N} {hm : 1 < m} {X x u : ℝ}
 def stepConstant (X : ℝ) := 2+2*(2*X+24*D X)^2+speedCoeff X
 
 theorem simulation_power (hX : 0 < X) (hS : 2 ≤ S) :
-    error ((S:ℝ)^530) (kineticLimit X S+potentialLimit X S) (speedLimit X S)
-      (nodeTolerance S) (gateTolerance S) (steps S) ≤ stepConstant X/(S:ℝ)^10 := by
+    error ((S:ℝ)^1000) (kineticLimit X S+potentialLimit X S) (speedLimit X S)
+      (nodeTolerance S) (gateTolerance S) (steps S) ≤ stepConstant X/(S:ℝ)^40 := by
   have p : 1 ≤ (S:ℝ) := by exact_mod_cast (by omega : 1 ≤ S)
   have h : 0 < D X := by unfold D; positivity
   apply step_powers hS (by unfold speedCoeff; positivity)

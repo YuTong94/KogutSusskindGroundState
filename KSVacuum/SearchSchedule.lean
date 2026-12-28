@@ -1,11 +1,12 @@
-import KSVacuum.ChosenFilter
+import KSVacuum.Unconditional
 
 /-!
 # The asymptotic search and preparation schedule
 
 For any fixed successful dyadic m, the search eventually contains
-it. All other candidates can have arbitrary successful branches of
-norm at most one, including the zero vector.
+it. All other candidates can have arbitrary branches of norm at most
+one, including zero. Replacement, repeated energy tests and minimum
+median selection return a normalized register on every outcome.
 -/
 
 noncomputable section
@@ -42,7 +43,7 @@ def Searched (s : Size N) (hm : 1 < m) (X g ε C : ℝ) (S p : ℕ) :=
       ∀ (c : Candidate s.pos hm X S) (w : Register s.pos S), ‖w‖ ≤ 1 →
         PhaseClose w.val (d.v 0).val (C/(S:ℝ)^5) →
         ∀ (u : Choice S → Register s.pos S) (hu : ∀ j, ‖u j‖ ≤ 1), u i = c.run w →
-          f.Ranked p u hu
+          f.Selected p u hu
 
 theorem search_eventually (hX : 0 < X) (h : PathBound hm X g)
     (hm' : ∃ j : ℕ, m = 2^j) (hC : 0 ≤ C) :
@@ -60,7 +61,10 @@ theorem search_eventually (hX : 0 < X) (h : PathBound hm X g)
   obtain ⟨B,⟨v⟩⟩ := diagonal_exists s.pos hN hm .physical hX (le_refl 0)
   obtain ⟨ne,acc⟩ := k N hn s
   refine ⟨i,hi,f,A,d,ne,fun c w _ e u hu t => ?_⟩
-  apply f.ranked_filter u hu hX hS q.1 he he' i
+  have hsep : 2*resolution S < finalGap X g / 2 := by
+    have hz : 0 ≤ resolution S := by unfold resolution; positivity
+    linarith only [q.1,hz]
+  apply f.select u hu hX (by omega) hsep he i
   rw [t]
   obtain ⟨l,k₀,r⟩ := acc d v c e
   apply f.enough_mass he' l k₀

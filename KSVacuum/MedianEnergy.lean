@@ -45,28 +45,34 @@ theorem majority_perm {w : Fin n → α} (h : majority P w) (σ : Equiv.Perm (Fi
 def pivot (p : ℕ) : Fin (rounds p) := ⟨rounds p / 2,by unfold rounds; omega⟩
 def median (p : ℕ) (w : Fin (rounds p) → ℝ) := (w ∘ Tuple.sort w) (pivot p)
 
-theorem median_range {w : Fin (rounds p) → ℝ} (h : majority (fun t => |t-a| ≤ d) w) :
-    |median p w-a| ≤ d := by
+def middle (hn : 0 < n) (w : Fin n → ℝ) := (w ∘ Tuple.sort w) ⟨n/2,by omega⟩
+
+theorem middle_range (hn : 0 < n) {w : Fin n → ℝ} (h : majority (fun t => |t-a| ≤ d) w) :
+    |middle hn w-a| ≤ d := by
   have k := majority_perm h (Tuple.sort w)
   have f := Tuple.monotone_sort w
   have up : majority (fun t => t ≤ a+d) (w ∘ Tuple.sort w) :=
     majority_mono k fun i hi => by linarith [(abs_le.mp hi).2]
   have lo : majority (fun t => ¬t < a-d) (w ∘ Tuple.sort w) :=
     majority_mono k fun i hi => by linarith [(abs_le.mp hi).1]
-  have u : median p w ≤ a+d := by
+  have u : middle hn w ≤ a+d := by
     apply (Tuple.lt_card_le_iff_apply_le_of_monotone f).mp
     rw [majority_count _ _ (fun i => (w ∘ Tuple.sort w) i ≤ a+d) (fun _ => Iff.rfl)] at up
-    simp only [pivot]
+    dsimp only
     omega
-  have l : a-d ≤ median p w := by
+  have l : a-d ≤ middle hn w := by
     by_contra! b
     have r := (Tuple.lt_card_lt_iff_apply_lt_of_monotone f).mpr (show
-      (w ∘ Tuple.sort w) (pivot p) < a-d from b)
+      (w ∘ Tuple.sort w) (⟨n/2,by omega⟩ : Fin n) < a-d from b)
     apply majority_not (P := fun t => t < a-d) lo
     rw [majority_count (w ∘ Tuple.sort w) (fun t => t < a-d) (fun i => (w ∘ Tuple.sort w) i < a-d) (fun _ => Iff.rfl)]
-    simp only [pivot] at r
+    dsimp only at r
     omega
   exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem median_range {w : Fin (rounds p) → ℝ} (h : majority (fun t => |t-a| ≤ d) w) :
+    |median p w-a| ≤ d :=
+  middle_range (by unfold rounds; omega) h
 
 theorem median_estimate [Fintype α] (q : Law α) (value : α → ℝ)
     (h : 29/50 ≤ q.prob (fun i => |value i-a| ≤ d)) (he : (1/2:ℝ)^p ≤ ε) :

@@ -15,7 +15,9 @@ open Haar Initialization
 
 variable {ι β : Type} [Fintype ι] [Fintype β]
 
-variable [DecidableEq ι] (i : ι) {F G : ι → LocalMap β}
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+
+variable [DecidableEq ι] (i : ι) {F G : ι → LocalMapFor μ β}
 
 abbrev Others (i : ι) (β : Type) := {j : ι // j ≠ i} → β
 

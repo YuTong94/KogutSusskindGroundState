@@ -90,7 +90,7 @@ theorem Room.distance (hN : 2 ≤ N) (D : Diagonal hn hm .physical (s^4) 1 A)
   refine ⟨_,phase_unit _,le_of_sq_le_sq ((phase_distance_le k
     (show ‖(D.v 0).val‖ = 1 from D.discrete.unit)).trans ((a.fidelity hN D).trans ?_)) ht⟩
   have p : 0 < M₀ := zero_lt_one.trans_le a.estimates.size
-  rw [← Well.tolerance_eq,show Well.delta (1000*C) N s = 1000*δ by unfold delta; ring,
+  rw [← Well.tolerance_eq,show Well.delta (1000*C) N s = 1000*δ by unfold Well.delta; ring,
     Well.error] at he
   linarith only [he,mul_pos a.t_pos p]
 

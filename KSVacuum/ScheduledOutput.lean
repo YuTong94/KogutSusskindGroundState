@@ -22,19 +22,19 @@ variable {N m S : ℕ} {hn : 0 < N} {hm : 1 < m} {X e δ : ℝ}
 def rise (hn : 0 < N) (X : ℝ) (S : ℕ) (J : band hn .full (twiceSpin S) →ₗᵢ[ℂ] F)
     (Z : ℝ → ℝ → F →L[ℂ] F) :=
   ideal (fun t => K hn .full (twiceSpin S) (affine (initial X S) X t))
-    J (fun t => Z (affine (initial X S) X t) 1) ((S:ℝ)^530) (steps S)
+    J (fun t => Z (affine (initial X S) X t) 1) ((S:ℝ)^1000) (steps S)
 
 def fall (hn : 0 < N) (X : ℝ) (S : ℕ) (J : band hn .full (twiceSpin S) →ₗᵢ[ℂ] F)
     (Z : ℝ → ℝ → F →L[ℂ] F) :=
   ideal (fun _ => K hn .full (twiceSpin S) X)
-    J (fun t => Z X (1-t)) ((S:ℝ)^530) (steps S)
+    J (fun t => Z X (1-t)) ((S:ℝ)^1000) (steps S)
 
-def totalLoss (X : ℝ) (S : ℕ) (e δ : ℝ) := e+2*(stepConstant X/(S:ℝ)^10)+δ
+def totalLoss (X : ℝ) (S : ℕ) (e δ : ℝ) := e+2*(stepConstant X/(S:ℝ)^40)+δ
 
 theorem scheduled_output (hX : 0 < X) (hS : 2 ≤ S) (hN : N ≤ S)
     (d : Nodes hn hm X S J Z)
     {hd : 2 ≤ finrank ℂ (band hn .physical (twiceSpin S))}
-    (f : Follows (embed hn .physical (twiceSpin S)) hm hd (initial X S) X ((S:ℝ)^530) δ)
+    (f : Follows (embed hn .physical (twiceSpin S)) hm hd (initial X S) X ((S:ℝ)^1000) δ)
     (p : Synthesis (rise hn X S J Z) P (steps S) (gateTolerance S))
     (q : Synthesis (fall hn X S J Z) Q (steps S) (gateTolerance S))
     {w : band hn .full (twiceSpin S)} (hw : ‖w-target hn hm hd (initial X S) 1‖ ≤ e)

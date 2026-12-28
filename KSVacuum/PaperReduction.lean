@@ -23,7 +23,7 @@ def SeedCharts (hm : 1 < m) (X C : ℝ) :=
   ∀ᶠ S : ℕ in atTop, ∀ N ≤ S, ∀ s : Size N, ∃ A,
     Nonempty (LocalData s.pos hm (initial X S) C A)
 
-/-- Successful ranking and filtering, with the initial state specified
+/-- Unconditional minimum-median selection, with the initial state specified
 by the reverse transfer of the oscillator vacuum. -/
 def FromSeed (s : Size N) (hm : 1 < m) (X g ε C : ℝ) (S p : ℕ) :=
   ∃ i : Choice S, ratio i = m ∧
@@ -34,7 +34,7 @@ def FromSeed (s : Size N) (hm : 1 < m) (X g ε C : ℝ) (S p : ℕ) :=
       ∀ (c : Candidate s.pos hm X S) (w : Register s.pos S), ‖w‖ ≤ 1 →
         PhaseClose (e.projected (twiceSpin S)).val w.val (1/(S:ℝ)^6) →
         ∀ (u : Choice S → Register s.pos S) (hu : ∀ j, ‖u j‖ ≤ 1), u i = c.run w →
-          f.Ranked p u hu
+          f.Selected p u hu
 
 theorem seed_schedule (hX : 0 < X) (h : PathBound hm X g) (hm' : 36 ≤ m)
     (hd : ∃ j : ℕ, m = 2^j) (hC : 30000 ≤ C) (hc : SeedCharts hm X C) :

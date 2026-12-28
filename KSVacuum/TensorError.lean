@@ -12,7 +12,9 @@ open Haar Initialization
 
 variable {ι β : Type} [Fintype ι] [Fintype β]
 
-variable [DecidableEq ι] (F G : ι → LocalMap β)
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+
+variable [DecidableEq ι] (F G : ι → LocalMapFor μ β)
 
 def hybrid (s : Finset ι) (i : ι) := if i ∈ s then G i else F i
 

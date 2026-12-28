@@ -54,6 +54,6 @@ def FromCells (s : Size N) (hm : 1 < m) (hX : 0 < X) (g ε : ℝ)
       Nonempty (Candidate s.pos hm X S) ∧
       ∀ (c : Candidate s.pos hm X S)
         (u : Choice S → Register s.pos S) (hu : ∀ j, ‖u j‖ ≤ 1),
-        u i = c.run (initialRegister s.pos hm hX hS hN F) → f.Ranked p u hu
+        u i = c.run (initialRegister s.pos hm hX hS hN F) → f.Selected p u hu
 
 end KSVacuum.Physical

@@ -12,15 +12,18 @@ open Haar Initialization
 
 variable {ι β : Type} [Fintype ι] [Fintype β]
 
-variable [DecidableEq ι] (i : ι) {F G : ι → LocalMap β}
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+
+variable [DecidableEq ι] (i : ι) {F G : ι → LocalMapFor μ β}
 
 variable (v : EuclideanSpace ℂ (ι → β))
 
-def rowWave (F : ι → LocalMap β) (t : Others i β) :=
+def rowWave (F : ι → LocalMapFor μ β) (t : Others i β) :=
   ∑ b, v (joinAt i t b) • column F (joinAt i t b)
 
 omit [Fintype ι] in
-theorem row_apply (U : LocalMap β) (t : Others i β) :
+omit [IsProbabilityMeasure μ] in
+theorem row_apply (U : LocalMapFor μ β) (t : Others i β) :
     U (slice i v t) = ∑ b, v (joinAt i t b) • U (EuclideanSpace.basisFun β ℂ b) := by
   have k := congrArg (fun x => U x) ((EuclideanSpace.basisFun β ℂ).sum_repr (slice i v t))
   simp only [map_sum,map_smul,EuclideanSpace.basisFun_repr] at k
@@ -37,7 +40,7 @@ theorem inner_row (h : ∀ j ≠ i, F j = G j) (t u : Others i β) [DecidableEq 
 theorem inner_replacement (h : ∀ j ≠ i, F j = G j) :
     ⟪assemble F v,assemble G v⟫_ℂ = ∑ t, ⟪F i (slice i v t),G i (slice i v t)⟫_ℂ := by
   classical
-  have e (L : ι → LocalMap β) : assemble L v = ∑ t, rowWave i v L t :=
+  have e (L : ι → LocalMapFor μ β) : assemble L v = ∑ t, rowWave i v L t :=
     reindex_sum i (fun a => v a • column L a)
   rw [e,e,sum_inner]
   refine sum_congr rfl fun t _ => ?_
@@ -49,9 +52,9 @@ theorem replacement_sq (h : ∀ j ≠ i, F j = G j) :
       ∑ t, ‖F i (slice i v t) - G i (slice i v t)‖^2 := by
   apply Complex.ofReal_injective
   rw [Complex.ofReal_sum]
-  have k (a : Joint ι) : (‖a‖^2 : ℝ) = ⟪a,a⟫_ℂ := by
+  have k (a : JointFor μ ι) : (‖a‖^2 : ℝ) = ⟪a,a⟫_ℂ := by
     rw [inner_self_eq_norm_sq_to_K]; push_cast; rfl
-  have q (a : Single) : (‖a‖^2 : ℝ) = ⟪a,a⟫_ℂ := by
+  have q (a : (Lp ℂ 2 μ)) : (‖a‖^2 : ℝ) = ⟪a,a⟫_ℂ := by
     rw [inner_self_eq_norm_sq_to_K]; push_cast; rfl
   simp only [k,q,inner_sub_left,inner_sub_right,
     inner_replacement i v (F := F) (G := F) (fun _ _ => rfl),

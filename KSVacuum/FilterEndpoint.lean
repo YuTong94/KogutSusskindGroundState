@@ -19,22 +19,25 @@ attribute [local instance] Physical.complete
 
 variable {N m n : ℕ} {hn : 0 < N} {hm : 1 < m} {x g ε : ℝ}
 
-def bandwidth (N n : ℕ) (x : ℝ) := 1+x/2*ceiling N n+budget N x
+def bandwidth (N n : ℕ) (x : ℝ) := 1+x/2*ceiling N n+8*(N:ℝ)^4/x
 
 theorem bandwidth_one (N n : ℕ) (hx : 0 < x) : 1 ≤ bandwidth N n x := by
-  unfold bandwidth ceiling Test.weight budget
+  unfold bandwidth ceiling Test.weight
   exact (le_add_of_nonneg_right (by positivity)).trans (le_add_of_nonneg_right (by positivity))
 
 theorem band_energy (hn : 0 < N) (hm : 1 < m) (hx : 0 < x)
     (w : band hn .full n) (h : ‖w‖ = 1) :
     0 ≤ energy (embed hn .full n) hm x 0 w ∧
       energy (embed hn .full n) hm x 0 w ≤ bandwidth N n x := by
-  refine ⟨nonnegative hn hm hx le_rfl _,(upper hn hm hx zero_le_one _).trans ?_⟩
+  refine ⟨nonnegative hn hm hx le_rfl _,?_⟩
   have a := embed_bound w
   rw [h,one_pow,mul_one] at a
-  rw [LinearIsometry.norm_map,h,one_pow,mul_one,bandwidth]
+  have b := (magnetic_energy hn (embed hn .full n w).val).2
+  change _ ≤ 8*(N:ℝ)^4 * ‖w‖^2 at b
+  rw [h,one_pow,mul_one] at b
+  rw [energy,form,zero_mul,add_zero,bandwidth]
   exact add_le_add ((mul_le_mul_of_nonneg_left a (half_pos hx).le).trans
-    (le_add_of_nonneg_left zero_le_one)) le_rfl
+    (le_add_of_nonneg_left zero_le_one)) (div_le_div_of_nonneg_right b hx.le)
 
 abbrev EndSpectrum (hn : 0 < N) (hm : 1 < m) (x g : ℝ) (n : ℕ) :=
   Spectrum (Fin (finrank ℂ (band hn .full n))) (compressed (embed hn .full n) hm x 0)

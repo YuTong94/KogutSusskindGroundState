@@ -1,0 +1,30 @@
+# A direct construction of the lifting maps
+
+[UniformLift.lean](../KSVacuum/UniformLift.lean) proves the linear right-inverse conclusion of Appendix B by a discrete argument. The lift also commutes with gradients. No estimate here depends on the number of levels, the size of the torus or the arrangement of the two first lengths.
+
+## Conventions
+
+Write K = bn with n ≥ 100 and b ≥ 1. Lengths on the fine cover in the code are integers. A fine step has physical length 1/K. The successive knots p have gaps n or n+1, the retained knots are tⱼ = p(bj), and there are m retained sites in a fine period N. Here m denotes the **number of output sites**. The paper uses m for a pitch. In the manuscript application b is a power of that pitch.
+
+At node j draw A and B independently from the two nominal tents of radii b and n. The fine position is p(bj+A)+B. Each tent is exactly the difference of two uniform digits. [JoinedAverage](../KSVacuum/JoinedAverage.lean) combines the digits into a single difference S of digits of length K. The discrepancy of the sampled position from tⱼ+S is at most K/100. The same draw is used at j and j+1 for a spatial segment. The segment is half open, with a multiplier 1/K. [CompositeWeights](../KSVacuum/CompositeWeights.lean) verifies the φ and hψ formulas by testing on a point mass.
+
+## A transition supported inside a cell
+
+Let H(d) be the probability that a difference of two uniform digits of length ⌊K/20⌋ is strictly less than d−⌊K/2⌋. On a cell starting at tⱼ take d=x−tⱼ and put
+
+* A₀u(x) = uⱼ + H(d)(uⱼ₊₁−uⱼ),
+* A₁w(x) = K(H(d+1)−H(d))wⱼ.
+
+These are preliminary extensions on the cover. H is zero through 0.43 K and one from 0.56 K. The scaled first difference is bounded by 25 and the scaled second difference by 625. This gives control across the endpoints of each cell too. The two extensions commute with the gradients including the factor K on the fine side.
+
+Let αⱼ and βⱼ be the average coefficients on the right and left neighbors in the nodal readback of A₀. A nonzero coefficient requires S > 0.4 K or −S > 0.4 K, respectively. [DrawTail](../KSVacuum/DrawTail.lean) counts the tail by an injection. Both coefficients lie in [0,1/5].
+
+Nodal readback gives the three coefficients βⱼ, 1−αⱼ−βⱼ, αⱼ. For the longitudinal case, take a primitive on the cover, commute the gradient and telescope the segment. The coefficients become βⱼ, 1−αⱼ−βⱼ₊₁, αⱼ₊₁. Taking the primitive before passage to the cycle allows arbitrary mean.
+
+Both cyclic operators have diagonal ≥ 3/5 and two other coefficients ≤ 1/5, even if neighbors coincide modulo the period. [StencilBound](../KSVacuum/StencilBound.lean) proves an inverse norm bound of 5 by a quadratic estimate. Apply the appropriate inverse **before** the preliminary extension. Readback now gives the input exactly. Commutation follows by injectivity on the edge side.
+
+## Two axes and time
+
+For each axis the sum of squared values plus squared scaled differences is at most 40,000,000 K times the sum of squared input values. Tensoring gives a squared bound of 40,000,000² in the fine norm with measure K⁻² times counting measure. Only first spatial derivatives enter this result. [ComplexLift](../KSVacuum/ComplexLift.lean) and [SpatialChannels](../KSVacuum/SpatialChannels.lean) treat real and imaginary parts, both spatial orientations and the temporal average. The maps are independent of the time symbol D.
+
+Theorems `Uneven.arbitrary` and `Uneven.manuscript` exhibit R₀ and R satisfying MR₀ = I, LR = I, Lg = GM, and RG = gR₀, with the Sobolev bounds above. The first theorem allows independent patterns, and the second takes the project's concrete `Grid`. This construction supplies feasible fields. Energy minimization and spatial decay of minimizing fields are separate questions.

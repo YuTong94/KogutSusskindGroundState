@@ -141,6 +141,11 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [Wave](../KSVacuum/Wave.lean) embeds continuous waves into the Haar Hilbert space, constructs the physical unit constant and proves its endpoint Rayleigh bound. [HalfSpin](../KSVacuum/HalfSpin.lean) and [LinkSpin](../KSVacuum/LinkSpin.lean) prove the half-angle law and the resulting derivative norm. [PlaquetteWave](../KSVacuum/PlaquetteWave.lean) and [PlaquetteKinetic](../KSVacuum/PlaquetteKinetic.lean) construct the real component of the plaquette based at zero. It is nonzero, gauge invariant and orthogonal to constants. For N ≥ 2 the four boundary links are distinct and exactly twelve generators contribute, giving Casimir energy three times its squared norm.
 * [TrialPlane](../KSVacuum/TrialPlane.lean) deduces the dimension and low kinetic trial conditions from membership of those two waves in the compressed space.
 
+## The Casimir on coordinate polynomials
+
+* [OrbitCalculus](../KSVacuum/OrbitCalculus.lean) proves the translation group law and skew symmetry of its infinitesimal generators on the form domain. [GeneratorCalculus](../KSVacuum/GeneratorCalculus.lean) proves the product and integration-by-parts formulas for continuous test functions with strong derivatives in the uniform norm.
+* [ColorIdentity](../KSVacuum/ColorIdentity.lean), [CoordinateWave](../KSVacuum/CoordinateWave.lean) and [CoordinateEnergy](../KSVacuum/CoordinateEnergy.lean) compute the derivatives, electric energy and contraction of coordinate pairs. [PolynomialWords](../KSVacuum/PolynomialWords.lean) and [WordCasimir](../KSVacuum/WordCasimir.lean) prove triangularity on arbitrary words. The leading coefficient is the sum of p(p+2)/4 over the links with p appearances. Every other term is strictly shorter, with no increase in degree on any link.
+
 ## Open work
 
 The two gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the diagonalization and heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

@@ -16,6 +16,7 @@ import KSVacuum.ChartMeasurable
 import KSVacuum.ChartScale
 import KSVacuum.ClosureAverage
 import KSVacuum.Collars
+import KSVacuum.ColorIdentity
 import KSVacuum.Commutator
 import KSVacuum.CompactGap
 import KSVacuum.CompactRange
@@ -24,6 +25,8 @@ import KSVacuum.CompressedPath
 import KSVacuum.Configurations
 import KSVacuum.ConnectorError
 import KSVacuum.ConstantModes
+import KSVacuum.CoordinateEnergy
+import KSVacuum.CoordinateWave
 import KSVacuum.CorrectedCurve
 import KSVacuum.CrossTerm
 import KSVacuum.CubeMass
@@ -53,6 +56,7 @@ import KSVacuum.GaussianConstant
 import KSVacuum.GaussianGradient
 import KSVacuum.GaussianTail
 import KSVacuum.GaussianTrace
+import KSVacuum.GeneratorCalculus
 import KSVacuum.Gradient
 import KSVacuum.GradientComparison
 import KSVacuum.Grid
@@ -94,6 +98,7 @@ import KSVacuum.Multiscale
 import KSVacuum.NominalGrid
 import KSVacuum.NormalModes
 import KSVacuum.Occupations
+import KSVacuum.OrbitCalculus
 import KSVacuum.Oscillator
 import KSVacuum.OscillatorSpace
 import KSVacuum.OuterWell
@@ -107,6 +112,7 @@ import KSVacuum.PinRows
 import KSVacuum.PlaquetteKinetic
 import KSVacuum.PlaquetteTail
 import KSVacuum.PlaquetteWave
+import KSVacuum.PolynomialWords
 import KSVacuum.PositiveHeat
 import KSVacuum.Potential
 import KSVacuum.QuaternionError
@@ -187,4 +193,5 @@ import KSVacuum.WellWindow
 import KSVacuum.WindowRank
 import KSVacuum.WindowShift
 import KSVacuum.WordAction
+import KSVacuum.WordCasimir
 import KSVacuum.ZeroPoint

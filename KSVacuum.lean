@@ -1,3 +1,4 @@
+import KSVacuum.AngleSlots
 import KSVacuum.AngularLog
 import KSVacuum.Average
 import KSVacuum.Balanced
@@ -29,6 +30,7 @@ import KSVacuum.FreeKernel
 import KSVacuum.FreeModes
 import KSVacuum.GaussianConstant
 import KSVacuum.GaussianGradient
+import KSVacuum.GaussianTail
 import KSVacuum.GaussianTrace
 import KSVacuum.Gradient
 import KSVacuum.Grid
@@ -44,6 +46,7 @@ import KSVacuum.InverseDecay
 import KSVacuum.Joining
 import KSVacuum.KernelRows
 import KSVacuum.Laplacian
+import KSVacuum.LayerNorm
 import KSVacuum.LemmaTwo
 import KSVacuum.Linear
 import KSVacuum.LinearBound
@@ -97,6 +100,8 @@ import KSVacuum.StepEnergy
 import KSVacuum.TemporalTree
 import KSVacuum.Terminal
 import KSVacuum.TerminalAngles
+import KSVacuum.TerminalCoercivity
+import KSVacuum.TerminalGaussian
 import KSVacuum.TerminalGrid
 import KSVacuum.TerminalPin
 import KSVacuum.Tilt
@@ -112,6 +117,7 @@ import KSVacuum.TreeGauge
 import KSVacuum.TreeMap
 import KSVacuum.TreeSlots
 import KSVacuum.UniformOscillator
+import KSVacuum.UniformTail
 import KSVacuum.Velocity
 import KSVacuum.WeakData
 import KSVacuum.WeakGap

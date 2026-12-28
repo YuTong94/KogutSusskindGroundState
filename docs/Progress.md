@@ -99,6 +99,11 @@ These results use real-space estimates on the actual discrete transverse Hessian
 * [TreeSlots](../KSVacuum/TreeSlots.lean) counts exactly N²−1 tree coordinates and N²+1 remaining spatial coordinates per slice. [HaarFrame](../KSVacuum/HaarFrame.lean) proves preservation of the product measure under left and right translations chosen using other variables. [HaarTree](../KSVacuum/HaarTree.lean) proves the residual law on any number of slices. [HaarTransport](../KSVacuum/HaarTransport.lean) identifies that change with the quaternion tree gauge for a representation sending the original link values to unit quaternions.
 * [HaarClosure](../KSVacuum/HaarClosure.lean) constructs the successive root frames. In a product of Haar probabilities the open root links transform to the identity. The closure and all re-framed nonroot links have joint product Haar law. The integral formula includes no extra multiplicative factor. These are measure identities prior to weighting by the action. The Gaussian determinant and quotient identities require additional arguments.
 
+## Gaussian extension at the terminal grid, §6.1
+
+* [TerminalCoercivity](../KSVacuum/TerminalCoercivity.lean) controls spatial angles by curl and winding and temporal angles by mixed curl on the tree. The mixed curl reduces to a vertex difference on every tree edge, also across a twisted seam. [AngleSlots](../KSVacuum/AngleSlots.lean) and [LayerNorm](../KSVacuum/LayerNorm.lean) realize the 6L²n independent real coordinates with the exact Euclidean norm.
+* [GaussianTail](../KSVacuum/GaussianTail.lean) proves integrability, positive mass and a relative tail bound for a coercive quadratic density by dilating the argument by 1/2. [UniformTail](../KSVacuum/UniformTail.lean) and [TerminalGaussian](../KSVacuum/TerminalGaussian.lean) apply it to the actual terminal counts. A ball of radius x^0.495 captures at least 1−exp(−B) of the Gaussian integral for any fixed B ≥ 0 and sufficiently small x, uniformly over twists. The hypotheses require a continuous action scaling quadratically and the indicated separate bounds on the Maxwell and linear pin costs.
+
 ## Open work
 
 The remaining inputs include the regular-history estimates, identification of the relevant heat kernels, the local matching and filling estimates, trace matching, semiclassical localization and circuit construction.

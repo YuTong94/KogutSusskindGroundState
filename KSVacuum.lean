@@ -6,6 +6,7 @@ import KSVacuum.AdmissibleBall
 import KSVacuum.AngleSlots
 import KSVacuum.AngleWord
 import KSVacuum.AngularLog
+import KSVacuum.AttemptBounds
 import KSVacuum.Average
 import KSVacuum.BackwardEvolution
 import KSVacuum.Balanced
@@ -30,6 +31,8 @@ import KSVacuum.ClippingEnergy
 import KSVacuum.ClosedEnergy
 import KSVacuum.ClosedGenerators
 import KSVacuum.ClosureAverage
+import KSVacuum.CoherentMajority
+import KSVacuum.CoherentReadout
 import KSVacuum.Collars
 import KSVacuum.ColorIdentity
 import KSVacuum.Commutator
@@ -75,18 +78,23 @@ import KSVacuum.EndpointStep
 import KSVacuum.EndpointTail
 import KSVacuum.EndpointVacuum
 import KSVacuum.EnergyChange
+import KSVacuum.EnergyCoordinates
 import KSVacuum.EnergyDerivative
+import KSVacuum.EnergySamples
 import KSVacuum.EnergyTest
 import KSVacuum.EvolutionIntertwining
 import KSVacuum.ExperimentGap
 import KSVacuum.FacePolynomial
 import KSVacuum.Fidelity
+import KSVacuum.FilterDistance
+import KSVacuum.FilterProtocol
 import KSVacuum.FiniteHamiltonian
 import KSVacuum.FiniteLevels
 import KSVacuum.FiniteQuadrature
 import KSVacuum.FiniteShell
 import KSVacuum.FirstFailure
 import KSVacuum.FixedCount
+import KSVacuum.FlagReport
 import KSVacuum.FlaggedState
 import KSVacuum.Flat
 import KSVacuum.FockSector
@@ -157,10 +165,12 @@ import KSVacuum.LogConvex
 import KSVacuum.LogThreshold
 import KSVacuum.LowerTests
 import KSVacuum.MajorityTail
+import KSVacuum.MarginalLaw
 import KSVacuum.MarginalScore
 import KSVacuum.Matching
 import KSVacuum.MeanGradient
 import KSVacuum.MeasurableLinks
+import KSVacuum.MeasurementEffect
 import KSVacuum.MedianEnergy
 import KSVacuum.MinimizingSequence
 import KSVacuum.ModeCount
@@ -212,6 +222,7 @@ import KSVacuum.RampGround
 import KSVacuum.RampOperators
 import KSVacuum.RampProduct
 import KSVacuum.RampSpeed
+import KSVacuum.RecordAverage
 import KSVacuum.Rectangles
 import KSVacuum.ReducedInverse
 import KSVacuum.ReferenceSpectrum
@@ -254,6 +265,7 @@ import KSVacuum.SpatialControl
 import KSVacuum.SpatialEvents
 import KSVacuum.SpatialTail
 import KSVacuum.SpatialTilt
+import KSVacuum.SpectralFilter
 import KSVacuum.SpectralForm
 import KSVacuum.SpectralLine
 import KSVacuum.SpectralPackets
@@ -304,6 +316,7 @@ import KSVacuum.VertexEnergy
 import KSVacuum.VertexIndex
 import KSVacuum.VertexMotion
 import KSVacuum.VolumeError
+import KSVacuum.WarmEnsemble
 import KSVacuum.Wave
 import KSVacuum.WeakBox
 import KSVacuum.WeakData

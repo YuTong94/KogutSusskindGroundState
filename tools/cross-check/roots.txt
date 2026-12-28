@@ -481,3 +481,13 @@ KSVacuum.Measurement.Detector.excited_response
 KSVacuum.Measurement.Fourier.orthogonal
 KSVacuum.Measurement.Fourier.amplitude_mass
 KSVacuum.Measurement.Fourier.accuracy
+KSVacuum.Measurement.Readout.response
+KSVacuum.Measurement.Detector.test_accuracy
+KSVacuum.Measurement.spectrum_exists
+KSVacuum.Measurement.Spectrum.filter_error
+KSVacuum.Measurement.Spectrum.implementation
+KSVacuum.Measurement.Report.final_report
+KSVacuum.Measurement.Ensemble.attempt_bounds
+KSVacuum.Measurement.Spectrum.measured
+KSVacuum.Measurement.Protocol.filter
+KSVacuum.Measurement.Protocol.output

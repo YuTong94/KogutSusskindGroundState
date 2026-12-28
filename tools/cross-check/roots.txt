@@ -377,3 +377,12 @@ KSVacuum.Physical.Problem.parseval
 KSVacuum.Physical.Problem.expansion
 KSVacuum.Physical.diagonal_exists
 KSVacuum.Physical.Poly.endpoint_gap
+KSVacuum.Physical.Contraction.bound
+KSVacuum.Physical.Poly.poincare
+KSVacuum.Physical.Problem.unique_continuation
+KSVacuum.Physical.Problem.mean_zero
+KSVacuum.Physical.Problem.collinear
+KSVacuum.Physical.Problem.positive_ground
+KSVacuum.Physical.positive_gap
+KSVacuum.Physical.continuous_gap
+KSVacuum.Physical.finite_counts

@@ -1,5 +1,5 @@
 import KSVacuum.Hamiltonian
-import KSVacuum.PhysicalSpectrum
+import KSVacuum.GroundGap
 import KSVacuum.PositiveHeat
 
 /-!
@@ -68,14 +68,15 @@ theorem continuous (hx : 0 < x₀)
   · simpa only [eq,ep,add_zero] using
       (ha.tendsto.add hb.tendsto).mono_left (nhdsWithin_le_nhds (s := rectangle x₀ X))
 
-theorem fixed_count (hx : 0 < x₀) (hX : x₀ ≤ X)
-    (h : ∀ p ∈ rectangle x₀ X, HasPositiveHeat hn hm p.1 p.2) :
+theorem continuous_gap (hn : 0 < N) (hN : 2 ≤ N) (hm : 1 < m) (hx : 0 < x₀) :
+    ContinuousOn (fun p => gap hn hm p.1 p.2) (rectangle x₀ X) :=
+  continuous hx fun _ hp => diagonal_exists hn hN hm .physical (hx.trans_le hp.1.1) hp.2.1
+
+theorem fixed_count (hn : 0 < N) (hN : 2 ≤ N) (hm : 1 < m) (hx : 0 < x₀) (hX : x₀ ≤ X) :
     ∃ g : ℝ, 0 < g ∧ ∀ p ∈ rectangle x₀ X, g ≤ gap hn hm p.1 p.2 := by
   have hc : IsCompact (rectangle x₀ X) := isCompact_Icc.prod isCompact_Icc
   have he : (rectangle x₀ X).Nonempty := ⟨(x₀,0),⟨le_rfl,hX⟩,le_rfl,zero_le_one⟩
-  have h' (p) (hp : p ∈ rectangle x₀ X) : HasExpansion hn hm p.1 p.2 :=
-    (h p hp).imp fun _ ht => ht.1
-  obtain ⟨p,hp,hb⟩ := hc.exists_isMinOn he (continuous hx h')
-  exact ⟨_,(h p hp).pos,fun q hq => hb hq⟩
+  obtain ⟨p,hp,hb⟩ := hc.exists_isMinOn he (continuous_gap hn hN hm hx)
+  exact ⟨_,positive_gap hn hN hm .physical (hx.trans_le hp.1.1) hp.2.1,fun _ hq => hb hq⟩
 
 end KSVacuum.Physical

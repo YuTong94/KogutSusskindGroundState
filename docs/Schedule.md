@@ -43,3 +43,7 @@ $$
 $$
 
 With fixed L and b, M, K respectively bounded by constants times S^128, S^260 and S^388, [AdiabaticPowers](../KSVacuum/AdiabaticPowers.lean) proves the claimed S^(−10) decay for T = S^530 under these hypotheses. This uses the original affine parameterization.
+
+## Application to the spin cutoff
+
+[ScheduledRamps](../KSVacuum/ScheduledRamps.lean) proves the application to both actual compressed Hamiltonians from X > 0 and the physical path gap bound. The argument derives s = ⟨v,Vv⟩ for the normalized instantaneous ground vector v and constructs the two unitary propagators. Their existence and the spectral regularity conditions are conclusions of the supporting proofs. The [proof inventory](Progress.md) lists the modules and the remaining scope. In particular this repair concerns the exact evolution from the compressed ground state. The full first-derivative estimate on page 20 still needs to be replaced.

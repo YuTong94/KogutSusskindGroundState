@@ -418,3 +418,15 @@ KSVacuum.Adiabatic.Separated.deriv_inverse
 KSVacuum.Adiabatic.relative_speed
 KSVacuum.Adiabatic.transport
 KSVacuum.Adiabatic.scheduled_transport
+KSVacuum.Adiabatic.IsGround.resolvent_bound
+KSVacuum.Adiabatic.energy_derivative
+KSVacuum.Adiabatic.finite_transport
+KSVacuum.Dyson.term_bound
+KSVacuum.Dyson.evolution_deriv
+KSVacuum.Dyson.exists_evolution
+KSVacuum.Adiabatic.unitary_path_exists
+KSVacuum.Adiabatic.vector_transport
+KSVacuum.Adiabatic.transport_exists
+KSVacuum.Physical.Ramp.Along.both
+KSVacuum.Physical.Ramp.threshold_eventually
+KSVacuum.Physical.Ramp.scheduled_ramps

@@ -24,6 +24,8 @@ import KSVacuum.BranchError
 import KSVacuum.Candidate
 import KSVacuum.CandidateAccuracy
 import KSVacuum.CellPrefix
+import KSVacuum.CellReduction
+import KSVacuum.CellSeed
 import KSVacuum.ChartComparison
 import KSVacuum.ChartDensity
 import KSVacuum.ChartMeasurable
@@ -56,6 +58,7 @@ import KSVacuum.ConnectorError
 import KSVacuum.ConstantModes
 import KSVacuum.ConstrainedStates
 import KSVacuum.ControlledSum
+import KSVacuum.ConversionScale
 import KSVacuum.CoordinateEnergy
 import KSVacuum.CoordinateWave
 import KSVacuum.CorrectedCurve
@@ -183,11 +186,14 @@ import KSVacuum.LevelGrowth
 import KSVacuum.Linear
 import KSVacuum.LinearBound
 import KSVacuum.LinkBasis
+import KSVacuum.LinkConversion
 import KSVacuum.LinkDegrees
 import KSVacuum.LinkDirections
 import KSVacuum.LinkPolynomials
+import KSVacuum.LinkProjection
 import KSVacuum.LinkQuadrature
 import KSVacuum.LinkSpin
+import KSVacuum.LinkSubstitution
 import KSVacuum.LocalElectric
 import KSVacuum.LocalEntries
 import KSVacuum.LocalHamiltonian
@@ -220,6 +226,7 @@ import KSVacuum.NormalShift
 import KSVacuum.ObliviousAmplification
 import KSVacuum.Occupations
 import KSVacuum.OrbitCalculus
+import KSVacuum.OrthonormalSum
 import KSVacuum.Oscillator
 import KSVacuum.OscillatorSpace
 import KSVacuum.OutcomeLaw
@@ -239,6 +246,8 @@ import KSVacuum.PinRows
 import KSVacuum.PlaquetteKinetic
 import KSVacuum.PlaquetteTail
 import KSVacuum.PlaquetteWave
+import KSVacuum.PolarBasis
+import KSVacuum.PolarIsometry
 import KSVacuum.PolynomialDensity
 import KSVacuum.PolynomialDimension
 import KSVacuum.PolynomialEigenvalues
@@ -251,6 +260,7 @@ import KSVacuum.PotentialNodes
 import KSVacuum.PotentialVariation
 import KSVacuum.PreparationSchedule
 import KSVacuum.ProductBasis
+import KSVacuum.ProductWaves
 import KSVacuum.ProjectedDerivatives
 import KSVacuum.Pulse
 import KSVacuum.PulseDecomposition
@@ -335,6 +345,7 @@ import KSVacuum.SpinProjection
 import KSVacuum.SplitStep
 import KSVacuum.StepEnergy
 import KSVacuum.StepPowers
+import KSVacuum.SuccessRecord
 import KSVacuum.SynthesizedSteps
 import KSVacuum.TargetAccuracy
 import KSVacuum.TaylorPulse
@@ -343,7 +354,10 @@ import KSVacuum.TaylorSimulation
 import KSVacuum.TaylorWords
 import KSVacuum.TemporalTree
 import KSVacuum.TensorCut
+import KSVacuum.TensorError
 import KSVacuum.TensorQuadrature
+import KSVacuum.TensorReplacement
+import KSVacuum.TensorSlices
 import KSVacuum.Terminal
 import KSVacuum.TerminalAngles
 import KSVacuum.TerminalCoercivity
@@ -362,9 +376,12 @@ import KSVacuum.Transport
 import KSVacuum.Transverse
 import KSVacuum.Tree
 import KSVacuum.TreeChart
+import KSVacuum.TreeEmbedding
 import KSVacuum.TreeGauge
 import KSVacuum.TreeMap
 import KSVacuum.TreeSlots
+import KSVacuum.TreeSubstitution
+import KSVacuum.TreeWaves
 import KSVacuum.TrialPlane
 import KSVacuum.TwoLevels
 import KSVacuum.TwoRamps

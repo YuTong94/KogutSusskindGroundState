@@ -198,6 +198,13 @@ The sentence on B₁ in “Sizes for digitization and evolution” cannot hold w
 * [TopSpin](../KSVacuum/TopSpin.lean) subtracts the lower projection from the trace power, giving a nonzero physical wave at the top cutoff. [RampOperators](../KSVacuum/RampOperators.lean) proves a kinetic operator norm lower bound and differentiates the actual compression. [RampSpeed](../KSVacuum/RampSpeed.lean) gives the midpoint lower bound (X/4) S^472 − (4/X)(8N⁴+16).
 * This disproves an intermediate bound. It leaves open the adiabatic performance of the specified ramp. See [the schedule note](Schedule.md) for the distinction.
 
+## Relative adiabatic transport
+
+* [RelativeRamp](../KSVacuum/RelativeRamp.lean) proves H′ = r H + V on the first ramp, r = x′/x and V = −2x′ W/x², where W is the potential numerator. [RampBounds](../KSVacuum/RampBounds.lean) proves bounds with explicit constants of orders S^128, S^260 and S^388 on |r|, ‖V‖ and ‖V′‖, independent of the spin ceiling. The second ramp has r = 0 and constant V.
+* [ResolventChange](../KSVacuum/ResolventChange.lean) and [ResolventRegularity](../KSVacuum/ResolventRegularity.lean) prove continuity and differentiability of the projection and reduced inverse from a separated, differentiable centered Hamiltonian, including one-sided derivatives on a closed interval.
+* [ReducedInverse](../KSVacuum/ReducedInverse.lean), [RelativeResolvent](../KSVacuum/RelativeResolvent.lean) and [AdiabaticSpeed](../KSVacuum/AdiabaticSpeed.lean) solve the commutator and bound its derivative. [AdiabaticTransport](../KSVacuum/AdiabaticTransport.lean) differentiates the corrected Heisenberg projection. [RelativeAdiabatic](../KSVacuum/RelativeAdiabatic.lean) proves the resulting error estimate for a `Track` and `Evolution`.
+* [AdiabaticPowers](../KSVacuum/AdiabaticPowers.lean) proves an S^(−10) bound at T = S^530 with the relative exponents. Here `Track` specifies spectral relations, an inverse bound, a derivative for the centered operator and the bounds on V. `Evolution` specifies two contractive propagators solving the forward and backward equations. Constructing these data for each ramp is a distinct step.
+
 ## Open work
 
 The two uniform gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

@@ -408,3 +408,13 @@ KSVacuum.Physical.Ramp.scheduled_lower
 KSVacuum.Physical.Ramp.schedule_realized
 KSVacuum.Physical.Ramp.exceeds_claim
 KSVacuum.Physical.Ramp.no_speed_bound
+KSVacuum.Physical.Ramp.relative_first
+KSVacuum.Physical.Ramp.relative_second
+KSVacuum.Physical.Ramp.scheduled_bounds
+KSVacuum.Adiabatic.Reduced.commutator
+KSVacuum.Adiabatic.Reduced.projection_lipschitz
+KSVacuum.Adiabatic.Separated.deriv_projection
+KSVacuum.Adiabatic.Separated.deriv_inverse
+KSVacuum.Adiabatic.relative_speed
+KSVacuum.Adiabatic.transport
+KSVacuum.Adiabatic.scheduled_transport

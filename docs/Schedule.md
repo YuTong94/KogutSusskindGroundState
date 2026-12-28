@@ -24,3 +24,22 @@ $$
 Write r = x′/x and V = −2x′ W/x². Then H′ = rH + V. The rH term commutes with the spectral projections. In the formula for the derivative of the ground projection P, the identities RHP = PHR = 0 for the reduced resolvent R eliminate that term. One must still account for the variation of R and the change in the frozen Hamiltonian during each simulation step.
 
 For non-adiabatic estimates involving the full speed, the weaker upper bound O_X(S^474) is sufficient for the particular term h B₁ with h ≤ S^(−1500). For the adiabatic estimate, it is the relative decomposition that offers the smaller exponent. Formal results and any remaining hypotheses are tracked in [the proof inventory](Progress.md).
+
+## Verified relative transport estimate
+
+[RelativeRamp](../KSVacuum/RelativeRamp.lean) and [RampBounds](../KSVacuum/RampBounds.lean) prove the relative decomposition and its uniform bounds. Here is the estimate used in [RelativeAdiabatic](../KSVacuum/RelativeAdiabatic.lean). Set A = H − E I. Assume the centered derivative A′ = rA + V − sI, with |r| ≤ b, |s| ≤ M, ‖V‖ ≤ M and ‖V′‖ ≤ K. Let ‖R‖ ≤ L and ‖P‖ ≤ 1. The projection and inverse relations imply
+
+$$
+P' = -RVP-PVR,\qquad
+R' = -RA'R-RP'-P'R,\qquad
+\|R'\| \le bL+6ML^2 .
+$$
+
+Set Y = PVR² − R²VP. Then [H,Y] = P′. Let U and W be the forward and backward propagators, both contractive and initially the identity. Differentiating W(P + iY/T)U and using the commutator gives the bound
+
+$$
+\|W(1)P(1)U(1)-P(0)\| \le
+\frac{4ML^2+28M^2L^3+4MbL^2+2KL^2}{T}.
+$$
+
+With fixed L and b, M, K respectively bounded by constants times S^128, S^260 and S^388, [AdiabaticPowers](../KSVacuum/AdiabaticPowers.lean) proves the claimed S^(−10) decay for T = S^530 under these hypotheses. This uses the original affine parameterization.

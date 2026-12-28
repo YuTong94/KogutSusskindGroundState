@@ -440,3 +440,12 @@ KSVacuum.Simulation.Approximation.step
 KSVacuum.Simulation.ramp_error
 KSVacuum.Simulation.Scheme.total
 KSVacuum.Simulation.simulated_output
+KSVacuum.Physical.Ramp.electric_ceiling
+KSVacuum.Physical.Ramp.ceiling_power
+KSVacuum.Physical.Ramp.K_bound
+KSVacuum.Physical.Ramp.up_speed
+KSVacuum.Physical.Ramp.down_speed
+KSVacuum.Simulation.step_length
+KSVacuum.Simulation.split_power
+KSVacuum.Simulation.simulation_power
+KSVacuum.Simulation.scheduled_output

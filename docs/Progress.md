@@ -218,6 +218,11 @@ The sentence on B₁ in “Sizes for digitization and evolution” cannot hold w
 * [SimulationTaylor](../KSVacuum/SimulationTaylor.lean), [Pulse](../KSVacuum/Pulse.lean) and [SplitStep](../KSVacuum/SplitStep.lean) bound one time step, including compression by an isometry and its adjoint. These estimates allow a diagonal potential on a larger space whose compression has operator error ≤ ξ.
 * [RampProduct](../KSVacuum/RampProduct.lean) and [SynthesizedSteps](../KSVacuum/SynthesizedSteps.lean) show that n steps with successful-branch contractions within η of the ideal gates have accumulated error ≤ Tξ + (2T²(A+B)² + TL)/n + nη. A and B bound the kinetic and potential terms, and L bounds the Hamiltonian derivative. [FlaggedState](../KSVacuum/FlaggedState.lean) gives both a success probability ≥ 1−2d and a normalized pure-state error ≤ 2d when the sum d of seed, two simulation and adiabatic errors is below 1.
 
+## The simulation exponents with corrected speed, §7.4
+
+* [SimulationCeiling](../KSVacuum/SimulationCeiling.lean) and [SimulationSpeed](../KSVacuum/SimulationSpeed.lean) prove the kinetic norm bound 2 X S^474 and full derivative bound C(X) S^474 for the actual cutoffs in both sectors. [StepPowers](../KSVacuum/StepPowers.lean) proves the scalar error budget at T = S^530, n = S^2030 and h = S^(−1500). The splitting and derivative terms are together ≤ C(X) S^(−22). The tolerances S^(−540) and S^(−2040) each contribute S^(−10).
+* [ScheduledScheme](../KSVacuum/ScheduledScheme.lean) and [ScheduledOutput](../KSVacuum/ScheduledOutput.lean) combine these estimates with the unrestricted propagators. `Simulation.scheduled_output` bounds the flag probability and state error given the ideal adiabatic bound, node compression estimates, a seed bound and the gate approximation estimates.
+
 ## Open work
 
 The two uniform gap inequalities are conditional. The open task is to construct the data in `Physical.AnalyticData`. They include the heat-kernel identifications, regular histories, fillings and local band matching, the oscillator and integral representations, and the chart estimates and form-domain maps. The quantum algorithm is a separate assertion.

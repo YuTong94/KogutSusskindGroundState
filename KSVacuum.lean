@@ -215,10 +215,14 @@ import KSVacuum.Sandwich
 import KSVacuum.ScaleLoss
 import KSVacuum.ScheduleObstruction
 import KSVacuum.ScheduleThreshold
+import KSVacuum.ScheduledOutput
 import KSVacuum.ScheduledRamps
+import KSVacuum.ScheduledScheme
 import KSVacuum.Schur
 import KSVacuum.SectorReduction
 import KSVacuum.SeedScale
+import KSVacuum.SimulationCeiling
+import KSVacuum.SimulationSpeed
 import KSVacuum.SimulationTaylor
 import KSVacuum.SiteSums
 import KSVacuum.SlabMass
@@ -235,6 +239,7 @@ import KSVacuum.SpinPath
 import KSVacuum.SpinProjection
 import KSVacuum.SplitStep
 import KSVacuum.StepEnergy
+import KSVacuum.StepPowers
 import KSVacuum.SynthesizedSteps
 import KSVacuum.TemporalTree
 import KSVacuum.Terminal

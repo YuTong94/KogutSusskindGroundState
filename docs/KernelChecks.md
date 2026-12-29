@@ -16,7 +16,7 @@ The Lean4Lean driver starts with the external imports of the library preloaded a
 
 ## Lean4Lean and the regular Lean checker
 
-The clean checkout of `e126aaa` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 26,721 declarations in 1,820 modules, with 18,892 theorem entries and 34 repeated proofs. The exclusions were 46 generated recursion helpers and 5 runtime entries.
+The clean checkout of `4d5ec6b` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 27,452 declarations in 1,911 modules, with 19,459 theorem entries and 34 repeated proofs. The exclusions were 46 generated recursion helpers and 5 runtime entries.
 
 ## Successful checkpoints
 
@@ -52,6 +52,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [7c207d5](https://github.com/YuTong94/KogutSusskindGroundState/commit/7c207d56846bbd14db0a802d2aae80e14ce67393) | 1,607 | 24,735 (17,365) | 100,588 | 100,588 | 97,476 | 97,476 | Passed |
 | [32b99f5](https://github.com/YuTong94/KogutSusskindGroundState/commit/32b99f5a7bae7167ef3f32652679d55045aef500) | 1,709 | 25,789 (18,130) | 101,824 | 101,824 | 98,692 | 98,692 | Passed |
 | [e126aaa](https://github.com/YuTong94/KogutSusskindGroundState/commit/e126aaae4e196a7b4ea88e1fe28a18037ff09b5b) | 1,820 | 26,721 (18,892) | 102,814 | 102,814 | 99,668 | 99,668 | Passed |
+| [4d5ec6b](https://github.com/YuTong94/KogutSusskindGroundState/commit/4d5ec6b675877108bec33b3216e004ecf24a31b3) | 1,911 | 27,452 (19,459) | 103,980 | 103,980 | 100,816 | 100,816 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -85,3 +86,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | 7c207d5 | `4de268b325b27aa6e766d8c3def1f1bf5ff77f433494772c85629c7023f69d6d` |
 | 32b99f5 | `950647368f2be7b4d7e186b15b58f418ea604a141daa58c3cbf57259bf169206` |
 | e126aaa | `b1a7eacea6ff9e9cb20f83c98ba4a9ea97d7ab0f0fca52a143841ca7759408f4` |
+| 4d5ec6b | `fd6efb993eba511d483c1c1d65fa646ec6af7b3b82d84f8ea78808299202e244` |

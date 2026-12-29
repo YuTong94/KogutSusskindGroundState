@@ -100,4 +100,4 @@ On the full cover [TreeChart.chi_deriv](../KSVacuum/RectTreeLinear.lean) identif
 
 ## From the flat bound to the corrected action
 
-The [fiber Hessian proof map](FiberHessian.md) connects the cover trace and periodic readback to the full classical Hessian, the marked derivative sums, and the corrected stationary chart at the identity parent. General small-curvature parents, the stationary margin, and the full integration and iteration estimates in Proposition 11 remain open.
+The [fiber Hessian proof map](FiberHessian.md) connects the cover trace and periodic readback to the full classical Hessian, the marked derivative sums, and both stationary charts at small-curvature parents on sufficiently large tori. It also describes [the parent derivatives](FiberHessian.md#dependence-on-the-parent) and the effect of distant changes. The stationary margin with the required dependence on the ratio and the full integration and iteration estimates in Proposition 11 remain open.

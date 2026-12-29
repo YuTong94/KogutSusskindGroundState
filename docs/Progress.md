@@ -532,7 +532,13 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 
 ## Proposition 3 audit, padding and compactness
 
-[Exhaustion.centered_limit](../KSVacuum/EllipticCoverCompactness.lean) proves the pulse equation and weighted field and multiplier bounds on the infinite cover of independent length patterns. [Spectrum.periodic](../KSVacuum/EllipticCoverSpectrumRadial.lean) identifies the massive series with the exact finite spatial operators on periodic inputs. [Exhaustion.boundary](../KSVacuum/EllipticCoverBoundary.lean) adds the stationary equation and uniform pointwise force estimate, giving both boundary estimates at one positive rate. The [proof map](UnequalGrids.md#exhaustion-by-square-tori) details the limiting argument. Uniqueness of the circulations and rectangular descent remain open.
+[Exhaustion.centered_limit](../KSVacuum/EllipticCoverCompactness.lean) proves the pulse equation and weighted field and multiplier bounds on the infinite cover of independent length patterns. [Spectrum.periodic](../KSVacuum/EllipticCoverSpectrumRadial.lean) identifies the massive series with the exact finite spatial operators on periodic inputs. [Exhaustion.boundary](../KSVacuum/EllipticCoverBoundary.lean) adds the stationary equation and uniform pointwise force estimate, giving both boundary estimates at one positive rate. The [proof map](UnequalGrids.md#exhaustion-by-square-tori) details the limiting argument. The next steps use the same limiting field to treat independent periods.
+
+## Proposition 3 audit, rectangular circulation estimates
+
+* [Energy.pulse_minimum and cover_unique](../KSVacuum/EllipticCoverEnergyUniqueness.lean) prove minimality and uniqueness of the magnetic and electric boundary quantities on the cover. [Energy.rectangular](../KSVacuum/EllipticCoverEnergyRectangle.lean) and [single_rectangular](../KSVacuum/EllipticCoverEnergySource.lean) sum the solution on any rectangular quotient, including the unit lattice.
+* [PeriodicGrid.finite_rectangles](../KSVacuum/EllipticPeriodicUniform.lean) proves attainment and the two weighted sums in (29) for finite rectangular periods, arbitrary admissible first words, and integrable temporal profiles. The [proof map](UnequalGrids.md#rectangular-circulation-bounds) describes the square lift, exact multiplicity, repeated readout, actual minimizing paths and the role of the half-open cell. The rectangular result uses the plain linear constraint. The connector and composition theorems above concern square grids.
+* [Forms.Columns.solves](../KSVacuum/EllipticPeriodicFormMinimum.lean) constructs a minimum for arbitrary rectangular data. The [cell forms](UnequalGrids.md#rectangular-cell-forms) have positive semidefinite matrices, uniform weighted entry bounds and the exact polarization −½⟨B′, λ(B)⟩. Their diagonal values are the integrals on actual half-open cells, independently of the choice of minimum.
 
 ## Open work
 

@@ -30,7 +30,9 @@ theorem stencil_kernel (g f : AxisMap r) (a b : Bool) (v : Nodes N) (j : Site m)
     stencil g f N m a b v j = ∑ x, (kernel2 g f a b j x:ℂ) * v x :=
   complex_kernel g f a b j (node N v)
 
-theorem stencil_supported (d : ColumnMass g m N) (e : ColumnMass f m N)
+omit [NeZero m] in
+theorem stencil_supported_entry
+    (d : ∀ a b (x : Site N) (j : Site m), (r:ℝ) * kernel2 g f a b j x ≤ 1)
     (a b : Bool) (j : Site m) :
     Supported (stencil g f N m a b) r (anchor g f N j) j := by
   intro v
@@ -45,7 +47,12 @@ theorem stencil_supported (d : ColumnMass g m N) (e : ColumnMass f m N)
   have p := kernel2_support h
   rw [Hessian.Grid.flip] at p
   rw [ite_eq_left p,norm_mul,Complex.norm_real,norm_of_nonneg (kernel2_nonneg ..),← mul_assoc]
-  exact mul_le_of_le_one_left (norm_nonneg _) (d.entry e _ _ _ _)
+  exact mul_le_of_le_one_left (norm_nonneg _) (d _ _ _ _)
+
+theorem stencil_supported (d : ColumnMass g m N) (e : ColumnMass f m N)
+    (a b : Bool) (j : Site m) :
+    Supported (stencil g f N m a b) r (anchor g f N j) j :=
+  stencil_supported_entry (d.entry e) a b j
 
 omit [NeZero m] [NeZero N] in
 theorem stencil_node (g f : AxisMap r) :
@@ -67,18 +74,33 @@ theorem difference_node (r : ℕ) (a : Fin 3) (u : Nodes N) :
   change field N (G r 0 N u) a = _
   rw [G_apply]
 
-omit [NeZero N] in
-theorem tensor_east (h : g.Repeats m N) (f : AxisMap r) (b : Bool) (v : CPlane N) :
+def ReadsGradient (g : AxisMap r) (m N : ℕ) :=
+  ∀ u, g.read true N m (diff r u) = diff 1 (g.read false N m u)
+
+omit [NeZero m] [NeZero N] in
+theorem tensor_east_of_gradient (h : ReadsGradient g m N) (f : AxisMap r) (b : Bool) (v : CPlane N) :
     complexify (average g f true b N m) (cdx r v) =
       cdx 1 (complexify (average g f false b N m) v) := by
   apply Uneven.parts <;> simp only [re_complexify,im_complexify,re_cdx,im_cdx] <;>
-    exact column_diff _ h.read_gradient _
+    exact column_diff _ h _
+
+omit [NeZero N] in
+theorem tensor_east (h : g.Repeats m N) (f : AxisMap r) (b : Bool) (v : CPlane N) :
+    complexify (average g f true b N m) (cdx r v) =
+      cdx 1 (complexify (average g f false b N m) v) :=
+  tensor_east_of_gradient h.read_gradient f b v
+
+omit [NeZero m] [NeZero N] in
+theorem tensor_north_of_gradient (g : AxisMap r) (h : ReadsGradient f m N) (a : Bool) (v : CPlane N) :
+    complexify (average g f a true N m) (cdy r v) =
+      cdy 1 (complexify (average g f a false N m) v) := by
+  apply Uneven.parts <;> simp only [re_complexify,im_complexify,re_cdy,im_cdy] <;>
+    exact row_diff _ h _
 
 omit [NeZero N] in
 theorem tensor_north (g : AxisMap r) (h : f.Repeats m N) (a : Bool) (v : CPlane N) :
     complexify (average g f a true N m) (cdy r v) =
-      cdy 1 (complexify (average g f a false N m) v) := by
-  apply Uneven.parts <;> simp only [re_complexify,im_complexify,re_cdy,im_cdy] <;>
-    exact row_diff _ h.read_gradient _
+      cdy 1 (complexify (average g f a false N m) v) :=
+  tensor_north_of_gradient g h.read_gradient a v
 
 end KSVacuum.Uneven.Slab.Elliptic

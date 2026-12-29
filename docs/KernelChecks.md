@@ -16,7 +16,7 @@ The Lean4Lean driver starts with the external imports of the library preloaded a
 
 ## Lean4Lean and the regular Lean checker
 
-The clean checkout of `f103a61` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 21,877 declarations in 1,350 modules, with 15,228 theorem entries and 29 repeated proofs. The exclusions were 42 generated recursion helpers and 5 runtime entries.
+The clean checkout of `b78aeea` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 23,021 declarations in 1,434 modules, with 16,058 theorem entries and 27 repeated proofs. The exclusions were 43 generated recursion helpers and 5 runtime entries.
 
 ## Successful checkpoints
 
@@ -47,6 +47,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [65eebb3](https://github.com/YuTong94/KogutSusskindGroundState/commit/65eebb3132d61b709e4d3c5d6e06d3f4eccbc2f8) | 1,196 | 19,619 (13,513) | 95,136 | 95,136 | 92,088 | 92,088 | Passed |
 | [681aa41](https://github.com/YuTong94/KogutSusskindGroundState/commit/681aa41f3168d9aa9dbd29c9505ab05886ea9fc4) | 1,264 | 20,531 (14,200) | 96,215 | 96,215 | 93,157 | 93,157 | Passed |
 | [f103a61](https://github.com/YuTong94/KogutSusskindGroundState/commit/f103a61d7d1b689e5b62eb09e64a77ce036e556f) | 1,350 | 21,877 (15,228) | 97,612 | 97,612 | 94,544 | 94,544 | Passed |
+| [b78aeea](https://github.com/YuTong94/KogutSusskindGroundState/commit/b78aeead94b7250fc435ecdba1d3707147225cc6) | 1,434 | 23,021 (16,058) | 98,798 | 98,798 | 95,706 | 95,706 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -75,3 +76,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | 65eebb3 | `b194d1e151e0c969d9b6be5e50309e1cdeb19833216193a137e83fcee57e543b` |
 | 681aa41 | `7a5d389f9a2393e23db589a139411022a28bf993cfcb47631277e4dcb921e2e5` |
 | f103a61 | `51617217a9ecc8a20089553cb8757328acb2ffae1c711efb98ece40eb05b669e` |
+| b78aeea | `79f22eaf37a7f512dd72f00e922964d3764b1bc42d8227129b36cdae5adba279` |

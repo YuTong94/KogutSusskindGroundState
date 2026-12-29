@@ -8792,3 +8792,17 @@ KSVacuum.Weak.TerminalChart.passes_meas
 KSVacuum.Weak.TerminalChart.passes_act
 KSVacuum.Weak.TerminalChart.sampled
 KSVacuum.Weak.TerminalChart.domain_iff
+KSVacuum.Physical.UniformGap.MatrixModel.mat_mul
+KSVacuum.Physical.UniformGap.MatrixModel.member
+KSVacuum.Physical.UniformGap.MatrixModel.injective
+KSVacuum.Physical.UniformGap.MatrixModel.onto
+KSVacuum.Physical.UniformGap.MatrixModel.topology
+KSVacuum.Physical.UniformGap.MatrixModel.haar_probability
+KSVacuum.Physical.UniformGap.MatrixModel.trace_eq
+KSVacuum.Physical.UniformGap.MatrixModel.plaquette_trace
+KSVacuum.Physical.UniformGap.MatrixModel.product_law
+KSVacuum.Physical.UniformGap.MatrixModel.gauge_action
+KSVacuum.Physical.UniformGap.MatrixModel.loop_trace
+KSVacuum.Physical.UniformGap.MatrixModel.plaquettes_eq
+KSVacuum.Physical.UniformGap.MatrixModel.matrix_quadratic
+KSVacuum.Physical.UniformGap.MatrixModel.matrix_gap

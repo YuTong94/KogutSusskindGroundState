@@ -620,6 +620,7 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 * [The physical short-time input](ShortTime.md#kernel-comparison) now has a common threshold for all spatial tori. [The physical roots](../KSVacuum/MicroLocalRootBounds.lean) give the classical and transport data needed for iteration. The [unequal-grid estimates](Reflection.md#from-reflected-blocks-to-failures-of-a-physical-test) provide the probability bounds at both sampled times.
 * [The two-band comparison](../KSVacuum/RectNeumannWindow.lean) applies to all admissible windows. [The compact reduction](../KSVacuum/MicroLocalCompact.lean) fixes one sufficiently large dyadic ratio before the interval and supplies the uniform lower bound throughout the pinning path.
 * [Physical.UniformGap.theorem_one](../KSVacuum/PhysicalUniformGap.lean) proves Theorem 1 of [UniformGap](../paper/UniformGap.tex). The [proof guide](UniformGap.md) connects the normalization, the spectral interpretation and the uniform estimates.
+* [MatrixModel.matrix_gap](../KSVacuum/PhysicalUniformMatrix.lean) gives the same inequality with the ordinary matrix trace. The [matrix conventions](UniformGap.md#matrix-conventions) include the isomorphism, product Haar law and gauge action.
 
 ## The two parts of the vacuum-preparation path
 

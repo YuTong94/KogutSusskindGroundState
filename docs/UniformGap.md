@@ -32,6 +32,19 @@ $$
 
 In particular every minimizer belongs to the line spanned by $v$.
 
+## Matrix conventions
+
+[PhysicalUniformMatrix.lean](../KSVacuum/PhysicalUniformMatrix.lean) gives a topological group isomorphism from the unit quaternions to Mathlib's `Matrix.specialUnitaryGroup (Fin 2) ℂ`. It sends $q=a+bi+cj+dk$ to
+
+$$
+\begin{pmatrix}
+a+bi & c+di \\
+-c+di & a-bi
+\end{pmatrix}.
+$$
+
+The proof of `onto` recovers the quaternion from the first row by equating the adjugate and the conjugate transpose. Theorems `haar_probability` and `product_law` transport the measure on a link and on a configuration. The theorem `gauge_action` checks multiplication at the two ends of each link. The equality `loop_trace` uses both reversed links in the spatial plaquette. Finally, `matrix_quadratic` identifies the two forms on the same domain, and `matrix_gap` proves the lower bound for the form with the ordinary matrix trace. The states and kinetic derivatives in this corollary still use unit quaternion coordinates.
+
 ## How the uniform bound is obtained
 
 1. [Short time](ShortTime.md) controls the logarithmic error per link by a constant times $a^4$ over a common small-spacing range. [physical_roots](../KSVacuum/MicroLocalRootBounds.lean) bounds the classical action and four transport terms. [physical_parameters](../KSVacuum/MicroLocalRanges.lean) chooses constants for every sufficiently small positive time ratio and then every sufficiently large blocking ratio.

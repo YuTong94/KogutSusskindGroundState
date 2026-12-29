@@ -2214,6 +2214,7 @@ import KSVacuum.PhysicalUniformComplete
 import KSVacuum.PhysicalUniformEigen
 import KSVacuum.PhysicalUniformForm
 import KSVacuum.PhysicalUniformGap
+import KSVacuum.PhysicalUniformMatrix
 import KSVacuum.PhysicalUniformSpectrum
 import KSVacuum.PhysicalUniformVacuum
 import KSVacuum.PinChainRule

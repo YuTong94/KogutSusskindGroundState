@@ -21,7 +21,7 @@ theorem near_avg (hn : 0 < n) (u : Six) :
   unfold connector
   ring
 
-theorem ray_end (a b : ℝ) (k : ℤ) (h : k = n ∨ k = -(n:ℤ)) (z : Draw n) :
+theorem ray_end (a b : ℝ) (k : ℤ) (h : n ≤ k.natAbs) (z : Draw n) :
     ray a b (shift z + k) = ray a b k := by
   have : 0 < n := Nat.zero_lt_of_lt z.1.isLt
   unfold shift
@@ -33,21 +33,21 @@ theorem ray_end (a b : ℝ) (k : ℤ) (h : k = n ∨ k = -(n:ℤ)) (z : Draw n) 
 def straight (a b : ℝ) (k : ℤ) (z : Draw n) :=
   ray a b k - turn a b z
 
-theorem path_x (u : Six) (k : ℤ) (h : k = n ∨ k = -(n:ℤ)) (z : Sample n) :
+theorem path_x (u : Six) (k : ℤ) (h : n ≤ k.natAbs) (z : Sample n) :
     Linear.detour (single u) 0 x k (offset z) =
       nearTerm u z + straight (u 0) (u 1) k z.1 * Z z.2 := by
   rw [Linear.detour,near_connector,far_connector _ _ _ _ h,zero_add,line_single]
   by_cases w : shift z.2 = 0 <;>
     simp [profile,move,offset,w,Z,straight,ray_end _ _ _ h,ray_draw]
 
-theorem path_y (u : Six) (k : ℤ) (h : k = n ∨ k = -(n:ℤ)) (z : Sample n) :
+theorem path_y (u : Six) (k : ℤ) (h : n ≤ k.natAbs) (z : Sample n) :
     Linear.detour (single u) 0 y k (offset z) =
       nearTerm u z + Z z.1 * straight (u 2) (u 3) k z.2 := by
   rw [Linear.detour,near_connector,far_connector _ _ _ _ h,zero_add,line_single]
   by_cases w : shift z.1 = 0 <;>
     simp [profile,move,offset,w,Z,straight,ray_end _ _ _ h,ray_draw]
 
-theorem straight_out (hn : 0 < n) (a b : ℝ) (k : ℤ) (h : k = n ∨ k = -(n:ℤ)) :
+theorem straight_out (hn : 0 < n) (a b : ℝ) (k : ℤ) (h : n ≤ k.natAbs) :
     avg (@straight n a b k) * (n:ℝ)⁻¹ =
       if 0 < k then pair (n:ℝ)⁻¹ a b else pair (n:ℝ)⁻¹ b a := by
   let : Nonempty (Draw n) := ⟨⟨0,hn⟩,⟨0,hn⟩⟩

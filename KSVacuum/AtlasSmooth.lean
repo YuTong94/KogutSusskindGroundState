@@ -61,7 +61,7 @@ theorem jacobian_apply (f : (I → ℝ) → J → ℝ) (x v : I → ℝ) :
   simp only [jacobian,Matrix.mulVec,dotProduct,map_smul,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,mul_comm]
 
 theorem det_smooth {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {A : E → Matrix X X ℝ} {z : E} {n : ℕ}
+    {A : E → Matrix X X ℝ} {z : E} {n : WithTop ℕ∞}
     (h : ∀ i j, ContDiffAt ℝ n (fun w => A w i j) z) :
     ContDiffAt ℝ n (fun w => (A w).det) z := by
   simp only [Matrix.det_apply']

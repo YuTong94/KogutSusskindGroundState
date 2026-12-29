@@ -72,7 +72,7 @@ theorem near_connector (u : Six) (z : Sample n) :
   by_cases h : shift z.1 = 0 <;> simp [h,ray]
 
 theorem far_connector (u : Six) (z : Sample n) (i : Axis) (k : ℤ)
-    (h : k = n ∨ k = -(n:ℤ)) :
+    (h : n ≤ k.natAbs) :
     Linear.connector (single u) (move 0 i k) (offset z) = 0 := by
   have b := offset_support z
   change (shift z.1).natAbs < n ∧ (shift z.2).natAbs < n at b

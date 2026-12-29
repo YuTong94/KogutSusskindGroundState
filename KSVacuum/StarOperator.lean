@@ -33,14 +33,14 @@ theorem temporal (hn : 0 < n) (u : Six) (a : ℝ) :
   rw [avg_add,near_avg hn,avg_scale,joint,z_avg hn]
   ring
 
-theorem horizontal (hn : 0 < n) (u : Six) (k : ℤ) (h : k = n ∨ k = -(n:ℤ)) :
+theorem horizontal (hn : 0 < n) (u : Six) (k : ℤ) (h : n ≤ k.natAbs) :
     spatialOut n u x k = connector (n:ℝ)⁻¹ u +
       if 0 < k then pair (n:ℝ)⁻¹ (u 0) (u 1) else pair (n:ℝ)⁻¹ (u 1) (u 0) := by
   unfold spatialOut
   simp_rw [path_x _ _ h]
   rw [avg_add,near_avg hn,joint,z_avg hn,straight_out hn _ _ k h]
 
-theorem vertical (hn : 0 < n) (u : Six) (k : ℤ) (h : k = n ∨ k = -(n:ℤ)) :
+theorem vertical (hn : 0 < n) (u : Six) (k : ℤ) (h : n ≤ k.natAbs) :
     spatialOut n u y k = connector (n:ℝ)⁻¹ u +
       if 0 < k then pair (n:ℝ)⁻¹ (u 2) (u 3) else pair (n:ℝ)⁻¹ (u 3) (u 2) := by
   unfold spatialOut
@@ -56,8 +56,8 @@ theorem averaged_star (hn : 0 < n) : paths n = response (n:ℝ)⁻¹ := by
   have p : (0:ℤ) < n := by omega
   have m : ¬(0:ℤ) < -(n:ℤ) := by omega
   unfold paths
-  rw [horizontal hn _ n (.inl rfl),horizontal hn _ (-(n:ℤ)) (.inr rfl),
-      vertical hn _ n (.inl rfl),vertical hn _ (-(n:ℤ)) (.inr rfl),
+  rw [horizontal hn _ n (by simp),horizontal hn _ (-(n:ℤ)) (by simp),
+      vertical hn _ n (by simp),vertical hn _ (-(n:ℤ)) (by simp),
       temporal hn,temporal hn]
   simp only [p,m,↓reduceIte]
   fin_cases i <;> rfl

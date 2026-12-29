@@ -25,14 +25,16 @@ theorem separation_cont (p v : RealPath N M) : Continuous (separation p v) :=
 
 theorem mass_nonneg (w : RealField N M) : 0 ≤ mass w := sum_nonneg fun _ _ => sq_nonneg _
 
-variable (b : Competitor A B p (extend w)) (h : Competitor A B v z)
+section
+variable {C : RealField N M} (b : Competitor A B p (extend w)) (h : Competitor A C v z)
   (x : Rate p w) (y : Rate w (realForce (uniform N M m) p w))
   (m₀ : 0 ≤ m) (m₁ : m ≤ 1/24)
   (l : ∀ t e, |radial (uniform N M m) (p t) (w t) e| ≤ 1/8)
 include b h x y m₀ m₁ l
 
-theorem action_comparison :
-    (∫ t in (0:ℝ)..1, separation p v t) ≤ action m v z - action m p (extend w) := by
+theorem comparison_with_boundary :
+    (∫ t in (0:ℝ)..1, charge p w v t) +
+      (∫ t in (0:ℝ)..1, separation p v t) ≤ action m v z - action m p (extend w) := by
   let D := charge p w v
   have g := (separation_cont p v).intervalIntegrable (μ := volume) 0 1
   have u := charge_integrable x y h
@@ -59,8 +61,21 @@ theorem action_comparison :
     simp only [extend_val]
     exact (add_le_add (le_add_of_nonneg_right (mass_nonneg (z t-w i))) le_rfl).trans H
   have d := intervalIntegral.integral_mono_ae_restrict zero_le_one (u.add g) (e.sub f) r
-  rw [intervalIntegral.integral_add u g,intervalIntegral.integral_sub e f,
-    charge_zero x y h b.first b.last,zero_add] at d
+  rw [intervalIntegral.integral_add u g,intervalIntegral.integral_sub e f] at d
+  exact d
+
+end
+
+variable (b : Competitor A B p (extend w)) (h : Competitor A B v z)
+  (x : Rate p w) (y : Rate w (realForce (uniform N M m) p w))
+  (m₀ : 0 ≤ m) (m₁ : m ≤ 1/24)
+  (l : ∀ t e, |radial (uniform N M m) (p t) (w t) e| ≤ 1/8)
+include b h x y m₀ m₁ l
+
+theorem action_comparison :
+    (∫ t in (0:ℝ)..1, separation p v t) ≤ action m v z - action m p (extend w) := by
+  have d := comparison_with_boundary b h x y m₀ m₁ l
+  rw [charge_zero x y h b.first b.last,zero_add] at d
   exact d
 
 end KSVacuum.Physical.MicroEuler

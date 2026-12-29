@@ -13,6 +13,20 @@ The two papers use different energy units. The unpinned form in the preparation 
 
 The companions cite the [archived December draft](archive/KS_vacuum.pdf), SHA-256 `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`. The [schedule note](../docs/Schedule.md) explains the first-derivative issue in that draft.
 
+## Check Theorem 1 in Lean
+
+[CheckUniformGap.lean](CheckUniformGap.lean) spells out the domain, the factor $2/(x/N)^2$, the sum over spatial plaquettes and the two variational levels. Lean accepts the expanded statement by applying `theorem_one` directly. A third example gives the bound for the two lowest energies of a complete spectral resolution.
+
+After the [library build](../README.md#build-and-verify), run these commands from the repository root with the memory wrapper defined there.
+
+```bash
+lake --no-build query +KSVacuum.PhysicalUniformGap:transImports \
+  +KSVacuum.PhysicalUniformComplete:transImports >/dev/null &&
+  run_lean_limited lake env lean -DwarningAsError=true paper/CheckUniformGap.lean
+```
+
+The [kernel check record](../docs/KernelChecks.md#uniform-finite-volume-gap) identifies the library revision and the proof archive checked by the other kernels. The examples in this directory check the correspondence with the statement separately.
+
 ## Rebuild the papers
 
 Run these commands from this directory with pdfLaTeX and latexmk. The temporary output directory keeps auxiliary files separate from the tracked PDFs.

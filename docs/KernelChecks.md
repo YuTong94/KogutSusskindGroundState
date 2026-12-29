@@ -2,6 +2,16 @@
 
 These checks concern the formal statements in the indicated commits. A theorem with hypotheses still needs a mathematical argument providing them before it can be used for a particular Hamiltonian. The [proof inventory](Progress.md) describes the connections that remain open.
 
+## Uniform finite-volume gap
+
+On 29 December 2026, a clean checkout with the source tree of [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) passed `bash verify.sh` with Lean 4.37.1. Its [proof guide](UniformGap.md) describes [Theorem 1](https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalUniformGap.lean). The bound holds uniformly over all even $N\ge4$ and $x\in[x_0,X]$ for each $0<x_0\le X<\infty$. The [small-coupling pinned estimate](Progress.md#open-work) for vacuum preparation is a separate question.
+
+The strict replay started from an empty kernel environment. It checked all 8,794 requested theorem names, including `KSVacuum.Physical.UniformGap.theorem_one`, `fixed_volume`, `uniform_vacuum` and `KSVacuum.Physical.dyadic_unpinning`. The only axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+A traversal of the constants in the types and proof terms reachable from `theorem_one` found 23,609 project declarations, including 18,460 theorem names in 2,938 modules, counting the root. This dependency set includes `uniform_pinned` and `window_bands`. It excludes `Microscopic.WeakInput`, `Microscopic.CompactInput` and `ThermalFibers`.
+
+Nanoda, con-ron and con-leche accepted the same 1,226,141,165-byte archive. Lean's regular and paranoid checkers also accepted it. Lean4Lean separately replayed all 44,945 local logical entries in 3,889 modules. These included 235 repeated proofs that received fresh names after their statements were compared. The export and local replay excluded 83 generated recursion helpers and six runtime entries. Every checker accepted its valid control and rejected its ill-typed control.
+
 ## Method
 
 1. Run `bash verify.sh`. This builds the package, scans the source, follows all logical dependencies of the local declarations, checks the registered theorem names and replays the compiled local declarations in a fresh environment initialized with their external imports.
@@ -55,6 +65,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [4d5ec6b](https://github.com/YuTong94/KogutSusskindGroundState/commit/4d5ec6b675877108bec33b3216e004ecf24a31b3) | 1,911 | 27,452 (19,459) | 103,980 | 103,980 | 100,816 | 100,816 | Passed |
 | [63789a6](https://github.com/YuTong94/KogutSusskindGroundState/commit/63789a6e316be7bcd3c093824d836a6296e00ac9) | 2,014 | 28,096 (19,962) | 104,779 | 104,779 | 101,601 | 101,601 | Passed |
 | [1f57815](https://github.com/YuTong94/KogutSusskindGroundState/commit/1f578150533935e20e9d1a6f67b4d66f13a2266e) | 2,093 | 28,624 (20,375) | 105,313 | 105,313 | 102,125 | 102,125 | Passed |
+| [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) | 3,889 | 44,945 (32,320) | 123,437 | 123,437 | 119,810 | 119,810 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -91,3 +102,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | 4d5ec6b | `fd6efb993eba511d483c1c1d65fa646ec6af7b3b82d84f8ea78808299202e244` |
 | 63789a6 | `0ea2d9cafafbdf6658f5ffc08c0e4cce3b276184e31bd0a6c2b33ee9a4a6b050` |
 | 1f57815 | `3cae61c94190a66ee7968b55e7db6f1775aef0a572ebe9a00b077e86e5afdf9c` |
+| c4f64f2 | `dc17001ba1b5021f3fdcf7f69ffa780a85eb9943220c93109888f56052676cc0` |

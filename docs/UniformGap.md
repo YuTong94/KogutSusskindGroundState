@@ -44,6 +44,8 @@ This route constructs the comparison it uses. The additional inputs of the earli
 
 ## Checking the statement
 
+The [reader’s check](../paper/CheckUniformGap.lean) expands the domain, both variational levels, and the form directly in the statement of an example. This checks the order of the quantifiers, the gauge condition, the factors $1/2$ and $2/a^2$, the trace and the product measure by definitional equality. A separate example exhibits a complete spectral resolution with the same lower bound. See the [commands](../paper/README.md#check-theorem-1-in-lean) and the [independent checks of the library](KernelChecks.md#uniform-finite-volume-gap).
+
 After the [project verification](../README.md#build-and-verify), the following Lean commands inspect the statement and its logical dependencies.
 
 ```lean

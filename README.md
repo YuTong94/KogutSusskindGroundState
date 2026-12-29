@@ -17,7 +17,7 @@ The proof compares the gauge fields on two opposite slices of a Euclidean time c
 
 ## Lean formalization
 
-[**Physical.UniformGap.theorem_one**](KSVacuum/PhysicalUniformGap.lean) proves the displayed bound for the [gauge-invariant quadratic form](KSVacuum/PhysicalUniformForm.lean). Its only real hypotheses are $0<x_0$ and $x_0\le X$. [**fixed_volume**](KSVacuum/PhysicalUniformGap.lean) specializes it to a single $x>0$. The [proof guide](docs/UniformGap.md) gives the Lean statement, conventions and chain of estimates.
+[**Physical.UniformGap.theorem_one**](KSVacuum/PhysicalUniformGap.lean) proves the displayed bound for the [gauge-invariant quadratic form](KSVacuum/PhysicalUniformForm.lean). Its only real hypotheses are $0<x_0$ and $x_0\le X$. [**fixed_volume**](KSVacuum/PhysicalUniformGap.lean) specializes it to a single $x>0$. The [proof guide](docs/UniformGap.md) gives the Lean statement, conventions and chain of estimates. The [reader’s check](paper/README.md#check-theorem-1-in-lean) expands the formula in Lean. The [kernel check record](docs/KernelChecks.md#uniform-finite-volume-gap) gives the exact revision, archive checksum and replay results.
 
 The [ordered eigenvalues](KSVacuum/PhysicalUniformSpectrum.lean) are counted with multiplicity. The [weak eigenvalue equations](KSVacuum/PhysicalUniformEigen.lean) and [complete Hilbert basis](KSVacuum/PhysicalUniformComplete.lean) use the invariant subspace for product Haar probability. The auxiliary pinning term vanishes at $u=0$. Dividing the earlier Hamiltonian by $x$ gives the units in equation (1.1). The [vacuum estimate](KSVacuum/PhysicalUniformVacuum.lean) bounds the squared distance to the ground-state line by the excess energy divided by the uniform gap.
 

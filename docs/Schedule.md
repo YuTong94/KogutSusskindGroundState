@@ -1,6 +1,6 @@
 # A correction to the first-ramp estimate
 
-The relevant passages are §7.3 on page 18 and §7.4 on page 20 of the [draft](../paper/KS_vacuum.pdf). Section 7.3 defines B₁ as a bound on the norm of the first operator derivative. On page 20, the proposed schedule uses B₁ = O_X(S^260).
+The relevant passages are §7.3 on page 18 and §7.4 on page 20 of the [archived draft](../paper/archive/KS_vacuum.pdf). Section 7.3 defines B₁ as a bound on the norm of the first operator derivative. On page 20, the proposed schedule uses B₁ = O_X(S^260).
 
 ## What fails
 

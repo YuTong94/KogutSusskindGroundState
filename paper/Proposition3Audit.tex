@@ -59,6 +59,7 @@
 \newcommand{\LL}{\mathcal L}
 \newcommand{\mc}[1]{\mathcal{#1}}
 \newcommand{\lean}[1]{\textcolor{teal}{\texttt{\detokenize{#1}}}}
+\newcommand{\leanfile}[2]{\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/KSVacuum/#1.lean}{#2}}
 \newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
 \newcommand{\ppr}[1]{\textnormal{(#1)}}
 \begin{document}
@@ -70,12 +71,31 @@
 \noindent{\large An audit and proof of Proposition 3, starting with (29) and Proposition 11\par}
 \medskip
 \noindent\textbf{Scope.}
-Numbers in plain parentheses referring to the draft are those in
-\emph{Vacuum preparation by pinning two smoothed holonomies},
-\texttt{paper/KS\_vacuum.pdf}. Equations here have a section prefix.
-The claim proved below is the short-distance statement in \S3 of that draft,
-with the scale and period conventions in its appendices. This is a mathematical
-argument for verification. No new Lean certification is asserted.
+Numbers in plain parentheses refer to the
+\href{archive/KS_vacuum.pdf}{archived draft of \emph{Vacuum preparation by
+pinning two smoothed holonomies}}. Equations here have a section prefix.
+These notes give a mathematical argument for Proposition~3 in \S3 of that
+draft, using the scale and period conventions of its appendices.
+The \href{KS_vacuum.pdf}{updated vacuum draft} is available separately.
+\medskip
+
+\noindent\textbf{Verified result.}
+Lean 4.37.1 at revision \texttt{3314499} proves Theorem~1 of
+\href{UniformGap.pdf}{\emph{UniformGap}} in
+\leanfile{PhysicalUniformGap}{\lean{KSVacuum.Physical.UniformGap.theorem_one}}.
+For each $0<x_0\le X<\infty$ there is a single $\gamma(x_0,X)>0$ such that
+\[
+ E_1(N,x)-E_0(N,x)\ge\gamma(x_0,X)
+ \qquad(N\ge4\ \text{even},\quad x_0\le x\le X).
+\]
+Here $x=g^2L$, $a=x/N$, and the two energies are the lowest
+\leanfile{PhysicalUniformSpectrum}{gauge-invariant levels counted with multiplicity},
+in units of $g^2$. The formal proof uses the
+\leanfile{MicroLocalKernel}{short-time kernel estimate},
+\leanfile{RegularUpperTileActual}{unequal-grid probability bounds} and
+\leanfile{RectNeumannWindow}{two-band comparison}.
+The verification covers the stated Lean declarations. Individual arguments
+in these notes may follow different routes.
 \medskip
 
 \noindent\textbf{Findings.}
@@ -99,7 +119,14 @@ unrestricted probabilities require a separate argument since an
 $O(v_b b^4)$ log-density error alone is too large to imply them.
 
 \setcounter{tocdepth}{1}
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{1.8em}}
+\makeatother
 \tableofcontents
+\endgroup
 \newpage
 \input{prop3/linear}
 \input{prop3/fiber}

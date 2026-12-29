@@ -1,8 +1,8 @@
 # A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions
 
-[Read the draft (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md)
+[Read the draft (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md) · [Manuscripts and proof notes](paper/README.md)
 
-The draft proposes a proof that **the spectral gap stays bounded away from zero as the lattice spacing tends to zero at fixed physical volume**. It treats the unmodified Kogut–Susskind Hamiltonian on a periodic square with continuous time and no cutoff on the link representations.
+[Theorem 1, formalized in Lean](KSVacuum/PhysicalUniformGap.lean), states that **the spectral gap stays bounded away from zero as the lattice spacing tends to zero at fixed physical volume**. The result applies to the unmodified Kogut–Susskind Hamiltonian on a periodic square with continuous time and no cutoff on the link representations.
 
 **Theorem 1.** Let $E_0$ and $E_1$ be the two lowest energies in the gauge-invariant Hilbert space, in units of $g^2$. Write $L$ for the side length, $N$ for the number of lattice intervals per side and $x=g^2L$. For each $0<x_0\le X<\infty$ there is a constant $\gamma(x_0,X)>0$ such that
 
@@ -19,9 +19,9 @@ The proof compares the gauge fields on two opposite slices of a Euclidean time c
 
 [**Physical.UniformGap.theorem_one**](KSVacuum/PhysicalUniformGap.lean) proves the displayed bound for the [gauge-invariant quadratic form](KSVacuum/PhysicalUniformForm.lean). Its only real hypotheses are $0<x_0$ and $x_0\le X$. [**fixed_volume**](KSVacuum/PhysicalUniformGap.lean) specializes it to a single $x>0$. The [proof guide](docs/UniformGap.md) gives the Lean statement, conventions and chain of estimates.
 
-The [ordered eigenvalues](KSVacuum/PhysicalUniformSpectrum.lean) are counted with multiplicity. The [weak eigenvalue equations](KSVacuum/PhysicalUniformEigen.lean) and [complete Hilbert basis](KSVacuum/PhysicalUniformComplete.lean) use the invariant subspace for product Haar probability. The auxiliary pinning term vanishes at $u=0$. Dividing the earlier Hamiltonian by $x$ gives the units in equation (1).
+The [ordered eigenvalues](KSVacuum/PhysicalUniformSpectrum.lean) are counted with multiplicity. The [weak eigenvalue equations](KSVacuum/PhysicalUniformEigen.lean) and [complete Hilbert basis](KSVacuum/PhysicalUniformComplete.lean) use the invariant subspace for product Haar probability. The auxiliary pinning term vanishes at $u=0$. Dividing the earlier Hamiltonian by $x$ gives the units in equation (1.1). The [vacuum estimate](KSVacuum/PhysicalUniformVacuum.lean) bounds the squared distance to the ground-state line by the excess energy divided by the uniform gap.
 
-The proof combines [short-time kernel estimates uniform in the spatial periods](docs/ShortTime.md#kernel-comparison), [reflection on unequal grids](docs/Reflection.md) and [two-band comparison](KSVacuum/RectNeumannWindow.lean). The [proof notes on regular histories](paper/Proposition3Audit.pdf) describe the analytic argument. Numbered references in the inventory also refer to the [earlier manuscript](paper/KS_vacuum.pdf) and its companions.
+The proof combines [short-time kernel estimates uniform in the spatial periods](docs/ShortTime.md#kernel-comparison), [reflection on unequal grids](docs/Reflection.md) and [two-band comparison](KSVacuum/RectNeumannWindow.lean). The [proof notes on regular histories](paper/Proposition3Audit.pdf) describe the analytic argument. Numbered references in the inventory also refer to the [archived manuscript](paper/archive/KS_vacuum.pdf) and its companions.
 
 ### From time slices to the spectral gap
 
@@ -56,12 +56,18 @@ The proof combines [short-time kernel estimates uniform in the spatial periods](
 
 ## Related work on vacuum preparation
 
-The repository also tracks [Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf), the December 2026 manuscript. Its Theorem 1 includes a gap along a modified Hamiltonian path and a vacuum preparation algorithm. The [compact-interval estimate](KSVacuum/MicroLocalCompact.lean) holds throughout the pinning path. The [remaining mathematical work](docs/Progress.md#open-work) concerns weak coupling as $x$ approaches zero. The quantum algorithm complexity argument is reserved for the natural-language proof. The [updated proof notes](paper/Theorem1Audit.pdf) and [verification map](paper/theorem1/README.md) describe the argument and the remaining hypotheses.
+[Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf) ([LaTeX source](paper/KS_vacuum.tex)) asks for two uniform bounds along a modified Hamiltonian path. The two legs have different status in Lean.
 
-**Correction to the earlier manuscript.** The first-derivative estimate on page 20 of [the vacuum preparation draft](paper/KS_vacuum.pdf) fails. The [schedule note](docs/Schedule.md) gives the counterexample and distinguishes operator speed from transitions out of the ground state. The SHA-256 of that draft is `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
+* **Increasing the coupling at full pin strength.** The case $x\downarrow0$ with $N\ge m^2\log^2(1/x)$ remains open. [Physical.gap_iff_large](KSVacuum/PhysicalPathIntervals.lean) proves that controlling this region suffices.
+* **Removing the pin at fixed coupling.** [Physical.dyadic_unpinning](KSVacuum/PhysicalPathIntervals.lean) proves a positive lower bound for every $X>0$ and every sufficiently large dyadic $m$, uniform over $0\le u\le1$ and all even $N\ge4$.
+
+The [updated proof notes](paper/Theorem1Audit.pdf) and [verification map](paper/theorem1/README.md) describe the [remaining thermal comparisons](docs/Progress.md#open-work). Quantum algorithm complexity is treated in the natural-language proof.
+
+**Correction to the earlier manuscript.** The first-derivative estimate on page 20 of [the archived vacuum preparation draft](paper/archive/KS_vacuum.pdf) fails. The [schedule note](docs/Schedule.md) gives the counterexample and distinguishes operator speed from transitions out of the ground state. The SHA-256 of that draft is `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
 
 * [Physical.small_count](KSVacuum/FiniteCount.lean) proves a physical gap of at least 7/10 in the weak-coupling region N < m²R(x)². The coupling threshold is uniform in N for fixed m ≥ 36.
-* [Physical.spacetime_reduction](KSVacuum/SpacetimeReduction.lean) reduces the uniform gap inequalities and preparation to two sets of history and chart estimates on the [explicit microscopic spacetime measure](KSVacuum/MicroRing.lean). See [the proof inventory](docs/Progress.md) for the scope of those hypotheses.
+* [Physical.thermal_path](KSVacuum/PhysicalThermalPath.lean) derives both path bounds from three terminal comparisons on [the constructed histories](KSVacuum/CoverKernelThermalPair.lean), using the [compact theorem](KSVacuum/MicroLocalCompact.lean) directly.
+* The earlier [Physical.spacetime_reduction](KSVacuum/SpacetimeReduction.lean) reduces the uniform gap inequalities and preparation to two sets of history and chart estimates on the [explicit microscopic spacetime measure](KSVacuum/MicroRing.lean). See [the proof inventory](docs/Progress.md) for the scope of those hypotheses.
 * [TheoremOne.quantitative](KSVacuum/TheoremOneBound.lean) combines [the two endpoint densities and the explicit constants](docs/Progress.md#two-endpoint-densities-and-the-combined-gap) of §§3–4. The result is conditional on the microscopic estimates at the time-40 threshold and on the compact intervals.
 * [Physical.fiber_reduction](KSVacuum/FiberReduction.lean) derives the common energy shift in the weak comparison from fixed-twist integral identities and [estimates on the time cover](docs/TimeCircle.md). It retains the compact-history input.
 * [TheoremOne.forty_periods](KSVacuum/TheoremOneThreshold.lean) checks the revised time-40 rounding and connects the floor log(2)/41 to the physical weak-coupling inequalities. The all-count result requires the microscopic input at this threshold.

@@ -610,9 +610,14 @@ spaces, fields and comparison objects need vary with $N,x$.
 \lead{Scope of the conclusion.}
 The compact construction uses the first temperature cutoff and action
 bounds before choosing the second cutoff. The later constants for
-filling and comparison do not enter the first trace cap. Formally the
-remaining work includes constructing the geometric maps and analytic
-estimates here on the project's explicit types and checking their
-measure identities. In the shrinking range it also includes the
-separate \S6 comparisons identified in \cref{sec:weak}. The proof of
-Proposition 3 does not assert Theorem 1 or the gate construction.
+filling and comparison do not enter the first trace cap. Since the
+inventory at \texttt{3528e45}, the Lean proof has constructed the
+\leanfile{CoarseFrameBandChart}{band maps} and proved the
+\leanfile{RegularUpperGibbsComparison}{restricted kernel comparison}
+used in the \leanfile{MicroLocalCompact}{compact-interval argument}.
+The bound can depend on $x_0$. For every sufficiently large dyadic
+blocking ratio and each fixed $X>0$, \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalPathIntervals.lean}{\lean{Physical.dyadic_unpinning}}
+also gives a positive lower bound along the full unpinning segment at
+$x=X$. The vacuum draft still requires a bound on the pinned segment
+that stays positive as $x\downarrow0$. The large-count case and the
+role of the separate Gaussian comparisons are described in \cref{sec:weak}.

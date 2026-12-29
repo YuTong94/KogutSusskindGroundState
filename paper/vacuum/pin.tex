@@ -1,0 +1,65 @@
+\section{The spatial potential}\label{pin}
+Fix a sufficiently large power of two $m$ as in the appendices. Take $N_1=32m^j$ maximal with $mN_1\le N$. When it exists put $n=\lfloor N/N_1\rfloor$. Subdivide each spatial axis into $N_1$ intervals, taking knots $\lfloor iN/N_1\rfloor$ and using their periodic extension. Lengths are $n$ or $n+1$. After this step apply $j$ ordinary reductions by $m$, ending with 32 sites per side. If $N_1$ does not exist use the original lattice throughout. The root is always the origin.
+
+\lead{One reduction.}
+At an anchor $v$ of the current lattice and its next anchor $w$ in a positive direction, average the transports along
+\[
+ v\longrightarrow v+s\longrightarrow w+s\longrightarrow w .
+\]
+Use coordinate order on both outgoing connectors, reversing the last one. The middle path is straight. The spatial offset has independent weights $(d-|s_i|)_+/d^2$ on the two axes, with $d=n$ at the first reduction and $d=m$ afterwards. Average unit quaternions as vectors in $\R^4$. The exact blocking $Q$ normalizes the average to unit length and uses the straight path at zero. For the potential only, use
+\[
+                       Y\longmapsto Y/\max(1/2,|Y|)
+\]
+at each reduction, with quaternion conjugation on reversal. This maps the unit ball to itself and is Lipschitz. One may smooth the corner from above in the denominator inside $(.4,.6)$ while keeping the denominator at least $|Y|$. We use such a smooth version, obtained for example by convolving the scalar maximum with an even probability bump supported on $[-.05,.05]$. A fixed finitely differentiable piecewise polynomial bump of class $C^4$ suffices. At each stage the resulting links transform at their endpoints as usual, including for nonunit quaternions.
+
+Let $Y_1,Y_2$ be the two positive straight winding products from the root at the last stage. Set
+\begin{equation}\label{pinform}
+                  P_N=2\big(|Y_1-1|^2+|Y_2-1|^2\big).
+\end{equation}
+Thus $0\le P_N\le16$. It is gauge invariant and is evaluated by polynomially many arithmetic operations to inverse polynomial precision. Each reduction has bounded local derivatives through order three and bounded stencil overlap. There are $O(1+\log N)$ reductions. Composition gives polynomial bounds on derivatives through order three by the chain rule, including Euclidean operator norms on link variables. For instance the first derivative grows by at most a fixed factor per step, and each higher derivative obeys an inhomogeneous linear recursion with products of lower derivatives as sources. These facts also give polynomial precision requirements for numerical evaluation. On a flat field $Y_i$ is exactly the corresponding microscopic period at the root.
+
+\begin{lemma}[Size of the linearization]\label{deriv}
+Write $B$ for the differential in angle units of the two periods at identity, so
+\[
+ P_N(\exp A)=\tfrac12|BA|^2+O(\operatorname{poly}(N)\norm A^3).
+\]
+It kills gradients, has bounded Euclidean operator norm uniformly in $N$, and takes the constant field $A_{v,i}=z_i/N$ to $(z_1,z_2)$. There is also a nonlinear estimate. If at each input to a reduction all spatial plaquette distances are at most $\delta_i$ sufficiently small, then
+\[
+             |\nabla P_N|^2\le C\exp(C\textstyle\sum_i\delta_i)\,P_N .
+\]
+Here and below the exponential-coordinate expansion of the norm uses $|\exp A-1|^2=|A|^2/4+O(|A|^4)$.
+\end{lemma}
+
+\begin{proof}
+At small curvature every word in one average is within $C_m\delta_i$ of the straight word by filling loops, so the exact and smoothed rules agree. Measure a tangent vector on the gauge quotient by its minimum link $\ell^2$ norm modulo infinitesimal gauges. The output differential maps infinitesimal gauges to gauges. In left angular components subtract an output gauge whose vertex generator is the average of the left variations of the outgoing connectors. The initial connector then cancels up to an operator of norm $C_m\delta_i$, as does the terminal connector. Indeed the variation of one path is the sum of transported variations, with the final connector variation transported back by the path product with a minus sign. Replacing the latter product by the normalized average and identifying the tangent space at that average changes each coefficient by $O_m(\delta_i)$. The derivative of normalization contributes the tangent projection and a factor $1+O_m(\delta_i)$. Bounded stencil overlap gives the stated operator error. This argument uses local products only, regardless of the global periods.
+
+The remaining terms are averages of variations along the straight portions, with orthogonal transports. Their norm is bounded by the scalar nonnegative matrix with the same weights. In a uniform step its row sum is $d$, and its column sum is $1/d$. For the latter, parallel segments tile a shifted row and the transverse tent translates sum to $1/d$. Thus the norm is at most one. The unequal step costs a fixed constant and occurs only once. Taking minimizing representatives at successive steps gives the asserted product estimate. The final winding map on a bounded lattice has bounded derivative and the derivative of its squared distance to identity annihilates conjugations. At the identity the period differential itself kills gauges. Constants give their stated periods even with unequal lengths, by summing actual lengths or differentiating exact flat fields separately for each colour and direction.
+\end{proof}
+
+\section{What is needed from short distances}\label{input}
+Here are precise versions of the estimates used in the body. Let $H=\LL_{x,0}/x$ and take the unpinned physical thermal trace of $e^{-T H}$. Inserting the gauge projection at every sampling time of spacing $ca$ gives spatial links and independent integration variables on temporal links. A temporal link transports the next spatial configuration back before the exact step kernel is evaluated. The resulting positive spacetime weight has mass $Z(T)$. This follows by simultaneous gauge invariance and idempotence of the projection. The constants $c>0$ small and $m$ large are fixed in this order. The same spatial offsets are used on temporal links, without time offsets. Block all three axes including time, with uniform time ratios $n,m,\ldots$. Use exact normalization for these random fields. The nominal spacings are $a,na,nma,\ldots,b$, and time spacings are $c$ times the nominal spacings. Write $\eta=49/100$, $q=1/50$. Regularity at $r$ means every spacetime plaquette has distance at most $r^\eta$ from identity. A history tests every listed level.
+
+\begin{prop}[Regular histories]\label{uv}
+Use one of these ranges, with terminal counts multiples of 32, and $v_r$ the number of spacetime vertices at $r$.
+\begin{enumerate}
+\item The lengths $x,x,T$ lie in a compact subinterval of $(0,\infty)$ and $b$ is sufficiently small.
+\item Put $R=\log(1/x)$, $x\downarrow0$. Take $T/x$ in a compact subinterval of $(0,\infty)$ and $b$ the largest listed spacing $\le x/R^2$, with $N\ge m^2R^2$. Thus $b>x/(mR^2)$ and $v_b=O(R^6)$.
+\end{enumerate}
+For either range, at any listed spacing $r\le b$ the probability of a specified plaquette failing the threshold $\rho r^\eta$ is at most $\exp(-c_\rho r^{-q})$ for fixed $0<\rho\le1$. The union over levels and places costs at most $C_\rho v_b\exp(-c'_\rho b^{-q})$.
+
+With a regular history imposed, the unnormalized last density on regular fields $U$ is
+\begin{equation}\label{uvformula}
+              \exp\{A T-S_b(U)+O(v_b b^4)\}.
+\end{equation}
+For fixed spatial pattern and scale list, $A$ is independent of time length. The trial action has the local form \eqref{eq:mixedpolynomial} and satisfies \eqref{eq:mixedcoercive}. In range 2 it is
+\begin{equation}\label{uvquadratic}
+ S_b=b^{-1}\sum_X F_X(\chi_X,\chi_X)+O(v_b b^{47/100}),
+\end{equation}
+where $\chi_X$ are the rooted tree logarithms. The positive quadratic terms are the assigned minima of the microscopic linear Maxwell action at fixed blocked linear field, with the spatial averages at the retained times. They are computed on the cover, then evaluated on the periodic extension. All their coefficients have a uniform exponential bound in terminal units.
+
+On regular histories we can reconstruct downwards by the local chart of Appendix~\ref{sec:mixed}. The reference law starts at Haar measure at $b$ and, from parent $B$ to child at $r$, uses independent internal Haar gauges and a normalized cube density proportional to $e^{-E(y;B)/r}$. Its unpinned Hessian satisfies $\partial_y^2 E\ge c_1 I$. Derivatives of orders two and three have bounded exponentially weighted absolute sums with one index held fixed. Changing a parent outside distance $D$ changes the gradient in the central cell by at most $C e^{-\gamma D}$ at common free variables. Reconstruction is of bounded range in parent cells. On a regular history the ratio of the true weight to this reference weight is \eqref{uvformula}. Only range 1 needs the last assertion.
+\end{prop}
+
+\begin{proof}
+Appendix~\ref{sec:mixed} derives the single-step estimates and their iteration. Appendix~\ref{sec:irregular} gives the unequal-grid estimates, including the uniformity when the lengths shrink together. In \eqref{uvquadratic} the smallest omitted power per vertex is $3\eta-1=.47$. For the reference law, at each change of variables the child trial density times the chart Jacobian is the normalized cube density times its integral. These integrals telescope with the next trial densities, with logarithmic errors $O(\sum_{r\le b}v_r r^4)=O(v_b b^4)$. There is no conditioning probability to divide by a second time.
+\end{proof}

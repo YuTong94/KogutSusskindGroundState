@@ -1,0 +1,94 @@
+\section{Initialization and quantum circuit}\label{circuit}
+
+\subsection{A direct single-well estimate at very small $x$}
+We give details since a gap estimate alone does not provide an initial state. In this subsection write $\mathcal P(N)$ for positive polynomials that can increase from line to line. All bounds hold once $x$ is smaller than a fixed inverse polynomial. The following comparison concerns the first two \emph{physical} eigenvalues, enumerated with multiplicity from index zero:
+\begin{equation}\label{semiclass}
+ |E_i(\LL_{x,1})-E_i(H^{\gtr}_1)|\le \mathcal P(N)x^{1/4},
+                    \qquad i=0,1 .
+\end{equation}
+The leading Gaussian, transferred as described below, has energy at most $E_0(H^{\gtr}_1)+\mathcal P(N)x^{1/4}$.
+
+Use one microscopic spatial spanning tree rooted at the origin. Transport the nontree links to the root along it. The independent tree variables integrate to one and the residual links have product Haar measure. Physical functions are simultaneous conjugation invariants of those links. Write $F$ for the map to residual logarithms near the flat identity, and $B_0$ for its differential at identity restricted to $\mathcal S$. The unrestricted differential is $B_0$ composed with orthogonal projection onto $\mathcal S$. The inverse of $B_0$ inserts residual values with zero on the tree and projects onto $\mathcal S$, since linear tree fixing changes a field by a gradient. These matrices have polynomial norms. Use $A=B_0^{-1}F$ as Euclidean coordinates.
+
+Here are the uniform bounds behind the comparison. Write $W_N=2N^2 V+P_N$.
+\begin{enumerate}
+\item Globally, the distance of every residual link from identity is at most $\mathcal P(N)\sqrt{W_N}$. For small plaquette distances this follows by comparing the final winding products with straight microscopic periods by the filling argument at each step. Indeed the maximum plaquette distance can grow by at most a fixed factor in a single step while small, hence by at most a polynomial in total. Summing the errors for the periods also costs only a polynomial. If the smallness test breaks down, the original maximum distance is already at least inverse polynomial, and the assertion follows by compact diameter. With periods controlled, reorder the steps of each tree cycle on the cover into full periods at a cost at most quadratic in path length times the initial maximum plaquette distance. This gives the claim. In particular outside the coordinate ball $|A|\le s$ for small $s$ the potential is at least $s^2/\mathcal P(N)$, also outside the chart.
+\item In these coordinates the kinetic form for tree-independent functions is $(x/2)$ times the integral of the squared gradient with coefficient matrix $I+O(\mathcal P(N)|A|)$. In fact this matrix is the differential of $B_0^{-1} F$ times its transpose evaluated with tree links set to identity. Tree links can be put there by a based gauge isometry leaving the residuals fixed. At the identity the differential is the orthogonal projection. Differentiating the finite words and local logarithms gives the stated bound. The density $J(A)$ against Lebesgue measure is a constant times the product of the exponential-coordinate Haar densities at $(B_0 A)_e$, so $|\nabla\log J|\le\mathcal P(N)$ in a fixed inverse polynomial neighbourhood.
+\item By expansion in that neighbourhood,
+\[
+  W_N=\tfrac12(N^2|d_s A|^2+|BA|^2)+O(\mathcal P(N)|A|^3).
+\]
+Indeed the derivative of the tree representative differs from $A$ by a gradient and both linear maps kill it. The cubic remainder uses the polynomial derivatives of the pin. The quadratic term is bounded below by $c|A|^2$ by Lemma~\ref{gtrace} and its frequency proof.
+\end{enumerate}
+
+Take $s=x^{1/4}$. On $|A|\le2s$ conjugate the wave function by $J^{1/2}$ and dilate $A=\sqrt x\, y$ unitarily. The form then differs from the oscillator form by at most $\mathcal P(N)s$ times that form plus $\mathcal P(N)s$ times squared norm. For the density cross term use $2ab\le s a^2+b^2/s$ and $x/s\le s$. The maps and radial cutoffs respect simultaneous rotations. The first two invariant oscillator energies are polynomially bounded, by the vacuum and a centred quadratic invariant times the vacuum in one spatial normal mode with its three colours. The latter is an eigenstate with two quanta, and a lowest invariant excitation can be chosen of this form in a lowest mode since no one-quantum vector is invariant. Cutting these states to $|A|\le2s$ with cutoff one on $|A|\le s$ changes their norms and energies by $O(\mathcal P(N)s)$, by the uniform lower frequency, polynomial upper frequency and Gaussian moments of fixed sufficiently high order applied at $|y|\ge x^{-1/4}$. This proves the upper estimates by min--max.
+
+For the lower estimates localize with a smooth squared partition of unity supported inside $2s$ and outside $s$. The kinetic localization error is at most $\mathcal P(N)x/s^2$ by differentiating the cutoffs and the metric estimate. In the outer space $W_N/x\ge x^{-1/2}/\mathcal P(N)$ exceeds the first two oscillator energies with room to spare. In the inner space extend by zero to all of $\mathcal S$ after the unitary coordinate change. The two cutoff components give an isometry into the direct sum, where the preceding form inequalities and min--max give the lower estimates. This proves \eqref{semiclass}. In particular it covers $N<m^2\log^2(1/x)$ uniformly as $x\downarrow0$. Together with Sections~\ref{compact} and \ref{small} this proves the gap assertions of Theorem~\ref{result}.
+
+\subsection{Preparing the Gaussian}
+Take a small error budget $\nu=c\epsilon$. Choose $x_{\rm in}\le X$ a sufficiently small reciprocal polynomial in $N/\nu$, so the preceding energy error is $O(\nu^2)$ and the initial gap is bounded below by a fixed positive constant. The Rayleigh quotient then implies norm error $O(\nu)$ up to phase for the cutoff Gaussian. Dropping its cutoff inside a fixed small product of residual logarithm cubes costs $O(\nu)$ in norm by taking $x_{\rm in}$ smaller if necessary.
+
+In the residual logarithms the Lebesgue probability density to prepare is the normal law with covariance
+\[
+             \frac{x_{\rm in}}2 B_0 (N^2 d_s^*d_s+B^*B)^{-1/2} B_0^*
+\]
+on the residual space, with the middle operator restricted to $\mathcal S$. The conversion to a Haar wave function divides the square-root amplitude by the square root of the coordinate density. Matrix sizes, spectral norms and inverse norms are polynomial. Tree sums, orthogonal projection, differentiation of the averaging circuit at identity and positive matrix square roots are computable to inverse polynomial accuracy in polynomial time. For instance rescale a positive matrix by an upper bound and use the binomial series for the inverse square root with a polynomial spectral condition bound.
+
+\lead{Digitization.}
+Divide each of the three coordinates per residual link into equal cells of inverse polynomial width $w$ in the cube. Prepare conditional one-dimensional normal cell probabilities in order, given previous cell centres, by reversible arithmetic and a binary tree of controlled rotations. Use a separate tail flag. Conditional variances are between the extreme covariance eigenvalues by Schur complementation, and conditional means are linear with polynomially bounded coefficients. Replacing previous values by centres costs at most $\mathcal P(N,1/\nu) w$ in total variation, by integrating the one-dimensional density derivative and summing over coordinates. Here $\mathcal P(N,1/\nu)$ denotes a polynomial in both arguments. The total tail probability can be made $O(\nu^2)$. Use quadrature of the scalar normal densities to inverse polynomial absolute error, round to a common polynomial denominator and renormalize. There are polynomially many entries at each step and this calculation is performed in superposition. Zero-weight subtrees are arbitrary. Uncompute the work registers. The norm error of square-root amplitudes is bounded by the square root of twice the total variation error. Finally the cellwise root-mean-square amplitude differs in $L^2$ from the smooth Gaussian by at most $2w/\pi$ times its gradient norm, by the cube Poincaré inequality and the reverse triangle inequality. The gradient norm is polynomial. These estimates permit total vector error $O(\nu)$ with inverse polynomial $w$.
+
+\lead{Conversion to spins.}
+Interpret a three-coordinate cell as its normalized Lebesgue indicator divided by the square root of the Haar density. These functions are orthonormal. Their isometry is approximated in operator norm on one link by projection to a polynomial spin range. Indeed taper every indicator inside a strip of width $v<w/4$ along the cell boundaries. For any unit coefficient vector the norm error is $O(\sqrt{v/w})$ and the gradient norm after tapering is $O(1+1/v)$ by disjoint supports and a bounded chart metric. The Casimir bounds the norm of the omitted tail by $C(1+1/v)/J_0$ at spin $J_0$. Choose $v$ then $J_0$ for error $O(\nu/N^2)$. The polar isometry of the projected columns has the same error order. Its matrix is polynomial-time computable by one-link quadrature. Normalized matrix elements and their first derivatives grow at most polynomially in the spin by unitarity and the generator bound. Symmetric-power formulas with polynomial guard bits evaluate them, since binomial coefficient sums grow at most exponentially in the spin. Unitary completion and elementary rotations on the polynomial-dimensional space suffice.
+
+Prepare the tree links in spin zero and undo tree fixing by controlled left and right multiplication of residual targets along the tree paths. Each two-link Haar change preserves target spin $j$ and increases the control cutoff by at most $j$ by the tensor product rule. Only tree links are controls. Polynomial padding therefore suffices for all these isometries. Their entries are computable by the same matrix elements and fixed-dimensional quadrature, or by spin addition. The errors sum in norm. The output in a polynomial spin space is within $O(\nu)$ of the exact initial ground vector. No gauge or centre postselection with small success probability occurs.
+
+\subsection{Compressed evolution and the nonlocal interaction}
+Use a common link cutoff $J$ and projection $\Pi_J$ throughout. Take $g>0$ no larger than one and below both gap bounds. Put $B_*=(8N^4+16)/x_{\rm in}$, an upper bound for the multiplication potential in \eqref{family}. Completing squares gives
+\[
+ \LL_{x,u}\ge(\Pi_J\LL_{x,u}\Pi_J-\zeta)
+      \oplus (x_{\rm in}J^2/2-B_*^2/\zeta)I.
+\]
+Only the multiplier has a cross term. Take $\zeta=g\nu^2/10$, and $J$ polynomially large enough for the second block to exceed $B_*+2 X+1$ and to contain the initialization registers in the first block. Constants and one elementary trace bound the first two compressed physical levels by $B_*+3X/2$. The spin projection commutes with gauge transformations. Min--max therefore bounds the upwards errors of both levels by $\zeta$, and the normalized compressed physical ground vectors are within $O(\nu)$ of the uncut ones by the uncut gap. In particular the compressed physical gap is at least $g/2$.
+
+Use two affine parameter ramps, each on $[0,1]$. Let $B_1,B_2$ bound the first two operator derivatives of the compressed Hamiltonian on either ramp. These are polynomial by direct differentiation of \eqref{family}. Time
+\[
+ C\nu^{-1}\big((B_1+B_2)/g^2+B_1^2/g^3+1\big)
+\]
+per ramp suffices. To see this, on the physical subspace let $P_0$ be the instantaneous ground projection and $R_0$ the reduced inverse of the shifted Hamiltonian. Differentiate the eigenvalue equation to get $P_0'=-R_0 H'P_0-P_0 H'R_0$, and the reduced inverse identities to bound $\norm{R_0'}\le C B_1/g^2$. Then $Y=R_0P_0'P_0-P_0P_0'R_0$ obeys $[H,Y]=P_0'$ and $\norm{Y'}\le C(B_2/g^2+B_1^2/g^3)$. Integrating the derivative of the Heisenberg projection by parts with this commutator gives the claim. Exact compressed evolution preserves the physical subspace. Preparation and gate errors outside it add in norm by unitarity.
+
+\lead{Simulating a multiplier after projection.}
+The spin-diagonal kinetic part is straightforward. For the nonlocal potential it would be expensive to enumerate matrix elements on the entire lattice. We give an explicit simulation of its \emph{compression}. Write $F=(2N^2V+u P_N)/x$. It is bounded by $B_*$ with a polynomial Lipschitz constant. Choose a positive one-link Haar quadrature exact on products of the input matrix elements through $J$ and a real coordinate polynomial through degree $k$. Such matrix elements are polynomials of degree at most $2J$ in the four quaternion coordinates. One construction on the unit three-sphere uses
+\[
+ (\sqrt p\,e^{i\theta},\sqrt{1-p}\,e^{i\varphi})\in\mathbb C^2 ,
+\]
+with $p$ uniform on $[0,1]$ and independent uniform angles. More than $4J+k$ equally spaced values per angle eliminate nonzero Fourier terms. The surviving monomials are polynomials in $p$ and Gauss--Legendre quadrature of order $4J+k+1$ suffices. The nodes and weights can be computed to polynomial bit accuracy by real polynomial root isolation and the weight formula. Thus evaluation times square-root weights is a one-link isometry $W$ on the spin space with polynomially many rows, implemented by padded unitary synthesis.
+
+For clarity, $k$ can be taken polynomial for uniform operator error $\xi$. On the product of spheres extend $F$ to the enclosing coordinate cube with the same Euclidean Lipschitz bound $L_F$ by the infimum of $F(y)+L_F|y-z|$ over points $y$ of the product. Tensor Bernstein polynomials of degree $k$ per real coordinate approximate the extension with uniform error $\le C L_F N/\sqrt{k}$ by the binomial variance bound. Use quadrature order with $4k$ in place of $k$ for the resulting degree per link. This polynomial is used only to prove accuracy. Exactness on it and contraction on the two uniform errors show that
+\[
+ \left\|\Pi_J F\Pi_J-\mathcal W^*\operatorname{diag}(F(\text{nodes}))\mathcal W\right\|\le \xi,
+ \qquad \mathcal W=W^{\otimes 2N^2}.
+\]
+The diagonal entries are evaluated reversibly on the node labels using \eqref{pinform}. No tensor product table is built.
+
+For a small step $h$ apply $\mathcal W$, phase by $-hF$, undo the isometry, and check the padding for zero. The successful block differs from $e^{-ih\Pi_J F\Pi_J}$ by $O(h\xi+h^2B_*^2)$ by Taylor expansion. Keeping a failure flag is sufficient. Split each frozen evolution into this step and the kinetic exponential. Over total runtime $\mathcal T$ the accumulated operator error on successful branches is bounded by
+\[
+ C\{\mathcal T\xi+\mathcal T h (B_*+\sup\norm{H_{\rm kin}})^2+h B_1\}
+\]
+plus the sum of synthesis errors, by telescoping contractions and the time derivative bound. Choose reciprocal polynomial $h,\xi$ and polynomial precision so this is $O(\nu)$. The successful vector then has norm at least $1-O(\nu)$ and its normalized error is $O(\nu)$. The same estimates include the initial tail flag. Finite universal gates with efficient single-qubit approximation suffice. Taking the fixed error multiplier small gives a first algorithm polynomial in $N,1/\epsilon$, with the stated success probability.
+
+\lead{Uniformity.}
+This is an existence bound for a uniform polynomial-time algorithm for each fixed $X$. All analytic constants used to choose sizes and times can be replaced by sufficiently conservative fixed integers or reciprocals. The calculations on inputs use ordinary finite arithmetic and the fixed algorithm for $X$. The proof supplies no useful numerical choice of those constants. In particular a numerical circuit at prescribed physical data would require quantitative calibration.
+
+\input{vacuum/schedule}
+\input{vacuum/precision}
+\section*{Provenance and review priorities}
+The source files below are in \path{KS_gap_research_files/full_gap/}.
+\begin{center}
+\begin{tabular}{lll}
+{[A]} & \path{KS_gap_area.tex} & local integration and comparison\\
+{[S]} & \path{KS_gap_small_box.tex} & linearized gauge volumes\\
+{[F]} & \path{KS_gap_fixed_lattice.tex} & very small boxes\\
+{[P]} & \path{KS_gap_preparation.tex} & weak-coupling initialization
+\end{tabular}
+\end{center}
+The following appendices adapt the corresponding arguments of [A], including retained source passages, to the precise ranges of Proposition~\ref{uv}. The cube estimates (here with a weighted covariance proof) and the gauge extension in Section~\ref{compact} are also from [A]. The use of parallel frames in Section~\ref{measures} draws on [S]. The preparation and spin estimates build on [F] and [P]. The main changes are the pin, the single-well initialization, the fixed-length Gaussian trace comparison, the insertion refinement estimate and a simulation of the compressed pin. The earlier project \emph{Spatial Discretization Error Bounds for Real-Time Thermal Correlations in Kogut--Susskind Lattice Gauge Theory} supplies a related dyadic argument. In reviewing this extension the most important points to check are the uniform lifting estimates on unequal grids, closure of the local expansion, the exact normalized comparison of two bands, and the time-circle normalization in Section~\ref{measures}.

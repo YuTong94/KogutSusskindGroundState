@@ -1,0 +1,87 @@
+\section{A trace estimate for inserting a potential}\label{gauss}
+
+We will first identify the weak-box model with the extra potential inserted only on a grid of times. Purely extensive operator-norm bounds for refining this grid would lose uniformity in $N$.
+
+\begin{lemma}[Doubling the number of insertion times]\label{doubling}
+Suppose $H_0$ has kinetic energy $-\kappa\Delta/2$ and a real potential on a compact manifold. We can work on the invariant space under a compact group of isometries preserving the potentials. Write $P$ for a smooth nonnegative invariant multiplier. At fixed length $t$, set $\delta=t/l$ and
+\[
+ Z_l(\alpha)=\Tr[(e^{-\alpha\delta P}e^{-\delta H_0})^l].
+\]
+Write $\E_{l,\alpha}$ for the normalized ring measure, evaluated at one insertion. Then
+\begin{equation}\label{dbl}
+ 0\le\log Z_l(\alpha)-\log Z_{2l}(\alpha)
+ \le \frac{t\kappa\alpha^2\delta^2}{16}\E_{l,\alpha}|\nabla P|^2 .
+\end{equation}
+The limit is the exact trace of $e^{-t(H_0+\alpha P)}$.
+\end{lemma}
+\begin{proof}
+Put $D_0=e^{-\alpha\delta P/2}$ and
+\[
+ F(s)=\Tr[(D_0 e^{-sH_0}D_0e^{-(\delta-s)H_0})^l]
+     =\norm{e^{-sH_0/2}D_0e^{-(\delta-s)H_0/2}}_{2l}^{2l}.
+\]
+Its logarithm is convex by the three-lines argument. On vertical lines imaginary powers contribute unitaries on the two sides, so one can apply the scalar theorem against dual Schatten tests. Shift $H_0$ by a constant to be nonnegative. Trace-class smoothing at one end suffices at each boundary. Symmetry about $\delta/2$ gives the lower inequality. For the upper one take the tangent at zero. By cyclicity and reversal of the real kernels,
+\[
+ F'(0)=-\tfrac l2\Tr\!\left([D_0,[H_0,D_0]]e^{-\delta H_0}
+                                (D_0^2 e^{-\delta H_0})^{l-1}\right).
+\]
+For example the two terms with $D_0^2H_0$ and $H_0D_0^2$ have equal traces. The double commutator is $\kappa|\nabla D_0|^2$ by the product rule. Multiplying $-F'(0)/F(0)$ by $\delta/2$ gives \eqref{dbl}. Differentiation follows from heat smoothing and bounded derivatives of the multiplier. The limit follows by dominated convergence along continuous Brownian bridges, including the group average at closure.
+\end{proof}
+
+\subsection{The reference oscillator}
+Let $\mathcal S$ be the Euclidean orthogonal complement of the spatial graph gradients in the Lie algebra link space, and $d_s$ the spatial face circulation. In box units and after the angular dilation $A=\sqrt x\,y$, the quadratic operator on $\mathcal S$ is
+\[
+ H_\alpha^{\gtr}=-\tfrac12\Delta_y+
+       \tfrac12 N^2|d_s y|^2+\alpha P^{\gtr}(y),
+ \qquad P^{\gtr}(y)=\tfrac12|B y|^2 .
+\]
+Take simultaneous colour-rotation invariants. Write $Z^{\gtr}(t,\alpha)$ for the continuous trace and $Z_l^{\gtr}(t,\alpha)$ for the product trace of Lemma~\ref{doubling} with the last potential sampled. Put $e_f=\frac12\Tr_{\mathcal S}(N^2d_s^*d_s)^{1/2}$, using the matrix trace, which includes the three colours.
+
+\begin{lemma}\label{gtrace}
+For $1/4\le\alpha\le1$ and $t$ in any compact subinterval of $(0,\infty)$,
+\[
+ \begin{split}
+ e^{-t(e_f+C)}&\le Z^{\gtr}(t,\alpha)\le Z_l^{\gtr}(t,\alpha)
+                                   \le C_t e^{-t e_f},\\
+ 0&\le\log Z_l^{\gtr}(t,\alpha)-\log Z^{\gtr}(t,\alpha)\le C_t\delta^2
+                    \quad(1/2\le\alpha\le1).
+ \end{split}
+\]
+For $\alpha=1$, $\sup_N e^{t E_0(H_1^{\gtr})} Z^{\gtr}(t,1)\to1$ as $t\to\infty$.
+\end{lemma}
+\begin{proof}
+The constants $z_i/N$ have Euclidean norm $|z|$ and form a six-dimensional subspace. The other frequencies are $2N(\sin^2(\pi k_1/N)+\sin^2(\pi k_2/N))^{1/2}$ with multiplicity three, hence at least $4|k|$ using centred representatives. This follows by resolving into the gradient and transverse directions at each nonzero momentum. By Lemma~\ref{deriv}, $B(z/N+y_f)=z+B y_f$ on the orthogonal splitting. Thus the pinned squared-frequency matrix is bounded below by $cI$ uniformly, and the ordered squared frequencies only increase by min--max. Its ground Gaussian is invariant. A product trial state with unit frequencies on the constants and the free vacuum otherwise has energy at most $e_f+C$, since $B$ has six rows of bounded norm. Oscillator products bound the shifted trace even without invariance by
+\[
+ (1-e^{-c' t})^{-6}
+ \prod_{k\in\mathbb Z^2\setminus\{0\}}(1-e^{-4t|k|})^{-3},
+\]
+which proves the large-time assertion.
+
+For the discretized trace upper bound drop the invariance projection (use the positive symmetrized transfer). Jensen on a circle bounds the equally spaced insertions by a single insertion of strength $t\alpha$, by averaging over the $l$ positions. Integrating the six constant variables first gives
+\[
+  (2\pi t)^{-3}\int_{\R^6} e^{-t\alpha |z+B y_f|^2/2}\dd z
+      =t^{-6}\alpha^{-3}.
+\]
+The free nonconstant oscillator trace supplies the remaining $C_t e^{-t e_f}$. Averaging over a continuous translate of the insertion grid also gives $Z^{\gtr}\le Z_l^{\gtr}$ by Jensen.
+
+Here Lemma~\ref{doubling} extends to the oscillator with free constant directions. For clarity one can first add $\gamma |z|^2/2$, $\gamma>0$, to the free operator. The Schatten argument and the derivative formula hold directly by Gaussian heat kernels with polynomial derivatives. Take $\gamma\downarrow0$ in the traces and their gradient insertions using positive kernels under the colour average. Finiteness for the gradient insertion follows by absorbing a polynomial in $By$ into half the inserted pin. For passage $l\to\infty$ one can also integrate the initial constant coordinate in free bridges. In detail the colour twist $O$ gives an affine path $z_s=((1-s/t)I+(s/t)O)z+\xi_s$ with $\xi$ a centred bridge. Its endpoint density is bounded by $(2\pi t)^{-3}$. In the time average of the squared pin the coefficient of $|z|^2$ is bounded below by a positive constant, since the first quarter of times has minimum singular value at least $1/2$. Gaussian integration in $z$ is therefore bounded independently of the other paths. The nonconstant oscillator bridge measure has finite mass. Dominated convergence gives the asserted trace limit.
+
+Finally $\kappa=1$ and $|\nabla P^{\gtr}|^2\le C P^{\gtr}$. Convexity in the strength gives
+\[
+ \tfrac12 t\alpha\E_{l,\alpha}P^{\gtr}
+ \le \log Z_l^{\gtr}(t,\alpha/2)-\log Z_l^{\gtr}(t,\alpha)\le C_t
+\]
+for $1/2\le\alpha\le1$. Sum \eqref{dbl} geometrically.
+\end{proof}
+
+\lead{An explicit check on the oscillator gap.}
+For one colour and direction the linear winding observable is
+$\sum_y p_y\sum_x A_{(x,y),1}$, where $p_y\ge0$ and $\sum_y p_y=1$ (transpose the axes in direction two). To prove this formula, follow a straight winding line down through the reductions. Connector terms telescope and, for any common offset, consecutive intervals concatenate into one period. The longitudinal offset drops out. The transverse tent averages send a probability vector to a probability vector, including at the unequal step.
+
+In an orthonormal complex Fourier basis only momenta $(0,j)$ contribute, with matrix element $w_j=\sum_y p_y e^{2\pi i j y/N}$, so $w_0=1$ and $|w_j|\le1$. These link directions are already orthogonal to gradients. For each colour the two directions have disjoint transverse subspaces and independent constant coordinates. In each such subspace the squared-frequency matrix at $\alpha=1$ is a diagonal matrix with entries $a_j=4N^2\sin^2(\pi j/N)$ plus one outer product. Its lowest eigenvalue $\lambda\in(0,1]$ satisfies the rank-one equation
+\[
+ \frac1\lambda=1+\sum_{j\ne0}\frac{|w_j|^2}{a_j-\lambda}
+ \le 1+2\sum_{j\ge1}\frac{1}{15j^2}
+ =1+\frac{\pi^2}{45}<\frac54.
+\]
+Here one first tests the constant coordinate for the upper bound and then takes its Schur complement. The unaffected nonconstant frequencies are at least four. Thus $\lambda>4/5$ uniformly, even without a priori control of the operator norm of $B$. The norm estimate in Lemma~\ref{deriv} is still useful for trace and differentiation bounds.

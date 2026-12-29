@@ -1,0 +1,385 @@
+\section{Eliminating one group of short scales at a time}\label{sec:mixed}
+This appendix adapts the local integration in Section 2 of [A]. In this appendix $H$ is the unpinned operator $\LL_{x,0}/x$ and $t$ is time for $H$. We first work in boxes whose three lengths lie in a fixed compact subinterval of $(0,\infty)$, with uniform spatial intervals. Appendix~\ref{sec:irregular} deals with the first unequal step and with boxes shrinking in all directions.
+Put $D=\sum_e C_e$, $q(U)=1-\tfrac12\tr U$, $K_a=H$. One takes the time aspect sufficiently small, then fixes $m=2^J$ sufficiently large. For the uniform argument all ratios can be taken equal to $m$.
+
+\subsection{The regular comparison needed from short scales}
+
+The spacetime measure is obtained by slicing the thermal trace at time spacing $ca$, with $1/c$ a fixed large power of two. Insert vertex gauge averaging at every slice. Its variables are spatial links on the slices and group elements on temporal links, with spatial endpoints on each step compared by temporal parallel transport. On a step the exact kernel, with $\Delta_{\rm grp}=-D$ and $V_0=4\sum_{p\ \rm spatial}q(U_p)$, is
+\[
+ K_{a,c}^{\rm step}=\exp\{c(a\Delta_{\rm grp}/2 - V_0/a)\}.
+\]
+Include temporal plaquettes when measuring curvature of the spacetime field. Products of the step densities have total mass $Z_a(x,y;t)=\Tr_{\rm phys}e^{-tK_a}$ for sides $x,y$ and time period $t$.
+
+For an integer ratio $n\ge2$, every output link joins anchors $nx$ and $n(x+e_i)$ in the coordinates of the input. For each spatial offset $s=(s_1,s_2,0)$ with $|s_j|<n$ for $j=1,2$, go from $nx$ to $nx+s$ in coordinate order, traverse $n$ links in direction $i$ and undo the corresponding connector at the far end. Average the quaternions with product weights
+\[
+ h_n(s_j)=\frac{(n-|s_j|)_+}{n^2}.
+\]
+Normalize the sum to a unit quaternion, using the straight product at a zero. Reversed links are inverses. Denote this map by $Q_n$. The map respects gauges at anchors, commutes with reflections in coordinate planes through retained sites and has a collar of $n-1$ input cells in the spatial directions and no temporal collar. For a sequence of ratios the collars telescope to one less than the total ratio. A plaquette depending only on links inside a closed cell with such a collar is measurable in that closed cell, including all coordinates on the boundary.
+
+Choose a sequence $n_i=m$ and spacings $z_0=a$, $z_{i+1}=n_i z_i$ compatible with the periods (temporal spacing $c z_i$). Write $U^i$ for the blocked field, $N_i=xyt/(c z_i^3)$ for its site count, and
+\[
+ \delta_i=z_i^{49/100},\qquad
+ \mathcal A_j=\{d((U^i)_p,I)<\delta_i\text{ for every }p,\ 0\le i\le j\}.
+\]
+We call the single-scale condition regularity. The fixed exponent gives a margin over typical fluctuations of order $\sqrt{z_i}$. Write $W(U)=\sum_p q(U_p)$ on all spacetime plaquettes. The two statements used from the scale comparison are as follows.
+
+\begin{prop}\label{prop:mixedactions}
+Take $m$ large enough and then the last spacing $z_j$ sufficiently small. Assume all last side counts are multiples of 32. The unnormalized density $p_j$ of $U^j$ with $\mathcal A_j$ imposed obeys, on its regular domain,
+\[
+ \big|\log p_j(U)-N_j A_j+S_j(U)\big|\le C N_j z_j^4 .
+\]
+Here $A_j$ is independent of the periods for a given $a$ and fixed initial string of ratios. The trial action $S_j$ is gauge invariant, of the local polynomial form below, and
+\begin{equation}\label{eq:mixedcoercive}
+ S_j(U)\ge c_1 W(U)/z_j-CN_j,\qquad
+ |S_j(U)|\le CN_j\quad\text{if all }d(U_e,I)\le\sqrt{z_j}.
+\end{equation}
+
+Under the true normalized measure and for every fixed $0<\rho\le1$, every specified collection of $k$ distinct closed tiles in one of the tilings at level $i$ defined below has probability at most
+\[
+ \exp(-c_\rho k z_i^{-1/50})
+\]
+of all failing the plaquette threshold $\rho\delta_i$ in their inner cubes. In particular the probability of at least one failure over all plaquettes at all levels $i\le j$ is bounded by $C_\rho N_j e^{-c_\rho z_j^{-1/50}}$, after possibly reducing the allowed last spacing.
+\end{prop}
+
+\begin{prop}\label{prop:mixedreconstruction}
+On the fiber of a regular parent at $z_{i+1}$ there is a local chart of free real coordinates $y$ on a fixed product cube and independent internal Haar gauges. It includes all regular preimages. The input trial density $e^{-S_i}$ times the Jacobian, integrated on this whole cube, has logarithm
+\[
+ N_{i+1} A_{i,i+1}-S_{i+1}(U^{i+1})+O(N_i z_i^4)
+\]
+for a period-independent constant $A_{i,i+1}$. Restriction to regular children satisfies the same estimate. Reconstruction of each link uses only variables and parent data within a bounded number of parent cells. The normalized cube density is proportional to $\exp[-E(y;U^{i+1})/z_i]$, with a bounded number of coordinates per site and
+\[
+ \nabla_y^2 E\ge c_1 I,\qquad
+ \sup_l \sum_k e^{\eta d(l,k)}\sup_y|\partial_l\partial_k E|\le C .
+\]
+Here $d$ is graph distance in parent cells, using zero between labels at the same cell. If two regular parents agree out to distance $D$ from coordinate $l$, their $l$th derivatives at the same free variables differ by at most $C e^{-\eta D}$. All constants are uniform over the sequence and over the regular parents.
+\end{prop}
+
+
+The proofs are simultaneous. With the lower bound on physical lengths the shortest side count at any spacing $z$ is at least $c_0/z$. This makes all exponentially small winding errors acceptable after multiplication by the number of sites. We will need an error of order $z^4$ per site, uniformly in the number of sites.
+
+\subsection{Short-time expansion uniform on the microscopic slice}
+
+The short step admits a local approximation on small temporal plaquettes. Let $s\le c$ be the step length in lattice units and let $M$ be the number of links of its spatial slice. For endpoints $A,B$ with all link distances below a fixed small radius, use the trial kernel
+\[
+ P_{a,s}=(16\pi^2)^M(2\pi a s)^{-3M/2}
+  \exp\left[-E_s(A,B)/a+\sum_{j=0}^3 a^j b_{j,s}(A,B)\right].
+\]
+Here $E_s$ is the minimum of the integral of $|\dot U|^2/2+V_0(U)$ for the given endpoints. The factor $16\pi^2$ is the volume of the radius-two sphere. We will use the pointwise estimate, at $s=c$,
+\begin{equation}\label{eq:mixedshort}
+ |\log(K_{a,c}^{\rm step}/P_{a,c})|\le CM a^4 .
+\end{equation}
+The classical and all four remaining coefficients are sums of rooted gauge-invariant contributions with exponential decay in spatial diameter, including derivatives through any one fixed order. On a torus one may evaluate the covering-lattice prescription on a periodic field up to error $CM e^{-c_1/a}$ in the coefficients.
+
+Here are details of the approximation and the estimates on which its locality rests. Give each face term of $V_0$ an independent complex multiplier bounded by $D_0$, fixed large. Use $U_e(sv)=A_e\exp X_e(v)$ on $0\le v\le1$ with $Y_e=\log(A_e^{-1}B_e)$. Subtract $vY_e$ and solve the Euler equation by the Dirichlet inverse of the second derivative. On the ball of radius $R$ in the maximum of the linkwise $C^1$ norms the geodesic nonlinearity has Lipschitz bound $CR^2$, since normal-coordinate Christoffel symbols vanish at zero. The potential term has size and derivative $Cs^2D_0$ by bounded incidence. Take $R$ small and then $c$ small. The contraction gives a solution analytic also on fixed complex neighborhoods of the real endpoint data, and
+\[
+ \|X-vY\|_{C^1,\infty}\le C D_0 s^2,qquad
+ \|X(v)-vY\|_\infty\le C D_0s^2 v(1-v).
+\]
+Indeed the geodesic part vanishes identically at $vY$. The endpoint factors follow from the $C^1$ bound and the two boundary conditions. For real physical multipliers every minimizer is in this branch. Existence follows by weak compactness in the finite product and the squared velocity bound. Replacing one link by its shortest arc bounds its integrated squared speed in $v$ by $d(A_e,B_e)^2+32s^2$. Its acceleration in the covariant equation is $O(s^2)$, giving the uniform $C^1$ bound.
+
+Put $\sigma=\sum_e d(A_e,B_e)^2/2$. First variation gives $\partial_s E_s+|\nabla_B E_s|^2/2=V_0(B)$ and the gradient of $E_s-\sigma/s$ on each link is $O(D_0 s)$. With $\mathcal T=\partial_s+\nabla_B E_s\cdot\nabla_B$, take solutions by integration along the classical paths from value zero at time zero,
+\[
+ \mathcal T b_{0,s}=-\tfrac12(\Delta_{\rm grp} E_s-3M/s),\qquad
+ \mathcal T b_{j,s}=\tfrac12\left(\Delta_{\rm grp} b_{j-1,s}
+        +\sum_{i+k=j-1}\nabla b_{i,s}\cdot\nabla b_{k,s}\right)
+       \quad(1\le j\le3).
+\]
+For $b_0$ use $\Delta_{\rm grp}\sigma-3M=O(\sum_e |Y_e|^2)$ and the intermediate endpoint bound $|X_e(v)|\le Cv$. The other piece of $\Delta_{\rm grp} E_s-3M/s$ is $O(MsD_0)$ by Cauchy bounds in the endpoint chart. Each further integration and differentiation on a smaller chart gives a bound for $s^{-j} b_{j,s}$ polynomial in $M$. The paths stay in the required charts by the factor $v(1-v)$, so a fixed finite number of such shrinkings suffices.
+
+Exponential localization follows by expanding in the face multipliers. A nonconstant monomial must be supported on a connected family of faces meeting along links, because with other multipliers zero the path equations and transport recursions split additively over the components. The same holds with a specified root for an individual link or face contribution to the classical action. A coefficient of degree $k$ can therefore be computed on at most $4k+O(1)$ links and bounded by $C(1+k)^p D_0^{-k}$ after factoring out $s^j$ for the $j$th coefficient at quantum orders. The number of connected multisets touching a given link is at most $C_0^k$ by traversing a spanning tree and assigning positive multiplicities. Choose $D_0>C_0$ sufficiently large at the outset. For the classical action keep the kinetic energy of each link and the magnetic energy of each face at the initial vertex of that link or face, including their dependence on the stationary path. This choice gives a positive assignment at quadratic order and is used throughout. The transport terms can distribute each monomial among its participating sites. Face-independent terms are single-link terms. Gauge invariance holds term by term since the face multipliers are arbitrary. Fixed derivatives in a smaller chart preserve exponential summability by Cauchy bounds. Clusters that wrap around a period have size at least $c_1/a$, which proves the covering prescription claim. After inserting temporal transports these are gauge-invariant spacetime terms, since the two transported endpoints transform together.
+
+Substitution in the heat equation now bounds the residual divided by $P_{a,s}$ by $CM a^4s^3$, using the one-link derivative bounds $O(s^j)$ just obtained. To justify the pointwise comparison, kill the paths on first leaving a product of fixed balls of radius $R_1$ about their initial points, inside the endpoint chart. The ratio of the killed evolution to $P_{a,s}$ solves the transformed equation with the indicated residual and drift $-\nabla\sigma/s+O(s+a)$ per link. Start this argument at time $\epsilon>0$ with ratio one and Dirichlet boundary, then let $\epsilon$ decrease to zero. At fixed volume $P_{a,\epsilon}$ restricted to these balls converges weakly to the point mass at the initial point by the Gaussian normalization, the action estimate $E_\epsilon=\sigma/\epsilon+O(M\epsilon)$ and the first transport equation. The limit is the killed heat kernel.
+
+The lower survival probability must be multiplicative in the number of links. In the transformed process run backwards from the specified endpoint, the radial distance $R_e$ to $A_e$ has noise coefficient $\sqrt a$. The radial noises may be taken independent, since their joint bracket is the identity times elapsed time. Before exit, and on $R_e\in[R_1/2,R_1]$, the outward drift is at most $C(a/R_1+c+a)$, using the sphere radial Laplacian and dropping the inward $\sigma$ drift. For precision, define one smooth radial test equal to the distance in this annulus and choose the unit radial direction there for the noise, extending it by any measurable unit direction elsewhere and after stopping. The scalar noises obtained from the independent driving noises in this way are a Brownian vector by the martingale characterization. If the starting distances are at most $R_1/4$, the last passage through $R_1/2$ before a first exit in a coordinate would require oscillation of its Brownian motion at least $R_1/(4\sqrt a)$ for sufficiently small $c,a$. The probability of no such oscillation in any coordinate is at least
+\[
+ (1-C e^{-c_2/(ac)})^M .
+\]
+This gives the needed survival factor by Feynman--Kac, uniformly in the terminal cutoff $\epsilon$, even when $M$ is arbitrarily large.
+
+For the true interacting bridge the analogous survival estimate follows by conditioning. The conditional density of a single link path given all others differs from the free bridge by a weight of log oscillation at most $16c/a$. On each half interval the free bridge is dominated by free Brownian motion times $C\exp(Cd(A_e,B_e)^2/(ac))$ by the one-link heat kernel bounds and reversal. The Brownian maximum has Gaussian tails by the exponential martingale inequality in the ambient coordinates on the sphere. Shrink the endpoint radius and then $c$. Each conditional probability of exit is at most $C e^{-c_3/(ac)}$. Requiring the links to remain in their balls successively gives a lower bound $(1-C e^{-c_3/(ac)})^M$ for the full bridge. Its killed mass is thus within $CM e^{-c_4/(ac)}$ in logarithm of its true mass. The residual estimates and both survival bounds prove \eqref{eq:mixedshort}.
+\subsection{Linear averaging without a time offset}
+
+The purpose of the following linear analysis is to bound the classical field on the finer lattice with prescribed coarse links. The estimates must hold for a whole product of blocking ratios with a single constant. Removing the time offset also means that the coarse spatial curl is evaluated at an individual time. For this reason we retain the exact harmonic interpolation in time.
+
+Let $K$ be the ratio of output spacing to microscopic spacing, $h=1/K$. Measure spatial positions in output spacings and times in output time steps. The linearized output is, up to a gradient on the output, given by a spatial tent at ratio $K$ and an average down a segment of $K$ links. Indeed a connector contributes a difference of two identically defined scalar functions at its ends. Spatial tents compose by adding independent uniform digits in mixed radices and subtracting a second such sum, since the tent is the difference law of two independent uniform integers. Straight segments concatenate under the same composition. For temporal components the segment average integrates over one time step. All statements about gradients here refer to the linearized Abelian problem in each of the three color coordinates.
+
+The connector gradient does not change a minimum, or the curvatures of its minimizer. The map including connectors takes input gradients to gradients of the values at the anchors. Arbitrary output gradients are therefore available by adding input gradients. For the averaging rule without connectors the scalar function is first spatially tent-averaged at each retained time, and this scalar average is onto by its nonzero unaliased multiplier below. The feasible sets for the two constraints consequently coincide modulo input gradients.
+
+On a temporal interval between retained planes write $v\in[0,1]$ and let $X(v)$ be the pair of spatial link angles divided by $h$. The temporal angles can be redistributed along each time line by a linear gauge transformation vanishing at the endpoints, so their total $b$ is constant as a density in $v$. Put
+\[
+ E=\partial_v X-d_h b,\qquad W=\operatorname{curl}_h X,
+\]
+where $d_h$ and the curl use spatial forward differences divided by $h$. Minimization on every microscopic slab and then over the shared endpoints is exactly minimization of
+\begin{equation}\label{eq:slablinear}
+ \tfrac12 h^2\int_0^1\sum_x
+         \left(c^{-1}|E(x,v)|^2+c|W(x,v)|^2\right)\dd v.
+\end{equation}
+Here $x$ runs through the fine spatial sites. This is the microscopic second-order action multiplied by $K$ as required by rescaling its prefactor $1/a$ to $1/(K a)$. For instance the quadratic term in $4q(\exp A)$ is $|A|^2/2$, and a fine spatial circulation is $h^2 W$. In the kinetic term the time coordinate on a microscopic slab is $c v/h$ up to a translation. Thus the same expression applies regardless of how the intermediate time planes were chosen.
+
+\lead{The Fourier problem involves spatial aliases only.}
+Use spatial link-midpoint phases for both lattices. Write $\theta\in[-\pi,\pi]^2$ and $\tau\in[-\pi,\pi]$ for the output frequencies. For spatial aliases use $k=\theta+2\pi j$, $-K/2\le j_i<K/2$ if $K$ is even and $j=0$ for $K=1$. For each such alias define
+\[
+ q_i=2\mathrm{i}h^{-1}\sin(h k_i/2),\quad p=|q|,\quad D=e^{\mathrm{i}\tau}-1,
+ \quad r_i=\frac{\sin(\theta_i/2)}{K\sin(h k_i/2)},\quad m_j=r_1^2 r_2^2.
+\]
+Use removable limits where needed. Let $Y_j=(X_j(0),b_j)$, $g_j=(q_1,q_2,D)^{\mathsf T}$, $L_j=m_j\operatorname{diag}(r_1,r_2,1)$. Then
+\[
+ LY=\sum_j L_j Y_j=B,\qquad
+ L_j g_j=m_j (2\mathrm{i}\sin(\theta_1/2),2\mathrm{i}\sin(\theta_2/2),D)^{\mathsf T} .
+\]
+The two factors $r_i^2$ come from the two spatial tents. Summing the fine spatial link phases relative to the output midpoint gives the signed factor $r_i$. These formulas use unit-amplitude Fourier waves, so no further factor of $K$ enters the sum.
+
+At given endpoints decompose $X_j(0)=X_L+X_T$ along $q$ and orthogonally to $q$. The longitudinal part is linear in time, and the transverse part solves the oscillator equation with frequency $cp$. The solution and twice its energy, with $K_j$ denoting the matrix of the latter, are
+\begin{align}
+ X_j(v)&=(1+vD)X_L+ S_p(v)X_T,\qquad
+ S_p(v)=\frac{\sinh(cp(1-v))+e^{\mathrm i\tau}\sinh(cpv)}{\sinh(cp)},\\
+ Y_j^*K_jY_j&=c^{-1}|D X_L-q b_j|^2+
+ \frac{2p(\cosh(cp)-\cos\tau)}{\sinh(cp)}|X_T|^2 .
+\end{align}
+The second line follows by integrating the oscillator energy by parts. The formula extends at $p=0$ since the difference between the two interpolation factors is $O(p^2)$, and the transverse coefficient differs from $|D|^2/c$ by $O(p^2)$. These cancellations remove the apparent singularity of the projectors.
+
+\lead{A gauge choice gives a uniformly invertible reduced system.}
+Write $M=(m_j)_j$ and take $g$ and $K_{\rm el}$ block diagonal with blocks $g_j$ and $K_j$. Solve
+\begin{equation}\label{eq:linearsaddle}
+ \begin{pmatrix}
+ K_{\rm el}+g g^*&L^*&-gM^*\\
+ L&0&0\\
+ -M g^*&0&M M^*
+ \end{pmatrix}
+ \begin{pmatrix}Y\\ \lambda_0\\ f\end{pmatrix}
+ =
+ \begin{pmatrix}0\\ B\\ 0\end{pmatrix}.
+\end{equation}
+The scalar $f$ eliminates the component of $g^*Y$ in the range of $M^*$. The remaining penalty is the squared norm of its projection on $\ker M$. It can be set to zero by minimizing $\|Y\|^2$ along $g\ker M$, which affects neither the constraint nor the action. Thus the solution gives the actual minimum.
+
+To see uniform invertibility, keep the unaliased variables $Y_0,\lambda_0,f$ and eliminate every $Y_j$ with $j\ne0$. Put $a_j=1+|j|$ and $w_j=\prod_{i=1}^2(1+|j_i|)^{-2}$. On those aliases $p\asymp a_j$ and $|m_j|+\|L_j\|\le Cw_j$. The matrix $K_j+g_jg_j^*$ has eigenvalues $p^2+|D|^2$ and $(p^2+|D|^2)/c$ on the longitudinal-temporal pair, and its transverse eigenvalue is comparable to $a_j$. The term $g_j m_j f$ is entirely in the first pair. Consequently
+\[
+ Y_j=(K_j+g_jg_j^*)^{-1}(g_j m_j f-L_j^*\lambda_0),\qquad
+ |Y_j|\le C w_j a_j^{-1} (|f|+|\lambda_0|).
+\]
+The summands in the reduced system are bounded by $C w_j^2$. It therefore converges uniformly as $K$ increases to the system with all aliases, $q_i=\mathrm{i} k_i$ and $r_i=2\sin(\theta_i/2)/k_i$.
+
+The reduced system has no kernel at any real frequency, including for the limiting problem. In a homogeneous solution the constraint, the first row and the last row imply that the energy and the remaining penalty vanish. At nonzero output frequency this gives $Y=g u$ with $M u=0$ by the constraint. At zero output frequency the constraint fixes $Y_0=0$, since the other scalar multipliers vanish, and one may take $u_0=0$. In either case $\|Y\|^2=\langle u,g^*Y\rangle=0$. Hence $f=0$, and $L_0$ invertible implies $\lambda_0=0$. The bounds on the eliminated aliases justify the sums in this argument. Compactness of the frequency domain and uniform convergence give the uniform inverse bound.
+
+\lead{Exponential locality holds even at the endpoint times.}
+Continue the coefficients analytically, replacing adjoints by the transpose at negative frequency with opposite alias. For $j\ne0$ choose the square root of the continued $p^2$ with positive real part. Its real part is at least $c_0 a_j$ and its imaginary part is bounded by $C|\operatorname{Im}\theta|$ on a sufficiently small fixed strip. This follows from the sine formula, since changes of $q_i$ there are $O(|\operatorname{Im}\theta|)$. The bounds on the projectors and on the two inverse blocks persist, and $|S_p|+|S_p'|/|p|\le C$ there by the hyperbolic formulas. The unaliased matrix and interpolation are regular by the cancellations at $p=0$. The reduced matrices are uniformly bounded on the strip and hence their inverses are uniformly bounded on a smaller strip by Cauchy's estimate and the real inverse bound. As a result both $E_j(v)$ and $W_j(v)$ have row bounds $Cw_j$ on that strip for the map from $B$. These bounds hold up to each one-sided time endpoint.
+
+The sum over aliases is absolutely convergent. At fixed offsets in an output cell, restoring the Fourier phases gives periodic symbols in the output frequencies by relabeling the aliases. In using midpoint phases one includes the phases of the centers of both the input and output links. Integer reciprocal shifts that change a midpoint sign then also change the corresponding component sign in the Fourier formulas. Shifting the Fourier contours gives exponential decay of the coefficients in output-cell distance, uniformly in $K$ and $v$. The formulas also give the periodic versions by periodization.
+
+\lead{Two local estimates will control the nonlinear steps.}
+Denote by $T_{r,R}$ the linear minimizing lift from spacing $R$ to spacing $r$ at the given microscopic cutoff. It is obtained by minimizing to the microscopic field and averaging back to $r$. Such lifts compose modulo gradients since a constrained minimum remains minimal for its intermediate constraints. A circulation kills the ambiguity. For a plaquette $p$ at $r$ in an output cell $X$ at $R$,
+\begin{equation}\label{eq:mixedlift}
+ \sum_{e} e^{\gamma d(X,e)}
+    |(\operatorname{curl}T_{r,R})_{p,e}|\le C(r/R)^2.
+\end{equation}
+Indeed the spatial circulation is $(r/R)^2$ times a spatial average of $W$ at the specified retained time. The temporal one uses the average of $E$ along a segment and an interval of that length, with the same prefactor. This follows by telescoping the fine circulations and averaging with the tents. All sampled sites remain a bounded number of output cells away.
+
+Assign to each output root $X$ the positive quadratic form $F_X$ given by \eqref{eq:slablinear} on its half-open cell, summed over the three colors and evaluated at the minimum. The coefficient bounds are uniformly exponentially summable because of the factor $h^2$ on $K^2$ spatial sites. These forms vanish on gradients. For a unit face $p$ at $X$ they obey
+\begin{equation}\label{eq:mixedlower}
+ |(\operatorname{curl} A)_p|^2\le C\sum_{Y:\ d(X,Y)\le C'} F_Y(A,A).
+\end{equation}
+For the spatial face let $J(v)$ be the spatially tent-averaged flux at time $v$ through the corresponding unit square. It has weights on $W$ of sum one and maximum $h^2$. Its derivative is a boundary integral of $E$ with total absolute weight at most four. The maximum weight of a fine edge is $O(h^2)$ because each side has at most $K$ shifts placing it on that edge, each with weight at most $h^2$ and line element $h$. Thus
+\[
+ |J(0)|^2\le C\int_0^1 (|J|^2+|J'|^2)\dd v
+ \le C \int_0^1 h^2\sum_{\text{nearby sites}}(|W|^2+|E|^2)\dd v .
+\]
+For a temporal face use the weighted integral of $E$ directly, with the same edge-weight bound. The estimates prove \eqref{eq:mixedlower}. They also show that grouping the positive forms in nested half-open cells gives exactly the assignment for the product ratio, with the prescribed rescaling.
+
+\subsection{A local chart for every integer ratio}
+
+A local inverse on each constrained fiber is essential for measurable observations at individual times. A small change in distant data cannot be neglected merely because a reconstructed link changes by a small amount. We choose the free coordinates so that a given fine link depends on a strictly bounded set of them and on a strictly bounded set of parent links.
+
+Take the ratio $n=m$ and assume the output side counts are even. Color its vertices black and white according to the parity of their coordinate sum. At each black anchor reserve the six incident fine links, oriented outwards. Only coarse links incident to that black anchor can use a reserved link, since a connector changes each coordinate by less than $n$ and the shifted straight segment can meet an anchor only if its transverse offsets vanish. Each output link has one black endpoint. Thus the equations for the reserved links split into independent systems on the black stars.
+
+An explicit forest fixes the internal gauge without touching any reserved link. Use half-open cubes based at the anchors. In a white cube connect every nonanchor vertex by reducing nonzero coordinates in fixed order to reach its white anchor. In a black cube each nonanchor vertex advances in the first coordinate to the adjacent white cube and then follows that cube's rule. Each step stays off the black anchors. The resulting oriented paths terminate in at most $4n$ steps, forming the required forest. Set the forest links to the identity. Successive Haar integrations show that the remaining links have product Haar measure before imposing the output and the discarded gauges are independent Haar variables at nonanchors.
+
+The derivative on a black star is explicit. In a flat local frame write $v_{\pm i}$ for its fine outgoing variations and $d_{\pm i}$ for the six coarse outgoing variations. The linearized rule is
+\begin{equation}\label{eq:starinteger}
+ \begin{aligned}
+ C_0&=\sum_{j=1}^2\frac{n-1}{2n^j}(v_{+j}+v_{-j}),\\
+ d_{\pm i}&=\frac{n+1}{2n^2}v_{\pm i}
+            -\frac{n-1}{2n^2}v_{\mp i}+C_0\quad(i=1,2),\\
+ d_{\pm 3}&=\frac1{n^2}v_{\pm 3}+C_0 .
+ \end{aligned}
+\end{equation}
+For a spatial direction the straight segment reaches the star only for zero transverse displacement, of probability $1/n$. The probability of nonpositive longitudinal offset is $(n+1)/(2n)$, and of strictly negative offset $(n-1)/(2n)$. This gives the first two terms with the crossing signs. For a time direction both spatial offsets must vanish. A connector uses the indicated outgoing edge if the preceding offsets vanish and the offset in that direction has the specified sign. The far connector cannot reach the black anchor. Reversed paths give the same outgoing formulas at a negative direction. Quaternion normalization has identity derivative on tangential variations at the identity. On antisymmetric spatial pairs the multiplier is $1/n$ and on symmetric pairs the matrix is $I/n^2$ plus a rank-one matrix with nonzero eigenvalue $1-1/n^2$. The temporal diagonal block is $I/n^2$. The entire system is therefore invertible with constants depending only on the fixed ratio.
+
+For prescribed output $B$ use the following reference field. Inside a half-open cube set internal links to the identity. Across a face between cubes use the corresponding output link. Then put this reference in the forest gauge by a transformation equal to the identity at all anchors. For all unreserved nonforest edges take free coordinates $y_e$ by left exponential multiplication from these references. Take analogous variables on the reserved links, with the outgoing orientation. When the output plaquettes are close to the identity the star systems can be solved on a fixed product neighborhood of zero in the free variables. To check this, in a neighborhood of a star first make the coarse links close to the identity by transport on a tree. This is possible to within a constant times the largest nearby plaquette distance by filling the tree loops. The same is then true of the fine reference in this local frame, including the forest adjustment. The star equations at zero have a residual of the same order, the derivative is close to \eqref{eq:starinteger}, and all fixed-order derivatives are uniformly bounded as the sums of quaternions stay away from zero. The implicit function theorem on the six-link system gives a unique small solution, with bounded derivatives of every fixed order on a smaller fixed neighborhood.
+
+Every sufficiently regular fine field producing $B$ appears in this chart. In forest gauge each fine link represents a bounded path between its two root anchors. Compare it to the reference path. Each output link along the latter is a normalized average of fine paths that differ by loops of bounded filling area. A bound $\delta$ on every fine plaquette therefore makes the difference of the two transports at most $C_n\delta$, using the lifted paths on the cover. In particular all chart coordinates including the eliminated ones are $O_n(\delta)$. The change of variables to prescribed outputs has a product of six-link star determinants relative to Haar volume, since one can first vary the reserved links keeping the actual unreserved links fixed. Passing to the free coordinates at fixed output adds the one-link exponential volume densities. All these factors are smooth, nonvanishing and local with bounded fixed derivatives on a sufficiently small cube. Restoring Haar gauges to a reconstructed link uses only the gauges at its ends. The entire chart is gauge covariant. Extend the anchor transformation constantly in each half-open cube before fixing the forest. After forest fixing the residual frame at a vertex is the transformation of its forest root. Thus the free variables rotate by sitewise adjoints. We take product cubes in real coordinates strictly inside the above chart. Their lack of rotation invariance is immaterial for estimates on the full cube. For a smooth cutoff used in the expansion we use radially symmetric cutoffs on the three-vectors.
+
+\subsection{The list of local interactions}
+
+We construct the trial actions as finite lists, passing only Taylor coefficients from one spacing to the next. On the covering lattice fix the coordinate-ordered tree of shortest paths from each root $x$. For each nontree link $e$ write $\chi_{x,e}$ for the logarithm of the loop from $x$ to the initial point of $e$, across $e$, and back along the tree. Use a smooth conjugation-equivariant radial cutoff of the logarithm outside a smaller injectivity ball. The individual variables rotate at the root. For a field with plaquette distances at most $\delta$,
+\[
+ |\chi_{x,e}|\le C(1+d(x,e))^2\delta .
+\]
+This follows by filling the path in its tree box. Each fixed derivative has a polynomial bound in the distance by path length. Apply these rules to periodic repetitions when evaluating the following list on a torus:
+\begin{equation}\label{eq:mixedpolynomial}
+ S(U)=\sum_x\sum_{j=0}^4 z^{j-1}\sum_{k=2}^{10-2j}
+       F_{j,k,x}\big[\chi_x(U)^{\otimes k}\big].
+\end{equation}
+The coefficients are tensors on the nontree links and their three real components. They are translation covariant and invariant under simultaneous color rotation. We require
+\[
+ \sup_x\sum_{e_1,\ldots,e_k} e^{\alpha\max_i d(x,e_i)}
+       |F_{j,k,x;e_1\cdots e_k}|\le C
+\]
+with one positive exponent $\alpha$ for all spacings. The quadratic coefficient at $j=0$ is $F_x$ from \eqref{eq:mixedlower}, evaluated on the linear tree representative with the tree links zero. If $\pi_x A$ denotes the field of linear tree circulations, it differs from $A$ by a gradient. Thus $F_x(\pi_x A,\pi_x A)=F_x(A,A)$.
+
+A local Taylor rule explains the choice of degrees. For a gauge-invariant contribution rooted at $x$ with exponential dependence and fixed-order derivative bounds, take a box of radius $R=C_0\log(1/z)$ on the cover about $x$. Use the tree based there and set all exterior links and links crossing the boundary to identity in this frame. On this box nontree angles are bounded by $C(1+R)^2 z^{49/100}$, and the new field is still in any fixed small-plaquette neighborhood for sufficiently small $z$. The rooted contribution changes by $O(e^{-c_1 R})$ if it is exponentially insensitive to changes outside the box. Expand in the nonzero tree coordinates about zero. The constant term goes into the scalar normalization and the linear term vanishes by color symmetry. At order $j$ the omitted Taylor degrees and restored coefficient tails cost per root at most
+\[
+ C z^{j-1}\big((1+R)^2 z^{49/100}\big)^{11-2j}
+           + C z^{-1}e^{-c_1 R}\le C z^4 .
+\]
+Here $j-1+(49/100)(11-2j)>4$ for the finite list, and $C_0$ is sufficiently large. A fixed multiplier on the threshold changes only constants. The derivative locality needed for this rule holds for the slab expansion by its connected face series. It gives the initial list, with the assigned quadratic part as above. We next verify the same locality for each constrained integration and the uniform bounds on the propagated tensors.
+
+\subsection{A single integration over a fiber}
+
+At first suppose the input list is bounded in the stated exponential norm, with the quadratic term prescribed. The free-coordinate energy before the terms of positive order in $z$ is the $j=0$ part of \eqref{eq:mixedpolynomial} without $z^{-1}$, composed with the star reconstruction. Denote it by $E_0(y;B)$ in this subsection only. The following estimates hold on a fixed cube $\|y\|_\infty\le d_0$ for all sufficiently small output plaquette distances.
+
+\lead{Uniform constrained convexity.}
+At identity the $y$ Hessian is bounded below by a positive constant. Indeed the first derivative of the input vanishes and the linearized energy controls squared curls by \eqref{eq:mixedlower}. A linear variation with zero output in the forest chart has free coordinates bounded in squared norm by a constant times the sum of squared fine curls. To see this, close the representative path for each free link using the output paths as in the argument for admissible preimages, now applying the linear rule and the zero output constraint. The number of filling faces and their overlap are bounded at the fixed ratio. This proves the claim on the trivial background.
+
+To pass to nontrivial holonomies we use localization. For a symmetric exponentially decreasing matrix use a square partition of unity by translates of smooth windows of radius $R_0$ in graph distance. The sum of the squared differences of the windows at two sites is at most $C d(i,j)^2/R_0^2$, by scaling a fixed bump and normalizing the translation sum of squares. The difference of the quadratic form and the sum of its localized forms is at most $C R_0^{-2}\|v\|^2$, by the absolute row sums with two powers of distance. Inside a doubled window a tree gauge brings the output and the reference close to the identity for sufficiently small curvature. The row sum error from terms reaching beyond the doubled window is exponentially small in $R_0$. Thus first taking $R_0$ large, then the plaquette bound small, preserves the positive lower bound at $y=0$. The same reasoning works on all tori in question once the last spacing is sufficiently small. The uniform third derivatives in row sum extend the gap over a fixed small cube. Terms of order $j\ge1$, and the log chart volume term with multiplier $z$, preserve it for sufficiently small $z$. This also proves the Hessian bound in Proposition~\ref{prop:mixedreconstruction}.
+
+\lead{Interior of the regular domain.}
+The gradient of $E_0$ at zero is bounded per coordinate by $C_n\max d(B_p,I)$, by comparing the rooted terms in local tree frames with their zero gradient at identity and summing exponential tails. A positive gapped matrix with exponentially summable rows has an inverse with exponentially summable rows, uniformly here. Indeed conjugation by $e^{\eta d(x,\cdot)}$ changes the matrix by $O(\eta)$ in operator norm by row and column sums. Bound the conjugated inverse for sufficiently small $\eta$, infer exponential bounds on entries and sum at a smaller exponent. On the cover use truncated conjugating weights before taking the limit. Freezing the Hessian in the equation $\partial_y E_0=0$ thus gives a contraction in supremum norm near zero, with a solution $u(B)$ of size $C_n\max d(B_p,I)$ componentwise.
+
+The stationary fine plaquette distances are bounded by
+\begin{equation}\label{eq:mixedmargin}
+ C n^{-2}(nz)^{49/100}
+     +C_n(nz)^{98/100}(1+|\log z|)^4+C_n z^5 .
+\end{equation}
+To see this evaluate the logarithm of the fine plaquette in its reconstructed frame on the cover and expand through first order by the local Taylor rule. This vector transforms by the adjoint at the associated anchor, so choose the coarse tree at that anchor. At the trivial field its value is zero. Its linear derivative is the minimizing circulation of \eqref{eq:mixedlift}, independent of the chosen representative. The first term follows by summing the exponential estimate there against the quadratic growth of the tree path fillings. There is no ratio-dependent factor in this first bound, since the anchor for a fine plaquette lies within a bounded number of parent cells and \eqref{eq:mixedlift} is independent of the ratio. The second and third terms follow from the quadratic remainder and the tail, using the locality proved below. Choose $m$ large enough for the first term at this ratio to be below $z^{49/100}/4$, then $z$ sufficiently small for the other terms. A product ball of radius $c_n z^{49/100}$ about $u(B)$ in free coordinates is therefore inside the permitted regular region, by bounded local reconstruction derivatives. Conversely all its permitted preimages have coordinates of size $C_n z^{49/100}$ by the forest comparison.
+
+\lead{Quadratic coordinates and the integration error.}
+For brevity suppress $B$. The entire classical exponent can be made quadratic on the chart by
+\[
+ H(y)=2\int_0^1(1-t)\partial_y^2 E_0(u+t(y-u))\,\dd t,
+ \qquad w=H(y)^{1/2}(y-u).
+\]
+Then $E_0(y)=E_0(u)+|w|^2/2$. The derivative at $u$ has inverse bounded in row sum. Its change on the cube is bounded by $C_n\|y-u\|_\infty$ in row and column sums by the derivative estimates below. Shrink the cube so that the map is injective with uniformly bounded inverse derivative and image containing a smaller product ball. This follows by a contraction using the derivative at $u$. The negative log density in $w$ has, beyond the classical terms, the form
+\[
+ V(w)=\sum_{j=1}^4 z^{j-1} V_j(w).
+\]
+It includes the star and Haar factors and the forward log Jacobian of the quadratic coordinates. For that log Jacobian factor $H(y)^{1/2}$ out of the derivative, leaving half the trace of $\log H(y)$ and a trace logarithm near the identity. Extend each $w$ three-vector by a smooth radial cutoff equal to identity near zero with image in the smaller product ball. By further shrinking the initial cube if needed, its image under the change lies in the range where the cutoff is inactive, using the inverse chart first on a larger cube. Thus full integration on the fixed cube uses the same integrand as its image restriction. The derivatives of the extended $V$ on each coordinate are bounded by a fixed $C_n$.
+
+
+The error in these integrations is controlled in the logarithm independently of the volume. In the distribution proportional to $\exp(-|w|^2/(2z)-vV(w))$, $0\le v\le1$, each scalar coordinate, even conditionally on all others, has a density whose log derivative relative to the Gaussian is bounded by $C_n$. The likelihood ratio to the Gaussian of mean $C_n z$ and variance $z$ is decreasing, and the ratio to the one of mean $-C_n z$ is increasing. All quantiles lie between those two shifted quantiles. Every fixed absolute moment of order $p$ is thus at most $C_{p,n} z^{p/2}$. Furthermore the probability of a product ball $|w_l|\le c_n z^{49/100}$ for every $l$ is at least
+\[
+ \big(1-C_n e^{-c'_n z^{-1/50}}\big)^{C_n N_i}.
+\]
+This follows by imposing the scalar inequalities successively and using the conditional bound. By the interior margin and inverse bounds this ball lies inside the transformed regular region and the image of the fixed cube. Restricting either way costs at most $C_n N_i e^{-c'_n z^{-1/50}}$ in the logarithm. In particular we do not need a small total probability of failure on a large box.
+
+For the unrestricted Gaussian integral use
+\[
+ -\log \mathbb E_0 e^{-V}=\int_0^1 \mathbb E_v V\,\dd v,
+ \qquad \mathbb E_v(w_i P)=z\mathbb E_v(\partial_i P)
+                         -zv\mathbb E_v(P\partial_i V).
+\]
+Here the expectations are normalized and the identities follow by differentiation and integration by parts. Assign degree one to $w$ and two to $z$. Expand $V$ at zero through total degree seven, allowing a remainder of degree at least eight in expectation. The constant $V(0)$ is included once. Subsequent constants arise only from a pairing or an insertion differentiated at an already present coordinate. For each expectation of a nonconstant monomial, apply the second identity to one factor $w_i$. The first term preserves total degree and reduces the number of factors by two. The second increases total degree by at least one, after expansion of $\partial_i V$. Repeat until a constant remains or the total degree reaches eight. All constants are integer powers of $z$ through the third. The recursion has bounded length. The moment estimates and H\"older give a total remainder at most $C N_i z^4$ because in every new insertion the differentiated coordinate is already attached to the existing expression, so the absolute coefficient sums have only the original volume factor. This remains true for integral Taylor remainders by the derivative bounds below. Symmetrizing over the possible factors in the recursion makes the contractions explicit color pairings, preserving gauge covariance. Root the resulting extensive sums at their original input sites or at a diagonal block for a trace. Together with $E_0(u)/z$ these are the contributions to the next list after the local Taylor rule in $B$.
+
+\subsection{Locality and closure of the finite list}
+
+The one-step estimates must be uniform over all iterations. We give details of the three ingredients needed here, namely the estimates for operations on exponentially local functions, the order in which Taylor tensors depend on one another, and the decay of a product of diagonal linear maps.
+
+\lead{Local estimates for the operations.}
+For a kernel with finitely many marked indices, including a root when specified, take the maximum over one index held fixed of the sum over all others of the absolute suprema, weighted by $e^{\eta\operatorname{diam}}$. Here the supremum in each entry is over the permitted backgrounds and product cubes, and the diameter is measured in parent cells. In a connected contraction these norms are submultiplicative. To verify this, join the factors by a tree of shared indices, retain one prescribed index in the root factor, relax the other identifications in the absolute sum and sum from the leaves. The output diameter is bounded by the sum of input diameters. For the trace of a product keep a diagonal location as root. For derivatives of an extensive action of positive order one may instead hold one derivative index fixed. A bounded number of entries at each location changes only constants.
+
+An input term of radius $D$ in \eqref{eq:mixedpolynomial} uses paths of diameter at most $2D/n+C$ in the output cells by the local chart. Fixed derivatives and the count of possible roots when a path location is fixed cost at most a polynomial in $1+D$. Since $m>4$, the input weight with exponent $\alpha$ allows all these bounds at diameter exponent $2\alpha$ in output cells. The local constraint and chart Jacobian have finite range. Thus the needed estimates for the composed input, its Hessian and all fixed derivatives follow before the implicit operations.
+
+For the positive matrices above, the conjugation argument for inverse entries applies to $(H+vI)^{-1}$ with weighted row and column bound $C/(1+v)$ for $v\ge0$. Use the integrals
+\[
+ H^{-1/2}=\frac1\pi\int_0^\infty v^{-1/2}(H+v I)^{-1}\dd v,
+ \qquad \log H=\int_0^\infty\big((1+v)^{-1}I-(H+vI)^{-1}\big)\,\dd v .
+\]
+In the latter integral combine the terms by the resolvent identity for integrable decay. Multiplication gives $H^{1/2}$. For trace logarithms near the identity shrink the chart so the corresponding power series converges in the weighted norm. This is possible since the extra matrix has a factor $y-u$ and the differentiated square roots have uniform row and column sums. Differentiating inverses gives connected contractions with resolvents. Higher derivatives of the stationary point and of the inverse quadratic chart are found by differentiating their implicit equations. At each order the linear operator to be inverted is unchanged and the right side is a finite sum of products of lower derivatives. These arguments give the required bounds through any fixed order at a possibly reduced positive exponent, also for the supremum norms of the remainders. Existence of the same operations on bounded fields on the cover follows from the absolute row estimates. For instance an inverse on $\ell^2$ with these estimates also inverts on bounded inputs by absolute summation of the matrix identities. The local contractions defining the stationary point and inverse coordinates act in the supremum norm.
+
+Changes outside a box have exponentially small effects on the inner root even when the two backgrounds have different holonomies. This follows directly for the path and chart terms. For inverses use the resolvent identity to insert the difference and reserve half the decay for the distance to the changed terms. For the two stationary points first compare gradients at a common argument, then use the inverse of the averaged Hessian on the segment between the two arguments at fixed background. Positivity holds throughout that cube. The contraction for the inverse quadratic coordinates gives the same comparison. Differentiated identities give it for fixed derivatives. This justifies the local Taylor rule without needing a path of regular backgrounds between the two fields.
+
+On periodic fields these estimates compare a rooted contribution to its covering prescription up to $C e^{-c_1 P}$, where $P$ is the shortest side count in parent units. To see this, gradients of periodic sums are sums of the corresponding cover gradients, with the differentiated location held fixed. This follows by summing over the images of that location and translating the roots. Further derivatives sum over images of the other locations, so matrix operations on periodic arguments agree with periodization by uniqueness of the inverses and the implicit equations. In a trace or general contraction, fix the root lift and lift the other shared locations successively along a spanning tree. Any remaining identification that fails to close on the cover forces the sum of the diameters of the factors to be at least $P$. Reserve half the exponential for this length and perform the contraction bounds with the other half. The same proof works for convergent logarithm series and the subtracted resolvent integral. Here $P\ge c_2/z$ with constants depending on the fixed ratios and physical intervals, so even multiplying by $N_i/z$ is harmless. All torus scalar terms are taken from the cover with this error.
+
+Each rooted term produced by these operations is gauge invariant. Indeed the free coordinates of the forest chart transform by independent adjoints, and the gradient equations, inverses, positive square roots and radial cutoffs commute with these changes of frame. At a rooted trace retain the whole color block at a location, and in integration by parts sum the contracted color indices. Thus the tree coordinates of \eqref{eq:mixedpolynomial} are valid for the local Taylor expansion of the outputs. The chart has used a choice of black parity. Perform the expansion with each of the two parities and average the two resulting log expressions. They approximate the very same restricted integral with the stated uniform error, since all regular points are covered by either local chart and the full-cube integrals were used only to estimate the error. The average restores covariance under all translations. Scalar contributions then have one fixed constant per site. This procedure avoids any requirement of exact independence of the integrals on the two extended cubes.
+
+\lead{Closure in derivative order and in the exponential norm.}
+In an integration-by-parts term with input orders $j_i\ge1$, let $D_w$ be the sum of the original degrees in $w$, including each variable removed by differentiation at an attachment. Each Gaussian pairing or differentiated attachment contributes one $z$. A constant term at output order $j$ therefore has
+\[
+ j=1+\sum_i (j_i-1)+D_w/2 .
+\]
+In particular the number of derivatives of an order $j_i$ interaction needed for its contribution to degree $k$ in the output links is at most $k+2(j-j_i)$. For the Jacobian of the quadratic coordinates there may be two extra derivatives of the classical energy. The derivative of $H(y)^{1/2}$ in the forward Jacobian is multiplied by $y-u$, zero at the expansion point, so this count is enough. A stationary equation through degree $k'$ uses the classical energy through degree $k'+1$. In the rooted classical value the linear term at identity vanishes, so only the stationary solution through degree $k-1$ is needed for degree $k$. These counts preserve the list $2j+k\le10$. For remainder estimates the finite polynomial list of course admits derivatives through higher fixed orders too.
+
+At identity one can retain a common exponential exponent in all iterations. The inverse estimates there use only the known flat quadratic forms, the fixed chart and the uniformly positive constrained Hessian. Their exponential exponents can be chosen first, independently of the higher coefficients. Choose $\alpha$ so small that these estimates hold at $2\alpha$ and $2\alpha<\gamma$ in \eqref{eq:mixedlift}. The compression of the input and the connected-contraction bounds then give finite bounds for each output Taylor tensor at exponent $\alpha$ in terms of bounded inputs at that same exponent. Restricting to tree coordinates at a root is just restriction to the corresponding nontree directions in the tree frame. No estimate at a nontrivial background is carried into a later list.
+
+\lead{The diagonal recursion.}
+Order the tensors by increasing $j$, then increasing $k$. At $j\ge1$ the only contribution to order $j$ from that same input order is its evaluation at the classical stationary point multiplied by $n^{1-j}$, since any contracted insertion brings another $z$. Its degree-$k$ part uses the same input degree only on the linear lift. To treat the classical entries, split the classical expression in tree coordinates into its degree-two part $E_2$ and higher terms $D_E$. Temporarily multiply the latter by a scalar $v\in[0,1]$. The same stationary point argument with a uniform chart gives the critical field $M_v$ on the fiber. Differentiate the total stationary value to obtain the identity for the next classical action
+\[
+ n\left(E_2(M_0)+\int_0^1 D_E(M_v)\,\dd v\right).
+\]
+Assign these terms to their child roots. This uses stationarity only of the total action. At degree two the assigned forms agree with the nested quadratic assignment, since each child form annihilates gradients and the minimizing circulations compose. For $k\ge3$, a degree-$k$ input can change $M_v$ only from degree $k-1$ onward. The derivative of $D_E$ starts in degree two, so this change does not enter its degree-$k$ evaluation. The diagonal contribution is again the evaluation on the linear minimizing tree variables times $n^{1-j}$, summed over child roots. The linearized tree variables do not depend on the parity choice in the star chart, since the possible change of representative is a gradient.
+
+A product of diagonal maps from $r$ to $R$, $p=R/r\ge2$, can now be bounded all at once. The intermediate linear tree changes add gradients only. A child tree loop at distance $D$ from its root has a filling of size $C(1+D)^2$. By \eqref{eq:mixedlift} its row on the ancestor links, measured with the ancestor exponential weight about the corresponding root, is at most $Cp^{-2}(1+D)^2 e^{\alpha D/p}$. For a tensor of degree $k$, sum over the choice of a farthest output leg to put the exponential weight on that leg and use the unweighted bounds on the others. The polynomial factors in the largest input distance are absorbed by the remaining $e^{-\alpha(1-1/p) D}$. The $p^3$ child roots and the multiplier $p^{1-j}$ give the bound
+\begin{equation}\label{eq:mixeddecay}
+ C_{j,k}p^{4-j-2k}
+\end{equation}
+on the whole product. Here composition on successive tree coordinates is exact for the linear maps by nested minimization and gradient cancellation, so there is no product of constants at the intermediate scales. The exponent is strictly negative except for $(j,k)=(0,2)$, already bounded. For each entry the source terms using the earlier entries are uniformly bounded by the induction hypothesis and the one-step contraction estimates. Summing the propagated sources by \eqref{eq:mixeddecay} gives a uniform bound for the next entry. One first performs this induction on the formal Taylor tensors at identity. With those bounds established one fixes all small charts and thresholds for the actual integrations. This avoids any circular choice of neighborhoods.
+
+\lead{Bookkeeping at the quadratic assignment.}
+The stationary value of a sum is taken before assigning roots. In particular in the preceding formula $E_2(M_0)$ means the sum of the original rooted quadratic densities in their nonlinear tree variables evaluated at the same constrained point, with just the child roots in the relevant parent cell retained when assigning a parent root. Its quadratic Taylor part is obtained by inserting the linear derivative of that point into each term separately, since every summand vanishes through degree one. These derivatives solve the linear minimum by differentiation of the stationarity equations and the fiber gap. Their circulations therefore agree with those of the microscopic minimizing field averaged to the child spacing. Grouping the assigned integrals in \eqref{eq:slablinear} now gives exactly the parent form, including the multiplier $n$. This explains why equality of the total quadratic energies alone would be insufficient.
+
+For clarity, the induction on the other coefficients may be written as
+\[
+    F_{i+1}^{j,k}=D_{i}^{j,k} F_i^{j,k}+G_i^{j,k}.
+\]
+With the preceding ordering, $G_i^{j,k}$ uses only entries already bounded, including the assigned quadratic forms. For example even when $j=1$ the log determinant of the classical Hessian uses only $j=0$ data. The bound on $D_{i-1}^{j,k}\cdots D_h^{j,k}$ is \eqref{eq:mixeddecay}, with the empty product equal to identity. Iteration therefore requires only a sum of constants times $m^{-v}$ for $v=i-1-h\ge0$, uniformly over all sources. The additional polynomial in $v$ in Appendix~\ref{sec:irregular} is harmless. This argument takes the small-field radius only after bounding these formal coefficients.
+
+\lead{Errors and the conditional kernel.}
+
+The previous estimates apply to the full cube for either parity and to its regular subset. The latter integral is exactly the same in each parity chart, which justifies the parity average also for each full-cube approximation to logarithmic accuracy $C N_i z_i^4$. The Jacobian, the Gaussian normalization, all scalar contractions and the constants evaluated on the cover have one scalar per unit cell. Thus the output integral on the whole fixed cube satisfies Proposition~\ref{prop:mixedreconstruction}. The estimates on the derivatives and locality apply to $E$ in the original $y$ coordinates, before the change to $w$.
+
+A prior logarithmic error is propagated with no increase by integrating the density against a positive measure on each fiber. Summing the new errors gives at most $C\sum_{i\le j}N_i z_i^4\le C' N_j z_j^4$ by geometric growth. This proves the density estimate of Proposition~\ref{prop:mixedactions}.
+\subsection{Coercivity and removal of the regular restrictions}
+
+To prove \eqref{eq:mixedcoercive}, work at one spacing and abbreviate $\delta=z^{49/100}$. For a plaquette rooted at $x$ use the field of the tree logarithms $\chi_x$ in \eqref{eq:mixedlower}, setting the tree edges to zero. Three of the four links of the elementary face are on the coordinate-ordered tree, so its linear circulation has norm equal to the distance of its holonomy from the identity. For a nearby root $y$ we must relate the linear tree projection $\pi_y\chi_x$ to $\chi_y$ in its own frame. Write $m_{x,D}$ for the maximum plaquette distance within radius $C(1+D)$ of $x$ on the cover. For a link $e$ at distance $D$ from $y$, the rotation $O$ carrying the $y$ frame to the $x$ frame along the $x$ tree obeys
+\[
+ |(\pi_y\chi_x)_e-O\chi_{y,e}|\le C(1+D)^6 m_{x,D}^2 .
+\]
+Indeed the true link logarithms in the $x$ frame along this path are at most $C(1+D)^2 m_{x,D}$ by filling. When their sum of norms is small, the linearized product has quadratic error. Otherwise the same polynomial bound follows by the bounded extension and the linear bound. Positivity of $F_y$ bounds its value on $\pi_y\chi_x$ by twice its value on $\chi_y$ plus twice the error form. The latter summed over roots costs at most $C\delta^2 W(U)$ by exponential decay since $m_{x,D}^4$ is at most $\delta^2$ times the sum of squared plaquette distances in the box, and its multiplicity over the roots grows only polynomially even for a periodic repetition. Absorb this error in \eqref{eq:mixedlower}. The same absolute summation bounds all higher classical terms of degree $k$ by $C_k\delta^{k-2} W(U)$ before division by $z$. The other terms are bounded by $C N_i$. Finally, if every link angle is at most $\sqrt z$, the path estimate for every tree logarithm is $C(1+D)^2\sqrt z$, proving the second inequality.
+
+For the tail bound, the same density proof applies if every threshold is multiplied by one fixed $0<\rho\le1$, taking the last spacing smaller. In \eqref{eq:mixedmargin} the linear term scales by $\rho$ and the rest can be taken smaller. In this paragraph write $\mathcal A_i$ for these reduced thresholds. The restricted density gives, for a small fixed $c_3>0$,
+\begin{equation}\label{eq:mixedmoment}
+ \mathbb E[\mathbf 1_{\mathcal A_i}\exp(c_3 W(U^i)/z_i)]\le
+               \exp(C N_i\log(2/z_i)).
+\end{equation}
+Normalize on $\mathcal A_i$ using \eqref{eq:mixedcoercive}, with the denominator bounded below by integration on link balls of a small constant times $\sqrt{z_i}$. These are regular for sufficiently small $z_i$. The unrestricted probability of $\mathcal A_i$ is at most one.
+
+At level zero \eqref{eq:mixedmoment} holds without the restriction. Here is a verification that does not use the small-field expansion on large fields. On each slab drop the potential to get a kernel upper bound by the free Gaussian heat bounds with the factor $\exp(-c_4\sum_e d(A_e,B_e)^2/a)$. For spatial control retain a sufficiently small fraction of the potential in the first half of the slab and bound the remaining transition density by its free supremum. At any time before the midpoint, the initial plaquette sum is at most twice the current sum plus $C\sum_e D_e^2$, where $D_e$ is the maximal displacement from the initial point on that half. The independent Brownian maxima obey $\mathbb E\exp(c_5\sum D_e^2/a)\le C^M$ for small $c_5$ as in the short step. This gives a bound with suppression of the initial spatial plaquettes. Taking the geometric mean gives both suppressions with an overall prefactor $(C a^{-3/2})^M$. For the partition lower bound restrict every spacetime link to radius $c_6\sqrt a$ about the identity. The step endpoints are then within $C\sqrt a$ and the product free density at least $(c_7 a^{-3/2})^M$. The bridge expectation of the squared link distance to the identity at each intermediate time is at most $Ca$ by comparison on each half to free Brownian motion, using the heat lower bound. Jensen for the magnetic weight therefore costs only $e^{-CM}$ per step. The Haar ball probabilities give at most $C N_0\log(2/a)$ in negative log cost. This proves the unrestricted microscopic moment.
+
+\lead{Reflection estimates across scales.}
+Use reflection positivity on the original spacetime law before any restriction. In a split-step product with temporal Haar links at each substep the two interiors across a pair of reflected vertex planes are independent reflected copies conditional on the plane links. Each weight is invariant under inversion of a plaquette. Deleting intermediate time slices and multiplying the corresponding temporal links commute with these reflections. For fixed lattice and sampling, the kernel densities of the split products converge in $L^1$ by the free Brownian bridge formula and bounded potential. This proves reflection positivity on the exact sampled law. For a rectangular tiling with an even number of tiles along each direction, nonnegative observables of closed tiles satisfy the chessboard inequality with reflected orientations. To see it, divide every positive label by the appropriate root of its expectation when disseminated to all tiles. Maximize the expectation over labelings by the finite list and minimize the adjacent disagreements among maximizers. At any disagreement reflect each half into the other across the shared boundary and the opposite cut. Both new labelings must maximize by Cauchy--Schwarz, but the sum of their disagreement counts has strictly decreased from twice the original. This contradiction proves the assertion for strictly positive labels, and adding small constants gives nonnegative labels.
+
+At scale $i$ tile by cubes of side eight with offsets zero or four on each axis. A tile test fails if a plaquette inside the closed inner cube of margin two violates the threshold. These eight tilings cover every plaquette. The tests depend only on the closed preimage tiles by the collar estimate. Set $L_i=N_i/8^3$ and let $p_i$ be the largest $L_i$th root, over the eight tilings, of the probability that every tile fails. The probability of any $k$ specified failures in one tiling is at most $p_i^k$ by the chessboard inequality.
+
+
+For the next recursion temporarily bound the physical lengths above by a fixed constant as well. Thus $N_k\le C z_k^{-3}$ at every level.
+Write $\epsilon=1/50$ and take $K_0$ fixed so $m^{K_0\epsilon}>8$. At level $i$ choose a tiling attaining $p_i$, let $D_i$ be its disseminated event and put $h=\max(0,i-K_0)$. Each step satisfies $W(U^{i+1})\le C_{n_i} W(U^i)$ everywhere, by the local filling and smoothness of the normalization for small plaquettes. If a large plaquette occurs in a stencil, its energy pays for the bounded output term, with bounded overlap. On $D_i$ the selected failing plaquettes are distinct, hence $W(U^i)\ge c_\rho L_i z_i^{1-\epsilon}$. Applying \eqref{eq:mixedmoment} at $h$ gives
+\[
+ \Pr(D_i\cap\mathcal A_h)\le\exp(-c_8 L_i z_i^{-\epsilon}).
+\]
+Indeed all ratios between these levels are bounded by a fixed constant, so $z_i^{-\epsilon}$ dominates the logarithmic cost. For $h=0$ this holds without $\mathcal A_h$.
+
+For a failing tile $D_{k,u}$ from an earlier level $k\le i-K_0$, group the level-$i$ tiles into two-by-two-by-two supercells. Offsetting the grouping by zero or one tile per axis places the chosen earlier tile in one supercell. Keep its failure as the only label there, and the eight level-$i$ failures in every other supercell. Repeating the usual label gives $D_i$. Reflecting the exceptional label to all supercells gives $L_i/8$ distinct earlier failures on one earlier tiling, because the reflection planes are at multiples of four in the earlier units. The even-supercell condition follows from divisibility by 32. Applying the two chessboard bounds in turn gives
+\[
+ \Pr(D_i\cap D_{k,u})\le p_i^{L_i-8}p_k .
+\]
+Consequently
+\[
+ p_i^{L_i}\le e^{-c_8 L_i z_i^{-\epsilon}}+
+     p_i^{L_i-8}\sum_{k\le i-K_0}8 L_k p_k ,
+\]
+with only the first term needed if $i\le K_0$. If the bound $p_i\le e^{-c_9 z_i^{-\epsilon}}$, $0<c_9<c_8$, first failed at $i$, division by $p_i^{L_i}$ would imply
+\[
+ 1\le e^{-(c_8-c_9)L_i z_i^{-\epsilon}}
+     +C\sum_{k\le i-K_0} z_k^{-3}
+          \exp[-c_9(z_k^{-\epsilon}-8z_i^{-\epsilon})].
+\]
+This is impossible for sufficiently small final spacing by the choice of $K_0$ and geometric growth of $z_k^{-\epsilon}$ backwards. This proves the estimate in bounded boxes.

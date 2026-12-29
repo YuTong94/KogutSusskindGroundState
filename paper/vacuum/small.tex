@@ -1,0 +1,88 @@
+\section{Small boxes with the temporary potential}\label{small}
+
+Assume $x\downarrow0$ and $N\ge m^2 R^2$, $R=\log(1/x)$. Smaller counts will be covered by the direct initialization argument. Fix $t$ in a compact subinterval of $(0,\infty)$ and round to $t=l\delta$ with $l$ a multiple of 32 and $\delta=cb/x\asymp R^{-2}$. Use the same $b$ and $\delta$ for $2t$. Denote physical traces with exact potential by $Z^P(t,\alpha)=\Tr_{\phys} e^{-t\LL_{x,\alpha}}$ and with the pin sampled by $Z_l^P(t,\alpha)$, using $H_0=\LL_{x,0}$ and $P=P_N/x$ in Lemma~\ref{doubling}. In Proposition~\ref{uv} these are time lengths $T=xt$.
+
+\begin{prop}\label{match}
+There is a scalar $A_{N,x,b}$ independent of $t$ and $1/2\le\alpha\le1$ such that
+\begin{equation}\label{matchformula}
+ \log Z_l^P(t,\alpha)=t A_{N,x,b}+\log Z_l^{\gtr}(t,\alpha)+o(1).
+\end{equation}
+Moreover $Z_l^P(t,\alpha)/Z^P(t,0)\ge e^{-C R^7}$. The errors tend to zero uniformly in the stated range.
+\end{prop}
+
+\subsection{Localization at the time grid}
+On regular histories the pin at every insertion is a function of just that spatial terminal slice. Indeed the exact and smoothed spatial blockings agree through $b$. Beyond $b$ only $O(1+\log R)$ reductions remain. A reduction increases a sufficiently small plaquette bound by at most a fixed factor by bounded fillings. Thus all later curvatures are $O(R^C b^\eta)$, so no smoothing cutoff is active. We use $C R^C$ for fixed powers of $R$ whose exponents may change. The same derivative composition argument as for \eqref{pinform} bounds derivatives through order three of this final part by $C R^C$.
+
+In \eqref{uvformula} the terminal actions have the same scalar for the unpinned law and all sampled weights. The regular integral without this scalar is at most $e^{C R^6}$ by coercivity. For a lower bound on the pinned integral put all terminal links in balls of radius $x^2$. There is Haar mass at least $e^{-C R^7}$ since $v_b=O(R^6)$. The action is at most $C R^6$ there, and the entire pin exponent is bounded by $C R^C x^3$. The probability lost to failed histories under the unpinned law is smaller than $\exp(-c b^{-q})$ after reducing $c$. This proves the lower ratio in the proposition and shows that failed histories are negligible \emph{relative to the pinned integral}.
+
+Discard also any insertion with $|Y_i-1|>x^{.49}$. Its weight is at most $\exp(-c\delta x^{-.02})$, still negligible by that ratio, even for the union over insertions. In spatial tree gauge on the terminal grid each spatial link is now within $C R^C x^{.49}$ of identity. To see this, a tree path closed by one link has polynomial length in $R$. Its transport differs from a product of powers of the two rooted periods by at most $C R^C b^\eta$, by ordering steps with plaquette moves in the cover. The periods at the terminal grid differ from the final $Y_i$ by at most $C R^C b^\eta$ by the same comparison at each of the remaining reductions. Use one fixed spatial tree, with root the origin, on each slice.
+
+After this gauge choice, absorb the temporal links at the root by global changes of frame on each slice, leaving one temporal closure $\Omega\in\SU$ with probability Haar measure. The other temporal links differ from the root value on their layer by at most $C R^C x^{.49}$ by propagation along the spatial tree using temporal plaquettes. At the closure write them as a small left factor times $\Omega$. These gauge changes preserve product Haar on all remaining links by successive left and right translations. The integral has one independent spatial nontree angle per nontree link, one temporal angle at each nonroot site per step, and the single $\Omega$. All small angles have size at most $C R^C x^{.49}$. Haar volume in the small angles is Euclidean times a fixed constant per angle and $1+o(1)$ in total by the smooth density and polynomial count. The constants per angle have logarithm linear in $t$.
+
+\lead{The quadratic replacement.}
+Use parallel frames on the cover of the flat background with spatial periods identity and temporal twist $O=\operatorname{Ad}\Omega$ (the inverse convention gives the same average). Denote the vector of small angles in the above gauge by $A$. Extend across the seam with this orthogonal twist. The rooted tree coordinates on a fixed path of length $d$ have linearization the transported circulation, with error at most $C(1+d)^2\norm A_\infty^2$. This follows by multiplying the path words, with the same estimate by a crude linear bound when $(1+d)\norm A_\infty$ is large. All $F_X$ have exponential coefficient bounds. Thus \eqref{uvquadratic} becomes the linear constrained quadratic action at $b$, with additive error
+\[
+        O(v_b b^{.47}+ C R^C x^{3(.49)-1})=o(1).
+\]
+The pin contributes $\alpha\delta|B_b A_s|^2/(2x)$ per slice $s$, with total error $O(C R^C x^{.47})$, where $B_b$ is the differential of the periods using just the remaining reductions. On the microscopic field its composition with the linear spatial map through $b$ is precisely $B$. All errors here are in the log density, uniformly in $\Omega$.
+
+The quadratic integral may now be extended to all Euclidean angles in this gauge. We detail why this is a relative estimate. The positive form at $b$ controls the sum of squared linear curls divided by $b$ by \eqref{eq:mixedlower}, also for the twisted extension. The pin controls the sum of $|B_b A_s|^2$ with coefficient at least $c/(x R^2)$. By the linear tree filling argument, on each spatial slice the nontree angles are bounded by $C R^C$ times the largest linear spatial curl plus $C R^C|B_b A_s|$. Indeed $B_b$ is the period map on closed forms and differs from straight periods by bounded sums of curls at each reduction. The temporal variables are then bounded using temporal curls, the spatial angles and zero at the root. The twist has norm one. Thus the Hessian on all free angles is at least $(x C R^C)^{-1} I$. The Gaussian lies in $\norm A_\infty\le x^{.495}$ with probability $1-o(1)$ uniformly in $\Omega$. This smaller cube satisfies all retained terminal tests and pin bounds for small $x$ since $R^C x^{.005}\to0$. The preceding upper and lower restrictions therefore agree up to relative $o(1)$ after the linear replacement. Only terminal tests are required here because integration through $b$ already included the finer ones.
+
+\subsection{Gaussian measure and temporal closure}\label{measures}
+For clarity we justify the normalization of this integral. A factor depending on the number of time circles, even a factor independent of $N$, could invalidate the use of a trace ratio. In the following argument the colour twist $O$ is held fixed. The only non-Euclidean variable still to integrate is $\Omega$ with Haar probability.
+
+\lead{The quadratic minimum on a twisted grid.}
+Linearize all edge variables in parallel frames. The constrained quadratic form on the terminal field is the minimum of the microscopic linear action at fixed linear output, without the pin. One proof is to solve a single linear fiber integral by the forest and six-link star of Appendix~\ref{sec:mixed}. The stationary solution on the cover has exponentially summable coefficients, as follows from the positive constrained Hessian there and the fixed-range chart. It acts on twisted-periodic fields by absolute summation with rotations on the images. It solves the same equations, with a strictly positive fiber Hessian by the local window argument in the appendix. The assigned quadratic energy at the next scale agrees on these fields since the covering identities hold and the covering sum per period is well defined. Iteration gives the assertion. In particular the minimum is exact at quadratic order. Only the normalizing determinants need image estimates.
+
+\lead{A volume convention which works also for $O=I$.}
+At each scale take Lebesgue measure on the linear link variables modulo the following redundancy. Use vertex gradients of potentials zero at the spatial root of each layer, and allow arbitrary spatially constant additions to the temporal component at each step. All these directions are null for the Maxwell action and the linear pin. Use ordinary coordinate volume on these parameters. The quotient measure is precisely the measure on spatial nontree links and nonroot temporal links just obtained, with tree and root variables zero. Indeed elimination on a rooted tree has determinant one, and subtracting the temporal root at each step also has determinant one. The group of redundant parameters acts freely even when $O$ fixes a colour. No division by a zero determinant from a global rotation is involved.
+
+Under blocking these parameters map to the anchor values of the potentials and the sums of the temporal constants on the successive subintervals. The map on gradients follows from the connectors. Choose a temporal seam at a retained layer so the sums use a common frame inside every coarse interval. The kernel of this parameter map consists exactly of the gradients of potentials vanishing at the retained vertices. To verify volume, in each coarse time interval replace the fine temporal constants by their sum and their successive partial sums before the last step. This has absolute determinant one. The partial sums are the root values of a potential zero at the two retained times. Adding them to the nonroot potential values is triangular with unit diagonal. Together with the freely varying nonanchor potentials on retained slices this gives ordinary vertex volume on the internal gradients. Consequently one may first remove internal gradients by the chart forest, integrate the free fiber, and then impose the coarse quotient convention. Equivalently one may impose the fine quotient first. Coarse redundant parameters lift linearly and translate the remaining fiber without any change of volume. This verifies the cancellation also at a twisted seam.
+
+\lead{A direct Jacobian check.}
+In one real colour in a parallel frame there are $3V$ link components at $V$ vertices, of which exactly $V$ are removed by the quotient. With $V'$ output vertices the forest removes $V-V'$ components, the star equations solve for $3V'$ more, and $2(V-V')$ free variables remain in addition to the $2V'$ coarse quotient variables. The determinant of the differential from the six reserved components on one black star to its six output components at fixed remaining links is $d_r^{-8}$ by \eqref{eq:starinteger}. Indeed the spatial antisymmetric pair contributes $d_r^{-2}$, the spatial symmetric pair contributes $d_r^{-2}$, and the temporal pair contributes $d_r^{-4}$. Subtracting the reference field at fixed output changes no determinant. On passing to quotient variables the determinant of the parameter map, including the internal gradient variables, was one above. Equivalently, the difference between a link field and the linear reference lift of its output changes under redundant translations only by an internal gradient. To see this first take a fine gradient. Subtracting the lift amounts to subtracting the gradient of the piecewise constant extension of its anchor values. For temporal constants it amounts to placing the interval sum at the last step, leaving a temporal difference with zero interval sum. Both remainders are gradients zero at anchors, killed by forest fixing. The same calculation in local frames preserves volume for three colours because the changes of frame are special orthogonal.
+
+\lead{Constants from the fibers.}
+Before imposing the coarse quotient the change from the remaining input angles to free angles and output uses a product of fixed star determinants and triangular translations. These determinants in local parallel frames are twist independent. The Gaussian integral on free variables has the form $(2\pi r)^{d/2}\det(H_r)^{-1/2}$ with $d$ the number of real free coordinates and $H_r$ the dimensionless free Hessian. It has uniformly bounded spectrum bounded away from zero and exponentially summable entries in parent cells. The logarithm has the same summability at a smaller rate by the subtracted resolvent integral in Appendix~\ref{sec:mixed}. Its trace on the twisted torus is the sum of cover diagonals plus $O(v_r e^{-c_1 x/(d_r r)})$ where $d_r$ is the ratio of this step. Indeed periodizing the cover resolvents gives the inverse with twist, and only nonzero images change the trace. Cover diagonals sum proportionally to the number of layers, since the spatial pattern is fixed and whole parity periods are used. The summed image errors are $o(1)$ by $x/b\ge R^2$ and geometric growth of $x/r$ backwards. This argument equally applies with no twist. All conversion constants thus give a common linear term in the log trace, up to $o(1)$, independent of $\alpha$.
+
+\lead{The microscopic integral.}
+At the microscopic scale undo the spatial tree slice by a linear change to the orthogonal complement $\mathcal S$ of gradients, shifting temporal angles by the corresponding gradient as well. The determinant is constant per layer. The action on a microscopic step comes from the quadratic minimum of
+\[
+ \frac12\int_0^{ca}\!
+  \left( |\dot A-d_{\rm v}\phi|^2+a^{-2}|d_s A|^2\right)\dd \tau
+\]
+between the spatial endpoints, with prescribed integrated temporal connection. Here $d_{\rm v}$ is the spatial vertex gradient. The longitudinal difference is a pure gradient of the temporal angle in this gauge, independent of the transverse endpoints. Its Gaussian integral over nonroot variables is another constant per step. The transverse part is the classical oscillator action, including the free constant directions, with twisted final endpoint. By the one-dimensional Mehler formula its exponential differs from the oscillator kernel by a constant per mode per time step. This also holds for zero frequency by the free kernel. With $\tau=x s$ and $A=\sqrt x\,y$ the kernel has precisely the free part of $H_\alpha^{\gtr}$ in Section~\ref{gauss}. Changing spatial volume by this dilation is a layer constant as well. The insertions use $B$ at the retained times, and composing microscopic kernels between those times is exact. Finally the integral over $\Omega$ implements the orthogonal projection onto simultaneous colour invariants. In particular the contribution of the constant modes is part of the oscillator trace, with no extra multiplicity of wells. This proves Proposition~\ref{match}.
+
+\subsection{From discrete insertions to the Hamiltonian}
+We need a gradient estimate under the \emph{tilted} ring measures of all refinements of the grid in Proposition~\ref{match}. Refining the times does not change the spatial pin. Put $l_j=2^j l$ and $L_j=\log Z_{l_j}^P(t,1)$, $D_j=L_0-L_j\ge0$.
+
+On a spatial slice passing the spatial tests through $b$ the product bound of Lemma~\ref{deriv} is uniform. The sum of the tested curvatures is small by geometric growth, and the remaining $O(\log R)$ steps have bound $C R^C b^\eta$. If the first failing spatial level has spacing $r$, the preceding steps still have bounded derivative on tangent vectors modulo gauges by the proof of that lemma. From that level onward use the crude derivative bound $C (x/r)^C$ by composition through the remaining steps. The scalar derivative annihilates gauge tangents even when the subsequent quaternion links are nonunit. Therefore, with $P=P_N/x$,
+\[
+ x|\nabla P|^2\le C P+\frac{C}{x}\sum_{r\le b}(x/r)^C
+                              \one_{\{\text{spatial failure at }r\}} .
+\]
+At any one chosen time in the unpinned trace the estimate in Proposition~\ref{uv} applies to the spatial tests, by stationarity with that time as origin. Their expectations in the last sum, including prefactors, total at most $\exp(-c b^{-q})$ after decreasing $c$. As long as $D_j\le1$, the tilted measure multiplies this upper bound by at most $\exp(1+C R^7)$ by Proposition~\ref{match} and nonnegativity of the pin. This is still $o(1)$. There is no union bound over the $l_j$ times.
+
+Convexity in the strength and monotonicity under doubling imply
+\[
+ \tfrac t2\E_{l_j,1}P
+ \le \log Z_l^P(t,1/2)-\log Z_l^P(t,1)+D_j\le C_t+D_j
+\]
+by Proposition~\ref{match} and Lemma~\ref{gtrace}. We obtain
+\[
+ D_{j+1}-D_j\le C_t\delta^2 4^{-j}\qquad(D_j\le1)
+\]
+from Lemma~\ref{doubling} with $\kappa=x$. The sum is below one for small $x$, closing the induction. Letting $j\to\infty$ and using Lemma~\ref{gtrace} once more gives
+\begin{equation}\label{continuous}
+             \log Z^P(t,1)=t A_{N,x,b}+\log Z^{\gtr}(t,1)+o(1).
+\end{equation}
+
+\lead{Extracting the gap.}
+Choose a fixed sufficiently large $t_*$ so the shifted Gaussian trace is below $1.1$ for all $N$ at $t\ge t_*$. Round $t_*$ up to an allowed $t$. At $t$ and $2t$ the scalar in \eqref{continuous} cancels. Thus
+\[
+ 1+e^{-t\,\operatorname{gap}\LL_{x,1}}
+ \le e^{t E_0(\LL_{x,1})} Z^P(t,1)
+ \le Z^P(t,1)^2/Z^P(2t,1)
+ \le (1.1)^2 e^{o(1)}<1.5 .
+\]
+This bounds the gap below by $\log(2)/(t_*+1)$ for all sufficiently small $x$ in this range. Only two fixed ranges of time lengths have been used.

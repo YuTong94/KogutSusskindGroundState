@@ -1,0 +1,256 @@
+\section{An initial subdivision with unequal integer lengths}\label{sec:irregular}
+We use the unequal-grid argument of Section 9 of [A], with only compact aspect ranges and two scales of physical lengths. It is enough to control a single failure probability on the actual torus.
+\subsection{The choice of the grids}
+Choose a sufficiently large fixed even power of two $m$. The first ratio in time is an integer $n$ in $[m,m^2]$. On each spatial axis the first grid has knots $p_i$ in the microscopic grid, with
+\[
+                   p_{i+1}-p_i\in\{n,n+1\}.
+\]
+Write the knots on the cover by periodic repetition of the intervals. The choices on the two axes need not be the same. For the first averaging map use the two spatial tent weights $h_n(s)=(n-|s|)_+/n^2$ exactly as above, even for an interval of length $n+1$. Use the true interval length for its straight part, so both endpoints of each translated segment are shifted by the same offset. The connectors are unchanged. Every subsequent ratio is $m$ in all three directions. We refer to $r=Ka$, $K=n m^{i-1}$, as the spacing at level $i\ge1$, with $K=1$ at level zero. The actual spatial edges have physical length between $r$ and $(1+1/n)r$. Cell counts and distances on each grid therefore have the same estimates up to uniform constants. The time spacing is $cr$.
+
+Use the knot counts chosen in Section~\ref{pin}. Using every available reduction would give $a n m^j\ge x/64$. Thus for a sufficiently small fixed stopping threshold compared with $x$, or for the threshold $x/R^2$ in the shrinking case, there is room to stop with counts divisible by 32. The nominal final spacing exceeds the threshold divided by $m$ when the first step fits.
+
+For the local estimates we permit arbitrary patterns of the two first lengths, including any pattern obtained by reflecting a finite word of them. Constants in the linear estimates below are independent of $m,n$ once $m$ is sufficiently large. The nonlinear estimates at a single step may depend on the fixed $m$, since there are only finitely many ratios and local patterns. All formulas for linear fields use one color at a time.
+
+\subsection{The spatial averages and the linear constraint}
+We work on the cover in units of the level-$i$ spacing $Ka$, with $h=1/K$ and $b'=K/n$. Thus a microscopic step is $h$. For one axis the output nodes have positions $t_j=h p_{b'j}$ in these units. The composed scalar average on that axis has weights
+\[
+ \phi_j(u)=\sum_s h_{b'}(s) h_n(u-p_{b'j+s}),\qquad
+ \psi_j(u)=\sum_{v\le u}(\phi_j(v)-\phi_{j+1}(v)).
+\]
+The second expression is the weight of the oriented fine edge from $u$ to $u+1$ in a spatial line integral. Indeed for every choice of offsets the successive straight segments concatenate, leaving that fine edge exactly when it lies between the two shifted endpoints. The offsets above the first level have the difference law of two uniform base-$m$ digit strings. This proves both formulas by averaging. As before, omitting all connectors gives the same linear constraint modulo an output gradient. A gradient propagated through a later averaging step remains a gradient.
+
+Write $M$ for the scalar spatial averaging with the product weights $\phi_1\phi_2$, where the subscripts in products distinguish the two axes. For the variable $Y=(X(0),b_{\rm time})$ of \eqref{eq:slablinear} write $L$ for the average with respective kernels
+\[
+ h\psi_1\phi_2,\qquad h\phi_1\psi_2,\qquad \phi_1\phi_2 .
+\]
+The factors $h$ convert spatial angle densities back to angles. At time frequency $\tau$ let $D=e^{\mathrm i\tau}-1$ and write $g=(d_{h,1},d_{h,2},D)^{\mathsf T}$ for the fine gradient with spatial differences divided by $h$. Let $G$ be the ordinary output gradient with spatial forward differences and the same $D$. Then
+\begin{equation}\label{eq:irreggrad}
+                          Lg=G M .
+\end{equation}
+The scalar average is onto as shown below. Since the map with connectors sends gradients to the gradients of the values at the anchors, the two constraints have exactly the same feasible classes modulo fine gradients. We use the angular frequency $\tau$ on the coarse time lattice only. All fine spatial norms and adjoints use $h^2$ times counting measure. Coarse spatial norms use counting measure.
+
+Two elementary approximations of the kernels will be useful. Let $\varphi(u)=(1-|u|)_+$ and $\Psi(u)=\int_0^1\varphi(u-v)\dd v$. Uniformly in the patterns and the ratios,
+\begin{equation}\label{eq:irregtent}
+ \left|h^{-1}\phi_j(u)-\varphi(hu-t_j)\right|
+      +\left|\psi_j(u)-\Psi(hu-t_j)\right|\le C/n.
+\end{equation}
+All terms vanish outside a fixed interval about $t_j$. To see the first estimate, on $p_v\le u\le p_{v+1}$ the two nonzero possible weights $nh_n(u-p_v),nh_n(u-p_{v+1})$ differ by at most $C/n$ from linear interpolation weights. Thus $h^{-1}\phi_j(u)$ is, up to that error, the linear interpolant of the values $\varphi((v-b'j)/b')$. The piecewise linear change of coordinates from $v$ to $p_v/n$ has slopes between $1$ and $1+1/n$. This changes the tent argument by at most $C/n$ on its support. The second estimate follows by summing the first, using $t_{j+1}-t_j=1+O(1/n)$ and the Riemann sum error $O(h)$.
+
+We use smoothness only for auxiliary maps. Let $\widetilde M,\widetilde L$ have the corresponding product kernels on the right of \eqref{eq:irregtent}, with a factor $h^2$ in every entry. These kernels are compactly supported and Lipschitz after division by $h^2$. By the row and column bounds
+\[
+ \lVert M-\widetilde M\rVert+\lVert L-\widetilde L\rVert\le C/n .
+\]
+The two maps with tildes have bounded norm and their adjoints have bounded first spatial differences divided by $h$ as maps into the fine norm. Their Gram matrices on output variables are bounded below by a fixed positive constant. Indeed they have finite range and differ entrywise by $O(1/n)$ from the continuous Gram matrices of translates at the integer lattice. This follows by the Riemann sum estimate and the displacement of nearby knots from integer separations by $O(1/n)$. In one dimension the continuous lower bound follows by integrating the Fourier norm just on $[-\pi,\pi]$, where the transforms of both $\varphi$ and $\Psi$ are bounded away from zero. The same argument works for products. Consequently $M\widetilde M^*$ and $L\widetilde L^*$ are invertible with uniformly bounded inverses, including on periodic grids by periodization or the same lower bounds on periodic test functions. In particular $L$ has a right inverse into the fine first-order Sobolev norm bounded independently of $K$.
+
+\subsection{A uniform inverse for the constrained minimum}
+The fine spatial energy at time frequency $\tau$ is the unchanged matrix $K_{\rm el}$ of \eqref{eq:linearsaddle} acting on actual microscopic spatial frequencies. Write $\mathcal E(Y)=\langle Y,K_{\rm el}Y\rangle$. The formula in spatial forward-difference phases is the same with $q_i=(e^{\mathrm i h k_i}-1)/h$ at frequency $k$ in $[-\pi/h,\pi/h]^2$ and $p^2=\sum_i|q_i|^2$. We use the norm
+\[
+ \lVert Y\rVert_{\mathcal W}^2
+     =\lVert Y\rVert^2+\mathcal E(Y)+\lVert g^*Y\rVert^2 .
+\]
+Let $\Pi$ be projection onto the range of $\widetilde M^*$. We claim
+\begin{equation}\label{eq:irregcoercive}
+ LY=0\quad\Longrightarrow\quad
+ \lVert Y\rVert_{\mathcal W}\le C
+       \big(\mathcal E(Y)^{1/2}+\lVert(I-\Pi)g^*Y\rVert\big).
+\end{equation}
+
+First use the following elementary interpolation maps on the knot rectangles. Let $R_0$ extend nodal values by bilinear interpolation, sampled on fine sites. Let $R$ extend the temporal component in the same way. For a spatial component parallel to the first axis divide the corresponding coarse edge value by its actual coarse length in the present units, keep this constant along the interval and interpolate linearly in the transverse coordinate. Use the analogous rule for the other orientation. These maps have bounded norm, and
+\[
+                       R G=g R_0 .
+\]
+The operator $MR_0$ on vertices has a uniformly bounded inverse with exponentially bounded rows in coarse units. As for the Gram matrices, it is a finite-range perturbation of size $C/n$ of the integer-grid Gram matrix for the tent product, and its inverse decays exponentially by conjugating with small exponential weights. Its inverse preserves constants since $MR_0$ does. Hence
+\[
+ \lVert G(MR_0)^{-1}u\rVert\le C\lVert G u\rVert .
+\]
+For the spatial differences subtract the value at the initial vertex of the edge in both rows and telescope the input differences to each summand. The exponential decay and the polynomial number of possible paths of a chosen coordinate-ordered type through a given edge give the estimate. The time difference is scalar.
+
+Decompose $Y=Y_T+g v$ by orthogonal projection off the gradient space at each frequency, putting the zero mode in $Y_T$ when the gradient vanishes. We first work on a periodic spatial grid. The energy controls the ordinary translations of $Y_T$ through bounded distances. Indeed by the two longitudinal-temporal eigenvalues and the transverse eigenvalue in \eqref{eq:linearsaddle},
+\[
+ \int\min(1,p^2)|\widehat Y_T(k)|^2\,\dd k\le C\mathcal E(Y)
+\]
+in Parseval normalization. The same bound therefore holds for the squared norm of the difference under any fine translation of length at most a fixed constant in these units. The rows of $R L$ have support in that range and entries bounded by $Ch^2$. On constants $R L$ is the identity up to $O(1/n)$, by \eqref{eq:irregtent}. Summing the translation estimates gives
+\[
+ \lVert Y_T-R L Y_T\rVert\le C\mathcal E(Y)^{1/2}+(C/n)\lVert Y_T\rVert.
+\]
+But $R L Y_T=-gR_0 Mv$ by \eqref{eq:irreggrad}. Orthogonality and large $m$ imply $\lVert Y_T\rVert\le C\mathcal E(Y)^{1/2}$.
+
+To control the gradient, write $v=v_0+v_1$ with $v_0=R_0(MR_0)^{-1}Mv$. Then
+\[
+ \lVert g v_0\rVert\le C\lVert G M v\rVert\le C\mathcal E(Y)^{1/2},
+ \qquad M v_1=0 .
+\]
+On $\ker M$ we have $\lVert v_1\rVert\le C\lVert g v_1\rVert$ by applying the translation argument to $I-R_0 M$, which annihilates constants exactly. Also
+$\lVert g\Pi v_1\rVert\le C\lVert\widetilde M v_1\rVert\le(C/n)\lVert v_1\rVert$
+by the smooth comparison. Pairing $g^*Y$ against $v_1$ therefore gives
+\[
+ \lVert g v_1\rVert^2\le
+    \lVert v_1\rVert\,\lVert(I-\Pi)g^*Y\rVert
+    +(C/n)\lVert v_1\rVert\,\lVert Y\rVert+
+          \lVert g v_1\rVert\,\lVert g v_0\rVert .
+\]
+Absorb the small term. Finally $\lVert\Pi g^*Y\rVert\le C\lVert Y\rVert$ by the bound on $g\widetilde M^*$. This proves \eqref{eq:irregcoercive}.
+
+Use \eqref{eq:linearsaddle} with $M$ replaced in that matrix by $\widetilde M$, while keeping the actual $L$. This system has a bounded inverse from $\mathcal W^*\oplus\ell^2\oplus\ell^2$ to $\mathcal W\oplus\ell^2\oplus\ell^2$. Indeed eliminate its last variable, use the right inverse for $L$ to lift the constraint, apply \eqref{eq:irregcoercive} to solve the remaining equation on $\ker L$, and use the adjoint of the right inverse to recover the multiplier. The extra penalty is still zero at the minimum. The map
+\[
+ v_1\longmapsto (I-\Pi)g^*g v_1,\qquad
+       \ker M\longrightarrow\ker\widetilde M
+\]
+is onto on each periodic lattice. It is injective by the last pairing argument with $Y=g v_1$, and the two dimensions agree. Thus a gradient preserving $LY$ can make the penalty zero for each input, without changing the energy. This shows that the system computes the desired physical minimum.
+
+\subsection{Decay and intermediate circulations}
+We next show the replacement for \eqref{eq:mixedlift}. The two quantities required are exponential dependence on output links in output-cell distance and smallness of a minimizing circulation at any intermediate scale. A logarithmic loss in the ratio of the two scales will suffice. There is no loss involving the microscopic spacing separately.
+
+For the locality argument extend a periodic pattern to the infinite spatial cover. The same inverse bounds hold there. For example the coercivity estimate can first be written for arbitrary $Y$ by adding $C\lVert LY\rVert$ on the right of \eqref{eq:irregcoercive}, using the bounded lift. For a finitely supported vector apply the estimate on larger and larger periodic repetitions. At fixed $K$ the translation-invariant energy kernel is continuous in Fourier space and the inverse in $\Pi$ has uniform exponential decay. Thus the estimates pass to the cover by Riemann summation and the stated decay, and then to all square-summable vectors by density. The other bounds are local or follow in the same way. This argument defines the inverse on the cover without a choice of a periodic gauge at infinity.
+
+The system on the cover remains invertible under small complex frequency shifts. For a spatial shift $\zeta$ multiply a matrix entry from location $y$ to $x$ by $\exp(\mathrm i\zeta\cdot(x-y))$ in the present spatial units. For real shifts this is conjugation by a unitary multiplier. In translation-invariant fine matrices this simply shifts spatial frequency. In addition allow the coarse time frequency $\tau$ to vary on a fixed small complex neighborhood of the real interval. All adjoints in formulas are continued from real frequencies. To justify analytic perturbation in the stated norms, let $Q X=q_1 X_2-q_2 X_1$ be the symbol of the spatial curl and $JY=DX-q b_{\rm time}$. Then
+\[
+ K_{\rm el}= c^{-1}J^*J+Q^*F(p,\tau)Q,\qquad
+ F(p,\tau)=
+ \frac{2p(\cosh(cp)-\cos\tau)/\sinh(cp)-|D|^2/c}{p^2}.
+\]
+In this expression $Q$ acts only on the spatial components. At real frequencies $F$ is comparable to $(1+p)^{-1}$. Indeed the numerator is the excess above constant speed of the oscillator interpolation energy and is positive when $p>0$, while at zero the quotient tends to $c(2+\cos\tau)/3$. At infinity $F\sim 2/p$. On a complex neighborhood of fixed width its change is at most $C\epsilon/(1+p)$ for shifts of size $\epsilon$. At bounded $p$ use analyticity and the removable singularity. At large real $p$ the continued square root with positive real part changes by $O(\epsilon)$ since each $q_i$ does, and the hyperbolic formula gives the assertion.
+
+Consequently $K_{\rm el}+gg^*$ changes by at most $C\epsilon$ from $\mathcal W$ to $\mathcal W^*$. Indeed each first difference changes by $O(\epsilon)$ in operator norm on the basic fine space, and $\mathcal W$ controls $J$, $g^*$ and $(1+p)^{-1/2}Q$. Each averaging kernel has bounded support and absolute sums in the scaled norms, giving the same small perturbation estimate for the other entries. This proves analytic invertibility in a fixed neighborhood by the inverse series.
+
+Apply the inverse to a single unit output constraint at site $y$. On the smaller complex neighborhood the fine field $Y$ has scaled square norm at most $C$, and both coarse unknowns $\lambda_0,f$ have ordinary square norm at most $C$. The first equation can be written
+\[
+ Y=\mathcal B\,(Y+F_0),\qquad
+ \mathcal B=(I+K_{\rm el}+gg^*)^{-1},\quad
+ F_0=-L^*\lambda_0+g\widetilde M^* f ,
+\]
+with the shifts understood. Here $\lVert F_0\rVert_\infty+\lVert F_0\rVert_2\le C$ by the scaled kernel bounds and the first differences of the auxiliary tent kernels.
+
+We give details of the spatial kernel estimates uniform in these shifts. The symbols of $\mathcal B$ and of the map $\mathcal D_v$ from $Y+F_0$ to the pair $E(v),W(v)$ are of orders $-1$ and $0$, respectively, with uniform bounds for derivatives through order six:
+\[
+ |\partial_k^\alpha \mathcal B(k)|\le C_\alpha(1+p)^{-1-|\alpha|},
+ \qquad
+ |\partial_k^\alpha \mathcal D_v(k)|\le C_\alpha(1+p)^{-|\alpha|},
+ \qquad 0\le v\le1 .
+\]
+For bounded $p$ this follows from the preceding analytic formulas, including the cancellation at zero in the interpolation. At large $p$ the spatial transverse factor of $\mathcal B$ is the inverse of $1+2p(\cosh(cp)-\cos\tau)/\sinh(cp)$ and the other factors on the longitudinal-temporal pair are the inverses of $1+p^2+|D|^2$ and $1+(p^2+|D|^2)/c$. The projectors have bounded entries. The interpolation followed by one derivative costs at most $C p$ by the formulas for $S_p(v)$ and its first derivative. These bounds hold on spatial complex balls of radius $c' p$ about the given frequency, since $h p$ is bounded and the continued square root has real part comparable to $p$ there for small $c'$. Cauchy's estimates give the derivative bounds. We use forward-difference phases throughout, so the fine symbols are periodic across the edge of the frequency square.
+
+Cutting into a low ball and dyadic pieces of frequencies $\kappa$ from one to $C/h$ and integrating by parts, the kernels relative to $h^2$ times counting measure are bounded on each piece by
+\[
+ C\kappa^{2+j}(1+\kappa d)^{-6},\qquad j=-1,0,
+\]
+where $d$ is physical distance in the present units. The top piece can use the whole remaining periodic region. The summed bounds are $C(d+h)^{-1}$ and $C(d+h)^{-2}$ for $d\le1$, and $C d^{-6}$ for $d\ge1$. On a ball of small fixed radius $u$, the first kernel has absolute row sum at most $C(u+h)$, and off this ball the row has bounded scaled square norm depending on $u$. In $Y=\mathcal B(Y+F_0)$ choose $u$ small and then $m$ large to absorb the term involving the supremum of $Y$ on the near part. The far part is bounded by the scaled square norm. Thus
+\[
+              \lVert Y\rVert_\infty+\lVert Y+F_0\rVert_\infty\le C .
+\]
+At fixed $h$ the supremum is finite before this estimate since the vector has finite square norm.
+
+For a ball of radius $u$ with $h\le u\le1$, we now have
+\begin{equation}\label{eq:irregmean}
+ \left(h^2\sum_{x\text{ in ball}}(|E(x,v)|^2+|W(x,v)|^2)\right)^{1/2}
+             \le C u (1+\log(1/u)).
+\end{equation}
+Indeed the input $Y+F_0$ on the doubled ball has scaled square norm at most $Cu$. Use the bounded square norm operator $\mathcal D_v$ there. Off the doubled ball the absolute kernel sum at an observed point costs at most $C(1+\log(1/u))$ by the second kernel estimate. These bounds apply uniformly to all the shifted systems. Enlarging the observed ball by a fixed factor costs only a fixed constant, by covering it with a bounded number of balls.
+
+The estimate for one output site decays exponentially with its distance to the observed cell. For real spatial shifts the entries from $y$ to the observation carry the phase $\exp(\mathrm i\zeta\cdot(x-y))$. This identity continues analytically for complex shifts by uniqueness. Choose imaginary shifts of fixed small size in the appropriate signs of the coordinate differences. On the observed ball the exponential weights differ by at most a fixed factor. To include coarse time, shift the contour for $\tau$ by a small imaginary constant with the appropriate sign, using periodicity in $\tau$ and the same uniform estimates. This proves \eqref{eq:irregmean} for the unshifted spacetime kernel column with an extra factor $e^{-\gamma d_0}$, where $d_0$ is the distance in output cells from the input label to the observation. Summing periodic copies gives the finite-grid bound. Indeed for each fixed $K$ the kernel is absolutely summable in cell indices, and its periodization solves the periodic system by the matrix identities and uniqueness.
+
+The estimates give the two requirements for the linear minimizing lift. At any intermediate scale $r$ below the output scale $R=Ka$ put $p'=R/r$. Then
+\begin{equation}\label{eq:irreglift}
+ \sum_e e^{\gamma' d(X,e)}
+    |(\operatorname{curl}T_{r,R})_{P,e}|
+       \le C (p')^{-2}(1+\log p')
+\end{equation}
+for a face $P$ in output cell $X$. To see this, let $k=K/p'$ be its nominal size in microscopic lattice units. Each spatial circulation is a weighted sum of $W$ on $O(k^2)$ microscopic sites at its specified time, with coefficients at most $C h^2$. This follows from the straight sums by linear Stokes, or the product of the two bounded $\psi$ factors at that intermediate scale. The microscopic case has the same property. A temporal circulation is an integral over a time interval of length $1/p'$ of a sum of $E$ on $O(k^2)$ sites with coefficients at most $C h/k$, since one transverse average has maximum at most $C/k$. These formulas also follow by differentiating the averaged spatial links in time and using \eqref{eq:irreggrad}. Apply Cauchy--Schwarz and \eqref{eq:irregmean} at radius $1/p'$, then sum the exponential bound over $e$ with $\gamma'<\gamma$. This proves \eqref{eq:irreglift}.
+
+For the positive assignment use the same half-open cells, now with their actual locations and side lengths. Assign the integrals in \eqref{eq:slablinear} on those cells at the minimum. The case $u=1$ in \eqref{eq:irregmean} and Cauchy--Schwarz give exponential coefficient bounds on each positive form, uniformly in the pattern and the number of levels. For \eqref{eq:mixedlower} the output spatial circulation has weights on $W$ of size at most $C h^2$ with bounded total absolute sum. Its time derivative has the same bounds on $E$, since the derivative is the weighted boundary integral and each spatial component has weights $h\psi_1\phi_2$ or $h\phi_1\psi_2$ with absolute value at most $C h^2$. A temporal face uses the integral of these same weights. The trace argument in \eqref{eq:mixedlower} is therefore unchanged. Composition of the positive assignments is exact, because the cells are nested and the minimizer continues to minimize on every intermediate fiber, modulo gradients.
+
+\subsection{Adaptation of the regular integration}
+We specify all modifications of the one-step integration and the induction on the local interactions. The short-time expansion at the original spacing is unchanged. The first chart uses the same black-star rule as \eqref{eq:starinteger}. A connector moves less than $n$ in each coordinate, and every interval has length at least $n$. On a straight spatial segment the crossing test at its initial anchor is exactly the old test whether the longitudinal offset is nonpositive or strictly negative, including on intervals of length $n+1$. The segment cannot meet a third anchor. The temporal diagonal multiplier is unchanged. Thus the star matrix is identical. The stated forest algorithm on the half-open rectangular cells has paths of length at most $4(n+1)$. For the remaining chart properties, filling sizes and overlaps may increase by a fixed factor and the argument is uniform over the finitely many possible patterns in a fixed neighborhood. In particular a regular preimage is in the chart, with the same bounds on its free coordinates. The subsequent charts are unchanged.
+
+Allow the tensors in \eqref{eq:mixedpolynomial} to depend on the root, maintaining the same uniform exponential norm and rotation invariance, and taking the cover with the prescribed pattern periodically repeated. Spatial translation covariance is no longer required for a fixed pattern. Translations of the pattern translate all coefficients. The two chart parities may be averaged as before. Since the pattern is independent of time, this restores translation covariance in time. All constants extracted by the local expansions can depend on the spatial root and are independent of the time period per time layer.
+
+The local contraction estimates for derivatives use the same bounds. In fact the compression of distances through a first interval is at least $n$ in fine steps for each complete interval, so the inequality on the parent diameter used in the contraction proof holds without increase in its leading factor. All contributions from periodic copies obey the same bounds, since their derivation uses lifts of connected contractions to the cover with periodic coefficients. The coercivity of the free Hessian on a flat background uses \eqref{eq:mixedlower}, just proved with uniform constants. Localization to a small nontrivial background, inversion, and comparison of exterior gradients require only these uniform constants. No spatial translation invariance enters the derivative or exterior estimates.
+
+In the interior margin \eqref{eq:mixedmargin} the first term changes to
+$C n_0^{-2}(1+\log n_0)(n_0 z)^{49/100}$ for a step of nominal ratio $n_0=n$ or $m$. This follows from \eqref{eq:irreglift} by summing the same tree fillings. It is at most $z^{49/100}/4$ for all the allowed ratios once $m$ is sufficiently large. The other terms are unchanged up to fixed constants. For the composition of diagonal maps in \eqref{eq:mixeddecay}, use \eqref{eq:irreglift} on the product of steps. The number of descendant roots is bounded by $C(p')^3$ since only the initial ratio has variable lengths. The actual scaling factors are the nominal ratios of spacings in the action and still give $(p')^{1-j}$. Thus the bound there becomes
+\[
+                 C_{j,k}(p')^{4-j-2k}(1+\log p')^k .
+\]
+All the required series over levels converge, except for the quadratic classical term already handled by the positive assignment. The finite-order induction, the choice of chart neighborhoods and the fixed-cube integration errors follow unchanged. In particular the density comparison on the regular histories through spacing $r$ has a total logarithmic error at most $C N_r r^4$, with $N_r$ the spacetime site count at that spacing. The large-volume form follows by the multiplicative product-ball bound on the Gaussian extension. The scalar extraction is now a sum over spatial roots times the number of time layers. Its value at $4t$ is exactly twice its value at $2t$.
+
+For the moment estimate \eqref{eq:mixedmoment} on the restricted histories the proof requires only normalization within the given box. The scalar extraction thus cancels. The coercivity proof uses \eqref{eq:mixedlower}, tree fillings and bounded exponential sums, all of which have been retained. The restricted moment estimate is valid on these grids, including when each regularity threshold is multiplied by the same small positive constant. The unrestricted microscopic estimate is unchanged. We next supply the missing estimate for the unrepaired failure tests on all scales.
+
+\subsection{Reflecting unequal grids}
+
+\lead{Pressure on comparable boxes.}
+Write $V_{\rm box}$ for the spacetime volume, and $P=(\log Z)/V_{\rm box}$. We first use compact positive ranges of the three lengths.
+The pressure is nonincreasing in each length and $\log Z_a$ is convex in each length, with the spatial variables restricted to integer counts. For the time variable these are direct consequences of the trace of a heat semigroup, using monotonicity of power norms and H\"older. For a spatial direction apply the same argument on a split-step time lattice before passing to the limit. In a matrix element of the transfer perpendicular to the chosen direction, integrate the links crossing to the next plane by putting them to identity with a plane gauge transformation. Their Haar integrals implement the gauge projection on the plane. At those identity values the crossing factors are convolution kernels, each given by the temporal heat kernel or a spatial Wilson weight. Both are positive operators. For the latter this follows by expanding the exponential of a positive multiple of the fundamental character in tensor powers. The product convolution commutes with the gauge projection by simultaneous left and right invariance of each link kernel. The remaining within-plane factors can be split equally on the two sides of the convolution and also commute with the projection. The resulting transfer is positive. Its powers have finite traces for the side counts in use by the bounded kernels on compact spaces. The thermal traces converge at any fixed spatial counts as the split-step time mesh decreases, as in the reflection argument. This proves the assertions for the Hamiltonian.
+
+For the uniform grids of Appendix~\ref{sec:mixed}, stop at the largest $z=a m^i$ below a fixed small threshold. Round each length up to a multiple of $32z,32z,32cz$ respectively, or down to such a multiple. The rounded lengths remain in a slightly enlarged compact range. By the preceding monotonicity the two pressures bracket the original one. On both aligned grids the regular contribution has logarithm per volume within $Cz^{-3}\log(2/z)$ of the common scalar per volume by Proposition~\ref{prop:mixedactions}, integrating on link balls of radius $c_1\sqrt z$ for the lower bound. The discarded mass is below half by the same proposition. Consequently the oscillation of $P$ is bounded by a constant throughout the range. This argument uses the uniform grid only.
+Suppose a bounded nonnegative test on a closed microscopic rectangular tile is repeated on a Cartesian array of $k_1 k_2 k_3$ tiles. The intervals in each coordinate are disjoint in their interiors, and the labels are copies or reflections of a single label, with a consistent choice of reflection for every interval on each axis. In physical units the common widths are $w_i\asymp r$ in each coordinate, including the fixed time factor. They are integer multiples of the microscopic steps. Work first on a split time lattice with the temporal links multiplied back at the observations. In direction $i$ denote the period by $L_i$ and put
+\[
+  p_i=L_i/w_i,\qquad p_i'=4\lfloor p_i/4\rfloor,\qquad
+  \ell_i=p_i' w_i .
+\]
+We take $p_i$ large, so $p_i'\ge p_i/2$. Write $Z_{\rm mark}$ for the marked integral, $Z$ for the ordinary one, and $Z_{\rm rep}$ for the marked integral with the labels disseminated by alternating reflection in that direction and period $\ell_i$. Let $Z'$ be its unmarked version. The following bound holds:
+\begin{equation}\label{eq:irregschatten}
+ \log\frac{Z_{\rm mark}}{Z}
+ \le \frac{k_i}{p_i'}\left[
+     \log\frac{Z_{\rm rep}}{Z'}+\ell_i L_j L_k(P'-P)\right],
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+Indeed the kernel on an interval of width $w_i$ carrying its entire transverse array of labels is a fixed $A$ or $A^*$ according to orientation, with half weights on boundary planes. The gaps have powers of the ordinary positive slice transfer. Trace H\"older with exponent $p_i$ for each marked interval and the total length divided by each nonzero gap length for that gap gives $Z_{\rm mark}\le \lVert A\rVert_{p_i}^{k_i}Z^{1-k_i/p_i}$. Since $\lVert A\rVert_{p_i}\le\lVert A\rVert_{p_i'}=Z_{\rm rep}^{1/p_i'}$, this proves the assertion. Passing to the exact sampled law is justified by the same convergence as for the earlier reflection argument. Zero weights may first be replaced by positive ones. The new labels are again on a Cartesian array of the required form.
+
+On compact ranges of all lengths, three applications give
+\begin{equation}\label{eq:irregarray}
+ \log\Pr(\text{all selected tiles fail})\le
+ \frac{k_1k_2k_3}{p_1'p_2'p_3'}
+        \log\Pr(\text{all reflected tiles fail})+C k_1 k_2 k_3
+\end{equation}
+for indicator tests. Each correction is bounded by $C k_1 k_2 k_3$ using bounded volume, the pressure oscillation, and $1\le k_i\le p_i$. The fully reflected torus has periods $\ell_i$.
+
+\subsection{The failure induction on reflected patterns}
+At level $i$ use a tile spanning eight actual intervals of the retained grid in each direction. Its label is failure of at least one plaquette in the inner box with a margin of two intervals, using the fixed threshold $\rho r_i^{49/100}$ at spacing $r_i$. The spatial collar stays within one retained interval on each axis. Indeed a shift by $m^{i-1}-1$ first-grid steps can be longer in fine units, but it still stops at least one whole first interval short of the next retained node. The remaining shift of at most $n-1$ stays inside. Thus each required stencil lies inside the closed tile. Reflection of a marked tile simply reflects the first interval patterns on its axes. The tent law and coordinate order are preserved by each axis reflection, with inversions when needed. Links on a zero-normalization exceptional set may use the straight product as before. Repeating the test by reflection therefore gives exactly a fully marked torus of the allowed type, with the first interval words continued by reflection and the later grids uniform. Each side count at level $i$ is a multiple of 32 if the number of tiles is divisible by four.
+
+We spell out the use of the compact-period induction because an earlier failure need not lie on a translated tiling of equal microscopic widths. Fix $L_0>0$ small compared with the minimum of the three prescribed lengths, and fix $L_1>4L_0$. Take $b_0$ sufficiently small. Define $P_i$ as the supremum of the $J_i$th root of the probability of a fully reflected array of level-$i$ failures over the above patterns and periods in
+\[
+ [L_0+A r_i,L_1]
+\]
+in each direction. Here $J_i$ is the number of tiles, the counts of tiles are multiples of four, and $A$ is a fixed large constant. The small margin $A r_i$ allows the shortening in \eqref{eq:irregarray} when applying the induction to earlier levels. We take the supremum also over tile origins and orientations. The parameters $a,n,m$ are held fixed in each such induction, with constants uniform in the choices already allowed. The supremum over a nonempty set is attained since for fixed microscopic parameters there are only finitely many admissible words and lengths.
+
+Write $q_0=1/50$ and choose $K_0$ so that $m^{K_0 q_0}>16$. The energy and moment argument in the proof of Proposition~\ref{prop:mixedactions} gives for the fully marked event $D_i$ and $h=\max(0,i-K_0)$,
+\[
+ \Pr(D_i\cap\mathcal A_h)
+        \le e^{-c_1 J_i r_i^{-q_0}},
+\]
+where all thresholds in $\mathcal A_h$ use $\rho$. At $h=0$ the same bound holds without the regularity restriction. Indeed every failing tile contributes a distinct face with $q(U_p)\ge c_\rho r_i^{1-q_0}$, and the uniform deterministic estimate $W(U^{j+1})\le C_m W(U^j)$ still holds by bounded filling and overlap. The argument costs only a fixed number of ratios, so $r_i^{-q_0}$ dominates the logarithmic normalization terms per tile uniformly.
+
+For an earlier failure at scale $r_k$, $k\le i-K_0$, take a tile of eight level-$k$ intervals having that plaquette in its inner box. Group the level-$i$ tiles into two-by-two-by-two supercells. Choose either of the two grouping offsets on each axis to place the earlier tile in a single supercell, possible since its widths are much smaller than a level-$i$ tile. These supercells have equal microscopic widths on each axis because the level-$i$ pattern is reflected. Apply the ordinary chessboard inequality on the supercells, retaining the earlier tile test in its supercell and the eight usual failures in every other supercell. The usual supercell disseminates to the original event, since its two adjacent labels along each axis are reflected copies. The exceptional supercell disseminates to a Cartesian array of $J_i/8$ separated copies of the earlier tile. Apply \eqref{eq:irregarray} to that array. The periods on its right side remain at least $L_0+A r_k$, by choosing $A$ large since the loss on each axis is at most $C r_k$ and $r_i\ge m r_k$. Its fully reflected test is thus included in $P_k$. We have shown
+\[
+ \Pr(D_i\cap\{\text{specified earlier failure at }k\})
+           \le \Pr(D_i)^{1-8/J_i} e^C P_k .
+\]
+There are at most $C r_k^{-3}$ earlier plaquettes on these compact boxes. The resulting induction is
+\[
+ P_i^{J_i}\le e^{-c_1 J_i r_i^{-q_0}}+
+              C P_i^{J_i-8}\sum_{k\le i-K_0}r_k^{-3}P_k
+\]
+on a maximizing box, with just the first term needed when $i\le K_0$. If $P_i>e^{-c_2 r_i^{-q_0}}$ first held at $i$ for $0<c_2<c_1$, division by $P_i^{J_i}$ would give a right side smaller than one. Indeed $r_k^{-q_0}>16 r_i^{-q_0}$ in the sum and the remaining series tends to zero uniformly as $b_0$ decreases. This proves the compact-period bound.
+
+
+Take $L_0$ small enough and $L_1$ large enough for the prescribed boxes to lie well inside the range. Applying \eqref{eq:irregarray} to one tile on an original torus gives at most $e^C P_i$ for its probability. This proves the desired one-plaquette estimate after reducing the exponent. Summing over all locations and scales gives the union bound of Proposition~\ref{uv}.
+
+\subsection{All three periods of order $x$}
+Suppose now that $R=\log(1/x)$ tends to infinity and that the three lengths are between $d x$ and $D x$ for fixed positive $d,D$. We allow fixed enlargements of this range. At every tested spacing $r\le x/R^2$, $u=x/r\ge R^2$ gives
+\[
+ \log(1/r)=R+\log u\le \sqrt u+\log u,\qquad
+              e^{-\gamma x/r}=O_{j,\gamma}(r^j)
+\]
+for every fixed $j$ and $\gamma>0$. Thus all covering comparisons, including the microscopic cluster estimate, have the same error order per vertex as before. Every box of radius $C\log(1/r)$ used for localization fits inside a period for sufficiently large $R$. The derivatives, constrained estimates and integration on a cube have no dependence on physical lengths. The site counts are at most $C r^{-3}$. These observations justify the regular integral comparisons throughout this range for both types of grid. In particular a covering error initially written $e^{-c_1/a}$ from a spatial wrap in Appendix~\ref{sec:mixed} is now $e^{-c_2 x/a}$, still smaller than any required power of $a$.
+
+On uniform grids the failure recursion of Appendix~\ref{sec:mixed} uses only the site upper bound, divisibility, and the regular and microscopic moment estimates. Hence it applies here. For pressure rounding choose uniform $z$ maximal below $x/R^2$, so $x/(mR^2)<z\le x/R^2$. The rounding comparison now gives
+\[
+                      \osc P\le C z^{-3}\log(2/z)\le C R^7/x^3 .
+\]
+The full volume is at most $C x^3$, so the error term in \eqref{eq:irregarray} becomes $C R^7 k_1 k_2 k_3$. Use the preceding reflected induction with $L_0=d' x,L_1=D' x$ and fixed wider margins in the choices of $d',D'$. The shortening at an earlier scale is still at most $C r_k$. An exceptional supercell costs $e^{C R^7}P_k$ in the single earlier failure inequality. At a first violation the resulting right side after division by $P_i^{J_i}$ is bounded by
+\[
+ e^{-(c_1-c_2)J_i r_i^{-q_0}}
+ + C\sum_{k\le i-K_0} r_k^{-3}
+      \exp\big(C R^7-c_2 r_k^{-q_0}/2\big)=o(1).
+\]
+Here $R^7=o(b^{-q_0})$ and the smaller spacings improve the estimate geometrically. This also pays for $e^{C R^7}$ at the final single-tile comparison. Thresholds multiplied by a fixed $\rho$ throughout affect only constants. This finishes the proof of Proposition~\ref{uv}.

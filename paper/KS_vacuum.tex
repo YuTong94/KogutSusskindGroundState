@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,geometry,microtype,xcolor,booktabs}
+\usepackage{fancyhdr,titlesec,hyperref}
+\geometry{margin=1in,headheight=15pt,headsep=15pt}
+\definecolor{navy}{HTML}{123B57}
+\definecolor{teal}{HTML}{00665D}
+\hypersetup{colorlinks,linkcolor=teal,urlcolor=teal,pdftitle={Vacuum preparation by pinning two smoothed holonomies}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{navy}PURE SU(2) \quad / \quad TWO SPACE DIMENSIONS}
+\fancyhead[R]{\footnotesize\color{teal}Vacuum preparation}
+\fancyfoot[L]{\footnotesize\color{navy}Research draft \quad / \quad December 2026}
+\fancyfoot[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{8pt}
+\titlespacing*{\subsection}{0pt}{10pt}{5pt}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lab}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\g}{\mathfrak{su}(2)}
+\newcommand{\phys}{\mathrm{phys}}
+\newcommand{\gtr}{\mathrm{G}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\allowdisplaybreaks[1]
+\setcounter{tocdepth}{1}
+\raggedbottom
+\begin{document}
+\noindent{\LARGE\bfseries\color{navy}Vacuum preparation by pinning two\\[3pt] smoothed holonomies\par}
+\smallskip
+\noindent{\large A proposed polynomial algorithm for a fixed physical square\par}
+\medskip
+\noindent
+The smallest nonzero spatial momentum stays separated from zero in box units. The difficult modes at very small volume are the two spatially constant gauge potentials. We add a bounded function of two winding loops on a \emph{spatially averaged} lattice. It gives a quadratic restoring force to exactly the missing directions on flat infinitesimal fields. A temporary breaking of the two centre symmetries selects a single well. At the target physical size we turn the added interaction off.
+
+\section{Statement and scope}\label{main}
+Set $X=g^2 L>0$ and take even $N\ge4$ sites per side. Write $D=\sum_e C_e$, with eigenvalues $j(j+1)$ on one link, and $V=\sum_p(2-\tr U_p)$ using the fundamental trace. Haar measures have mass one. In the Lie algebra $i\sigma_i/2$ are orthonormal, so the group metric is the radius-two round metric. The physical Hilbert space is the vertex-gauge-invariant part of the product $L^2$. Let
+\begin{equation}\label{family}
+ \LL_{x,u}=\frac{x}{2}D+\frac{2N^2}{x}V+\frac{u}{x}P_N,\qquad
+ a=x/N .
+\end{equation}
+The preparation path first increases $x$ from an inverse polynomial to $X$ with $u=1$, then lowers $u$ to zero at $X$. The last operator is $X$ times the target in units $g^2$. No assumption on the gap at fixed bare coupling in a thermodynamic limit will be used.
+
+\begin{theorem}[Proposed fixed-box result]\label{result}
+For the $P_N$ specified below, the gap on the physical space satisfies
+\[
+ \inf_{N,\ 0<x\le X}\operatorname{gap}\LL_{x,1}>0,\qquad
+ \inf_{N,\ 0\le u\le1}\operatorname{gap}\LL_{X,u}>0 .
+\]
+For fixed polynomial-time computable $X$ there is a quantum circuit algorithm using $\operatorname{poly}_X(N,1+\log(1/\epsilon))$ elementary gates, classical preprocessing and qubits for trace distance $\epsilon$ from the uncut target vacuum, $0<\epsilon<1/4$. The output registers use the Peter--Weyl basis, with polynomial spin cutoff. The success probability is at least $2/3$. No energy oracle is required.
+\end{theorem}
+
+\lead{Formal verification of the gap.}
+For $H_{N,x}=\LL_{x,0}/x$, Lean~4.37.1 verifies a common positive lower bound on the physical spectral gap for every even $N\ge4$ and $0<x_0\le x\le X$, with the bound depending only on $x_0,X$. This is Theorem~1 of \emph{A Uniform Finite-Volume Spectral Gap for $\SU$ Yang--Mills Theory in $2{+}1$ Dimensions}, formalized as \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/KSVacuum/PhysicalUniformGap.lean}{\texttt{KSVacuum.Physical.UniformGap.theorem\_one}}.
+For the explicit $C^4$ smoothing in the formalization and any sufficiently large dyadic $m$, \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalPathIntervals.lean}{\texttt{Physical.dyadic\_unpinning}} proves the second infimum in Theorem~\ref{result} is positive.
+
+\lead{Remaining scope.}
+For the first infimum, the case $x\downarrow0$ with $N\ge m^2\log^2(1/x)$ remains open in Lean. The complexity argument is given in prose. The \href{Theorem1Audit.pdf}{companion proof notes on Theorem~1} correct the first-derivative estimate in \S7.4 of this draft and give a revised schedule.
+
+\lead{Proof guide.}
+Section~\ref{pin} specifies the added interaction. Section~\ref{input} isolates the short-distance estimates used in the two spectral arguments. Section~\ref{compact} treats all $x$ bounded away from zero. Sections~\ref{gauss}--\ref{small} treat $x\downarrow0$ by comparing \emph{two trace lengths} to the same quadratic model. Section~\ref{circuit} gives initialization, truncation and gate implementation. Section~\ref{precision} reduces the tolerance cost to polynomial in the number of precision bits. The appendices give the local integration argument and the reflection estimates for general counts.
+\tableofcontents
+\input{vacuum/pin}
+\input{vacuum/compact}
+\input{vacuum/gaussian}
+\input{vacuum/small}
+\input{vacuum/algorithm}
+\appendix
+\input{vacuum/local}
+\input{vacuum/grids}
+\end{document}

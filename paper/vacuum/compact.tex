@@ -1,0 +1,181 @@
+\section{Fixed positive box sizes}\label{compact}
+We give the compact-volume argument explicitly. It simplifies the transfer proof of [A] because an initial bound on a heat trace lets us discard entire exceptional histories. Throughout this section $0<x_0\le x\le X$, $0\le u\le1$. It is enough to work at small $a$, since at bounded counts simplicity by positivity improvement and continuity on compact parameter sets give the result. We use time in units of $H$ and put
+\[
+ H'=H+uP_N/x^2,\qquad Q(T)=e^{TE_0(H')}\Tr_{\phys} e^{-TH'} .
+\]
+The physical kernel is regarded as a kernel on the entire configuration space with gauge projection included. On any bounded time interval the new unshifted path measure lies between $e^{-16 T/x_0^2}$ times the old one and the old one by Feynman--Kac. This comparison also holds for all sampled events.
+
+\lead{Two choices of the stopping scale.}
+Take $t\in[1,2]$ with $t/(cb_1)$ a multiple of 32, using $b_1$ the last spacing below a sufficiently small fixed constant. For large $N$ it lies in a fixed compact subinterval of $(0,\infty)$ and has spatial counts divisible by 32. Apply Proposition~\ref{uv} at $2t,4t$. The terminal action is bounded by a constant on regular fields and the terminal balls of radius a small multiple of $\sqrt{b_1}$ have mass bounded below. The discarded fraction is below $1/2$. Thus the logarithms of the two traces are $2t A+O(1),4t A+O(1)$, with the same $A$, also for $H'$. Hence
+\begin{equation}\label{uniformtrace}
+  Q(2t)\le Q(2t)^2/Q(4t)\le C_* .
+\end{equation}
+Now choose a \emph{smaller} stopping scale $b$ below a second fixed constant, using the same lists and times. It too is bounded below independently of $N$ for large $N$. Choose a small fixed $h>0$ as specified below. The fraction of histories failing any $h r^\eta$ test through $b$ can be made less than $10^{-6}/C_*$ at period $2t$ for $H'$, by first fixing $C_*$ and then this second constant. This order matters.
+
+\subsection{Matching the fields on two time planes}
+We use the following cube estimates from [A], with details included for the conditional statements. At each step the minimum of $E$ lies inside the cube with fixed margin. Its child has plaquette distances $\le r^\eta/2$ by \eqref{eq:mixedmargin} and the $O(r)$ change from the lower-order terms, using the inverse Hessian bound. For an $h$-regular parent its free minimum is $O(h r^\eta)$ by the zero-gradient estimate of the appendix with $r$ sufficiently small depending on $h$. The free variables of an $h$-regular preimage are also $O(h r^\eta)$ by the forest chart. Distances on free labels are measured in parent cells.
+
+\lead{A weighted covariance argument on the cube.}
+Here is a direct estimate to treat both concentration and sensitivity to distant pins. It is a weighted version of the Neumann proof of the Brascamp--Lieb inequality. For a smooth potential $E$ as above on a rectangular box, let $\langle\cdot\rangle$ denote integration against normalized $e^{-E/r}$. Write $\mathcal D=-r\Delta+\nabla E\cdot\nabla$ with Neumann boundary conditions. Solve $\mathcal D v=f-\langle f\rangle$ with zero mean. At fixed finite dimension the weight is bounded above and below on the box, so the weak solution exists by Poincaré and the coercive variational principle. It is in $H^2$ since the ordinary Neumann Laplacian of $v$ is in $L^2$, as one sees from the product cosine expansion. For any positive diagonal matrix $W$ such that
+$\|W E'' W^{-1}-E''\|\le c/2$, where $E''\ge c I$, one has
+\begin{equation}\label{weightedcov}
+ |\operatorname{Cov}(f,g)|
+ \le (2r/c)\langle|W\nabla f|^2\rangle^{1/2}
+             \langle|W^{-1}\nabla g|^2\rangle^{1/2}.
+\end{equation}
+Indeed differentiate the equation, multiply the $j$th equation by $W_{jj}^2\partial_j v$ and integrate. The result is
+\[
+ \langle W\nabla v,W\nabla f\rangle
+   =r\sum_j W_{jj}^2\langle|\nabla\partial_j v|^2\rangle
+       +\langle W\nabla v,W E''\nabla v\rangle.
+\]
+There is no face term. At a face normal to $j$ the derivative $\partial_j v$ vanishes, and on the other faces it satisfies the Neumann condition for smooth cosine polynomials. For passage in $H^2$ integrate the derivative on the left back onto the weight and $\partial_j v$ first, so only $\mathcal D v$ in $L^2$ is needed. The result follows by Cauchy--Schwarz and $\operatorname{Cov}(f,g)=r\langle\nabla v,\nabla g\rangle$. At $W=I$ the factor $2$ can be removed. We use $W_{jj}=e^{\epsilon d(i,j)}$ for small fixed $\epsilon$ by the exponential row and column bounds. These estimates also apply after any linear tilt and after fixing any subset of coordinates.
+
+\begin{lemma}\label{cube}
+For a density as in Proposition~\ref{uv}, on the cube or any subcube obtained by pinning coordinates,
+suppose the minimizer has a fixed positive margin to the unpinned boundaries.
+Writing $m'$ for the conditional minimum and $n$ for the number of unpinned coordinates, we have
+\[
+ \prob\{\norm{y-m'}_\infty\le c_0r^\eta\}
+       \ge \exp[-C n e^{-c_1 r^{-q}}]
+\]
+for every fixed $c_0>0$ and sufficiently small $r$.
+In particular the probability of a regular child, with no pins, has this lower bound.
+\end{lemma}
+\begin{proof}
+The estimate applies to every principal submatrix of the Hessian as well as to averages of
+such Hessians along segments. Their inverses have uniformly bounded absolute row sums.
+Indeed conjugation by the diagonal weights $e^{\alpha' d(i,j)}$ for fixed $i$
+changes the operator norm by at most $C\alpha'$ by the row and column estimates in Proposition~\ref{uv}. Take $\alpha'$ small compared with the lower eigenvalue bound.
+This gives exponential decay of each inverse entry, hence the row bound by polynomial volume growth.
+
+Put $u=c_0r^\eta$ and restrict any subset of the remaining coordinates to intervals
+$[m'_i-u,m'_i+u]$. We first show that every mean stays within $u/4$ of $m'$.
+Interpolate the potential between $c\norm{y-m'}_2^2/2$ and the original potential.
+On each of these rectangular domains \eqref{weightedcov} with $W=I$ applied also to
+linear tilts gives variance at most $r/c$ per coordinate and two-sided tails
+$2e^{-c v^2/(2r)}$ at distance $v$ from the coordinate mean.
+Indeed the second derivative of the log moment generating function of a coordinate is its tilted variance. Integrate twice and optimize the exponential Markov bound.
+
+Suppose all means are within $u/4$ of $m'$. The log derivative of each one-coordinate marginal is bounded by $C/r$, because it is the conditional mean of the corresponding log derivative in the box and the gradient components are bounded. The density at either endpoint is therefore at most $C/r$ times the probability of the adjacent interval of length $r$. The latter probability is at most $C\exp(-c' u^2/r)$ by the tail bound. Integration by parts gives the same exponentially small bound on each mean gradient component. If $\bar y$ is the mean vector, the third derivative row sums
+and variance bounds give $\norm{\nabla E(\bar y)}_\infty\le Cr$
+for the interpolated potential. The inverse row estimate gives
+$\norm{\bar y-m'}_\infty\le Cr<u/8$. At the initial quadratic density the
+means have the requisite bound by the one-dimensional Gaussian estimate.
+Continuity proves it throughout the interpolation.
+
+We can thus require one additional coordinate to be in its interval at a conditional cost of
+at most $2e^{-c''r^{-q}}$ in lost probability. Multiplying these estimates proves the lemma,
+including when their sum is large. Reconstruction is Lipschitz and the minimum has
+the required plaquette margin, so a sufficiently small $c_0$ gives the last assertion.
+\end{proof}
+
+\begin{lemma}\label{loc}
+Suppose two parents agree to distance $D$ from a set $I$ of free coordinates.
+Arbitrary pins outside this neighborhood, on the same set of coordinates in both cubes, are allowed.
+The corresponding normalized marginal densities on $I$ have log ratio bounded by
+\[
+                 C\abs I r^{-1}e^{-c'D}.
+\]
+Without pins the two minimizers differ on $I$ by at most $Ce^{-c'D}$ in supremum norm.
+\end{lemma}
+\begin{proof}
+For a single $i\in I$ pin the coordinates of $I$ at the same values in both laws.
+The two potentials on the remaining common cube have gradients differing at $j$ by
+at most $Ce^{-\alpha(D-d(i,j))_+}$, decreasing $\alpha$ if needed.
+This also covers the different exterior pins by the Hessian row sums.
+Interpolate the conditional potentials linearly between $E_1$ and $E_2$, with all derivatives below on the unpinned variables except the indicated $\partial_i$ taken before pinning. For $f=\partial_i E_1$ the weighted gradient norm in \eqref{weightedcov} is bounded by the Hessian row estimate. For $g=E_2-E_1$ the oppositely weighted gradient norm is at most $Ce^{-c'D}$ by the preceding difference estimate and polynomial ball growth. Differentiating the mean of $f$ along the interpolation gives $-r^{-1}\operatorname{Cov}(f,g)$, hence a change bounded by $Ce^{-c'D}$. Replacing $f$ by $\partial_i E_2$ costs the same order by locality. The $i$th derivative of the log marginal equals $-r^{-1}$ times this conditional mean. Thus the two log derivatives differ by at most $Cr^{-1}e^{-c'D}$.
+Integrating the score along a line in the cube of the pinned $I$ coordinates
+bounds the oscillation by $C\abs I r^{-1}e^{-c'D}$.
+Normalization converts oscillation into the asserted absolute bound.
+For the minima subtract their gradient equations and apply the same weighted
+inverse estimate as in Lemma~\ref{cube}.
+\end{proof}
+
+\lab{A useful consequence when matching two distant bands.}
+Let $I_1,I_2$ be separated by more than $2D$.
+Suppose the target parent agrees near $I_i$ with source parent $i$,
+and each source parent is $h$-regular for a sufficiently small fixed $h$.
+The target law on $I_1\cup I_2$ dominates the product of the two source marginal laws,
+up to $\exp[-C(\abs{I_1}+\abs{I_2})r^{-1}e^{-c'D}]$.
+Indeed compare $I_1$ conditionally on $I_2$ in both problems,
+allowing arbitrary opposite pins, and then compare $I_2$ without pins.
+
+This remains true, with an additional factor $\exp[-C v_r e^{-c_1 r^{-q}}]$,
+when the target child must be regular and the source coordinates come from
+$h$-regular children. To check this, set $D=A\log(1/r)$ with $A$ sufficiently large.
+The pinned coordinates differ from those of the target minimum by $O(h r^\eta)$
+by the last assertion of Lemma~\ref{loc} and the forest chart.
+Pin them by linear interpolation from the minimum.
+Differentiating the stationary equations for the remaining coordinates gives
+a derivative bounded in supremum norm by $Ch r^\eta$,
+using the inverse row bound for each principal Hessian and the mixed row estimate.
+The conditional minimum consequently remains interior along this interpolation.
+Its reconstructed field retains at least one quarter of the regularity margin
+if $h$ is small enough. Lemma~\ref{cube} proves the claim.
+All these comparisons also hold with the independent internal Haar gauges included.
+
+\lab{Local gauges.}
+We detail a locality refinement of the filling argument used in [A].
+Tile a three-dimensional periodic lattice by rectangular boxes of side lengths in $[D,2D]$,
+where $D$ is a large integer smaller than a quarter of each period.
+A tile is clean when the plaquettes within it have distance at most $D^{-2}$.
+Choose a frame on all sites with the following properties.
+On each clean tile the transformed links have distance at most $C/D$.
+The frame on any site is determined by links and cleanliness tests at distance at most $CD$.
+To construct it, on each clean tile choose a coordinate tree from its lower corner.
+This makes every link in that tile $O(1/D)$ by commuting a step past at most $4D$ other steps.
+At all coarse vertices prescribe the identity frame.
+Then process edges, faces and cubes in order. On each cell belonging to a clean tile
+choose one such tile by a fixed local order. In its tree frame the already prescribed
+boundary multipliers are $O(1/D)$ Lipschitz, since their transformed boundary links
+are small by induction. Fill the multipliers across the cell with the same bound
+up to an absolute constant. Cells with no clean incident tile may use the identity
+at their interior sites.
+
+For the extension, rescale by $D$ and interpolate lattice boundary values
+in $\mathbb R^4$, normalizing to the unit sphere.
+For large $D$ neighboring values are close so the normalization has bounded derivative.
+The Lipschitz image of a union of faces of dimension at most two misses a ball
+of fixed radius on $S^3$ by covering it with $O(u^{-2})$ balls of radius $Cu$.
+Stereographic projection away from this ball, scalar Lipschitz extensions followed by clipping
+and inverse projection give the required filling. For an edge use a shortest arc.
+Ties can always be settled measurably by fixed local choices and finite nets.
+There are only three rounds, so the dependence radius is $CD$.
+In particular two fields equal off a set of links $F$ have identical selected frames
+outside its $CD$ neighborhood.
+
+\lead{A two-plane lower bound.}
+Let $\mu$ be the normalized $2t$ path law for $H'$, and $\mu_h$ its restriction to $h$-regular histories, without renormalization. We claim, for measurable spatial sets $A_1,A_2$, that
+\begin{equation}\label{joinnew}
+ \mu(U_0\in A_1,U_t\in A_2)
+ \ \ge\ c_*\mu_h(U_0\in A_1)\mu_h(U_t\in A_2).
+\end{equation}
+The comparisons above let us work entirely with the reference law of Proposition~\ref{uv}. Indeed on regular histories its density ratio to the normalized law is bounded above and below by positive constants, using \eqref{uvformula} at this $b$, bounded terminal action, and the partition comparison. Take two independent source histories restricted to $h$-regularity and build one target restricted only to regularity. Retain bands of half-width $w_r$ around the two planes, starting with only the spatial links there at $a$. Use
+\[
+ w_{d r}=w_r+C_m r(1+A\log(1/r))
+\]
+for a step of ratio $d$, rounding outward to layers. Choose $A$ for the cube marginal comparison above, and the constant large enough for the stencils and the required distance in parent cells. The widths sum to $O(b(1+|\log b|))$, thus are below $t/8$.
+
+At $b$, complete both bands to a single regular field. In each source use the preceding gauge construction on the whole torus with $D$ comparable to $(h b^\eta)^{-1/2}$ rounded down. Every box is clean. In that frame taper the small link logarithms to zero over $O(D)$ layers outside the band, constant on the band and a one-layer margin. The linear circulation is $O(D^{-2})$ by expansion of the source plaquette. A taper with adjacent differences $O(1/D)$ keeps this bound, including the quadratic group errors. There is ample room for disjoint supports. Undo the gauges on the bands, extending the gauge values by arbitrary site values elsewhere. For small fixed $h$ the result has plaquette distances at most $b^\eta/2$. Balls of radius $c b^\eta$ on all unused links preserve regularity and have product Haar mass bounded below. Fubini therefore gives domination of the two source band marginals up to a fixed positive factor.
+
+For each descending step, given matching parent bands, pin all free labels and gauge variables needed to reconstruct each child band. They have parent collars of at least $A\log(1/r)$ cells. The two-band consequence of Lemma~\ref{loc} dominates the two independent source pin marginals from $h$-regular children by the target marginal with a regular child, up to a factor at least
+\[
+             \exp[-C v_r(r^4+\exp(-c_1r^{-q}))].
+\]
+The common parent bands and pin values determine exactly the same child band links. The comparison is valid for every matching triple of parent fields. To iterate, one can first restrict the source measures only through the current level, disintegrate on the matching bands, and use the comparison for each triple. This gives domination of the product of the source band submeasures at the next level. Disintegrating again retains the full fields as needed, since all spaces are standard Borel. Equivalently, the domination allows coupling a submeasure of target fields to the source pair with equal bands at each step. Future tests enter as additional restrictions when descending. The logarithms of the losses are summable since $v_r\le C r^{-3}$. This proves \eqref{joinnew}.
+
+\subsection{Transfer to the gap}
+Let $K$ denote the shifted kernel at time $t$ for $H'$ with physical projection. In a slab let $J$ retain only $h$-regular histories through $b$. The tests use no data outside the closed slab by the spatial-offset rule. The kernels are symmetric by time reflection. In particular
+\[
+ \norm{K-J}_{\rm HS}^2\le\langle K-J,K\rangle_{\rm HS}
+ \le Q(2t)\mu(\text{a failure})<10^{-6}.
+\]
+The two-plane density is $K(U,V)^2/Q(2t)$. The $h$-restricted marginal is $H_J(U)^2/Q(2t)$ with $H_J(U)=\norm{J(U,\cdot)}_2$, because both slabs must pass. Thus \eqref{joinnew} gives $K(U,V)\ge c H_J(U)H_J(V)$ almost everywhere, using \eqref{uniformtrace} and extending rectangle domination to the product sigma field.
+
+If $\zeta=\exp(-t\,\operatorname{gap} H')\ge .99$, choose a real unit vector $f$ in the first two physical eigenstates with $\norm{f_+}_2^2=\norm{f_-}_2^2=1/2$ by continuity from a vector to its negative. As $\langle f,K f\rangle\ge\zeta$ and $K$ is nonnegative of operator norm one, both sign parts have self-pairing at least $.49$. Hence $\int f_\pm H_J\ge\langle f_\pm,J f_\pm\rangle/\norm{f_\pm}_2\ge .6$. It follows that
+\[
+ 1-\zeta\ge \langle |f|,K|f|\rangle-\langle f,Kf\rangle
+          =4\langle f_+,K f_-\rangle\ge c'>0 .
+\]
+For $\zeta<.99$ a constant already suffices. Since $t\le2$ and $x\ge x_0$, this proves the required compact-range bound in box units.

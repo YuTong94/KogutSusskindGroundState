@@ -1,0 +1,42 @@
+\section{Logarithmic precision cost by a final spectral filter}\label{precision}
+
+We now improve the dependence on the requested error. The heavy preparation of Section~\ref{circuit} needs only constant accuracy. We use no high-precision simulation of the nonlocal pin.
+
+\begin{theorem}\label{strongprep}
+With the same physical parameters, the number of gates, qubits, spin cutoff and classical preprocessing time for trace distance $\epsilon$ and heralded success at least $2/3$ can all be taken polynomial in $N$ and $p=\lceil\log_2(1/\epsilon)\rceil$.
+\end{theorem}
+
+\subsection{Exponential tail at the endpoint}
+Let $H_f=\LL_{X,0}=T_f+F_f$ on the unrestricted space. Write $B_f=8N^4/X$. The full gap is bounded below by $g_f>0$ by Section~\ref{schedule}, and $E_0\le B_f$ by testing with the constant. Put $Q_j=1-\Pi_j$ and let $\psi$ be the exact ground state. In each plaquette every link occurs at most once. Multiplication by a fundamental matrix element changes that link's spin by at most $1/2$ by the decomposition of $j\otimes 1/2$. Thus $Q_j F_f\Pi_{j-1/2}=0$. For half-integers $j\ge j_*=\lceil\sqrt{6 B_f/X}\rceil+1$ the eigenvalue equation gives
+\[
+ \|Q_j\psi\|\le\frac{B_f}{X j^2/2-E_0}\|Q_{j-1/2}\psi\|
+            \le \tfrac12\|Q_{j-1/2}\psi\|.
+\]
+Here the omitted kinetic energy has a lower bound even if just one link exceeds the cutoff. No factor from the number of links multiplies the tail at each iteration. Consequently the normalized truncation has Rayleigh excess at most
+\[
+ \frac{|\langle\Pi_J\psi,F_f Q_J\psi\rangle|}{\|\Pi_J\psi\|^2}
+ \le 2 B_f\,2^{-2(J-j_*)}
+\]
+for $J\ge j_*+1$. Min--max and the full gap imply that the compressed ground state is simple, has gap at least $g_f/2$, and lies within trace distance $\epsilon/8$ of $\psi$ once this upper bound is below $g_f\epsilon^2/64$. A final cutoff $j_*+O_X(p+\log(2N))$ suffices for these spectral estimates. It may be increased to contain the warm start.
+
+\subsection{Energy location and coherent acceptance}
+Use independent outputs of the preceding algorithm with constant error at most $.02$ and embed them in the common endpoint cutoff. For a version using the schedule of Section~\ref{schedule} set its \emph{auxiliary} precision to $(N+1)/(100(N+p+1))$, so $S=100(N+p+1)$. Its existing $J$ suffices for all sufficiently large $S$, and one may use energy resolution $d=1/S$. In general choose $d$ smaller than one tenth the compressed gap. The overlap probability with the compressed vacuum exceeds $.9$ by the preceding estimates, on taking a sufficiently accurate constant warm start. Each warm attempt succeeds with probability at least $2/3$.
+
+\begin{enumerate}
+\item Estimate the compressed vacuum energy to within $d$ with failure at most $\epsilon/100$. For each sample prepare an independent warm state, counting a failed preparation as an arbitrary sample. Perform phase estimation with resolution $d$ and conditional error probability at most $.02$ on each eigenstate. Each sample lies in the desired interval with probability at least $(2/3)(.9)(.98)>1/2$. The median of $O(p+1)$ samples suffices by the binomial tail bound.
+\item On a fresh successful warm state use a threshold equal to that median plus $2d$. On the good estimation event the threshold is at least $d$ above the ground energy and at least $d$ below every excited energy. Repeat the energy test coherently $O(p+1)$ times and compute the majority acceptance bit. Undo the estimation circuit, retaining the bit, and project onto acceptance and zero work registers. With ideal simulation the successful block is diagonal in energy, its entries being the acceptance probabilities. Its distance in operator norm from the ground projection is at most $\epsilon/100$ by the separated eigenvalue guarantees. The implementation can be made accurate to a further $\epsilon/100$ in operator norm.
+\item Retry the last preparation and test a fixed number of times if needed. On the good estimation event the probability of success per attempt exceeds $1/2$. Two or three independent attempts suffice. The successful state differs from the compressed vacuum by less than $\epsilon/4$ on this event. For example apply the two successful blocks to a purification of the warm state and normalize, using that the ideal projected norm exceeds $\sqrt{.9}$. The bad median contributes at most $(\epsilon/100)/\Pr(\text{success})$ in conditional trace distance. Including cutoff and simulation errors and reducing individual budgets if necessary gives the claimed result.
+\end{enumerate}
+As usual the output state is the register conditional on the success flag, with internal measurement records discarded.
+
+\subsection{Cost of precise controlled evolution}
+For completeness we detail why the endpoint filtering cost is polynomial in the number of precision bits. We use the truncated Taylor simulation method of \href{https://arxiv.org/abs/1412.4687}{Berry, Childs, Cleve, Kothari and Somma}. The cutoff endpoint is a sum of $O(N^2)$ terms on at most four link registers each. Each local dimension is polynomial in $J$ and each term has polynomial norm. After padding, expand \emph{each local term} into Paulis, absorbing signs into unitaries. The number of coefficients and their absolute sum $\Lambda$ are polynomial. Entries are available to $b$ bits in time polynomial in $N,J,b$. Indeed the single-link product with a fundamental matrix is given by the spin-$1/2$ Clebsch--Gordan coefficients, square roots of rational numbers with polynomial bit sizes, and the basis normalization ratio. The four-link trace uses a bounded sum of their products. One can pad each local matrix by zero on invalid labels. This preserves the valid tensor subspace and the ideal input is in it.
+
+Divide time $\tau$ into $O(1+\Lambda|\tau|)$ segments of length $s$ with $\Lambda |s|\le \log 2$. The degree-$k$ Taylor expansion of $e^{-i s H_f}$ on the compression is a linear combination of products of at most $k$ Paulis, with absolute coefficient sum at most two. Add cancelling terms to make the sum two. Preparing the square roots of the normalized weights, applying the selected product including its phase and unpreparing gives a unitary $U$ with zero-ancilla block $A$ equal to half the truncated exponential. A length register and $k$ independent coefficient registers conditioned on the length suffice, so there is no enumeration of words. If $P_0$ projects onto zero ancillas, the block of
+\[
+       -U(I-2P_0)U^*(I-2P_0)U
+\]
+is $3A-4AA^*A$. This equals the desired unitary for the exact half exponential. A Taylor error $\sigma$ changes the block by $O(\sigma)$ and gives $O(\sqrt{\sigma})$ vector error including leakage by unitarity. Taking $k=O(1+\log(1/\sigma))$ suffices by the factorial remainder. Allocate squared error inversely with the square of the total number of segments, and compile rotations to a corresponding bit accuracy. Finite universal gates with polynomial cost in the bit accuracy, for instance by Solovay--Kitaev, suffice. Phase estimation normalizes the energy using a polynomial spectral bound and margins to avoid wraparound. It needs polynomial evolution time for resolution $d$, with only polynomially many repetitions. All precision requests thus use $O(p+\log S)$ bits up to polynomial guard costs. This proves Theorem~\ref{strongprep}.
+
+\lead{Meaning of the complexity claim.}
+The logarithmic dependence on accuracy refers to the lattice vacuum at the specified $N$. No bound on the spatial discretization error in a continuum observable follows from the filter. Neither the pin nor the large powers in the schedule are proposed as practical resource choices.

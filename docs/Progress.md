@@ -621,8 +621,14 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 * [The two-band comparison](../KSVacuum/RectNeumannWindow.lean) applies to all admissible windows. [The compact reduction](../KSVacuum/MicroLocalCompact.lean) fixes one sufficiently large dyadic ratio before the interval and supplies the uniform lower bound throughout the pinning path.
 * [Physical.UniformGap.theorem_one](../KSVacuum/PhysicalUniformGap.lean) proves Theorem 1 of [UniformGap](../paper/UniformGap.tex). The [proof guide](UniformGap.md) connects the normalization, the spectral interpretation and the uniform estimates.
 
+## The two parts of the vacuum-preparation path
+
+* [Physical.dyadic_unpinning](../KSVacuum/PhysicalPathIntervals.lean) proves the second positive infimum in the [vacuum-preparation manuscript](../paper/KS_vacuum.pdf). Every sufficiently large dyadic $m$ works for every $X>0$, with the gap uniform over $0\le u\le1$ and all even $N\ge4$.
+* [Physical.gap_iff_large](../KSVacuum/PhysicalPathIntervals.lean) proves that, for the physical parameters constructed in [MicroLocalRanges](../KSVacuum/MicroLocalRanges.lean), a full path bound is equivalent to a uniform bound at $u=1$ for sufficiently small $x>0$ and $N\ge m^2\log^2(1/x)$. [Physical.small_count](../KSVacuum/FiniteCount.lean) handles the complementary counts.
+* [Physical.dyadic_thermal](../KSVacuum/PhysicalThermalPath.lean) chooses the parameters and [paired histories](../KSVacuum/CoverKernelThermalPair.lean) before the final coupling. The two schedules have [one spatial response matrix](../KSVacuum/CoverKernelThermalAxes.lean). [The terminal gauge decomposition](../KSVacuum/WeakTerminalRestore.lean), [insertion integral](../KSVacuum/WeakTerminalInsert.lean), [Haar normalization](../KSVacuum/WeakTerminalJacobian.lean) and [twisted Maxwell lower bound](../KSVacuum/WeakMaxwellLower.lean) supply parts of the terminal comparison.
+
 ## Open work
 
-The [vacuum preparation manuscript](../paper/KS_vacuum.pdf) also needs a bound down to arbitrarily small positive coupling. The compact-interval theorem allows its constant to depend on the positive left endpoint. [Physical.small_count](../KSVacuum/FiniteCount.lean) treats the small-count regime. In the other regime [regular_pairs](../KSVacuum/MicroLocalRanges.lean) supplies both regular histories and the tail estimates. The remaining task is to prove the three thermal comparisons, including the common energy shift. [FiberChart](../KSVacuum/FiberChart.lean) and [FiberComparison.assemble](../KSVacuum/FiberComparison.lean) give a route via the fixed-twist identities.
+The first infimum still needs the large-count weak-coupling estimate above. The [fixed-closure route](TimeCircle.md#the-physical-terminal-charts) requires three comparisons with a single Gaussian conversion. [Physical.thermal_path](../KSVacuum/PhysicalThermalPath.lean) uses those comparisons to obtain both path bounds. It has no additional compact-interval hypothesis.
 
 Quantum algorithm complexity is reserved for the natural-language proof. The existing Lean error estimates retain their explicit implementation assumptions.

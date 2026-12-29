@@ -1,6 +1,6 @@
 # Sources
 
-The mathematical reference is the supplied [December 2026 manuscript](../paper/KS_vacuum.pdf). The new proof modules in `KSVacuum/` use the manuscript conventions. The adaptations below also use code supplied by the author.
+The mathematical reference is the supplied [December 2026 manuscript](../paper/archive/KS_vacuum.pdf). The new proof modules in `KSVacuum/` use the manuscript conventions. The [revised manuscript](../paper/KS_vacuum.pdf) includes the Lean status and identifies the corrected treatment of the schedule. Its [LaTeX master](../paper/KS_vacuum.tex) and [included sections](../paper/vacuum/) come from the matching manuscript source supplied by the author. The adaptations below also use code supplied by the author.
 
 The build configuration and verification infrastructure adapt the supplied [lattice discretization project](https://github.com/YuTong94/LatticeDiscretizationLGT/tree/d16a530c9678a4850d0dcae1c875317efe73aa53). The adapted files are `verify.sh`, `tools/KernelReplay.lean` and `tools/cross-check/`. They use the local module prefix, local theorem inventory and local source checksums. No external project directory is used by the build.
 

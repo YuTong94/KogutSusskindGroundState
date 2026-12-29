@@ -19,9 +19,18 @@ Q(v)=\tfrac12\sum_i\|\partial_i v\|_2^2+
   \frac{2}{a^2}\int\sum_{p}(2-\operatorname{tr}U_p)\,|v(U)|^2\,d\Pi(U).
 $$
 
-There is one plaquette per site. The trace of the identity is two. The proof of `quadratic_eq` sets the pin strength to zero and divides the [path Hamiltonian form](../KSVacuum/Hamiltonian.lean) by $x$. This removes the auxiliary blocking ratio.
+The [translation curves](../KSVacuum/Derivative.lean) use $\exp(t e_i/2)$ for a unit imaginary quaternion $e_i$. The [plaquette and trace definitions](../KSVacuum/Potential.lean) use conjugation on reversed links and $\operatorname{tr}q=2\operatorname{Re}q$. There is one plaquette per site. The proof of `quadratic_eq` sets the pin strength to zero and divides the [path Hamiltonian form](../KSVacuum/Hamiltonian.lean) by $x$. This removes the auxiliary blocking ratio.
 
 [Variational.first and second](../KSVacuum/VariationalGap.lean) take the optimal lower bounds on the whole form domain and after excluding one direction. [The spectral expansion](../KSVacuum/PhysicalUniformSpectrum.lean) identifies them with levels zero and one of the ordered spectrum, including multiplicities. [resolution](../KSVacuum/PhysicalUniformEigen.lean) gives the weak eigenvalue equation against every vector in the form domain. [Resolution.basis](../KSVacuum/PhysicalUniformComplete.lean) gives a Hilbert basis of the entire invariant space. Its completeness uses approximation by invariant polynomials.
+
+For the same interval, [uniform_vacuum](../KSVacuum/PhysicalUniformVacuum.lean) gives a normalized ground vector $v$ at each $N,x$. Every form-domain vector $w$ satisfies
+
+$$
+\gamma \,\|w-\langle v,w\rangle v\|^2
+\le Q(w)-E_0(N,x)\|w\|^2.
+$$
+
+In particular every minimizer belongs to the line spanned by $v$.
 
 ## How the uniform bound is obtained
 

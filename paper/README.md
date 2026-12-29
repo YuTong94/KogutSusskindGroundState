@@ -27,6 +27,8 @@ lake --no-build query +KSVacuum.PhysicalUniformGap:transImports \
 
 The [kernel check record](../docs/KernelChecks.md#uniform-finite-volume-gap) identifies the library revision and the proof archive checked by the other kernels. The examples in this directory check the correspondence with the statement separately.
 
+The [matrix trace corollary](../KSVacuum/PhysicalUniformMatrix.lean) gives the same gap bound with the trace of a two-by-two complex matrix on each plaquette. See the [coordinate conventions](../docs/UniformGap.md#matrix-conventions) and the [checks of this extension](../docs/KernelChecks.md#matrix-trace-corollary).
+
 ## Rebuild the papers
 
 Run these commands from this directory with pdfLaTeX and latexmk. The temporary output directory keeps auxiliary files separate from the tracked PDFs.

@@ -12,6 +12,12 @@ A traversal of the constants in the types and proof terms reachable from `theore
 
 Nanoda, con-ron and con-leche accepted the same 1,226,141,165-byte archive. Lean's regular and paranoid checkers also accepted it. Lean4Lean separately replayed all 44,945 local logical entries in 3,889 modules. These included 235 repeated proofs that received fresh names after their statements were compared. The export and local replay excluded 83 generated recursion helpers and six runtime entries. Every checker accepted its valid control and rejected its ill-typed control.
 
+## Matrix trace corollary
+
+The later revision [da0a646](https://github.com/YuTong94/KogutSusskindGroundState/commit/da0a64650b759a47b6fe0d4f6d2feb18566d57b3) adds [the matrix representation of SU(2)](../KSVacuum/PhysicalUniformMatrix.lean) and the theorem `MatrixModel.matrix_gap`. The earlier proof of `theorem_one` is unchanged. The project verification passed for 3,890 modules and all 8,808 registered theorem names. The new export contains all the preceding local declarations plus 26 entries from the matrix module.
+
+Nanoda, con-ron and con-leche accepted the 1,227,717,885-byte export after passing their positive and negative controls. The strict, regular, paranoid and Lean4Lean replays above refer to the preceding revision. A dash in the table indicates an unrecorded check for that revision.
+
 ## Method
 
 1. Run `bash verify.sh`. This builds the package, scans the source, follows all logical dependencies of the local declarations, checks the registered theorem names and replays the compiled local declarations in a fresh environment initialized with their external imports.
@@ -66,6 +72,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [63789a6](https://github.com/YuTong94/KogutSusskindGroundState/commit/63789a6e316be7bcd3c093824d836a6296e00ac9) | 2,014 | 28,096 (19,962) | 104,779 | 104,779 | 101,601 | 101,601 | Passed |
 | [1f57815](https://github.com/YuTong94/KogutSusskindGroundState/commit/1f578150533935e20e9d1a6f67b4d66f13a2266e) | 2,093 | 28,624 (20,375) | 105,313 | 105,313 | 102,125 | 102,125 | Passed |
 | [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) | 3,889 | 44,945 (32,320) | 123,437 | 123,437 | 119,810 | 119,810 | Passed |
+| [da0a646](https://github.com/YuTong94/KogutSusskindGroundState/commit/da0a64650b759a47b6fe0d4f6d2feb18566d57b3) | 3,890 | 44,971 (32,341) | — | 123,502 | 119,875 | 119,875 | — |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -103,3 +110,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | 63789a6 | `0ea2d9cafafbdf6658f5ffc08c0e4cce3b276184e31bd0a6c2b33ee9a4a6b050` |
 | 1f57815 | `3cae61c94190a66ee7968b55e7db6f1775aef0a572ebe9a00b077e86e5afdf9c` |
 | c4f64f2 | `dc17001ba1b5021f3fdcf7f69ffa780a85eb9943220c93109888f56052676cc0` |
+| da0a646 | `4bdc90e2be5a5b82db42eeb9637f1b1ec630fee99027c1f830bb39f17983733c` |

@@ -1,6 +1,6 @@
 # A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions
 
-**Yu Tong** · [Read the draft (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md)
+[Read the draft (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md)
 
 The draft proposes a proof that **the spectral gap stays bounded away from zero as the lattice spacing tends to zero at fixed physical volume**. It treats the unmodified Kogut–Susskind Hamiltonian on a periodic square with continuous time and no cutoff on the link representations.
 

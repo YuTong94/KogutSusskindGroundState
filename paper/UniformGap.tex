@@ -126,33 +126,178 @@ such that
 \end{equation}
 \end{theorem}
 
-In particular, with $g^2$ and $L$ fixed, the gap in physical energy
-units is at least $g^2\gamma(x,x)$ along the entire sequence of even
-lattices. The constant may deteriorate as $x_0$ decreases or $X$
-increases. We make no assertion about the infinite-volume mass gap
-or the convergence of the lattice theories to a continuum theory.
+Fix $g^2$ and $L$ and let $N$ tend to infinity through even
+integers. The physical lattice spacing $L/N$ tends to zero, yet
+every excitation costs at least $g^2\gamma(x,x)$ in energy.
 There is no cutoff on the representations carried by a link.
+Whether these lattice theories converge to a continuum theory
+is a separate question.
 
-Numerical studies of the spectrum in $2+1$ dimensions, for example
-\cite{Teper}, extract masses from correlation functions. Here we
-seek a bound that covers every state orthogonal to the vacuum,
-including states that may have very little overlap with any
-particular interpolating operator. For this purpose we will study
-the joint distribution of \emph{all} the spatial links at two
-Euclidean times. The time separation will stay of order one in the
-units of \eqref{eq:H}.
+What happens if we now let $L$ tend to infinity? Our lower bound
+could tend to zero. In their formulation of the Yang--Mills
+existence and mass gap problem, Jaffe and Witten \cite{JW} ask for a
+nontrivial quantum theory on $\R^4$ for each compact simple gauge
+group, with a positive gap above the vacuum. They point out that a
+gap uniform in the volume could itself help in constructing the
+infinite-volume limit. Here we study the dependence of the gap on
+the lattice spacing at finite volume, in one fewer spacetime
+dimension.
 
-Our treatment of short distances is related to Ba{\l}aban's work
-on block transformations and ultraviolet stability for Euclidean
-lattice gauge theories \cite{BalabanProp,Balaban}. With a Hamiltonian
-there is an asymmetry between space and time. We sample the exact
-heat kernel at selected times, average spatial transports, and
-retain the values of the averaged spatial field at those times.
-This leads to a constrained Maxwell problem with data on the
-boundaries of time slabs. There is a second reason for keeping track
-of the averaging map. An estimate on a partition function alone
-does not tell us how to restore the microscopic degrees of freedom
-near either observation time.
+Why might gauge invariance help to produce a gap? Feynman
+\cite{Feynman} considered this question for the pure $\su$ theory in
+two spatial dimensions. The kinetic energy measures how rapidly a
+wave functional varies as we change the connection. Since a physical
+wave functional is constant along each gauge orbit, the relevant
+distance is the distance \emph{between} orbits. Singer \cite{Singer}
+studied the geometry of this space. Moncrief, Marini and Maitra
+\cite{MMM} and Mondal \cite{Mondal} investigated a curvature
+criterion that also takes account of the ground-state density.
+Karabali, Kim and Nair \cite{KKN} studied the kinetic operator in
+gauge-invariant variables on the plane. Nair \cite{Nair} has
+recently outlined an approach based on a lower bound for the
+Laplacian in these variables.
+
+In a periodic box the flat connections of our opening example make
+the spatially constant modes especially important. L\"uscher
+\cite{LuscherBox} and Koller and van Baal \cite{KvB} studied the
+spectrum on a spatial three-torus by retaining these modes in an
+effective Hamiltonian. Another way to look for the first excited
+state is to measure a Euclidean correlation function. Let $\Omega$
+be the normalized vacuum and let $A$ be a bounded gauge-invariant
+observable with zero vacuum expectation. In an orthonormal energy
+basis $\psi_0=\Omega,\psi_1,\ldots$ of $\mc H_{\phys}$,
+\[
+ \langle A\Omega,e^{-t(H_{N,x}-E_0)}A\Omega\rangle
+  =\sum_{n\ge1}e^{-t(E_n-E_0)}|\langle\psi_n,A\Omega\rangle|^2 .
+\]
+For numerical studies of the $2+1$ dimensional spectrum by this
+method see Teper \cite{Teper} and, for twisted boundary conditions,
+Garc\'ia P\'erez, Gonz\'alez-Arroyo, Koren and Okawa~\cite{Twist}.
+
+How do we know that $A\Omega$ has any overlap with the first excited
+state? Suppose we multiply each horizontal link crossing a fixed
+vertical cut of our torus by $-1$. This operation leaves every
+plaquette unchanged but reverses the sign of the trace around a
+horizontal cycle. It commutes with $H_{N,x}$, so the unique positive
+vacuum is even. A state odd under this symmetry carries electric
+flux in the sense of 't~Hooft \cite{tHooft}. Every product of
+plaquette traces acting on the vacuum misses this entire sector. We
+will compare the joint law of \emph{all} the spatial links at two
+Euclidean times with a product of one-slice laws. A single time
+separation of order one in our units will suffice to bound the
+excitation energy in every sector.
+
+In the continuum one can go much further and use correlation
+functions to construct the Hilbert space and the Hamiltonian.
+Wightman's reconstruction theorem \cite{Wightman} starts from vacuum
+expectation values in Minkowski spacetime. Osterwalder and Schrader
+\cite{OS1,OS2} gave conditions under which Euclidean correlation
+functions determine such a theory. For accounts of the constructive
+and probabilistic approaches see Glimm and Jaffe \cite{GJ} and
+Chatterjee \cite{ChatSurvey}.
+
+For the gauge theory of Yang and Mills \cite{YM}, Wilson's lattice
+formulation \cite{Wilson} makes it possible to keep exact gauge
+invariance while introducing a short-distance cutoff. L\"uscher
+\cite{Luscher} constructed a positive transfer matrix. Osterwalder
+and Seiler \cite{OSe} proved physical positivity and, at strong
+coupling, established the infinite-volume limit and a confinement
+bound. Brydges, Fr\"ohlich and Seiler \cite{BFS} developed
+diamagnetic inequalities for lattice gauge theories. Borgs
+\cite{Borgs} treated continuous time and proved confinement at
+strong coupling and low temperature.
+
+In taking the thermodynamic limit one holds the lattice couplings
+fixed while increasing the number of sites. By studying Langevin
+dynamics, Shen, R.~Zhu and X.~Zhu \cite{SZZ} proved exponential
+decay of correlations in the infinite-volume theory at strong
+coupling. In three dimensions Shen \cite{Shen} obtained decay of
+plaquette correlations for an arbitrary inverse coupling in one
+plaquette orientation, provided the other two are sufficiently
+small. Our question requires varying the lattice couplings. In
+\eqref{eq:H} the coefficient of the magnetic term grows like
+$a^{-2}$ as we refine the spatial lattice. A strong-coupling
+expansion about independent links does not cover this regime.
+
+The dependence on dimension is particularly striking for compact
+$\mathrm{U}(1)$. Polyakov \cite{Polyakov} argued for confinement in
+$2+1$ dimensions. G\"opfert and Mack \cite{GM} proved confinement at
+every coupling for the three-dimensional Villain action. In four
+dimensions Fr\"ohlich and Spencer \cite{FS} proved the existence of
+a massless phase.
+
+How is confinement related to a spectral gap? One test for
+confinement is an area law. It bounds the absolute value of the
+expectation of a rectangular Wilson loop by $C e^{-cS}$, where
+$S$ is the area of the rectangle and $c>0$. Chatterjee
+\cite{ChatConf} gives a sufficient condition for such a bound
+when the center of the gauge group is nontrivial. He requires
+exponential decay of correlations uniformly over boundary
+conditions. Our estimate concerns only periodic fields.
+
+How does one describe a gauge field when the cutoff is removed? The
+simplest case is that of two \emph{Euclidean} dimensions. Atiyah and
+Bott \cite{AB} studied the Yang--Mills functional on a Riemann
+surface by Morse theory. Witten \cite{Witten} used the quantum
+theory to compute volumes of moduli spaces of flat connections.
+Gross, King and Sengupta \cite{GKS} constructed parallel transport
+by stochastic integration, Driver \cite{Driver} proved lattice
+convergence on the plane, and L\'evy \cite{Levy} constructed random
+holonomies on compact surfaces. Dang and Nohra \cite{DN} have
+studied the common scaling limit of a class of lattice actions on
+such surfaces.
+
+In three Euclidean dimensions a field as rough as the Gaussian free
+field cannot simply be integrated along a curve. Following work of
+Charalambous and Gross \cite{CG}, Cao and Chatterjee \cite{CC} used
+Yang--Mills heat flow to describe distributional gauge orbits on the
+three-torus and to regularize Wilson loops. Chandra, Chevyrev,
+Hairer and Shen \cite{CCHS} constructed the stochastic quantization
+dynamics of the three-dimensional Yang--Mills--Higgs system on gauge
+orbits up to possible explosion. The auxiliary time in this
+construction parametrizes a process on three-dimensional fields. In
+our problem $e^{-tH_{N,x}}$ propagates a field on a two-dimensional
+spatial slice through Euclidean time $t$.
+
+Our treatment of short distances is closest to Ba{\l}aban's work on
+block transformations and ultraviolet stability for Euclidean
+lattice gauge theories in three and four dimensions
+\cite{BalabanProp,Balaban,Balaban4}. Federbush \cite{Fed} developed
+a related choice of field variables at successive resolutions.
+Magnen, Rivasseau and S\'en\'eor \cite{MRS} studied the
+four-dimensional theory with a fixed infrared cutoff. Dybalski,
+Tanimoto and Stottmeister~\cite{DST} discuss Ba{\l}aban's approach
+to the mass gap problem.
+
+The four-dimensional construction formalized in Lean by OpenAI
+\cite{OpenAIYM} illustrates the distinction between the two limits.
+According to the assessment by Douglas, Jaffe, Nissim and
+Rajasekaran~\cite{Assessment}, one first takes the continuum limit
+of Wilson lattice correlations at fixed volume. One then takes an
+infinite-volume limit along a subsequence and reconstructs a quantum
+field theory in each pure phase. Uniqueness of the infinite-volume
+limit and the mass gap remain open.
+
+For the Kogut--Susskind Hamiltonian in $2+1$ dimensions, a recent
+preprint by Cohen \cite{Cohen} studies the change in the logarithm
+of the partition function when all three periods are doubled. We
+will double only the time period, keeping the spatial lattice fixed.
+In the ratio of traces in \eqref{eq:cap} the vacuum energy then
+cancels. An upper bound on this ratio limits the number of low-lying
+states. A bound of this kind can still allow the two lowest energies
+to approach one another. To separate them we need to know how the
+fields at the two observation times are correlated.
+
+For this reason we keep track of the averaging map as we integrate
+out short-distance fluctuations. We sample the exact heat kernel at
+selected times, average spatial transports and retain the averaged
+spatial field on those time slices. The quadratic problem is then a
+Maxwell problem with constraints on the boundaries of time slabs. We
+will also need to join two independently drawn fields on the coarse
+lattice. Here the small-curvature principle familiar from
+Uhlenbeck's gauge theorem \cite{Uhlenbeck} has a simple lattice
+counterpart. In \cref{sec:bands} we construct the required gauges by
+parallel transport and extension on cells.
 
 We first explain how a comparison of two time slices gives a gap.
 \Cref{sec:histories,sec:bands} give the proof of \cref{thm:gap}
@@ -3471,7 +3616,8 @@ $m^{t \kappa}\ge 1+t(m^{\kappa}-1)$ for integers $t\ge0$.
 This proves \eqref{eq:tails}, the remaining part of
 \cref{prop:histories}, and completes the proof of \cref{thm:gap}.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
 
 \bibitem{KS}
 J.~Kogut and L.~Susskind,
@@ -3479,11 +3625,234 @@ J.~Kogut and L.~Susskind,
 of Wilson's lattice gauge theories},
 \emph{Phys. Rev. D} \textbf{11}, 395--408 (1975).
 
+\bibitem{JW}
+A.~Jaffe and E.~Witten,
+\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum
+Yang--Mills theory}, in \emph{The Millennium Prize Problems},
+J.~Carlson, A.~Jaffe and A.~Wiles, eds., Clay Mathematics Institute
+and American Mathematical Society (2006).
+
+\bibitem{Feynman}
+R.~P.~Feynman,
+\href{https://doi.org/10.1016/0550-3213(81)90005-5}{The qualitative
+behavior of Yang--Mills theory in $2+1$ dimensions},
+\emph{Nucl. Phys. B} \textbf{188}, 479--512 (1981).
+
+\bibitem{Singer}
+I.~M.~Singer,
+\href{https://doi.org/10.1088/0031-8949/24/5/002}{The geometry of
+the orbit space for non-Abelian gauge theories},
+\emph{Phys. Scr.} \textbf{24}, 817--820 (1981).
+
+\bibitem{MMM}
+V.~Moncrief, A.~Marini and R.~Maitra,
+\href{https://doi.org/10.4310/AMSA.2019.v4.n2.a3}{Orbit space
+curvature as a source of mass in quantum gauge theory},
+\emph{Ann. Math. Sci. Appl.} \textbf{4}, 313--366 (2019).
+
+\bibitem{Mondal}
+P.~Mondal,
+\href{https://doi.org/10.1007/JHEP12(2023)191}{A geometric approach
+to the Yang--Mills mass gap}, \emph{J. High Energy Phys.}
+\textbf{12}, 191 (2023).
+
+\bibitem{KKN}
+D.~Karabali, C.~Kim and V.~P.~Nair,
+\href{https://doi.org/10.1016/S0550-3213(98)00309-5}{Planar
+Yang--Mills theory: Hamiltonian, regulators and mass gap},
+\emph{Nucl. Phys. B} \textbf{524}, 661--694 (1998).
+
+\bibitem{Nair}
+V.~P.~Nair,
+\href{https://arxiv.org/abs/2608.10133}{Towards a proof of mass gap
+in 3d Yang--Mills theory}, arXiv:2608.10133 (2026).
+
+\bibitem{LuscherBox}
+M.~L\"uscher,
+\href{https://doi.org/10.1016/0550-3213(83)90436-4}{Some analytic
+results concerning the mass spectrum of Yang--Mills gauge theories
+on a torus}, \emph{Nucl. Phys. B} \textbf{219}, 233--261 (1983).
+
+\bibitem{KvB}
+J.~Koller and P.~van Baal,
+\href{https://doi.org/10.1016/0550-3213(88)90665-7}{A non-perturbative
+analysis in finite volume gauge theory},
+\emph{Nucl. Phys. B} \textbf{302}, 1--64 (1988).
+
 \bibitem{Teper}
 M.~Teper,
 \href{https://doi.org/10.1103/PhysRevD.59.014512}{$\mathrm{SU}(N)$
 gauge theories in $2+1$ dimensions},
 \emph{Phys. Rev. D} \textbf{59}, 014512 (1999).
+
+\bibitem{Twist}
+M.~Garc\'ia P\'erez, A.~Gonz\'alez-Arroyo, M.~Koren and M.~Okawa,
+\href{https://doi.org/10.1007/JHEP07(2018)169}{The spectrum of
+$2+1$ dimensional Yang--Mills theory on a twisted spatial torus},
+\emph{J. High Energy Phys.} \textbf{07}, 169 (2018).
+
+\bibitem{tHooft}
+G.~'t Hooft,
+\href{https://doi.org/10.1016/0550-3213(79)90595-9}{A property of
+electric and magnetic flux in non-Abelian gauge theories},
+\emph{Nucl. Phys. B} \textbf{153}, 141--160 (1979).
+
+\bibitem{Wightman}
+A.~S.~Wightman,
+\href{https://doi.org/10.1103/PhysRev.101.860}{Quantum field theory
+in terms of vacuum expectation values},
+\emph{Phys. Rev.} \textbf{101}, 860--866 (1956).
+
+\bibitem{OS1}
+K.~Osterwalder and R.~Schrader,
+\href{https://doi.org/10.1007/BF01645738}{Axioms for Euclidean
+Green's functions}, \emph{Commun. Math. Phys.}
+\textbf{31}, 83--112 (1973).
+
+\bibitem{OS2}
+K.~Osterwalder and R.~Schrader,
+\href{https://doi.org/10.1007/BF01608978}{Axioms for Euclidean
+Green's functions II}, \emph{Commun. Math. Phys.}
+\textbf{42}, 281--305 (1975).
+
+\bibitem{GJ}
+J.~Glimm and A.~Jaffe,
+\href{https://doi.org/10.1007/978-1-4612-4728-9}{\emph{Quantum
+Physics: A Functional Integral Point of View}}, 2nd ed.,
+Springer (1987).
+
+\bibitem{ChatSurvey}
+S.~Chatterjee,
+\href{https://doi.org/10.1007/978-3-030-15338-0_1}{Yang--Mills
+for probabilists}, in \emph{Probability and Analysis in Interacting
+Physical Systems}, Springer Proc. Math. Stat. \textbf{283},
+1--16 (2019).
+
+\bibitem{YM}
+C.~N.~Yang and R.~L.~Mills,
+\href{https://doi.org/10.1103/PhysRev.96.191}{Conservation of
+isotopic spin and isotopic gauge invariance},
+\emph{Phys. Rev.} \textbf{96}, 191--195 (1954).
+
+\bibitem{Wilson}
+K.~G.~Wilson,
+\href{https://doi.org/10.1103/PhysRevD.10.2445}{Confinement of quarks},
+\emph{Phys. Rev. D} \textbf{10}, 2445--2459 (1974).
+
+\bibitem{Luscher}
+M.~L\"uscher,
+\href{https://doi.org/10.1007/BF01614090}{Construction of a
+selfadjoint, strictly positive transfer matrix for Euclidean lattice
+gauge theories}, \emph{Commun. Math. Phys.} \textbf{54}, 283--292
+(1977).
+
+\bibitem{OSe}
+K.~Osterwalder and E.~Seiler,
+\href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field
+theories on a lattice}, \emph{Ann. Phys.} \textbf{110}, 440--471 (1978).
+
+\bibitem{BFS}
+D.~Brydges, J.~Fr\"ohlich and E.~Seiler,
+\href{https://doi.org/10.1016/0003-4916(79)90098-8}{On the
+construction of quantized gauge fields. I. General results},
+\emph{Ann. Phys.} \textbf{121}, 227--284 (1979).
+
+\bibitem{Borgs}
+C.~Borgs,
+\href{https://doi.org/10.1007/BF01225259}{Confinement, deconfinement
+and freezing in lattice Yang--Mills theories with continuous time},
+\emph{Commun. Math. Phys.} \textbf{116}, 309--342 (1988).
+
+\bibitem{SZZ}
+H.~Shen, R.~Zhu and X.~Zhu,
+\href{https://doi.org/10.1007/s00220-022-04609-1}{A stochastic
+analysis approach to lattice Yang--Mills at strong coupling},
+\emph{Commun. Math. Phys.} \textbf{400}, 805--851 (2023).
+
+\bibitem{Shen}
+H.~Shen,
+\href{https://arxiv.org/abs/2611.39042}{Anisotropic lattice
+Yang--Mills: mass gap at semi-strong couplings},
+arXiv:2611.39042 (2026).
+
+\bibitem{Polyakov}
+A.~M.~Polyakov,
+\href{https://doi.org/10.1016/0550-3213(77)90086-4}{Quark
+confinement and topology of gauge theories},
+\emph{Nucl. Phys. B} \textbf{120}, 429--458 (1977).
+
+\bibitem{GM}
+M.~G\"opfert and G.~Mack,
+\href{https://doi.org/10.1007/BF01961240}{Proof of confinement of
+static quarks in three-dimensional $\mathrm{U}(1)$ lattice gauge
+theory for all values of the coupling constant},
+\emph{Commun. Math. Phys.} \textbf{82}, 545--606 (1982).
+
+\bibitem{FS}
+J.~Fr\"ohlich and T.~Spencer,
+\href{https://doi.org/10.1007/BF01213610}{Massless phases and
+symmetry restoration in Abelian gauge theories and spin systems},
+\emph{Commun. Math. Phys.} \textbf{83}, 411--454 (1982).
+
+\bibitem{ChatConf}
+S.~Chatterjee,
+\href{https://doi.org/10.1007/s00220-021-04086-y}{A probabilistic
+mechanism for quark confinement}, \emph{Commun. Math. Phys.}
+\textbf{385}, 1007--1039 (2021).
+
+\bibitem{AB}
+M.~F.~Atiyah and R.~Bott,
+\href{https://doi.org/10.1098/rsta.1983.0017}{The Yang--Mills
+equations over Riemann surfaces}, \emph{Philos. Trans. Roy.
+Soc. London Ser. A} \textbf{308}, 523--615 (1983).
+
+\bibitem{Witten}
+E.~Witten,
+\href{https://doi.org/10.1007/BF02100009}{On quantum gauge
+theories in two dimensions}, \emph{Commun. Math. Phys.}
+\textbf{141}, 153--209 (1991).
+
+\bibitem{GKS}
+L.~Gross, C.~King and A.~Sengupta,
+\href{https://doi.org/10.1016/0003-4916(89)90032-8}{Two dimensional
+Yang--Mills theory via stochastic differential equations},
+\emph{Ann. Phys.} \textbf{194}, 65--112 (1989).
+
+\bibitem{Driver}
+B.~K.~Driver,
+\href{https://doi.org/10.1007/BF01218586}{$\mathrm{YM}_2$:
+continuum expectations, lattice convergence, and lassos},
+\emph{Commun. Math. Phys.} \textbf{123}, 575--616 (1989).
+
+\bibitem{Levy}
+T.~L\'evy,
+\href{https://arxiv.org/abs/math/0101239}{Yang--Mills measure on
+compact surfaces}, \emph{Mem. Amer. Math. Soc.} \textbf{166},
+no.~790 (2003).
+
+\bibitem{DN}
+N.~V.~Dang and E.~Nohra,
+\href{https://arxiv.org/abs/2602.08591}{The Yang--Mills measure on
+compact surfaces as a universal scaling limit of lattice gauge models},
+arXiv:2602.08591 (2026).
+
+\bibitem{CG}
+N.~Charalambous and L.~Gross,
+\href{https://doi.org/10.1063/1.4927250}{Neumann domination for the
+Yang--Mills heat equation}, \emph{J. Math. Phys.} \textbf{56},
+073505 (2015).
+
+\bibitem{CC}
+S.~Cao and S.~Chatterjee,
+\href{https://doi.org/10.1007/s00220-023-04870-y}{A state space for
+3D Euclidean Yang--Mills theories}, \emph{Commun. Math. Phys.}
+\textbf{405}, 3 (2024).
+
+\bibitem{CCHS}
+A.~Chandra, I.~Chevyrev, M.~Hairer and H.~Shen,
+\href{https://doi.org/10.1007/s00222-024-01264-2}{Stochastic
+quantisation of Yang--Mills--Higgs in 3D},
+\emph{Invent. Math.} \textbf{237}, 541--696 (2024).
 
 \bibitem{BalabanProp}
 T.~Ba{\l}aban,
@@ -3497,28 +3866,71 @@ T.~Ba{\l}aban,
 three-dimensional lattice pure gauge field theories},
 \emph{Commun. Math. Phys.} \textbf{102}, 255--275 (1985).
 
+\bibitem{Balaban4}
+T.~Ba{\l}aban,
+\href{https://doi.org/10.1007/BF01238433}{Large field
+renormalization. II. Localization, exponentiation, and bounds
+for the $R$ operation}, \emph{Commun. Math. Phys.} \textbf{122},
+355--392 (1989).
+
+\bibitem{Fed}
+P.~Federbush,
+\href{https://doi.org/10.1007/BF01225039}{A phase cell approach
+to Yang--Mills theory. IV. The choice of variables},
+\emph{Commun. Math. Phys.} \textbf{114}, 317--343 (1988).
+
+\bibitem{MRS}
+J.~Magnen, V.~Rivasseau and R.~S\'en\'eor,
+\href{https://doi.org/10.1007/BF02097397}{Construction of
+$\mathrm{YM}_4$ with an infrared cutoff},
+\emph{Commun. Math. Phys.} \textbf{155}, 325--383 (1993).
+
+\bibitem{DST}
+W.~Dybalski, Y.~Tanimoto and A.~Stottmeister,
+\href{https://arxiv.org/abs/2612.00046}{Towards an understanding of
+the Yang--Mills existence and mass gap problem},
+arXiv:2612.00046 (2026).
+
+\bibitem{OpenAIYM}
+OpenAI,
+\href{https://github.com/yang-mills-group/OpenAI-YM-20261028}{Wilson
+Yang--Mills construction}, Lean sources, October 2026 submission
+to the Yang--Mills group.
+
+\bibitem{Assessment}
+M.~R.~Douglas, A.~Jaffe, R.~Nissim and F.~Rajasekaran,
+\href{https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf}{Validation
+of the OpenAI Yang--Mills construction}, Yang--Mills group
+assessment, 10 November 2026.
+
+\bibitem{Cohen}
+A.~R.~Cohen,
+\href{https://aixiv.online/abs/2612.11065}{Short-distance limits
+of the Kogut--Susskind Hamiltonian in $2+1$ dimensions:
+$\mathrm{U}(1)$, $\su$ and Wilson's lattice},
+aiXiv:2612.11065 (2026).
+
+\bibitem{Uhlenbeck}
+K.~K.~Uhlenbeck,
+\href{https://doi.org/10.1007/BF01947069}{Connections with $L^p$
+bounds on curvature}, \emph{Commun. Math. Phys.} \textbf{83},
+31--42 (1982).
+
 \bibitem{Lean}
 \emph{KogutSusskindGroundState}, ongoing Lean formalization,\\
 \url{https://github.com/YuTong94/KogutSusskindGroundState/}.
 
 \bibitem{Menz}
 G.~Menz,
-A Brascamp--Lieb type covariance estimate,
-\emph{Electron. J. Probab.} \textbf{19} (2014),
-\href{https://doi.org/10.1214/EJP.v19-2997}{doi:10.1214/EJP.v19-2997}.
+\href{https://doi.org/10.1214/EJP.v19-2997}{A Brascamp--Lieb type
+covariance estimate}, \emph{Electron. J. Probab.} \textbf{19},
+no.~77, 1--15 (2014).
 
 \bibitem{FILS}
 J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon,
 \href{https://doi.org/10.1007/BF01940327}{Phase transitions and
 reflection positivity. I. General theory and long range lattice
 models}, \emph{Commun. Math. Phys.} \textbf{62}, 1--34 (1978).
-
-\bibitem{Luscher}
-M.~L\"uscher,
-\href{https://doi.org/10.1007/BF01614090}{Construction of a
-selfadjoint, strictly positive transfer matrix for Euclidean lattice
-gauge theories}, \emph{Commun. Math. Phys.} \textbf{54}, 283--292
-(1977).
 
 \end{thebibliography}
 \end{document}

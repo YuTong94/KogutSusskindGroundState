@@ -50,10 +50,11 @@ SU(2) Yang--Mills Theory in \(2{+}1\) Dimensions}
 \begin{abstract}
 We consider the Kogut--Susskind Hamiltonian for pure $\su$ gauge
 theory on a periodic $N\times N$ lattice with continuous time.
-We propose a proof of a positive lower bound on the gap above
-the vacuum in the gauge-invariant Hilbert space. For each
+We prove a positive lower bound on the gap above the vacuum in
+the gauge-invariant Hilbert space. For each
 $0<x_0\le X<\infty$ the bound is uniform over even $N\ge4$
 and side lengths $L$ satisfying $x_0\le g^2L\le X$.
+We have formalized the theorem and its proof in Lean~4.
 The main step is to compare the gauge field on two opposite slices
 of a Euclidean time circle with two independently sampled fields.
 We join the two fields on a coarse lattice and control the change
@@ -306,13 +307,22 @@ The rest of the paper proves those estimates. The quadratic problem
 controls the iteration of a local expansion, and reflection positivity
 controls the probability of leaving its domain of validity.
 
-A Lean formalization is under way \cite{Lean}. In the repository's
-notation one sets the additional coupling $u$ to zero and the
-Hamiltonian is $xH_{N,x}$. The formalization establishes positivity
-at each fixed lattice. Its uniform bound is conditional on estimates
-for the Euclidean measures. Verifying these estimates for the
-microscopic theory remains open in Lean. We give the analytic
-argument here.
+\paragraph{Formal verification.}
+The proof of \cref{thm:gap} has been checked in Lean~4.37.1
+\cite{Lean}. The declaration
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/KSVacuum/PhysicalUniformGap.lean}{\texttt{KSVacuum.Physical.UniformGap.theorem\_one}}
+takes only the hypotheses $0<x_0$ and $x_0\le X$. In particular, the
+estimates on the Euclidean measures used to obtain a constant
+independent of $N$ are proved in the formalization.
+The \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/docs/UniformGap.md}{proof guide}
+identifies the definitions and the main intermediate results.
+
+The formalization uses unit quaternions for $\su$. It defines
+$E_0$ and $E_1$ variationally on the gauge-invariant form domain and
+identifies them with the first two levels of an ordered spectral
+resolution, counting multiplicity. In the notation of the auxiliary
+pinned family in the repository, setting $u=0$ and dividing the
+quadratic form by $x$ gives exactly \eqref{eq:H}.
 
 \section{Two slices of a Euclidean time circle}\label{sec:spectrum}
 
@@ -3917,7 +3927,9 @@ bounds on curvature}, \emph{Commun. Math. Phys.} \textbf{83},
 31--42 (1982).
 
 \bibitem{Lean}
-\emph{KogutSusskindGroundState}, ongoing Lean formalization,\\
+\emph{KogutSusskindGroundState}, Lean formalization of the uniform
+finite-volume spectral gap, revision
+\href{https://github.com/YuTong94/KogutSusskindGroundState/tree/3314499b193b043629e428d244b9d7ff2e910343}{\texttt{3314499}}.\\
 \url{https://github.com/YuTong94/KogutSusskindGroundState/}.
 
 \bibitem{Menz}

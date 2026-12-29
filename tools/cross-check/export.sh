@@ -10,7 +10,8 @@ mkdir -- "$1"
 work=$(cd "$1" && pwd)
 cd "$repo"
 # Validate freshness of the local build without changing its compiler or pins.
-lake build
+lake --no-build query +KSVacuum:transImports >/dev/null
+lake --fail-fast build
 shopt -s globstar
 sha256sum lean-toolchain lakefile.toml lake-manifest.json KSVacuum.lean KSVacuum/**/*.lean \
   tools/Audit.lean tools/KernelReplay.lean verify.sh tools/cross-check/* > "$work/sources.sha256"

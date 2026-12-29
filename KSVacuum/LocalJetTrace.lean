@@ -2,6 +2,9 @@ import KSVacuum.LocalJetAlgebra
 
 /-!
 # Closing two derivative indices or joining two inputs with only one volume factor
+
+These scalar estimates start the variance recursion. They use only the algebra of spatial
+derivatives, so the recursion can also serve as an input to the later matrix estimates.
 -/
 
 noncomputable section

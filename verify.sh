@@ -19,6 +19,7 @@ if grep -nE '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide|unsafe|implemente
 else
   [[ $? == 1 ]]
 fi
-lake build
+lake --no-build query +KSVacuum:transImports >/dev/null
+lake --fail-fast build
 lake env lean -DwarningAsError=true tools/Audit.lean
 lake env lean -DwarningAsError=true --run tools/KernelReplay.lean

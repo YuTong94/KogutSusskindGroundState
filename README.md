@@ -22,7 +22,8 @@ The [finite-volume spectral theorem](KSVacuum/PhysicalSpectrum.lean) and [positi
 * [Series.hessian_gap](KSVacuum/RectTensorHessian.lean) proves the classical Hessian lower bound at the identity for the full listed action. [Mesh.effective_decay](KSVacuum/RectHessianEffective.lean) gives [uniform marked estimates](docs/FiberHessian.md#marked-estimates) for free-coordinate derivatives of the corrected action on admitted backgrounds.
 * [Mesh.minimum_classical and Mesh.minimum_effective](KSVacuum/RectVariationStationary.lean) give the [unique stationary point and local partition identity](docs/FiberHessian.md#small-curvature-parents) at small-curvature parents on sufficiently large rectangular tori. [The derivatives of both minima](docs/FiberHessian.md#dependence-on-the-parent) have uniform bounds and decay under exterior changes.
 * [Mesh.Successor.interior](KSVacuum/RectMarginConclusion.lean) proves the [half-threshold plaquette margin and both ball inclusions](docs/FiberMargin.md) under the stated two-grid, tensor and scale hypotheses. The proof identifies the stationary differential with the constrained minimum and bounds its curl by a uniform multiple of (1 + log k)/k² times the parent curvature.
-* [Mesh.uniform_margin](KSVacuum/RectMarginUniform.lean) chooses one spacing range for [the microscopic and subsequent steps](docs/FiberMargin.md#the-first-and-subsequent-steps). [Variance.Data.heat](KSVacuum/VarianceTheorem.lean) derives the cubic polynomial for the logarithmic integral. [Mesh.chart_bulk](KSVacuum/RectBulkReduction.lean) applies the [variance expansion](docs/VarianceExpansion.md) to both rectangular integrals given spatial bounds on the inverse chart and the forward log determinant.
+* [Mesh.uniform_margin](KSVacuum/RectMarginUniform.lean) chooses one spacing range for [the microscopic and subsequent steps](docs/FiberMargin.md#the-first-and-subsequent-steps). [Variance.Data.heat](KSVacuum/VarianceTheorem.lean) derives the cubic polynomial for the logarithmic integral. [Mesh.uniform_expansion](KSVacuum/RectBulkUniformSite.lean) applies the [variance expansion](docs/VarianceExpansion.md) to both rectangular integrals, including the spatial bounds for the inverse chart and the forward log determinant.
+* [Mesh.uniform_rooted_expansion](KSVacuum/VarianceRootUniform.lean) gives a [sum over parent cells](docs/RootedExpansion.md) with error at most the child volume times a uniform constant times the fourth power of the spacing. [Mesh.GridStep.quadratic](KSVacuum/RectHomotopyScale.lean) identifies the leading quadratic form at each parent with the next cover response. [Cover kernels](docs/CoverKernels.md) control periodization errors under explicit decay and compatibility assumptions.
 * [Flow.infinite_cells](KSVacuum/EllipticCoverEnergyFlowUniform.lean) proves the [positive cell, gradient and local trace estimates](docs/UnequalGrids.md#full-cover-gradient-and-trace) on the full cover. The trace allows arbitrary bounded inputs, and the gradient kernel allows polynomial growth.
 * [Flow.infinite_paths](KSVacuum/EllipticCoverEnergyFlowPaths.lean) proves attainment and both circulation bounds (29) for [absolutely continuous paths on the full cover](docs/UnequalGrids.md#absolutely-continuous-paths-on-the-full-cover), with square-summable boundary data, direct readout and constant restored temporal density. The two words need no periods.
 * [PeriodicGrid.Forms.finite_cells](KSVacuum/EllipticPeriodicFormUniform.lean) proves the [rectangular estimates](docs/UnequalGrids.md#rectangular-cell-forms) in (19) and (29), including the gradient kernel, local trace, normalization and linear connectors.
@@ -45,7 +46,19 @@ lake exe cache get
 bash verify.sh
 ```
 
-The script builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
+On Linux hosts with a systemd user manager, the following wrapper applies a single memory budget to each command and all its children. Run one job at a time from the package root. For a single module, check the source imports before building.
+
+```bash
+run_lean_limited() {
+  systemd-run --user --scope --collect --unit=lean-build \
+    -p MemoryHigh=16G -p MemoryMax=24G -p MemorySwapMax=0 "$@"
+}
+lake --no-build query +KSVacuum.VarianceRootUniform:transImports >/dev/null &&
+  run_lean_limited lake --fail-fast build +KSVacuum.VarianceRootUniform
+run_lean_limited bash verify.sh
+```
+
+Use the same wrapper for each export and replay below. The verification script checks the source import graph, builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
 
 ## Cross-checks
 
@@ -55,6 +68,7 @@ The following commands export proof terms together with their dependency closure
 work=$(mktemp -d)
 bash tools/cross-check/export.sh "$work/run"
 bash tools/cross-check/check.sh "$work/run" lean
+bash tools/cross-check/check.sh "$work/run" official
 bash tools/cross-check/check.sh "$work/run" nanoda
 bash tools/cross-check/check.sh "$work/run" con-ron
 bash tools/cross-check/check.sh "$work/run" con-leche

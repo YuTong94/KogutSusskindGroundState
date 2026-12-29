@@ -579,14 +579,21 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 
 * [The derivative of the reconstructed field](../KSVacuum/RectLiftMinimum.lean) minimizes the quadratic energy among all compatible skew fields. [The cover energy on periodic data](../KSVacuum/EllipticCoverEnergyFlowSeriesAssignment.lean) equals the finite assignment cell by cell. [The three colours](../KSVacuum/RectBlockIndependent.lean) each attain the complex minimum modulo gradients.
 * [Two successive rectangular minima](../KSVacuum/EllipticPeriodicFormTwoLevels.lean) compose with the exact inverse ratio. The revised [circulation argument](../KSVacuum/EllipticBlockCirculation.lean) uses equality of the compression energy and the coarse faces. [The weighted rows](../KSVacuum/EllipticPeriodicFormShifted.lean) apply at every retained time.
-* [The one-step margin](FiberMargin.md) gives the half-threshold and interior balls at the classical and corrected centers. [Successor.interior](../KSVacuum/RectMarginConclusion.lean) requires compatible grids, the cell and tensor bounds, classical symmetry, a sufficiently large ratio, small spacing and adequate parent periods. The regular integration error and uniform iteration are open.
+* [The one-step margin](FiberMargin.md) gives the half-threshold and interior balls at the classical and corrected centers. [Successor.interior](../KSVacuum/RectMarginConclusion.lean) requires compatible grids, the cell and tensor bounds, classical symmetry, a sufficiently large ratio, small spacing and adequate parent periods. The next section treats the regular integration error for this step.
 
 ## Revised Proposition 3, one logarithmic integral
 
 * [The microscopic and later grids](FiberMargin.md#the-first-and-subsequent-steps) now supply the data for the margin, with a single sufficiently small spacing range over the admissible steps.
 * [The smooth representative](VarianceExpansion.md#domain-of-the-smooth-representative) uses a separate radial cutoff on each colour triple. Local inversion, both determinant signs in the transformed action and smoothness of the square root are proved on the needed domains.
 * [The variance recursion](VarianceExpansion.md#the-variance-recursion) gives a cubic polynomial with error bounded by 82 times the residual coefficient bound times the fourth power of spacing. The proof differentiates an actual Gaussian integral and checks both endpoints. Eight derivatives with exponential spatial estimates give an error linear in the number of coordinates.
-* [The rectangular integrals](VarianceExpansion.md#the-two-physical-integrals) have the same polynomial, with a separate positive tail estimate on their log ratio. The uniform estimate currently assumes spatial bounds on the inverse chart and the forward log determinant. The lower action terms already have the needed decay.
+* [The rectangular integrals](VarianceExpansion.md#the-two-physical-integrals) have the same polynomial, with a separate positive tail estimate on their log ratio. [Mesh.chart_derivatives](../KSVacuum/RectBulkDerivatives.lean) proves the spatial bounds on the inverse chart and the forward log determinant. [Mesh.uniform_expansion](../KSVacuum/RectBulkUniformSite.lean) obtains the fourth-order estimate for both integrals with a uniform constant per child site.
+
+## Revised Proposition 3, expansion by parent cell
+
+* [Mesh.uniform_rooted_expansion](../KSVacuum/VarianceRootUniform.lean) assigns every term to a parent and gives the same error bound for the correction integral. [The proof map](RootedExpansion.md) describes the rooted recursion, the retained derivative orders and the Gaussian normalization.
+* [The homotopy of the minimum](../KSVacuum/RectHomotopyPath.lean) assigns the higher interactions along the stationary path. [GridStep.quadratic](../KSVacuum/RectHomotopyScale.lean) identifies the scaled quadratic limit separately at every parent. [Mesh.classical_taylor](../KSVacuum/RectHomotopyTaylor.lean) gives the eleventh-order remainder inside the parent chart.
+* [The finite parent action](../KSVacuum/VarianceSymmetryLogBox.lean) uses degree $10-2j$ in row $j$. Its derivation still requires estimates for exterior changes, Taylor costs and the discrepancy between the finite window and the full quadratic response.
+* [The cover kernel estimates](CoverKernels.md) bound the error in replacing periodic traces by diagonal sums over a fundamental region. The bridge to all the physical vertices and the uniform iteration remain open.
 
 ## Open work
 

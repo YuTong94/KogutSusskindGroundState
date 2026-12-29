@@ -18,19 +18,42 @@ structure BareCompact (hm : 1 < m) (x₀ X : ℝ) where
   bands : ∀ {N : ℕ} (n : Size N), K ≤ N → ∀ {x : ℝ} (hx : 0 < x), x ∈ Set.Icc x₀ X →
     (mkBox n hm hx (le_rfl : (0:ℝ) ≤ 0)).BareBox w x₀
 
-theorem BareCompact.uniform (h : BareCompact hm x₀ X) (hx : 0 < x₀) (hX : x₀ ≤ X) :
-    ∃ g : ℝ, 0 < g ∧ ∀ {N : ℕ} (n : Size N) (p : ℝ × ℝ),
-      p ∈ rectangle x₀ X → g ≤ gap n.pos hm p.1 p.2 := by
-  obtain ⟨g,hg,hu⟩ := finite_counts hm hx hX h.K
-  refine ⟨min g (boxGap h.w x₀),lt_min hg (boxGap_pos h.w hx),?_⟩
+def matchConstant (w : Bands.Costs) (x₀ : ℝ) :=
+  Real.exp (-(3*(64/x₀^2))) * w.factor
+
+def intervalBound (K : ℕ) (w : Bands.Costs) (x₀ : ℝ) :=
+  x₀ * min (PW.rhoCap K x₀/20)
+    (min (1/200) (18/25 * Real.sqrt (matchConstant w x₀ / boxCap w x₀)))
+
+theorem intervalBound_eq (K : ℕ) (w : Bands.Costs) (hx : 0 < x₀) :
+    intervalBound K w x₀ = min (finiteBound K x₀) (boxGap w x₀) := by
+  unfold intervalBound finiteBound boxGap Transfer.compactConstant Transfer.separation
+  rw [mul_min_of_nonneg _ _ hx.le,mul_div_assoc x₀,← min_div_div_right (by norm_num : (0:ℝ) ≤ 2)]
+  unfold matchConstant boxCap
+  ring_nf
+
+theorem intervalBound_pos (K : ℕ) (w : Bands.Costs) (hx : 0 < x₀) :
+    0 < intervalBound K w x₀ := by
+  rw [intervalBound_eq _ _ hx]
+  exact lt_min (finiteBound_pos _ hx) (boxGap_pos _ hx)
+
+theorem BareCompact.explicit (h : BareCompact hm x₀ X) (hx : 0 < x₀) :
+    ∀ {N : ℕ} (n : Size N) (p : ℝ × ℝ),
+      p ∈ rectangle x₀ X → intervalBound h.K h.w x₀ ≤ gap n.pos hm p.1 p.2 := by
+  rw [intervalBound_eq _ _ hx]
   intro N n p hp
   rcases lt_or_ge N h.K with e|e
-  · exact (min_le_left _ _).trans (hu n e p hp)
+  · exact (min_le_left _ _).trans (finite_bound hm hx h.K n e p hp)
   let k := mkBox n hm (hx.trans_le hp.1.1) hp.2.1
   have b : k.BareBox h.w x₀ := h.bands n e k.hx hp.1
-  change min g (boxGap h.w x₀) ≤ gap n.pos hm k.x k.u
+  change min (finiteBound h.K x₀) (boxGap h.w x₀) ≤ gap n.pos hm k.x k.u
   rw [gap_eq n.pos hm k.diagonal]
   exact (min_le_right _ _).trans (k.bare_gap hx hp.1.1 hp.2.2 b)
+
+theorem BareCompact.uniform (h : BareCompact hm x₀ X) (hx : 0 < x₀) (_hX : x₀ ≤ X) :
+    ∃ g : ℝ, 0 < g ∧ ∀ {N : ℕ} (n : Size N) (p : ℝ × ℝ),
+      p ∈ rectangle x₀ X → g ≤ gap n.pos hm p.1 p.2 :=
+  ⟨_,intervalBound_pos h.K h.w hx,h.explicit hx⟩
 
 theorem bare_path (hX : 0 < X) {g : ℝ} (hg : 0 < g)
     (weak : Weak.small (fun x => ∀ {N : ℕ} (n : Size N), g ≤ gap n.pos hm x 1))

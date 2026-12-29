@@ -53,16 +53,16 @@ theorem real_rectangle {D : ℝ} (h : X.Dominates (discount D))
 
 /-- U and V bound the log density distortions from reference laws to
 the normalized physical measure. The two source factors both cost U. -/
-theorem joins {μ : Measure B} (r : Transfer.Rows μ) {Q D U V : ℝ}
+theorem joins {μ : Measure B} (r s : Transfer.Rows μ) {Q D U V : ℝ}
     (hq : 0 < Q) (h : X.Dominates (discount D))
     (hs : ∀ A, MeasurableSet A → r.marginal A / Q ≤ exp U * X.source.real (X.left ⁻¹' A))
-    (hs' : ∀ A, MeasurableSet A → r.marginal A / Q ≤ exp U * X.source.real (X.right ⁻¹' A))
+    (hs' : ∀ A, MeasurableSet A → s.marginal A / Q ≤ exp U * X.source.real (X.right ⁻¹' A))
     (ht : ∀ A C, MeasurableSet A → MeasurableSet C →
       exp (-V) * X.target.real (X.band ⁻¹' (A ×ˢ C)) ≤ r.joint A C / Q) :
-    r.Joins Q (exp (-(D+2*U+V))) := by
+    r.Joins Q (exp (-(D+2*U+V))) s := by
   intro A C hA hC
   have ha : 0 ≤ r.marginal A / Q := div_nonneg (r.marginal_nonneg _) hq.le
-  have hc : 0 ≤ r.marginal C / Q := div_nonneg (r.marginal_nonneg _) hq.le
+  have hc : 0 ≤ s.marginal C / Q := div_nonneg (s.marginal_nonneg _) hq.le
   have e := mul_le_mul (hs A hA) (hs' C hC) hc (ha.trans (hs A hA))
   have k : exp (-(D+2*U+V)) * exp U * exp U = exp (-V) * exp (-D) := by
     rw [← exp_add, ← exp_add, ← exp_add]

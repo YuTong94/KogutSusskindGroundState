@@ -14,12 +14,16 @@ namespace KSVacuum.Uneven
 variable {n k b m N : ℕ} {x y i j : ℤ}
 
 structure AxisMap (k : ℕ) where
-  large : 100 ≤ k
+  admissible : k = 1 ∨ 100 ≤ k
   t : ℤ → ℤ
   span : ∀ j, t (j+1) - t j ∈ Set.Icc (k:ℤ) (2*k)
   pos : ℤ → Draw k → ℤ
   inside : ∀ j a, pos j a ∈ Set.Ioo (t (j-1)) (t (j+1))
   close : ∀ j a, 100 * |pos j a - t j - shift a| ≤ (k:ℤ)
+
+theorem AxisMap.large (g : AxisMap k) : 1 ≤ k := by
+  have := g.admissible
+  omega
 
 structure Pattern (n : ℕ) where
   large : 100 ≤ n

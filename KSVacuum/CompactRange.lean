@@ -72,7 +72,7 @@ theorem gap {T B : ℕ → Type*} [∀ i, MeasurableSpace (T i)]
   have hj : (X n).Dominates (discount w.joinLoss) :=
     iterate X n hbase hstep (losses n w.hC w.hvol w.hc ha hb hs hv hl)
   exact compact_gap r hx₀ hx ht ht' (exp_pos _) h₁ h₂ hk
-    (Stage.joins r hq hj hL hR hT) (r.failure_probability hq hfull hgood) le_rfl
+    (Stage.joins r r hq hj hL hR hT) (r.failure_probability hq hfull hgood) le_rfl
 
 end Costs
 end KSVacuum.Bands

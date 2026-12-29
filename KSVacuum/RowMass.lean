@@ -72,17 +72,17 @@ def joint (A B : Set Ω) := ∫ x in A, ∫ y in B, r.full x y ^ 2 ∂μ ∂μ
 
 /-- Two-plane joining estimate in unnormalized units. Q is the shifted
 trace at the period 2t, so each probability carries one factor 1/Q. -/
-def Joins (Q a : ℝ) : Prop :=
+def Joins (Q a : ℝ) (s : Rows μ := r) : Prop :=
   ∀ A B, MeasurableSet A → MeasurableSet B →
-    a * (r.marginal A / Q) * (r.marginal B / Q) ≤ r.joint A B / Q
+    a * (r.marginal A / Q) * (s.marginal B / Q) ≤ r.joint A B / Q
 
-theorem joint_lower [MeasureTheory.IsSeparable μ] {Q a : ℝ} (hq : 0 < Q)
-    (hj : r.Joins Q a) :
+theorem joint_lower {s : Rows μ} [MeasureTheory.IsSeparable μ] {Q a : ℝ} (hq : 0 < Q)
+    (hj : r.Joins Q a s) :
     ∀ᵐ x ∂μ, ∀ᵐ y ∂μ,
-      a/Q * ‖r.good x‖^2 * ‖r.good y‖^2 ≤ r.full x y ^ 2 := by
+      a/Q * ‖r.good x‖^2 * ‖s.good y‖^2 ≤ r.full x y ^ 2 := by
   have h := r.goodL2.norm.integrable_sq
-  refine rectangle_ae (f := fun x y => a/Q * ‖r.good x‖^2 * ‖r.good y‖^2)
-    (g := fun x y => r.full x y ^ 2) (fun x => h.const_mul _) (fun x => (Lp.memLp _).integrable_sq)
+  refine rectangle_ae (f := fun x y => a/Q * ‖r.good x‖^2 * ‖s.good y‖^2)
+    (g := fun x y => r.full x y ^ 2) (fun x => s.goodL2.norm.integrable_sq.const_mul _) (fun x => (Lp.memLp _).integrable_sq)
     ?_ (fun _ hb => row_square_integrable r.fullL2 hb) ?_
   · intro B _
     simp_rw [integral_const_mul]
@@ -90,12 +90,12 @@ theorem joint_lower [MeasureTheory.IsSeparable μ] {Q a : ℝ} (hq : 0 < Q)
   · intro A B ha hb
     simp_rw [integral_const_mul, integral_mul_const, integral_const_mul]
     have e := hj A B ha hb
-    change a/Q * r.marginal A * r.marginal B ≤ r.joint A B
+    change a/Q * r.marginal A * s.marginal B ≤ r.joint A B
     field_simp at e ⊢
     linarith
 
-theorem minorization [MeasureTheory.IsSeparable μ] {Q a C : ℝ} (hq : 0 < Q) (ha : 0 < a)
-    (hc : Q ≤ C) (hj : r.Joins Q a) : r.Minorization (Real.sqrt (a/C)) := by
+theorem minorization {s : Rows μ} [MeasureTheory.IsSeparable μ] {Q a C : ℝ} (hq : 0 < Q) (ha : 0 < a)
+    (hc : Q ≤ C) (hj : r.Joins Q a s) : r.Minorization (Real.sqrt (a/C)) s := by
   have hc' := hq.trans_le hc
   filter_upwards [r.joint_lower hq hj, r.nonneg, r.restrict] with x hx hh hk
   filter_upwards [hx, (Lp.coeFn_nonneg _).mpr (hh.trans hk)] with y hy hy'

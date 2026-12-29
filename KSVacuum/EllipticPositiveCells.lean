@@ -45,6 +45,21 @@ theorem positive_cells (w : Rate B α) (u : α ≤ jointExponent B)
   local_integral _ _ X P _ _ q :=
     ⟨connected_sum h p' hc e X P q,connected_local h p' hc e X P q⟩
 
+/-- The constants are common to all admissible axes, including identity sampling. -/
+theorem finite_axes {c₀ c₁ : ℝ} (h₀ : 0 < c₀) (h₁ : c₀ ≤ c₁) :
+    ∃ γ C F : ℝ, 0 < γ ∧ 0 ≤ C ∧ 0 ≤ F ∧
+    ∀ {k m N : ℕ} [NeZero m] [NeZero N] {g f : AxisMap k}
+      (h : g.Regular m N) (p' : f.Regular m N) (_ : ColumnMass g m N) (_ : ColumnMass f m N)
+      {c : ℝ} (q : c ∈ Set.Icc c₀ c₁),
+      MinimumRows g f m N c γ C ∧
+      PositiveCells h p' (h₀.trans_le q.1) (compact_parameters h₀ q 0).aspect γ F := by
+  have p := h₀.trans_le h₁
+  obtain ⟨α,w,u⟩ := boundary_rate (show 0 < 3/c₀+c₁ by positivity)
+  refine ⟨α/2,_,_,half_pos w.pos,faceCost_nonneg w,cellNormCost_nonneg w.positive α,?_⟩
+  intro k m N _ _ g f h p' v b c q
+  have a := intermediate h p' (h₀.trans_le q.1) (compact_parameters h₀ q 0).aspect w u v b
+  exact ⟨a.minimum _ _ _ _,positive_cells _ _ _ _ w u v b⟩
+
 /-- Common exponential rate and uniform costs for (29) and the assigned forms of (19). -/
 theorem finite_patterns {c₀ c₁ : ℝ} (h₀ : 0 < c₀) (h₁ : c₀ ≤ c₁) :
     ∃ γ C F : ℝ, 0 < γ ∧ 0 ≤ C ∧ 0 ≤ F ∧
@@ -54,15 +69,10 @@ theorem finite_patterns {c₀ c₁ : ℝ} (h₀ : 0 < c₀) (h₁ : c₀ ≤ c�
       MinimumRows (s.axis hb) (r.axis hb) m N c γ C ∧
       PositiveCells (s.regular hb hs) (r.regular hb hr) (h₀.trans_le q.1)
         (compact_parameters h₀ q 0).aspect γ F := by
-  have p := h₀.trans_le h₁
-  obtain ⟨α,w,u⟩ := boundary_rate (show 0 < 3/c₀+c₁ by positivity)
-  refine ⟨α/2,_,_,half_pos w.pos,faceCost_nonneg w,cellNormCost_nonneg w.positive α,?_⟩
+  obtain ⟨γ,C,F,p,u,w,v⟩ := finite_axes h₀ h₁
+  refine ⟨γ,C,F,p,u,w,?_⟩
   intro m N b n _ _ s r hb hs hr c q
-  have v := pattern_mass s hb hs
-  have y := pattern_mass r hb hr
-  have a := intermediate (s.regular hb hs) (r.regular hb hr) (h₀.trans_le q.1)
-    (compact_parameters h₀ q 0).aspect w u v y
-  exact ⟨a.minimum _ _ _ _,positive_cells _ _ _ _ w u v y⟩
+  exact v _ _ (pattern_mass s hb hs) (pattern_mass r hb hr) q
 
 theorem finite_manuscript {c₀ c₁ : ℝ} (h₀ : 0 < c₀) (h₁ : c₀ ≤ c₁) :
     ∃ γ C F : ℝ, 0 < γ ∧ 0 ≤ C ∧ 0 ≤ F ∧

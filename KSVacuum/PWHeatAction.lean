@@ -15,12 +15,12 @@ set_option maxRecDepth 8000
 open Real Tensor Poly Filter Topology
 variable {N m n : ℕ}
 
-def field (n : ℕ) (f : RealSpace N) : Functions N := ∑ i : Multi N n,
+def heatField (n : ℕ) (f : RealSpace N) : Functions N := ∑ i : Multi N n,
   ((eigenWeight i:ℂ)*⟪wave N (Tensor.psi i),includeReal N f⟫_ℂ) • Tensor.psi i
 
 theorem field_test (n : ℕ) (f g : RealSpace N) :
-    freeTest n f g = ⟪includeReal N g,wave N (field n f)⟫_ℂ := by
-  simp only [freeTest,field,map_sum,map_smul,inner_sum,inner_smul_right]
+    freeTest n f g = ⟪includeReal N g,wave N (heatField n f)⟫_ℂ := by
+  simp only [freeTest,heatField,map_sum,map_smul,inner_sum,inner_smul_right]
   exact sum_congr rfl (fun _ _ => mul_comm _ _)
 
 theorem weighted_wave (v : Functions N) (f : RealSpace N) :
@@ -39,8 +39,8 @@ theorem weighted_inner (v : Functions N) (f : RealSpace N) :
   exact integral_congr_ae (weighted_wave v f)
 
 theorem field_value (n : ℕ) (f : RealSpace N) (U : Config N) :
-    field n f U = ((∫ V, partialKernel n U V * f V ∂law N : ℝ):ℂ) := by
-  rw [← integral_complex_ofReal,field,sum_apply]
+    heatField n f U = ((∫ V, partialKernel n U V * f V ∂law N : ℝ):ℂ) := by
+  rw [← integral_complex_ofReal,heatField,sum_apply]
   simp_rw [Complex.ofReal_mul,lattice_sum n,sum_mul,mul_assoc]
   rw [integral_finsetSum _ (fun i _ =>
     ((weighted_integrable (Tensor.psi i) f).const_mul _).const_mul _)]
@@ -64,7 +64,7 @@ theorem sandwich_mass {v : Config N → ℝ} {f : RealSpace N} {a b : ℝ}
     mul_le_mul_of_nonneg_right (h U).2 r)⟩
 
 theorem field_bounds (n : ℕ) {f : RealSpace N} (hf : 0 ≤ f) (U : Config N) :
-    (field n f U).re ∈ Set.Icc ((1/2:ℝ)^(2*N^2)*haarMass f) (2^(2*N^2)*haarMass f) := by
+    (heatField n f U).re ∈ Set.Icc ((1/2:ℝ)^(2*N^2)*haarMass f) (2^(2*N^2)*haarMass f) := by
   rw [field_value,Complex.ofReal_re]
   refine sandwich_mass hf ?_ (partial_bounds n U)
   have k : Continuous (partialKernel n U) :=
@@ -79,13 +79,13 @@ theorem field_bounds (n : ℕ) {f : RealSpace N} (hf : 0 ≤ f) (U : Config N) :
 theorem test_bounds (n : ℕ) {f g : RealSpace N} (hf : 0 ≤ f) (hg : 0 ≤ g) :
     (freeTest n f g).re ∈ Set.Icc ((1/2:ℝ)^(2*N^2)*haarMass f*haarMass g)
       (2^(2*N^2)*haarMass f*haarMass g) := by
-  have h : (fun U => (field n f U).re * g U) =ᵐ[law N]
-      (fun U => (⟪includeReal N g U,wave N (field n f) U⟫_ℂ).re) := by
-    filter_upwards [real_value g,wave_value (field n f)] with U a b
+  have h : (fun U => (heatField n f U).re * g U) =ᵐ[law N]
+      (fun U => (⟪includeReal N g U,wave N (heatField n f) U⟫_ℂ).re) := by
+    filter_upwards [real_value g,wave_value (heatField n f)] with U a b
     rw [a,b,RCLike.inner_apply,Complex.conj_ofReal,Complex.re_mul_ofReal]
   rw [field_test,real_integral_pair,← integral_congr_ae h]
   exact sandwich_mass hg
-    ((L2.integrable_inner (𝕜 := ℂ) (includeReal N g) (wave N (field n f))).re.congr h.symm)
+    ((L2.integrable_inner (𝕜 := ℂ) (includeReal N g) (wave N (heatField n f))).re.congr h.symm)
     (field_bounds n hf)
 
 end KSVacuum.Physical.PW

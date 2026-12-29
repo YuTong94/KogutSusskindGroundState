@@ -21,13 +21,13 @@ theorem increasing : StrictMono g.t := by
   omega
 
 theorem gap (h : i ≤ j) : j-i ≤ g.t j - g.t i := by
-  have h' : StrictMono (fun z => g.t z - z) := by
-    apply strictMono_int_of_lt_succ
+  have h' : Monotone (fun z => g.t z - z) := by
+    apply monotone_int_of_le_succ
     intro u
     have := (g.span u).1
     have := g.large
     omega
-  have := h'.monotone h
+  have : g.t i - i ≤ g.t j - j := h' h
   omega
 
 theorem cell_exists (x : ℤ) : ∃ j, g.t j ≤ x ∧ x < g.t (j+1) := by

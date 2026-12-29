@@ -68,19 +68,19 @@ structure Tower (w : Costs) (Ω : Type) [MeasurableSpace Ω] extends Layout w Ω
   matchBands : ∀ i, i < n → (X i).Descent (X (i+1)) (discount (l i))
 
 /-- Connection of a hierarchy to normalized heat-kernel events. -/
-structure Matching (w : Costs) (r : Rows μ) (Q : ℝ) extends Tower w Ω where
+structure Matching (w : Costs) (r s : Rows μ) (Q : ℝ) extends Tower w Ω where
   left : ∀ A, MeasurableSet A → r.marginal A / Q ≤
     exp w.U * (X n).source.real ((plane ∘ (X n).left) ⁻¹' A)
-  right : ∀ A, MeasurableSet A → r.marginal A / Q ≤
+  right : ∀ A, MeasurableSet A → s.marginal A / Q ≤
     exp w.U * (X n).source.real ((plane ∘ (X n).right) ⁻¹' A)
   target : ∀ A C, MeasurableSet A → MeasurableSet C →
     exp (-w.V) * (X n).target.real (((X n).read meas).band ⁻¹' (A ×ˢ C)) ≤ r.joint A C / Q
 
-theorem Matching.joins {w : Costs} {r : Rows μ} {Q : ℝ} (h : Matching w r Q) (hq : 0 < Q) :
-    r.Joins Q w.factor := by
+theorem Matching.joins {w : Costs} {r s : Rows μ} {Q : ℝ} (h : Matching w r s Q) (hq : 0 < Q) :
+    r.Joins Q w.factor s := by
   have hj : (h.X h.n).Dominates (discount w.joinLoss) :=
     iterate h.X h.n h.fill h.matchBands (losses h.n w.hC w.hvol w.hc h.spacing h.coarse
       h.step h.volume h.loss)
-  exact Stage.joins r hq (Stage.read_dominates hj h.meas) h.left h.right h.target
+  exact Stage.joins r s hq (Stage.read_dominates hj h.meas) h.left h.right h.target
 
 end KSVacuum.Bands

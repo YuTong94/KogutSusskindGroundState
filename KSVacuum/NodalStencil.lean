@@ -23,9 +23,9 @@ theorem sample_node (u : ℤ → ℝ) (j : ℤ) (a : Draw k) :
   rw [sub_add_cancel] at p
   rw [back,forward]
   rcases le_total (g.t j) (g.pos j a) with h|h
-  · rw [g.node_at u h v.2.le,rise_one g.large (x := g.pos j a - g.t (j-1)) (by omega)]
+  · rw [g.node_at u h v.2.le,rise_one g.admissible (x := g.pos j a - g.t (j-1)) (by omega)]
     ring
-  rw [g.node_at u v.1.le (by rwa [sub_add_cancel]),rise_zero g.large
+  rw [g.node_at u v.1.le (by rwa [sub_add_cancel]),rise_zero g.admissible
     (x := g.pos j a - g.t j) (by omega),delta,delta,sub_add_cancel]
   ring
 

@@ -15,8 +15,12 @@ theorem draw_avg (P : Draw k → Prop) [DecidablePred P] :
       (Fintype.card {a : Draw k // P a} : ℝ) / k^2 := by
   simp [avg,Draw,Fintype.card_subtype,div_eq_inv_mul,sq]
 
-theorem tail_bound (hk : 100 ≤ k) {f : Draw k → ℝ} (h : ∀ a, f a ≤ 1)
+theorem tail_bound (hk : k = 1 ∨ 100 ≤ k) {f : Draw k → ℝ} (h : ∀ a, f a ≤ 1)
     (s : ∀ a, 5*shift a ≤ 2*(k:ℤ) → f a = 0) : avg f ≤ 1/5 := by
+  rcases hk with rfl|hk
+  · have t : f = fun _ => (0:ℝ) := funext fun a => s a (by unfold shift; omega)
+    rw [t,avg_const]
+    norm_num
   apply le_trans (b := avg (fun a : Draw k =>
     if 2*(k:ℤ) < 5*shift a then (1:ℝ) else 0))
   · apply avg_mono

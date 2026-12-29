@@ -10,35 +10,39 @@ namespace KSVacuum.Uneven
 
 variable {n k b m N : ℕ} {x y i j : ℤ}
 
-def rise (k : ℕ) (x : ℤ) := cdf (k/20) (x - (k/2:ℕ))
+def rise (k : ℕ) (x : ℤ) := cdf (max 1 (k/20)) (x - (k/2:ℕ))
 def bump (k : ℕ) (x : ℤ) := (k:ℝ) * (rise k (x+1) - rise k x)
 
-variable (hk : 100 ≤ k)
+variable (hk : k = 1 ∨ 100 ≤ k)
 
-include hk in
-theorem rise_range (x : ℤ) : rise k x ∈ Set.Icc (0:ℝ) 1 := by
-  let : NeZero (k/20) := ⟨by omega⟩
+theorem rise_range (k : ℕ) (x : ℤ) : rise k x ∈ Set.Icc (0:ℝ) 1 := by
+  let : NeZero (max 1 (k/20)) := ⟨by omega⟩
   unfold rise cdf
   constructor
-  · apply le_trans (avg_const (ι := Draw (k/20)) (0:ℝ)).symm.le
+  · apply le_trans (avg_const (ι := Draw (max 1 (k/20))) (0:ℝ)).symm.le
     apply avg_mono
     intro a
     split <;> norm_num
-  apply le_trans _ (avg_const (ι := Draw (k/20)) (1:ℝ)).le
+  apply le_trans _ (avg_const (ι := Draw (max 1 (k/20))) (1:ℝ)).le
   apply avg_mono
   intro a
   split <;> norm_num
 
 include hk in
 theorem rise_zero (e : 100*x ≤ 43*(k:ℤ)) : rise k x = 0 :=
-  cdf_zero (by omega)
+  by
+    rcases hk with rfl|hk
+    · have b (a : Draw 1) : ¬ shift a < x := by unfold shift; omega
+      change cdf 1 (x - ((0:ℕ):ℤ)) = 0
+      simp [cdf,b,avg]
+    exact cdf_zero (by omega)
 
 include hk in
 theorem rise_one (e : 56*(k:ℤ) ≤ 100*x) : rise k x = 1 :=
   cdf_one (by omega) (by omega)
 
 theorem bump_eq (k : ℕ) (x : ℤ) :
-    bump k x = (k:ℝ)*tent (k/20) (x - (k/2:ℕ)) := by
+    bump k x = (k:ℝ)*tent (max 1 (k/20)) (x - (k/2:ℕ)) := by
   rw [bump,rise,rise,add_sub_right_comm,cdf_step]
 
 theorem tent_diff (n : ℕ) (x : ℤ) : |tent n (x+1) - tent n x| ≤ 1/(n:ℝ)^2 := by
@@ -54,12 +58,12 @@ theorem tent_diff (n : ℕ) (x : ℤ) : |tent n (x+1) - tent n x| ≤ 1/(n:ℝ)^
   exact_mod_cast a
 
 include hk in
-theorem width_lower : (k:ℝ) ≤ 25*(k/20:ℕ) := by
-  exact_mod_cast (show k ≤ 25*(k/20) by omega)
+theorem width_lower : (k:ℝ) ≤ 25*(max 1 (k/20):ℕ) := by
+  exact_mod_cast (show k ≤ 25*(max 1 (k/20)) by omega)
 
 include hk in
 theorem bump_bound (x : ℤ) : |bump k x| ≤ 25 := by
-  have h : (0:ℝ) < (k/20:ℕ) := by exact_mod_cast (show 0 < k/20 by omega)
+  have h : (0:ℝ) < (max 1 (k/20):ℕ) := by exact_mod_cast (show 0 < max 1 (k/20) by omega)
   rw [bump_eq,tent,abs_of_nonneg (by positivity),← mul_div_assoc,div_le_iff₀ (by positivity)]
   apply le_trans (mul_le_mul (width_lower hk)
     (Nat.cast_le.mpr (Nat.sub_le _ _)) (by positivity) (by positivity))
@@ -67,7 +71,7 @@ theorem bump_bound (x : ℤ) : |bump k x| ≤ 25 := by
 
 include hk in
 theorem bump_diff (x : ℤ) : (k:ℝ) * |bump k (x+1) - bump k x| ≤ 625 := by
-  have h : (0:ℝ) < (k/20:ℕ) := by exact_mod_cast (show 0 < k/20 by omega)
+  have h : (0:ℝ) < (max 1 (k/20):ℕ) := by exact_mod_cast (show 0 < max 1 (k/20) by omega)
   rw [bump_eq,bump_eq,add_sub_right_comm,← mul_sub,abs_mul,abs_of_nonneg (Nat.cast_nonneg _),
     ← mul_assoc,← sq]
   apply le_trans (mul_le_mul_of_nonneg_left (tent_diff _ _) (sq_nonneg _))

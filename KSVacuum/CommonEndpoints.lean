@@ -1,7 +1,7 @@
 import KSVacuum.EventFraction
 
 /-!
-# A common marginal dominated by the two regular endpoint measures
+# Separate marginal densities of the two regular endpoint measures
 
 The input can be any measurable event on the full space of histories.
 -/
@@ -27,6 +27,11 @@ variable (e : Endpoints μ ν)
 
 def fraction (f : T → Ω) := Retention.fraction ((ν.restrict e.regular).map f) μ
 
+def rootFraction (f : T → Ω) : Retention Ω where
+  w x := √((e.fraction f).w x)
+  meas := (e.fraction f).meas.sqrt
+  bounds x := ⟨sqrt_nonneg _,sqrt_le_one.mpr ((e.fraction f).bounds x).2⟩
+
 def retain := (e.fraction e.left).common (e.fraction e.right)
 
 variable [IsFiniteMeasure μ]
@@ -39,6 +44,13 @@ theorem at_plane {f : T → Ω} (h : MeasurePreserving f ν μ) {A : Set Ω}
   rw [fraction,Retention.fraction_test t,Measure.real,Measure.map_apply h.measurable m,
     Measure.restrict_apply (h.measurable m)]
   rfl
+
+theorem root_mass {f : T → Ω} (h : MeasurePreserving f ν μ) {A : Set Ω}
+    (m : MeasurableSet A) :
+    (∫ x in A, (e.rootFraction f).w x ^ 2 ∂μ) = ν.real (f ⁻¹' A ∩ e.regular) := by
+  rw [← e.at_plane h m]
+  exact integral_congr_ae (Eventually.of_forall fun x =>
+    sq_sqrt ((e.fraction f).bounds x).1)
 
 theorem under {A : Set Ω} (m : MeasurableSet A) :
     (∫ x in A, e.retain.w x ^ 2 ∂μ) ≤ ν.real (e.left ⁻¹' A ∩ e.regular) ∧

@@ -26,14 +26,14 @@ def β (j : ℤ) := avg (g.back j)
 
 theorem forward_zero (a : Draw k) (h : 5*shift a ≤ 2*(k:ℤ)) :
     g.forward j a = 0 := by
-  apply rise_zero g.large
+  apply rise_zero g.admissible
   have e := g.close j a
   linarith [le_abs_self (g.pos j a - g.t j - shift a)]
 
 theorem back_zero (a : Draw k) (h : -(2*(k:ℤ)) ≤ 5*shift a) :
     g.back j a = 0 := by
   rw [back,sub_eq_zero,eq_comm]
-  apply rise_one g.large
+  apply rise_one g.admissible
   have m := (g.span (j-1)).1
   rw [sub_add_cancel] at m
   linarith [g.close j a,neg_le_abs (g.pos j a - g.t j - shift a)]
@@ -42,16 +42,16 @@ theorem alpha_bounds (j : ℤ) : g.α j ∈ Set.Icc (0:ℝ) (1/5) := by
   let : NeZero k := ⟨by have := g.large; omega⟩
   constructor
   · rw [← avg_const (ι := Draw k) (0:ℝ)]
-    exact avg_mono (fun a => (rise_range g.large _).1)
-  exact tail_bound g.large (fun _ => (rise_range g.large _).2) (g.forward_zero (j := j))
+    exact avg_mono (fun a => (rise_range k _).1)
+  exact tail_bound g.admissible (fun _ => (rise_range k _).2) (g.forward_zero (j := j))
 
 theorem beta_bounds (j : ℤ) : g.β j ∈ Set.Icc (0:ℝ) (1/5) := by
   let : NeZero k := ⟨by have := g.large; omega⟩
   constructor
   · rw [← avg_const (ι := Draw k) (0:ℝ)]
-    exact avg_mono fun a => sub_nonneg.mpr (rise_range g.large _).2
+    exact avg_mono fun a => sub_nonneg.mpr (rise_range k _).2
   rw [β,← avg_reverse]
-  refine tail_bound g.large (fun a => sub_le_self _ (rise_range g.large _).1) ?_
+  refine tail_bound g.admissible (fun a => sub_le_self _ (rise_range k _).1) ?_
   intro a ha
   apply g.back_zero
   cases a

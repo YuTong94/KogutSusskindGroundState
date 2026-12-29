@@ -57,7 +57,7 @@ theorem close (j : ℤ) (a : Draw (b*n)) :
   omega
 
 def axis (hb : 0 < b) : AxisMap (b*n) where
-  large := s.large.trans (Nat.le_mul_of_pos_left _ hb)
+  admissible := Or.inr <| s.large.trans (Nat.le_mul_of_pos_left _ hb)
   t j := s.p (b*j)
   span j := by
     rw [mul_add,mul_one]

@@ -47,10 +47,13 @@ theorem half_pair :
 
 def tolerance (w : Costs) (x₀ : ℝ) := exp (-(64/x₀^2)) * (1/(1000000 * boxCap w x₀))
 
-theorem circle_loss (s : 2 * (µ 2 k).real Hᶜ ≤ (µ 2 k).real univ * tolerance w x₀) :
-    (Q).BoxLoss w x₀ ht (ends (hm := hm) hN hx hδ ht eq h).retain := by
+theorem circle_loss (s : (µ 2 k).real Hᶜ ≤ (µ 2 k).real univ * tolerance w x₀) :
+    let e := ends (hm := hm) hN hx hδ ht eq h
+    (Q).BoxLoss w x₀ ht (e.rootFraction e.left) ∧
+    (Q).BoxLoss w x₀ ht (e.rootFraction e.right) := by
   let := fine_finite hN hm hx le_rfl hδ (by decide : 2 ≤ 2) k
-  exact (Q).endpoint_loss ht (ends hN hx hδ ht eq h) s
+  intro e
+  exact ⟨(Q).endpoint_loss ht e e.first s,(Q).endpoint_loss ht e e.last s⟩
 
 end Microscopic
 end KSVacuum.Physical

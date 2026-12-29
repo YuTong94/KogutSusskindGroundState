@@ -16,23 +16,28 @@ namespace KSVacuum.Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Lattice E] [HasSolidNorm E] [IsOrderedAddMonoid E]
-  {K : E →L[ℝ] E} {H : E} {c z : ℝ}
+  {K : E →L[ℝ] E} {H J : E} {c z : ℝ}
 
-/-- H is the L² row norm of the restricted kernel. -/
-structure Comparison (K : E →L[ℝ] E) (H : E) (c : ℝ) : Prop where
-  c_pos : 0 < c
-  contraction : ‖K‖ ≤ 1
+/-- Each endpoint has its own square root of a marginal density. -/
+structure PlaneBound (K : E →L[ℝ] E) (H : E) : Prop where
   positive : ∀ f, 0 ≤ f → 0 ≤ inner ℝ f H
-  minor : ∀ f g, 0 ≤ f → 0 ≤ g → c * inner ℝ f H * inner ℝ g H ≤ inner ℝ f (K g)
   major : ∀ f, 0 ≤ f →
     inner ℝ f (K f) ≤ ‖f‖ * (inner ℝ f H + ‖f‖ / 1000)
+
+/-- The two densities may differ even when the full kernel is symmetric. -/
+structure Comparison (K : E →L[ℝ] E) (H J : E) (c : ℝ) : Prop where
+  c_pos : 0 < c
+  contraction : ‖K‖ ≤ 1
+  left : PlaneBound K H
+  right : PlaneBound K J
+  minor : ∀ f g, 0 ≤ f → 0 ≤ g → c * inner ℝ f H * inner ℝ g J ≤ inner ℝ f (K g)
 
 def separation (c : ℝ) := min (1/100) (36/25 * c)
 
 theorem separation_pos (h : 0 < c) : 0 < separation c := lt_min (by norm_num) (by positivity)
 
 namespace Comparison
-variable (h : Comparison K H c)
+variable (h : Comparison K H J c)
 include h
 
 omit [HasSolidNorm E] [IsOrderedAddMonoid E] in
@@ -46,16 +51,17 @@ theorem pairing_le (f : E) : inner ℝ f (K f) ≤ ‖f‖^2 := by
 omit [HasSolidNorm E] [IsOrderedAddMonoid E] in
 theorem cross_nonneg {f g : E} (hf : 0 ≤ f) (hg : 0 ≤ g) :
     0 ≤ inner ℝ f (K g) :=
-  (mul_nonneg (mul_nonneg h.c_pos.le (h.positive f hf)) (h.positive g hg)).trans
+  (mul_nonneg (mul_nonneg h.c_pos.le (h.left.positive f hf)) (h.right.positive g hg)).trans
     (h.minor f g hf hg)
 
 omit [HasSolidNorm E] [IsOrderedAddMonoid E] in
-theorem overlap {f : E} (hf : 0 ≤ f) (hn : ‖f‖^2 = 1/2)
+omit h in
+theorem overlap (w : PlaneBound K H) {f : E} (hf : 0 ≤ f) (hn : ‖f‖^2 = 1/2)
     (hp : 49/100 ≤ inner ℝ f (K f)) :
     3/5 ≤ inner ℝ f H := by
-  have e := h.major f hf
+  have e := w.major f hf
   have b : ‖f‖ ≤ 4/5 := by nlinarith [norm_nonneg f]
-  have hm := mul_le_mul_of_nonneg_right b (add_nonneg (h.positive f hf)
+  have hm := mul_le_mul_of_nonneg_right b (add_nonneg (w.positive f hf)
     (div_nonneg (norm_nonneg f) (by norm_num : (0:ℝ) ≤ 1000)))
   linarith
 
@@ -79,14 +85,16 @@ theorem separated {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (ho : inner �
   have b := negPart_nonneg f
   have s₁ := h.cross_nonneg a b
   have s₂ := h.cross_nonneg b a
-  have f₁ := h.overlap a hp (by linarith [h.pairing_le f⁻])
-  have f₂ := h.overlap b hn (by linarith [h.pairing_le f⁺])
+  have m₁ : 49/100 ≤ inner ℝ f⁺ (K f⁺) := by linarith [h.pairing_le f⁻]
+  have m₂ : 49/100 ≤ inner ℝ f⁻ (K f⁻) := by linarith [h.pairing_le f⁺]
   have q (g j : E) (hg : 0 ≤ g) (hj : 0 ≤ j)
-      (eg : 3/5 ≤ inner ℝ g H) (ej : 3/5 ≤ inner ℝ j H) :
+      (eg : 3/5 ≤ inner ℝ g H) (ej : 3/5 ≤ inner ℝ j J) :
       c * (3/5) * (3/5) ≤ inner ℝ g (K j) :=
     (mul_le_mul (mul_le_mul_of_nonneg_left eg h.c_pos.le) ej
-      (by norm_num) (mul_nonneg h.c_pos.le (h.positive g hg))).trans (h.minor g j hg hj)
-  linarith [q _ _ a b f₁ f₂, q _ _ b a f₂ f₁, show separation c ≤ 36/25*c from min_le_right _ _]
+      (by norm_num) (mul_nonneg h.c_pos.le (h.left.positive g hg))).trans (h.minor g j hg hj)
+  linarith [q _ _ a b (overlap h.left a hp m₁) (overlap h.right b hn m₂),
+    q _ _ b a (overlap h.left b hn m₂) (overlap h.right a hp m₁),
+    show separation c ≤ 36/25*c from min_le_right _ _]
 
 /-- Convert from the transfer time for H' back to the box-unit spectrum. -/
 theorem compact_gap (S : HeatSpectrum) {x₀ x t : ℝ} (hx₀ : 0 < x₀)

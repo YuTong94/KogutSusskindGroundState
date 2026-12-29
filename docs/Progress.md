@@ -581,6 +581,13 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 * [Two successive rectangular minima](../KSVacuum/EllipticPeriodicFormTwoLevels.lean) compose with the exact inverse ratio. The revised [circulation argument](../KSVacuum/EllipticBlockCirculation.lean) uses equality of the compression energy and the coarse faces. [The weighted rows](../KSVacuum/EllipticPeriodicFormShifted.lean) apply at every retained time.
 * [The one-step margin](FiberMargin.md) gives the half-threshold and interior balls at the classical and corrected centers. [Successor.interior](../KSVacuum/RectMarginConclusion.lean) requires compatible grids, the cell and tensor bounds, classical symmetry, a sufficiently large ratio, small spacing and adequate parent periods. The regular integration error and uniform iteration are open.
 
+## Revised Proposition 3, one logarithmic integral
+
+* [The microscopic and later grids](FiberMargin.md#the-first-and-subsequent-steps) now supply the data for the margin, with a single sufficiently small spacing range over the admissible steps.
+* [The smooth representative](VarianceExpansion.md#domain-of-the-smooth-representative) uses a separate radial cutoff on each colour triple. Local inversion, both determinant signs in the transformed action and smoothness of the square root are proved on the needed domains.
+* [The variance recursion](VarianceExpansion.md#the-variance-recursion) gives a cubic polynomial with error bounded by 82 times the residual coefficient bound times the fourth power of spacing. The proof differentiates an actual Gaussian integral and checks both endpoints. Eight derivatives with exponential spatial estimates give an error linear in the number of coordinates.
+* [The rectangular integrals](VarianceExpansion.md#the-two-physical-integrals) have the same polynomial, with a separate positive tail estimate on their log ratio. The uniform estimate currently assumes spatial bounds on the inverse chart and the forward log determinant. The lower action terms already have the needed decay.
+
 ## Open work
 
 The two uniform gap inequalities remain conditional. For one common dyadic m ≥ 36, [Physical.spacetime_reduction](../KSVacuum/SpacetimeReduction.lean) takes large-count regular histories, plaquette tails and three thermal chart comparisons (`Microscopic.WeakInput`), together with the compact regular-history projections, reconstruction, fillings and matching (`Microscopic.CompactInput`) on positive coupling intervals. [Physical.fiber_reduction](../KSVacuum/FiberReduction.lean) replaces the weak input by `Microscopic.FiberInput`. It derives the common shift from fixed-twist identities and estimates on the covering Hessians.

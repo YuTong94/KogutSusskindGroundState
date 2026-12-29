@@ -37,8 +37,8 @@ A differentiated earlier tensor is allowed polynomial multiplicities for the pat
 
 ## The single integration
 
-[Hessian comparison](Hessians.md) gives the quadratic chart, the determinant correction and its change of measure. The [regular integral](RegularIntegral.md) gives the product-ball loss, the interpolation over the correction strength, the labeled integration-by-parts identity and a conditional estimate for the integrated fourth-order remainder. Those results apply to a finite real energy with explicit comparison data.
+[Hessian comparison](Hessians.md) supplies the quadratic chart, determinant correction and change of measure. The [regular integral](RegularIntegral.md) gives the product-ball loss, interpolation and labeled integration-by-parts identity. The [variance expansion](VarianceExpansion.md) derives a cubic polynomial by a separate argument with gradients and Laplacians. Its scalar error is linear in volume given the stated bounds on the transformed inputs.
 
 ## Remaining analytic inputs
 
-Applying this theorem to the manuscript requires the composed minimizing circulation estimates, the assigned quadratic bound, a derivation of the stated recursion from the nonlinear fiber integrals, and the representation of their sources by these connected expressions with uniform chart bounds. The conditional induction does not identify abstract tensors with derivatives of the microscopic density. The Taylor remainder theorem also needs those derivatives to have the asserted locality.
+[Composed minimizing circulations and the assigned quadratic bounds](UnequalGrids.md) enter the [stationary margin](FiberMargin.md). To close the recursion one still needs a representation of the differentiated coefficients by rooted connected expressions, estimates on the cover and the identification of the sources with the actual nonlinear fiber integrals. The Taylor remainder theorem also needs those derivatives to have the asserted locality.

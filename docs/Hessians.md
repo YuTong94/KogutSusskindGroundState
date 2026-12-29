@@ -39,6 +39,6 @@ Use the [radial average](../KSVacuum/RadialControl.lean) H(x) = ∫₀¹ 2(1−t
 
 Both masses are finite and strictly positive. The identity uses the image of the centered cube. The [regular-domain estimate](RegularIntegral.md) applies to measurable subsets with an interior margin.
 
-## Boundary of this result
+## Application to the rectangular fiber
 
-The proof does not construct the local frames, small gradient or uniform derivative bounds for the actual nonlinear lattice charts. Bounds on higher derivatives of the implicit maps, locality of the log Jacobian, the cover comparison and the derivation of the [coefficient recursion](LocalExpansion.md) from those charts remain open.
+[The reconstructed chart](FiberHessian.md) supplies the local frames, small gradient and uniform derivatives of the stationary point under the stated hypotheses. [The interior margin](FiberMargin.md) locates the regular domain inside the chart. On the smaller image used in [the variance argument](VarianceExpansion.md), the inverse is smooth and the log determinant has a pointwise formula. This application still requires spatial estimates on the differentiated chart and a comparison with the cover to identify the generated tensors.

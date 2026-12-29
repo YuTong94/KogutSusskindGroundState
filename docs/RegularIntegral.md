@@ -45,6 +45,6 @@ where P is a product of labeled coordinates. Repeated labels of the same coordin
 
 If the difference between ⟨Y⟩ᵥ and ∑_{j=0}³ zʲ Pⱼ(v) has this representation uniformly in v, with continuous coefficients Pⱼ, the [integrated estimate](../KSVacuum/InterpolatedError.lean) replaces the interpolation term by ∑_{j=0}³ zʲ ∫₀¹ Pⱼ(v) dv with additional error at most C z⁴. The bound counts all insertions through their coefficient sum. For a volume-linear result one must bound C by a constant times the volume.
 
-## Remaining work
+## Application to the revised expansion
 
-For the manuscript one must still prove the interior margin, variation and higher derivative bounds for the reconstructed chart and its Jacobian. The bounded extension above need not be differentiable. A smooth extension or another argument for those derivatives is needed to apply the differentiated recursion to the selected representative. Constructing the Taylor and insertion expansions, showing the volume-linear coefficient bound and identifying the resulting terms with the [local tensor recursion](LocalExpansion.md) remain open. For an asymptotic polynomial the coefficients must also be chosen consistently as z varies.
+The [stationary margin](FiberMargin.md) gives the interior ball for the rectangular fiber. The regular-density and partition lemmas now allow a representative that agrees on the region of integration. This permits the [smooth extension on a nested image](VarianceExpansion.md) in §4. The variance argument there derives all four coefficients and the fourth-order scalar estimate independently of the labeled remainder above. Identifying the resulting rooted expressions with the [local tensor recursion](LocalExpansion.md) remains open.

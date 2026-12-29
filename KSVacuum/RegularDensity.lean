@@ -25,20 +25,31 @@ namespace Family
 variable (h : Family G α c M V k R L Q)
 include h
 
-theorem subset_density (s : Small V α c M k L R)
+theorem local_density (s : Small V α c M k L R)
     (e : ∀ x ∈ closedBall 0 R, E x = E 0 + (∑ i, (chart Q x i)^2)/2)
     (m : MeasurableSet S) (t : S ⊆ closedBall 0 R)
-    (l : Extends Q R A W) (z : ℝ) :
+    (l : ∀ᵐ w ∂MeasureTheory.volume.restrict (chart Q '' S),
+      W w = transformed A (chart Q) R w) (z : ℝ) :
     ∫ x in S, exp (-E x/z - A x) =
       exp (-E 0/z) * ∫ w in chart Q '' S, Perturbed.weight z W w := by
   conv_lhs => simp only [sub_eq_add_neg,exp_add]
   rw [h.subset_change s e m t (fun x => exp (-A x)) z]
   apply congrArg (exp (-E 0/z) * ·)
   apply integral_congr_ae
-  apply Filter.Eventually.filter_mono (ae_mono (Measure.restrict_mono
+  have u := (h.positive_jacobian s).filter_mono (ae_mono (Measure.restrict_mono
     (Set.image_mono (f:=chart Q) t) le_rfl))
-  filter_upwards [h.positive_jacobian s,l] with w hw hp
+  filter_upwards [u,l] with w hw hp
   rw [Perturbed.weight,hp,transformed,sub_sub_eq_add_sub,sub_eq_add_neg,exp_add,exp_add,exp_log hw]
+
+theorem subset_density (s : Small V α c M k L R)
+    (e : ∀ x ∈ closedBall 0 R, E x = E 0 + (∑ i, (chart Q x i)^2)/2)
+    (m : MeasurableSet S) (t : S ⊆ closedBall 0 R)
+    (l : Extends Q R A W) (z : ℝ) :
+    ∫ x in S, exp (-E x/z - A x) =
+      exp (-E 0/z) * ∫ w in chart Q '' S, Perturbed.weight z W w := by
+  have u := Filter.Eventually.filter_mono (ae_mono (Measure.restrict_mono
+    (Set.image_mono (f:=chart Q) t) le_rfl)) l
+  exact h.local_density s e m t u z
 
 theorem contains (s : Small V α c M k L R) (hz : 0 < z)
     (t : S ⊆ closedBall 0 R) (r : closedBall 0 (width b z) ⊆ S)

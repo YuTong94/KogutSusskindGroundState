@@ -47,9 +47,9 @@ theorem eventual_window (S : Finset ℤ) : ∀ᶠ d : ℕ in atTop, ∀ i ∈ S,
   exact (eventual_knot s hb i).and ((eventual_cell s hb i).and
     (eventually_all.mpr fun e => eventual_sample s hb e i))
 
-theorem sample_limit (g : AxisMap k) (e : Bool) (i : ℤ) {F : ℕ → ℤ → ℝ} {U : ℤ → ℝ}
-    (h : ∀ z, Tendsto (fun d => F d z) atTop (𝓝 (U z))) :
-    Tendsto (fun d => g.sample e (F d) i) atTop (𝓝 (g.sample e U i)) := by
+theorem sample_limit {ι : Type} {l : Filter ι} (g : AxisMap k) (e : Bool) (i : ℤ)
+    {F : ι → ℤ → ℝ} {U : ℤ → ℝ} (h : ∀ z, Tendsto (fun d => F d z) l (𝓝 (U z))) :
+    Tendsto (fun d => g.sample e (F d) i) l (𝓝 (g.sample e U i)) := by
   cases e
   · simp only [AxisMap.sample,Bool.false_eq_true,↓reduceIte,AxisMap.M,avg,smul_eq_mul]
     exact tendsto_const_nhds.mul (tendsto_finsetSum _ fun x _ => h _)

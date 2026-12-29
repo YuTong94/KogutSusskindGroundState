@@ -48,15 +48,17 @@ theorem moved_grad (k : ℕ) (z x : G) (u : Signal G p) :
     grad k x (move z u) = move z (grad k x u) := by
   rw [grad,grad,map_smul,map_sub,move_comm x z]
 
+theorem moved_faces (e : Frame G) (k : ℕ) (z : G) (W : VectorField G p) :
+    electricX e k (reposition z W) = move z (electricX e k W) ∧
+    electricY e k (reposition z W) = move z (electricY e k W) ∧
+    magnetic e k (reposition z W) = move z (magnetic e k W) := by
+  simp only [electricX,electricY,magnetic,reposition,moved_grad,map_sub]
+  rw [move_comm e.time z,move_comm e.time z]
+  exact ⟨rfl,rfl,True.intro⟩
+
 theorem moved_work (e : Frame G) (k : ℕ) (hc : 0 < c) (z : G) (X Y : VectorField G 2) :
     work (reposition z X) (operator e k c (reposition z Y)) = work X (operator e k c Y) := by
-  have h (W : VectorField G 2) :
-      electricX e k (reposition z W) = move z (electricX e k W) ∧
-      electricY e k (reposition z W) = move z (electricY e k W) ∧
-      magnetic e k (reposition z W) = move z (magnetic e k W) := by
-    simp only [electricX,electricY,magnetic,reposition,moved_grad,map_sub]
-    rw [move_comm e.time z,move_comm e.time z]
-    exact ⟨rfl,rfl,True.intro⟩
+  have h := moved_faces (p := 2) e k z
   rw [green,green,(h X).1,(h X).2.1,(h X).2.2,(h Y).1,(h Y).2.1,(h Y).2.2,
     move_panel e k hc,move_pair,move_pair,move_pair]
 

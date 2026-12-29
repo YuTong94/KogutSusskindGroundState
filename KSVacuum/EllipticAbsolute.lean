@@ -41,13 +41,14 @@ theorem absolute_component (a : Fin 3) (h : AbsolutelyContinuousOnInterval F 0 1
     AbsolutelyContinuousOnInterval (fun t => component a N (F t)) 0 1 :=
   (component a N).toContinuousLinearMap.lipschitzWith.comp_absolutelyContinuousOnInterval h
 
-theorem absolute_sq {u : ℝ → Nodes N} (a : AbsolutelyContinuousOnInterval u 0 1) :
+theorem absolute_sq {E : Type} [NormedAddCommGroup E] {u : ℝ → E} (a : AbsolutelyContinuousOnInterval u 0 1) :
     AbsolutelyContinuousOnInterval (fun t => ‖u t‖^2) 0 1 := by
   have b := lipschitzWith_one_norm.comp_absolutelyContinuousOnInterval a
   simp only [sq]
   exact b.mul b
 
-theorem absolute_inner {u v : ℝ → Nodes N} (a : AbsolutelyContinuousOnInterval u 0 1)
+theorem absolute_inner {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    {u v : ℝ → E} (a : AbsolutelyContinuousOnInterval u 0 1)
     (b : AbsolutelyContinuousOnInterval v 0 1) :
     AbsolutelyContinuousOnInterval (fun t => (⟪u t,v t⟫_ℂ).re) 0 1 := by
   have w := (((absolute_sq (a.add b)).sub (absolute_sq a)).sub (absolute_sq b)).const_mul (1/2)

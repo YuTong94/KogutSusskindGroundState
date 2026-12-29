@@ -35,19 +35,25 @@ theorem cost29_nonneg (u : Rate B α) : 0 ≤ cost29 B α :=
   mul_nonneg (mul_nonneg (add_nonneg (spacePrice_nonneg u.positive _)
     (timePrice_nonneg u.positive _)) (exp_pos _).le) (shellPrice_nonneg (quarter_rate u).pos)
 
-def Rows (g f : AxisMap k) (m l : ℕ) [NeZero m] [NeZero l]
-    (h : N ∣ L) (q : M ∣ L) (c γ C : ℝ) :=
+def RowsUnder (g f : AxisMap k) (m l : ℕ) [NeZero m] [NeZero l]
+    (h : N ∣ L) (q : M ∣ L) (c γ C : ℝ)
+    (allowed : ∀ {T : ℕ} [NeZero T] {Y : VectorField (Rect T N M) 2},
+      Coeff → RectPath h q k c Y → Prop) :=
   ∀ {r o T : ℕ} [NeZero o] [NeZero T] {R : ℝ}, Level k r R →
     ∀ (J : Readback r L o) (j : Site o)
       (X : Fin T → Edge m l → VectorField (Rect T N M) 2)
       (A : ∀ d i, RectPath h q k c (X d i)),
-      (∀ d i, Solves g f (target d i) (A d i)) →
+      (∀ d i, allowed (target d i) (A d i)) →
       let x := inCell g f m l (projection h q (J.root j))
       (∀ t ∈ Set.Icc (0:ℝ) 1,
         ∑ d, ∑ i, exp (γ * trip d i x) * ‖((A d i).path 0).spatialFace J t j‖ ≤
           C * R^2 * loss R) ∧
       (∀ a, a ≠ 2 → ∀ t : ℝ, 0 ≤ t → t+R ≤ 1 →
         ∑ d, ∑ i, exp (γ * trip d i x) * ‖((A d i).path 0).temporalFace J R t a j‖ ≤ C * R^2)
+
+abbrev Rows (g f : AxisMap k) (m l : ℕ) [NeZero m] [NeZero l]
+    (h : N ∣ L) (q : M ∣ L) (c γ C : ℝ) :=
+  RowsUnder g f m l h q c γ C (fun F A => Solves g f F A)
 
 include fam hc e u in
 theorem Family.rows (h : N ∣ L) (q : M ∣ L) :

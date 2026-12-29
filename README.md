@@ -21,7 +21,7 @@ The proof compares the gauge fields on two opposite slices of a Euclidean time c
 
 The uniform estimate in [`TheoremOne.compact_bound`](KSVacuum/TheoremOneBound.lean) assumes [`Physical.Microscopic.CompactInput`](KSVacuum/SpacetimeReduction.lean). To recover the draft's normalization, set $u=0$ in [the Lean definition of the Hamiltonian](KSVacuum/Hamiltonian.lean) and divide the resulting gap by $x$.
 
-The [open steps](docs/Progress.md#open-work) include the short-time kernel approximation, the comparison with the law that reconstructs finer fields, and the reflection estimates for large plaquettes. The [proof notes on regular histories](paper/Proposition3Audit.pdf) give the analytic details. The numbered references in the module descriptions below follow the [earlier manuscript](paper/KS_vacuum.pdf) and its proof notes.
+The [short-time kernel comparison](docs/ShortTime.md#kernel-comparison) holds at fixed volume. The [reflection argument](docs/Reflection.md) applies to the uniform grids. The [open steps](docs/Progress.md#open-work) include the uniform initial list, the comparison with the law that reconstructs finer fields, and the unequal-grid probability estimates. The [proof notes on regular histories](paper/Proposition3Audit.pdf) give the analytic details. The numbered references in the module descriptions below follow the [earlier manuscript](paper/KS_vacuum.pdf) and its proof notes.
 
 ### From time slices to the spectral gap
 

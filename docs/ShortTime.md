@@ -43,4 +43,37 @@ For a scheduled run satisfying the scale and walk hypotheses with at least two t
 
 ## Short-time estimates
 
-[heat_expansion](../KSVacuum/MicroHeatExpansion.lean) gives the first-order term $t\Delta f/2$ uniformly in the starting point and in a compact family of smooth one-link tests with jointly continuous Laplacian. The [Wilson upper bound](../KSVacuum/RegularUpperLimit.lean) controls the magnetic kernel. The local logarithmic approximation still requires transport coefficients, bounds on their spatial dependence, and the comparison with the short-time barriers.
+[heat_expansion](../KSVacuum/MicroHeatExpansion.lean) gives the first-order term $t\Delta f/2$ uniformly in the starting point and in a compact family of smooth one-link tests with jointly continuous Laplacian. The [Wilson upper bound](../KSVacuum/RegularUpperLimit.lean) controls the magnetic kernel. The pointwise comparison below uses the continuous representative of the kernel.
+
+### Transport along the classical path
+
+[physical_transport](../KSVacuum/MicroTransportPDE.lean) proves the [transport system](../KSVacuum/MicroBarrierTransport.lean) for the four functions $b_0,\ldots,b_3$ on the short-time domain. To follow an initial segment of the orbit, keep the starting field fixed, move the terminal field to time $t$, and multiply the face weights by $t^2$. [The composition law](../KSVacuum/MicroTransportComposition.lean) uses uniqueness of the classical solution for the rescaled boundary data.
+
+The zeroth equation uses the difference between the geometric source and its diagonal value. The [diagonal trace](../KSVacuum/MicroTransportDimension.lean) is three times the number of links. [Averaging the derivative](../KSVacuum/MicroTransportIntegrand.lean) along the characteristic gives a continuous integrand even at $t=0$. Higher rows use the ordinary integral against $t^j$. The physical coefficient restores a factor $s^j$.
+
+### Locality independent of the periods
+
+[uniform_rows](../KSVacuum/MicroLocalInduction.lean) proves that for any fixed maximum order and any $0<p<1$, all sufficiently small radii give a common bound on the link contributions in every volume. This holds on each fixed [inner complex domain](../KSVacuum/MicroLocalDomain.lean). If the two inputs agree within $n$ steps of the root, the change of one contribution is at most $C p^n$. The constant can depend on the radius, order, inner domain and rate. [rootProfile_sum](../KSVacuum/MicroLocalPhysical.lean) sums the physical contributions exactly.
+
+The proof uses finite propagation in place of enumerating the connected Taylor monomials of the microscopic solution.
+
+1. [One Euler iteration](../KSVacuum/MicroLocalStep.lean) reads only neighboring plaquettes. [Contraction](../KSVacuum/MicroLocalPicard.lean) bounds the error after $n$ iterations by $r(2\,\mathrm{forcePrice}(\mathrm{outer})r)^n$.
+2. [At most $2\cdot9^n$ links](../KSVacuum/MicroLocalWindow.lean) are within $n$ steps, even with periodic identifications. A [Cauchy estimate](../KSVacuum/MicroLocalMark.lean) makes the derivative at a marked link small for distant roots. A [geometric tail estimate](../KSVacuum/MicroLocalTail.lean) allows the derivative to be summed over every possible root.
+3. To compare nearby inputs, [splice the configurations](../KSVacuum/MicroLocalSplice.lean) on a smaller neighborhood. A [Schwarz bound](../KSVacuum/MicroLocalSchwarz.lean) controls the small difference there. The [initial integral](../KSVacuum/MicroLocalInitial.lean) and the [later integrals](../KSVacuum/MicroLocalNext.lean) preserve the resulting estimate with a slower rate.
+
+### Kernel comparison
+
+Write $d$ for the number of positive spatial links. The [parametrix](../KSVacuum/MicroBarrierWKB.lean) uses Haar normalization and has logarithm
+
+$$
+d\log\!\left(2\,\mathrm{heatScale}(ac)\right)-E_c/a+
+  \sum_{j=0}^3 a^j b_{j,c}.
+$$
+
+The [product barrier](../KSVacuum/MicroBarrierMask.lean) uses a clipped factor at every link. Its [radial variable](../KSVacuum/MicroBarrierRadius.lean) is $1-\cos(\theta/2)$ for link distance $\theta$. This is smooth on the group and has a positive inward slope on the relevant annulus. The comparison uses supporting tests before passing to the continuous kernel. [InteriorData.pointwise](../KSVacuum/MicroBarrierPointwise.lean) bounds the absolute logarithm of the ratio by $\mathrm{errorPrice}(C)\,d a^4$ when every endpoint distance is at most $R/64$.
+
+[finite_tori](../KSVacuum/MicroBarrierThirteen.lean) gives a common geometric window with constants and a smallness threshold for $a$ chosen at each fixed volume. The theorem **uniform_estimate** in the same module takes one common bound for the first two link derivatives of the four physical coefficients. Applying the complex locality estimates above to this particular derivative hypothesis is a separate step.
+
+### Quadratic assignment
+
+[energyAt_quadratic](../KSVacuum/MicroQuadraticPhysical.lean) computes the quadratic limit at each site under the short-time and elliptic hypotheses. The differentiated transported endpoint includes the temporal gradient. [Matching the linearized solution](../KSVacuum/MicroQuadraticMatched.lean) with the periodic slab gives the prescribed factor of $1/2$ before summing. The theorem **slab_quadratic** takes the finite sum over sites. The [initial estimate for the sampled density](../KSVacuum/CoverKernelMicroInitial.lean) still requires the Taylor error for the initial list.

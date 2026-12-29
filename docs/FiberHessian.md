@@ -62,4 +62,4 @@ For two parents agreeing through distance $S$ from a chosen output, apply the sa
 
 [The exterior comparison](../KSVacuum/RectInfluenceComparison.lean) allows arbitrary changes on a nonempty set $Z$ of parent sites. After multiplication by $e^{\beta d(a,Z)}$ at any one input or the output $a$, the entry difference has the same majorant with rate $\beta/2$ and a changed constant. This follows by comparing the distances of the changed set and the farthest input from the output.
 
-The stationary margin still requires identification of the linearized reconstructed plaquettes with the intermediate minimizing circulations and a bound with the correct dependence on the single ratio. The full regular partition estimate and its iteration also remain open.
+[The stationary margin](FiberMargin.md) uses the minimizing differential and the single-ratio circulation bound to put both stationary points inside the regular integration domain. The full regular partition estimate and its iteration remain open.

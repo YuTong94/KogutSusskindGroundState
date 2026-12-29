@@ -43,12 +43,14 @@ theorem refine_level (w : Level k r (p:ℝ)⁻¹) (d : Level r L R) :
     Level k L ((p:ℝ)⁻¹*R) :=
   ⟨d.pos,d.size.trans w.size,by rw [← mul_assoc,w.units,d.units]⟩
 
-include w hc h h' e d hj in
-theorem Direct.space (q : Direct g f r c Y V) (ht : τ ∈ Set.Icc (0:ℝ) 1) :
+include w hc d hj in
+theorem space_from_compression {W : Fin T → Slice N}
+    (a : (p:ℝ)⁻¹ * energy k c (compress p V) = energy r c V)
+    (b : SameCurvature k c (compress p V) W)
+    (ht : τ ∈ Set.Icc (0:ℝ) 1) :
     space r c τ J V t j = J.spatialFace k c (moment p j τ)
-      (lifted h h' hc e Y (-t)) (lifted h h' hc e Y (-t-1)) := by
-  obtain ⟨u,a⟩ := (direct_iff w hc).mp q
-  have v := (lifted_unique h h' hc e Y u).spatial J (refine_level w d) (-t)
+      (W (-t)) (W (-t-1)) := by
+  have v := b.spatial J (refine_level w d) (-t)
     (time_mem (NeZero.pos p) hj ht)
   refine Eq.trans ?_ v
   let C := pieces r c V t
@@ -63,12 +65,14 @@ theorem Direct.space (q : Direct g f r c Y V) (ht : τ ∈ Set.Icc (0:ℝ) 1) :
   rw [n] at z
   exact z
 
-include w hc h h' e d hj in
-theorem Direct.time (q : Direct g f r c Y V) (hi : i ≠ 2) (ht : 0 ≤ τ) (hr : τ+R ≤ 1) :
+include w hc d hj in
+theorem time_from_compression {W : Fin T → Slice N}
+    (a : (p:ℝ)⁻¹ * energy k c (compress p V) = energy r c V)
+    (b : SameCurvature k c (compress p V) W)
+    (hi : i ≠ 2) (ht : 0 ≤ τ) (hr : τ+R ≤ 1) :
     temporal r c R τ J V t j i = J.temporalFace k c ((p:ℝ)⁻¹*R) (moment p j τ) i
-      (lifted h h' hc e Y (-t)) (lifted h h' hc e Y (-t-1)) := by
-  obtain ⟨u,a⟩ := (direct_iff w hc).mp q
-  have v := (lifted_unique h h' hc e Y u).temporal J (refine_level w d) (-t) hi
+      (W (-t)) (W (-t-1)) := by
+  have v := b.temporal J (refine_level w d) (-t) hi
     (time_mem (NeZero.pos p) hj ⟨ht,by linarith [d.radius]⟩).1
     (time_le (NeZero.pos p) hj ht hr d.radius.le)
   refine Eq.trans ?_ v
@@ -83,6 +87,20 @@ theorem Direct.time (q : Direct g f r c Y V) (hi : i ≠ 2) (ht : 0 ≤ τ) (hr 
     J.temporalFace k c ((p:ℝ)⁻¹*R) (moment p j τ) i P D at z
   rw [n] at z
   exact z
+
+include w hc h h' e d hj in
+theorem Direct.space (q : Direct g f r c Y V) (ht : τ ∈ Set.Icc (0:ℝ) 1) :
+    space r c τ J V t j = J.spatialFace k c (moment p j τ)
+      (lifted h h' hc e Y (-t)) (lifted h h' hc e Y (-t-1)) := by
+  obtain ⟨u,a⟩ := (direct_iff w hc).mp q
+  exact space_from_compression w hc J d t hj a (lifted_unique h h' hc e Y u) ht
+
+include w hc h h' e d hj in
+theorem Direct.time (q : Direct g f r c Y V) (hi : i ≠ 2) (ht : 0 ≤ τ) (hr : τ+R ≤ 1) :
+    temporal r c R τ J V t j i = J.temporalFace k c ((p:ℝ)⁻¹*R) (moment p j τ) i
+      (lifted h h' hc e Y (-t)) (lifted h h' hc e Y (-t-1)) := by
+  obtain ⟨u,a⟩ := (direct_iff w hc).mp q
+  exact time_from_compression w hc J d t hj a (lifted_unique h h' hc e Y u) hi ht hr
 
 end Blocking
 

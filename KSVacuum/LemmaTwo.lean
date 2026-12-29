@@ -16,8 +16,8 @@ namespace KSVacuum
 
 def roundDistance (q : ℍ) : ℝ := 2 * Real.arccos q.re
 
-theorem chord_round {q : ℍ} (hq : ‖q‖ = 1) :
-    2 * ‖q-1‖ ≤ roundDistance q ∧ roundDistance q ≤ Real.pi * ‖q-1‖ := by
+theorem chord_identity {q : ℍ} (hq : ‖q‖ = 1) :
+    ‖q-1‖ = 2 * Real.sin (roundDistance q / 4) := by
   have hr := abs_real_inner_le_norm q (1:ℍ)
   rw [Quaternion.inner_def, star_one, mul_one, hq, norm_one, one_mul, abs_le] at hr
   let θ := Real.arccos q.re / 2
@@ -30,6 +30,15 @@ theorem chord_round {q : ℍ} (hq : ‖q‖ = 1) :
     apply (sq_eq_sq₀ (norm_nonneg _) (by positivity)).mp
     rw [← trace_distance hq, fundTrace]
     linarith [Real.sin_sq_add_cos_sq θ, Real.cos_two_mul' θ]
+  rwa [show roundDistance q / 4 = θ by unfold θ roundDistance; ring]
+
+theorem chord_round {q : ℍ} (hq : ‖q‖ = 1) :
+    2 * ‖q-1‖ ≤ roundDistance q ∧ roundDistance q ≤ Real.pi * ‖q-1‖ := by
+  let θ := Real.arccos q.re / 2
+  have hθ : 0 ≤ θ := div_nonneg (Real.arccos_nonneg _) (by norm_num)
+  have hθ' : θ ≤ Real.pi/2 := by unfold θ; linarith [Real.arccos_le_pi q.re]
+  have e : ‖q-1‖ = 2 * Real.sin θ := by
+    rw [chord_identity hq,show roundDistance q / 4 = θ by unfold θ roundDistance; ring]
   have hl := Real.mul_le_sin hθ hθ'
   rw [div_mul_eq_mul_div, div_le_iff₀ Real.pi_pos] at hl
   rw [e, roundDistance, show Real.arccos q.re = 2 * θ by unfold θ; ring]

@@ -40,31 +40,40 @@ def dropoff (h : N ∣ L) (q : M ∣ L) (g f : AxisMap k) (β : ℝ)
   attenuation h q k β d (z + -originSite g f L i)
 
 include fam hc e u in
+theorem Family.entry_at (a₀ : Fin T) (s : Level k r R) (j : Site o) (d : Fin T) (i : Edge m l)
+    (v : Solves g f (target d i) A) :
+    (∀ t ∈ Set.Icc (0:ℝ) 1, ‖(A.path a₀).spatialFace J t j‖ ≤
+      spacePrice B α * R^2 * loss R * dropoff h q g f (α/2/2) (a₀+d) i (J.root j)) ∧
+    (∀ a, a ≠ 2 → ∀ t : ℝ, 0 ≤ t → t+R ≤ 1 → ‖(A.path a₀).temporalFace J R t a j‖ ≤
+      timePrice B α * R^2 * dropoff h q g f (α/2/2) (a₀+d) i (J.root j)) := by
+  obtain ⟨g',f',w,z,b,p,⟨r'⟩⟩ := fam.sources i.1 i.2.1.val i.2.2.val
+  have y := v.recenter w z hc
+  let I := observe J (-originSite g f L i)
+  have a := pulse_readings r' b p hc e u y s I j (a₀+d)
+  have D : a₀ + (↑(d.val:ℤ) : Fin T) = a₀+d := by
+    rw [Int.cast_natCast,Fin.cast_val_eq_self]
+  constructor
+  · intro t ht
+    have h₁ := a.1 t ht
+    rw [y.space_eq I hc s (a₀+d) ht] at h₁
+    rw [v.space_eq J hc s a₀ ht,
+      translated_space J Y a₀ d.val i.2.1.val i.2.2.val g f c t s,D]
+    exact h₁
+  intro a₁ ha t ht hr
+  have h₂ := a.2 _ ha t ht hr
+  rw [y.time_eq I hc s (a₀+d) ha ht hr] at h₂
+  rw [v.time_eq J hc s a₀ ha ht hr,
+    translated_time J Y a₀ d.val i.2.1.val i.2.2.val g f c t s ha,D]
+  exact h₂
+
+include fam hc e u in
 theorem Family.entry (s : Level k r R) (j : Site o) (d : Fin T) (i : Edge m l)
     (v : Solves g f (target d i) A) :
     (∀ t ∈ Set.Icc (0:ℝ) 1, ‖(A.path 0).spatialFace J t j‖ ≤
       spacePrice B α * R^2 * loss R * dropoff h q g f (α/2/2) d i (J.root j)) ∧
     (∀ a, a ≠ 2 → ∀ t : ℝ, 0 ≤ t → t+R ≤ 1 → ‖(A.path 0).temporalFace J R t a j‖ ≤
       timePrice B α * R^2 * dropoff h q g f (α/2/2) d i (J.root j)) := by
-  obtain ⟨g',f',w,z,b,p,⟨r'⟩⟩ := fam.sources i.1 i.2.1.val i.2.2.val
-  have y := v.recenter w z hc
-  let I := observe J (-originSite g f L i)
-  have a := pulse_readings r' b p hc e u y s I j d
-  have D : (0:Fin T) + (↑(d.val:ℤ) : Fin T) = d := by
-    rw [zero_add,Int.cast_natCast,Fin.cast_val_eq_self]
-  constructor
-  · intro t ht
-    have h₁ := a.1 t ht
-    rw [y.space_eq I hc s d ht] at h₁
-    rw [v.space_eq J hc s 0 ht,
-      translated_space J Y 0 d.val i.2.1.val i.2.2.val g f c t s,D]
-    exact h₁
-  intro a₀ ha t ht hr
-  have h₂ := a.2 _ ha t ht hr
-  rw [y.time_eq I hc s d ha ht hr] at h₂
-  rw [v.time_eq J hc s 0 ha ht hr,
-    translated_time J Y 0 d.val i.2.1.val i.2.2.val g f c t s ha,D]
-  exact h₂
+  simpa only [zero_add] using fam.entry_at J hc e u 0 s j d i v
 
 end PeriodicGrid
 

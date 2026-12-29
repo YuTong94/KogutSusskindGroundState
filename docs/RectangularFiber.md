@@ -98,6 +98,6 @@ The proof compares each child link to its blocked reference after the [coordinat
 
 On the full cover [TreeChart.chi_deriv](../KSVacuum/RectTreeLinear.lean) identifies the derivative as an additive circulation. [TreeChart.unchanged](../KSVacuum/RectTreeGrowth.lean) uses the linear growth of the tree potential and [cancellation in both arguments](../KSVacuum/EllipticCoverEnergyFlowInvariance.lean). [TreeChart.free_limit](../KSVacuum/RectTreeAction.lean) takes the quadratic limit of the nonlinear tree contribution, summing all lifted entries at each fundamental-domain root. The proof uses [dominated convergence](../KSVacuum/RectTreeQuadratic.lean) for the infinite matrix sums.
 
-## Outstanding steps
+## From the flat bound to the corrected action
 
-The rectangular flat estimate and the covering quadratic limit are separate results. The cover evaluation still needs the matching periodic bound. Uniform derivative sums, convexity away from the identity, the stationary margin, and the full integration and iteration estimates in Proposition 11 remain open.
+The [fiber Hessian proof map](FiberHessian.md) connects the cover trace and periodic readback to the full classical Hessian, the marked derivative sums, and the corrected stationary chart at the identity parent. General small-curvature parents, the stationary margin, and the full integration and iteration estimates in Proposition 11 remain open.

@@ -1,6 +1,6 @@
 # Rectangular fibers
 
-The starting point is [the geometry and change of variables in the Proposition 3 audit](../paper/prop3/fiber.tex). The main result so far is [Mesh.fiber_integral](../KSVacuum/RectFiberIntegral.lean). It disintegrates the original product Haar measure on the regular inverse branch described below into internal gauge, parent and free coordinates.
+The starting point is [the geometry and change of variables in the Proposition 3 audit](../paper/prop3/fiber.tex). [Mesh.regular_pushforward](../KSVacuum/RectFiberRegularIntegral.lean) integrates over all children below a positive pitch-dependent curvature threshold. It uses the exact blocked parent field, the normalized Jacobian and the subset of the free cube that reconstructs regular children.
 
 All geometric declarations are in `KSVacuum.Haar.Forest.Rect`. A `Mesh k N M T n m l` has fine periods `N,M,T` and coarse periods `n,m,l`. Its minimum pitch is `k`, called $l$ in the manuscript. The three axes allow independent periodic knot words with gaps $k$ or $k+1$, even positive parent periods and $k ≥ 100$. [slab](../KSVacuum/RectForestGrid.lean) specializes to the floor knots of the first spatial grid and a uniform temporal pitch. [physical_separation](../KSVacuum/RectForestBonds.lean) uses the bond labels of the physical ring measure.
 
@@ -49,6 +49,55 @@ $$
 
 Here $A$ is continuous, $Z$ is measurable, and $f$ is measurable and nonnegative. The internal and parent measures are normalized Haar and the free measure is Lebesgue. [Mesh.inverse_fiber and Mesh.fiber_inverse](../KSVacuum/RectFiberReadback.lean) verify recovery in both directions using the exact block and the logarithm of the free residuals. [Mesh.volume_positive and Mesh.volume_log](../KSVacuum/RectFiberPositive.lean) give the positive density and its log as a sum. Its real value is the reserved product above times $\prod_e \mathrm{haarJac}(d,y_e)$ from the [proved exponential chart law](../KSVacuum/HaarLinkChart.lean).
 
+## The normalized density
+
+[ExponentialDensity.formula](../KSVacuum/ExponentialDensityNormalized.lean) gives the exact density relative to coordinate Lebesgue measure. In the manuscript's half-angle convention, the complete density in [Mesh.full_integral](../KSVacuum/RectFiberFormula.lean) is
+
+$$
+J_B(y)=\prod_s|\det D_s|^{-1}
+\prod_e\frac{1}{16\pi^2}\operatorname{sinc}^2(\|y_e\|_2/2).
+$$
+
+Here $\operatorname{sinc}(t)=\sin(t)/t$ away from zero and $\operatorname{sinc}(0)=1$. The norm in this formula is Euclidean. The open scalar cube for the chart uses the maximum norm on each triple.
+
+* [The radial calculation](../KSVacuum/ExponentialDensityDeterminant.lean) evaluates the determinant in translated Lie algebra coordinates. It separates the radial eigenvalue from the two angular directions.
+* [The exact Hopf sampling law](../KSVacuum/ExponentialDensityCube.lean) calibrates the density against probability Haar. [Uniqueness at the midpoint](../KSVacuum/ExponentialDensityMidpoint.lean), [a local inverse](../KSVacuum/ExponentialDensitySheet.lean) and [equality of the two local measures](../KSVacuum/ExponentialDensityMass.lean) fix the scale by the determinant $16\pi^2$ of the transition. The normalization uses no quadrature approximation.
+
+## Curvature thresholds and coverage
+
+Curvature is the chordal quaternion distance between the two ways round a positive unit face, maximized over the lattice. This is also the distance of the plaquette product from the identity. [Mesh.reference](../KSVacuum/RectFillReference.lean) places identity in the interior of each half-open cell and the parent link at a crossing. Its curvature is bounded by the parent's, and [all straight transports](../KSVacuum/RectFillStraight.lean) give the prescribed parent links, including the negative directions.
+
+The [signed rectangle estimate](../KSVacuum/RectFillArea.lean) counts the displaced plaquettes. [Mesh.coeff_bound](../KSVacuum/RectFiberControl.lean) gives the explicit sufficient bound
+
+$$
+\|C_s-1\|_\infty \leq 3(5k+1)d + 2k(k+1)\delta
+$$
+
+for parent curvature at most $\delta$ and all free triples in the cube of radius $d$. The proof compares the actual words directly to the target and uses the exact factorization in forest coordinates. This avoids choosing any global trivialization of a possibly winding parent.
+
+[Window](../KSVacuum/RectFiberWindow.lean) chooses strictly positive radii depending only on the pitch and the six-link inverse. The [child radius](../KSVacuum/RectFiberCoverageRadius.lean) also controls the curvature of the output using [Mesh.block_curvature](../KSVacuum/RectFillBlock.lean), with factor $17(k+1)^2$. Two coverage results are available in [RectFiberCoverage](../KSVacuum/RectFiberCoverage.lean).
+
+* **Mesh.preimage** takes a child within the logarithm and chart tolerances whose output satisfies the parent curvature bound.
+* **Mesh.covered** needs only the smaller child curvature bound. **Mesh.all_regular** gives the inverse and exact reconstruction of the original child, including its gauges.
+
+The proof compares each child link to its blocked reference after the [coordinate frame change](../KSVacuum/RectFillCompare.lean). The bound in that frame is $8(k+1)^2\delta_f$. [Forest gauge stability](../KSVacuum/ForestStability.lean) costs at most twice the depth plus one. [The free and reserved logs](../KSVacuum/RectFiberDeviation.lean) are therefore $O_k(\delta_f)$. Local uniqueness identifies the solution.
+
+[Mesh.sheet_integral](../KSVacuum/RectFiberDisintegration.lean) specializes the earlier change of variables to the entire regular parent set times the cube. [Mesh.pushforward](../KSVacuum/RectFiberPushforward.lean) and [Mesh.regular_pushforward](../KSVacuum/RectFiberRegularIntegral.lean) integrate any finite nonnegative measurable parent observable against an invariant nonnegative child weight, using the full cube and the regular-child slice respectively. Internal Haar gauges integrate to one. The results use positive thresholds at fixed pitch. Relating these thresholds to all the scales and cutoffs of the multistep integration is a further task.
+
+## Finite range and differentiability
+
+[Mesh.compress](../KSVacuum/RectLocalProjection.lean) projects a maximum-coordinate radius $kt$ to radius $t$, using integer lifts across periodic seams. [Mesh.fields_local](../KSVacuum/RectFiberRange.lean) gives radii nine in the parent links and five in the free variables, measured from the parent cell containing the child edge origin. Each [star factor](../KSVacuum/RectFiberStarRange.lean) needs only eight and four, respectively. [Mesh.fields_family](../KSVacuum/RectFamilyInverse.lean) proves analytic dependence along jointly analytic families of the parent field and free coordinates. [Mesh.log_density_family](../KSVacuum/RectFamilyDensity.lean) proves smoothness of the full log density at admitted points.
+
+[TreeChart.path](../KSVacuum/RectTreePath.lean) bounds the cutoff logarithm of a lifted tree loop by $2K r\delta$ using only plaquettes in the box of radius $r$ about its root. Here $K$ controls the smooth cutoff on the unit sphere. Lean verifies [vanishing on tree edges](../KSVacuum/RectTreeLoop.lean), [adjoint covariance](../KSVacuum/RectTreeSmooth.lean), and [dependence after reconstruction](../KSVacuum/RectTreeRestriction.lean) within radii $\lfloor r/k\rfloor+10$ and $\lfloor r/k\rfloor+6$.
+
+## The flat lower bound
+
+[Mesh.free_squares](../KSVacuum/RectFiberCoercive.lean) proves a nonlinear estimate on the whole admitted cube. It bounds the squared free-coordinate norms by a pitch-dependent multiple of the sum of squared child plaquette errors. A global curvature maximum would cost an extra factor of the volume. Instead [a periodic fold](../KSVacuum/RectFoldPoint.lean) keeps each relevant neighborhood fixed. Outside, each link maps to a step of length zero or one in either orientation. Thus each new face is trivial or controlled by an original face. [Local control](../KSVacuum/RectFoldLocal.lean) and [translated window sums](../KSVacuum/RectFoldSum.lean) give a bound independent of the periods.
+
+[Linearized.coercivity](../KSVacuum/RectFlatVariation.lean) applies the quadratic limit to the analytic curve $\Phi_1(tY)$. [Linearized.flat_gap](../KSVacuum/RectFlatGap.lean) applies the earlier trace theorem for the rectangular assigned matrices, with the actual colour and time conventions. It gives a positive multiple of $\sum_{e,i}Y_{e,i}^2$ bounded by the sum of the assigned quadratic forms on the variation. The constant uses the trace scale and the blocking pitch.
+
+On the full cover [TreeChart.chi_deriv](../KSVacuum/RectTreeLinear.lean) identifies the derivative as an additive circulation. [TreeChart.unchanged](../KSVacuum/RectTreeGrowth.lean) uses the linear growth of the tree potential and [cancellation in both arguments](../KSVacuum/EllipticCoverEnergyFlowInvariance.lean). [TreeChart.free_limit](../KSVacuum/RectTreeAction.lean) takes the quadratic limit of the nonlinear tree contribution, summing all lifted entries at each fundamental-domain root. The proof uses [dominated convergence](../KSVacuum/RectTreeQuadratic.lean) for the infinite matrix sums.
+
 ## Outstanding steps
 
-The coefficient hypothesis must still follow from a local curvature hypothesis in suitable tree frames. Coverage of regular preimages requires comparing the reconstructed references with arbitrary regular children. The explicit sine formula for the normalized exponential volume element remains to be identified with the verified chart density. The uniform convexity, stationary margin and subsequent estimates in the audit remain open.
+The rectangular flat estimate and the covering quadratic limit are separate results. The cover evaluation still needs the matching periodic bound. Uniform derivative sums, convexity away from the identity, the stationary margin, and the full integration and iteration estimates in Proposition 11 remain open.

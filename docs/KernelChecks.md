@@ -16,7 +16,7 @@ The Lean4Lean driver starts with the external imports of the library preloaded a
 
 ## Lean4Lean and the regular Lean checker
 
-The clean checkout of `7c207d5` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 24,735 declarations in 1,607 modules, with 17,365 theorem entries and 29 repeated proofs. The exclusions were 44 generated recursion helpers and 5 runtime entries.
+The clean checkout of `32b99f5` passed the regular Lean archive check and the Lean4Lean replay. Lean4Lean reported 25,789 declarations in 1,709 modules, with 18,130 theorem entries and 31 repeated proofs. The exclusions were 45 generated recursion helpers and 5 runtime entries.
 
 ## Successful checkpoints
 
@@ -50,6 +50,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [b78aeea](https://github.com/YuTong94/KogutSusskindGroundState/commit/b78aeead94b7250fc435ecdba1d3707147225cc6) | 1,434 | 23,021 (16,058) | 98,798 | 98,798 | 95,706 | 95,706 | Passed |
 | [ab268ac](https://github.com/YuTong94/KogutSusskindGroundState/commit/ab268ac111ee90953dad47bd3c5eca6834e38393) | 1,522 | 23,938 (16,752) | 99,754 | 99,754 | 96,650 | 96,650 | Passed |
 | [7c207d5](https://github.com/YuTong94/KogutSusskindGroundState/commit/7c207d56846bbd14db0a802d2aae80e14ce67393) | 1,607 | 24,735 (17,365) | 100,588 | 100,588 | 97,476 | 97,476 | Passed |
+| [32b99f5](https://github.com/YuTong94/KogutSusskindGroundState/commit/32b99f5a7bae7167ef3f32652679d55045aef500) | 1,709 | 25,789 (18,130) | 101,824 | 101,824 | 98,692 | 98,692 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -81,3 +82,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | b78aeea | `79f22eaf37a7f512dd72f00e922964d3764b1bc42d8227129b36cdae5adba279` |
 | ab268ac | `19dfd28828176a5a58312518d803ed24072f03717646b9d49aecd9d95a271711` |
 | 7c207d5 | `4de268b325b27aa6e766d8c3def1f1bf5ff77f433494772c85629c7023f69d6d` |
+| 32b99f5 | `950647368f2be7b4d7e186b15b58f418ea604a141daa58c3cbf57259bf169206` |

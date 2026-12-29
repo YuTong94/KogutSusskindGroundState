@@ -21,4 +21,8 @@ The proof combines [the additive perturbation series](../KSVacuum/CoverKernelCor
 
 For a connected contribution, the tree constraints fix lifts after one root is chosen. [Additional identifications](../KSVacuum/CoverKernelSurplus.lean) can change the value only along a path reaching a different sheet. [The resulting scalar comparison](../KSVacuum/CoverKernelScalar.lean) costs at most the number of labels times an exponentially decreasing bound in the shortest period. [The spacing estimates](../KSVacuum/CoverKernelRate.lean) allow the extra factor $1/z$ when the exponential is at most $z^5$.
 
-These are conditional kernel and repetition theorems. Application to the complete physical recursion still requires the corresponding occurrence representations, compatibility and summability estimates, and a uniform comparison through all scales.
+## Repeated physical meshes
+
+[Repetition of the stationary equations](../KSVacuum/VarianceSymmetryStationary.lean) and [transport of Hessian rows](../KSVacuum/VarianceRootDeckRows.lean) connect the comparison to the physical integrands. For periodic inputs, [the classical value](../KSVacuum/VarianceSymmetryReplicatedValue.lean) repeats exactly. [MeshTiling.first_order](../KSVacuum/CoverKernelOrderPhysical.lean) bounds the first-order difference at each lifted root by a uniform constant times an exponential in the negative window radius.
+
+[Mesh.uniform_replica](../KSVacuum/VarianceSymmetryPhysicalCover.lean) gives the action comparison using limits of extracted entries and scalars on larger periods, assuming [ReplicaValues](../KSVacuum/VarianceSymmetryComparison.lean). This hypothesis compares the original period to larger ones and also compares nested repetitions. The higher positive orders still require corresponding physical estimates. The [tensor recursion](CoverRecursion.md) explains the remaining uniformity requirements.

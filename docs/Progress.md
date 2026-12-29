@@ -592,8 +592,9 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 
 * [Mesh.uniform_rooted_expansion](../KSVacuum/VarianceRootUniform.lean) assigns every term to a parent and gives the same error bound for the correction integral. [The proof map](RootedExpansion.md) describes the rooted recursion, the retained derivative orders and the Gaussian normalization.
 * [The homotopy of the minimum](../KSVacuum/RectHomotopyPath.lean) assigns the higher interactions along the stationary path. [GridStep.quadratic](../KSVacuum/RectHomotopyScale.lean) identifies the scaled quadratic limit separately at every parent. [Mesh.classical_taylor](../KSVacuum/RectHomotopyTaylor.lean) gives the eleventh-order remainder inside the parent chart.
-* [The finite parent action](../KSVacuum/VarianceSymmetryLogBox.lean) uses degree $10-2j$ in row $j$. Its derivation still requires estimates for exterior changes, Taylor costs and the discrepancy between the finite window and the full quadratic response.
-* [The cover kernel estimates](CoverKernels.md) bound the error in replacing periodic traces by diagonal sums over a fundamental region. The bridge to all the physical vertices and the uniform iteration remain open.
+* [Mesh.uniform_grid](../KSVacuum/VarianceSymmetryGridActual.lean) derives the one-step estimate for both finite integrals with degree $10-2j$ in row $j$. It includes the exterior, Taylor and quadratic window estimates.
+* [The cover kernel estimates](CoverKernels.md) include exact replication of classical rooted values and a physical comparison at order one. The higher orders remain open.
+* [The tensor recursion](CoverRecursion.md) splits the physical update into a diagonal linear action and a term depending only on earlier entries. The countable composition and rank bounds still require physical estimates on every span and on the sources at a common exponent.
 
 ## Open work
 

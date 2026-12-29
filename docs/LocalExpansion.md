@@ -41,4 +41,4 @@ A differentiated earlier tensor is allowed polynomial multiplicities for the pat
 
 ## Remaining analytic inputs
 
-[Composed minimizing circulations and the assigned quadratic bounds](UnequalGrids.md) enter the [stationary margin](FiberMargin.md). To close the recursion one still needs a representation of the differentiated coefficients by rooted connected expressions, estimates on the cover and the identification of the sources with the actual nonlinear fiber integrals. The Taylor remainder theorem also needs those derivatives to have the asserted locality.
+[Composed minimizing circulations and the assigned quadratic bounds](UnequalGrids.md) enter the [stationary margin](FiberMargin.md). [The rooted expansion](RootedExpansion.md) now supplies the finite-grid derivatives and the Taylor estimates. [The countable tensor recursion](CoverRecursion.md) identifies each finite source by setting the current and all later entries to zero. To close the iteration one needs the physical cover comparisons, uniform estimates for compositions of the circulation maps and source estimates that preserve the common decay exponent.

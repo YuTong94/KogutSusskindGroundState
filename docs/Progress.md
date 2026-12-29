@@ -1,6 +1,6 @@
 # Proof inventory
 
-All theorem names in this guide are in the `KSVacuum` namespace. The paper uses even side lengths at least four. Several geometric results hold for every positive length. The sections are grouped by proof development. For the current reductions see [open work](#open-work), the [regular integral](RegularIntegral.md) and the [time-circle comparison](TimeCircle.md).
+All theorem names in this guide are in the `KSVacuum` namespace. The paper uses even side lengths at least four. Several geometric results hold for every positive length. The sections are grouped by proof development. See the [proof of the uniform finite-volume gap](UniformGap.md), [open work](#open-work), the [regular integral](RegularIntegral.md) and the [time-circle comparison](TimeCircle.md).
 
 ## Spatial potential and the classical well
 
@@ -615,8 +615,14 @@ This route avoids taking the continuous limit of the Gaussian product for the ga
 * [The local decomposition](ShortTime.md#locality-independent-of-the-periods) gives exponential locality for every fixed finite set of transport coefficients with a bound independent of both spatial periods. [The quadratic term](ShortTime.md#quadratic-assignment) is the unit slab assignment at every root.
 * [The three plane transfers](../KSVacuum/CoverKernelReflectTransfers.lean) apply to the physical sampled law. [Trace Hölder and the chessboard inequality](Reflection.md) give estimates for repeated tests and for arrays on unequal grids, including the pressure correction.
 
+## The compact-interval theorem
+
+* [The physical short-time input](ShortTime.md#kernel-comparison) now has a common threshold for all spatial tori. [The physical roots](../KSVacuum/MicroLocalRootBounds.lean) give the classical and transport data needed for iteration. The [unequal-grid estimates](Reflection.md#from-reflected-blocks-to-failures-of-a-physical-test) provide the probability bounds at both sampled times.
+* [The two-band comparison](../KSVacuum/RectNeumannWindow.lean) applies to all admissible windows. [The compact reduction](../KSVacuum/MicroLocalCompact.lean) fixes one sufficiently large dyadic ratio before the interval and supplies the uniform lower bound throughout the pinning path.
+* [Physical.UniformGap.theorem_one](../KSVacuum/PhysicalUniformGap.lean) proves Theorem 1 of [UniformGap](../paper/UniformGap.tex). The [proof guide](UniformGap.md) connects the normalization, the spectral interpretation and the uniform estimates.
+
 ## Open work
 
-The two uniform gap inequalities remain conditional. For one common dyadic m ≥ 36, [Physical.spacetime_reduction](../KSVacuum/SpacetimeReduction.lean) takes large-count regular histories, plaquette tails and three thermal chart comparisons (`Microscopic.WeakInput`), together with the compact regular-history projections, reconstruction, fillings and matching (`Microscopic.CompactInput`) on positive coupling intervals. [Physical.fiber_reduction](../KSVacuum/FiberReduction.lean) replaces the weak input by `Microscopic.FiberInput`. It derives the common shift from fixed-twist identities and estimates on the covering Hessians.
+The [vacuum preparation manuscript](../paper/KS_vacuum.pdf) also needs a bound down to arbitrarily small positive coupling. The compact-interval theorem allows its constant to depend on the positive left endpoint. [Physical.small_count](../KSVacuum/FiniteCount.lean) treats the small-count regime. In the other regime [regular_pairs](../KSVacuum/MicroLocalRanges.lean) supplies both regular histories and the tail estimates. The remaining task is to prove the three thermal comparisons, including the common energy shift. [FiberChart](../KSVacuum/FiberChart.lean) and [FiberComparison.assemble](../KSVacuum/FiberComparison.lean) give a route via the fixed-twist identities.
 
-The microscopic ring measures are constructed. To apply the uniform iteration to those measures, the complex locality bounds still need to be linked to the physical derivative estimates and the short-time input list. The remaining steps include the Taylor remainder on regular fields, the comparison with the descending reference law, the unequal-grid probability estimates and the thermal comparisons. The small-count lower bound bypasses the paper’s two-sided comparison of the first excited levels. The preparation result still needs a uniform polynomial gate implementation.
+Quantum algorithm complexity is reserved for the natural-language proof. The existing Lean error estimates retain their explicit implementation assumptions.

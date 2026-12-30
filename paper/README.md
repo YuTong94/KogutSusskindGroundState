@@ -21,7 +21,7 @@ The standard `bash verify.sh` command checks both expanded gap statements below 
 
 ### The preparation path
 
-[CheckPinnedGap.lean](CheckPinnedGap.lean) expands the strong derivatives, gauge condition, plaquette sum, both winding penalties and both variational levels. It checks the order of quantifiers, the weak-box lower bound, the graph of the self-adjoint operator and the matrix expression for the gap. The [spin tests](../docs/PinnedGap.md#product-spins-and-the-operator-domain) identify the form and operator domains by their first and second electric moments. The spacing equals the distance to the rest of the complex spectrum. The theorem names are relative to `KSVacuum.Physical`. See the [kernel check record](../docs/KernelChecks.md#pinned-and-unpinning-gaps) for the proof revision and its independent replays.
+[CheckPinnedGap.lean](CheckPinnedGap.lean) expands the strong derivatives, gauge condition, plaquette sum, both winding penalties and both variational levels. It checks the order of quantifiers, the weak-box lower bound, the graph of the self-adjoint operator and the matrix expression for the gap. The [spin tests](../docs/PinnedGap.md#product-spins-and-the-operator-domain) identify the form and operator domains by their first and second electric moments. The spacing equals the distance to the rest of the complex spectrum. The theorem names are relative to `KSVacuum.Physical`. The kernel records identify the [original gap proof](../docs/KernelChecks.md#pinned-and-unpinning-gaps) and [extended operator proof](../docs/KernelChecks.md#spin-representation-of-the-operator) with their separate independent replays.
 
 From the repository root after the [library build](../README.md#build-and-verify), use the memory wrapper defined there.
 

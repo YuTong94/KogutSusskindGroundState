@@ -98,4 +98,4 @@ lake --no-build query +KSVacuum:transImports >/dev/null &&
   run_lean_limited lake env lean -DwarningAsError=true tools/GapDependencies.lean
 ```
 
-[GapDependencies.lean](../tools/GapDependencies.lean) follows occurrences of constants in the types and values of project declarations. It includes opaque proof terms. This distinguishes the actual proof from modules that happen to be imported alongside it. The [kernel records](KernelChecks.md) describe the separate axiom audit, local replay and checks of exported terms.
+[GapDependencies.lean](../tools/GapDependencies.lean) follows occurrences of constants in the types and values of project declarations. It includes opaque proof terms. This distinguishes the actual proof from modules that happen to be imported alongside it. The kernel records describe the axiom audit, local replay and checks of exported terms for both the [original proof](KernelChecks.md#pinned-and-unpinning-gaps) and the [operator extension](KernelChecks.md#spin-representation-of-the-operator).

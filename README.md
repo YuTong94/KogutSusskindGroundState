@@ -67,7 +67,7 @@ The proof combines [short-time kernel estimates uniform in the spatial periods](
 
 [FixedBox.theorem_one](KSVacuum/PhysicalPinnedGap.lean) gives the common bound. The [operator theorem](KSVacuum/PhysicalPinnedPath.lean) proves that the ground energy is simple and isolated in the full physical spectrum. The [spin representation](docs/PinnedGap.md#product-spins-and-the-operator-domain) gives the exact operator domain and the eigenvalue $j(j+1)$ for a single link Casimir. The [matrix theorem](KSVacuum/WeakMaxwellMatrixEndpoint.lean) uses SU(2) matrices on the links. For sufficiently small $x>0$ at full strength, the [explicit lower bound](KSVacuum/WeakGaussianAll.lean) is $\log(2)/41$. At $u=0$ the operator in these units is $xH_{N,x}$.
 
-[Proof guide](docs/PinnedGap.md) · [Kernel checks](docs/KernelChecks.md#pinned-and-unpinning-gaps) · [Expanded Lean statement](paper/CheckPinnedGap.lean) · [Manuscript source](paper/KS_vacuum.tex) · [Revised proof notes](paper/Theorem1Audit.pdf) · [Verification map](paper/theorem1/README.md)
+[Proof guide](docs/PinnedGap.md) · [Kernel checks](docs/KernelChecks.md#spin-representation-of-the-operator) · [Expanded Lean statement](paper/CheckPinnedGap.lean) · [Manuscript source](paper/KS_vacuum.tex) · [Revised proof notes](paper/Theorem1Audit.pdf) · [Verification map](paper/theorem1/README.md)
 
 Quantum algorithm complexity is treated in prose. The older conditional reductions and implementation estimates below have their own hypotheses.
 
@@ -88,44 +88,47 @@ Quantum algorithm complexity is treated in prose. The older conditional reductio
 
 ## Build and verify
 
-Use [Elan](https://github.com/leanprover/elan) with the pinned Lean 4.37.1 toolchain. The Lake manifest locks mathlib and all transitive package revisions. No sibling repository is required.
+Use [Elan](https://github.com/leanprover/elan) with the pinned Lean 4.37.1 toolchain. The Lake manifest locks mathlib and all transitive package revisions. No sibling repository is required. The commands are `lake exe cache get` followed by `bash verify.sh`. Use a process-group memory limit for each command.
 
-```sh
-lake exe cache get
-bash verify.sh
-```
-
-On Linux hosts with a systemd user manager, the following wrapper applies a single memory budget to each command and all its children. Run one job at a time from the package root. For a single module, check the source imports before building.
+On Linux hosts with a systemd user manager, the following wrapper applies a single memory budget to each command and all its children. Run one job at a time from the package root. On other hosts, use an equivalent group memory limit.
 
 ```bash
 run_lean_limited() {
   systemd-run --user --scope --collect --unit=lean-build \
     -p MemoryHigh=16G -p MemoryMax=24G -p MemorySwapMax=0 "$@"
 }
-lake --no-build query +KSVacuum.VarianceRootUniform:transImports >/dev/null &&
-  run_lean_limited lake --fail-fast build +KSVacuum.VarianceRootUniform
-run_lean_limited bash verify.sh
+
+run_lean_limited lake exe cache get &&
+  run_lean_limited bash verify.sh
+```
+
+To check one module separately, query its imports before building.
+
+```bash
+lake --no-build query +KSVacuum.PhysicalPinnedPath:transImports >/dev/null &&
+  run_lean_limited lake --fail-fast build +KSVacuum.PhysicalPinnedPath
 ```
 
 Use the same wrapper for each export and replay below. The verification script checks the source import graph, builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, checks the three [manuscript examples](paper/README.md#check-theorem-1-in-lean), audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
 
 ## Cross-checks
 
-The following commands export proof terms together with their dependency closure. Run them in an unchanged checkout after the build. Use a new destination for each export.
+These commands export proof terms together with their dependency closure. Run them in an unchanged checkout after the build. The proof archive alone takes about 1.3 GB. Use a fresh directory on disk for each run. This example uses the memory wrapper above.
 
-```sh
-work=$(mktemp -d)
-bash tools/cross-check/export.sh "$work/run"
-bash tools/cross-check/check.sh "$work/run" lean
-bash tools/cross-check/check.sh "$work/run" official
-bash tools/cross-check/check.sh "$work/run" nanoda
-bash tools/cross-check/check.sh "$work/run" con-ron
-bash tools/cross-check/check.sh "$work/run" con-leche
-bash tools/cross-check/check.sh "$work/run" paranoid
+```bash
+(
+  set -e
+  mkdir -p .verify
+  work=$(mktemp -d "$PWD/.verify/export.XXXXXXXX")
+  run_lean_limited bash tools/cross-check/export.sh "$work/run"
+  for checker in lean official nanoda con-ron con-leche paranoid; do
+    run_lean_limited bash tools/cross-check/check.sh "$work/run" "$checker"
+  done
+)
 ```
 
 Each driver includes a valid proof and an intentionally ill-typed control. The strict Lean replay compares the exported project manifest and the three permitted axiom types. The default library has no extra logical axioms. The kernel checks cover the Lean statements, including any explicit hypotheses in their types.
 
-For a separate replay of the local compiled declarations, run `bash tools/lean4lean.sh` after `bash verify.sh`. This builds the included [Lean4Lean implementation](third_party/lean4lean/README.md) and runs it with only external declarations preloaded.
+For a separate replay of the local compiled declarations, run `run_lean_limited bash tools/lean4lean.sh` after verification. This builds the included [Lean4Lean implementation](third_party/lean4lean/README.md) and runs it with only external declarations preloaded.
 
 [Kernel check records](docs/KernelChecks.md) · [Source and attribution notes](docs/Sources.md)

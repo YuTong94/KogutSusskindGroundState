@@ -2,6 +2,20 @@
 
 These checks concern the formal statements in the indicated commits. A theorem with hypotheses still needs a mathematical argument providing them before it can be used for a particular Hamiltonian. The [proof inventory](Progress.md) and [guide to the two path gaps](PinnedGap.md) distinguish intermediate reductions from complete spectral theorems.
 
+## Spin representation of the operator
+
+On 30 December 2026 a fresh build of [6d35c5e](https://github.com/YuTong94/KogutSusskindGroundState/commit/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8) with the locked dependencies and no precompiled project modules passed `bash verify.sh` with Lean 4.37.1. The [operator statement](https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedOperatorGap.lean) now includes the [product Peter–Weyl action](https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedRealization.lean), the two domain tests and convergence of the finite-spin compressions. The [reader’s check](https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/paper/CheckPinnedGap.lean) spells out the spin energies and smoothing. The checks for the unmodified Hamiltonian and the time-40 bound also passed.
+
+The [dependency traversal](https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/tools/GapDependencies.lean) from the strengthened [`Physical.FixedBox.theorem_one_operator`](https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedPath.lean) reached 30,155 local declarations, including 23,499 theorem entries in 3,602 modules. The traversal from `Physical.FixedBox.theorem_one` again reached 29,748 local declarations, including 23,168 theorem entries in 3,555 modules.
+
+An incremental build also passed `bash verify.sh`. The two builds produced byte-for-byte identical proof archives and local manifests. All eight entries in `archive.sha256` matched, including the positive and negative controls. The SHA-256 of `archive.sha256` itself was `876bb163b33a5e7157e325f64bd4500a77fe88c2ba4c5045dd03b02d6a747c5f`. All 4,258 files in `sources.sha256` matched the Git revision.
+
+The project verification script checks the manuscript examples. The archive replays check the library declarations and their dependencies. All 25 theorems named in the manuscript axiom reports are registered for replay.
+
+The strict Lean replay started with an empty kernel environment and checked 127,319 declarations, including 96,478 theorems. It verified all 9,963 registered theorem names. The only axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+Nanoda, con-ron, con-leche and Lean’s regular and paranoid checkers accepted the same 1,281,402,492-byte archive. Lean4Lean replayed all 48,326 local logical entries in 4,238 modules. The export and local replay distinguished 268 repeated proofs and excluded 89 generated recursion helpers and 6 unsafe runtime entries. Every checker accepted its valid control and rejected its ill-typed control.
+
 ## Pinned and unpinning gaps
 
 On 30 December 2026, [bc0d8d4](https://github.com/YuTong94/KogutSusskindGroundState/commit/bc0d8d4049e7eff0f850346f34bd2a653879ed3b) passed the project audit and local kernel replay with Lean 4.37.1. The [two path bounds](https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean) have one constant for every even $N\ge4$, at $0<x\le X$ with $u=1$ and at $x=X$ with $0\le u\le1$. The [reader’s check](https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/paper/CheckPinnedGap.lean) expanded the Hamiltonian and the two variational levels. See the [proof guide](PinnedGap.md) for the roles of $m$ and $X$.
@@ -32,7 +46,7 @@ Nanoda, con-ron and con-leche accepted the 1,227,717,885-byte export after passi
 
 1. Run `bash verify.sh`. This builds the package, scans the source, follows all logical dependencies of the local declarations, checks the registered theorem names and replays the compiled local declarations in a fresh environment initialized with their external imports.
 2. Export every local logical declaration with its transitive dependencies from Lean 4.37.1. Record the source checksums, export checksums, complete local manifest and selected theorem names. The archive excludes generated recursion helpers and runtime-only implementations. The exporter reports the exclusions.
-3. Check that each driver accepts a valid proof of natural-number addition commutativity and rejects a corrupted proof with a type error. Run the checker on the full archive and revalidate its checksums. The strict Lean driver starts from the empty kernel environment, checks the manifest and restricts the logical axioms to `propext`, `Classical.choice` and `Quot.sound`. Nanoda and the two `--verified` drivers read the proof archive independently. Lean's paranoid replay is an additional Lean check.
+3. Check that each archive driver accepts a valid proof of natural-number addition commutativity and rejects a corrupted proof with a type error. Run the checker on the full archive and revalidate its checksums. The strict Lean driver starts from the empty kernel environment, checks the manifest and restricts the logical axioms to `propext`, `Classical.choice` and `Quot.sound`. Nanoda and the two `--verified` drivers read the proof archive independently. Lean's paranoid replay is an additional Lean check.
 
 ## Reproducibility at ebcb3e8
 
@@ -84,6 +98,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) | 3,889 | 44,945 (32,320) | 123,437 | 123,437 | 119,810 | 119,810 | Passed |
 | [da0a646](https://github.com/YuTong94/KogutSusskindGroundState/commit/da0a64650b759a47b6fe0d4f6d2feb18566d57b3) | 3,890 | 44,971 (32,341) | — | 123,502 | 119,875 | 119,875 | — |
 | [bc0d8d4](https://github.com/YuTong94/KogutSusskindGroundState/commit/bc0d8d4049e7eff0f850346f34bd2a653879ed3b) | 4,221 | 48,171 (34,753) | 127,156 | 127,156 | 123,491 | 123,491 | Passed |
+| [6d35c5e](https://github.com/YuTong94/KogutSusskindGroundState/commit/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8) | 4,238 | 48,326 (34,888) | 127,319 | 127,319 | 123,654 | 123,654 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -123,3 +138,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | c4f64f2 | `dc17001ba1b5021f3fdcf7f69ffa780a85eb9943220c93109888f56052676cc0` |
 | da0a646 | `4bdc90e2be5a5b82db42eeb9637f1b1ec630fee99027c1f830bb39f17983733c` |
 | bc0d8d4 | `7f35ab926accaeb36f15fde5c4d5f87ca01e753fc09ba627f9ef14b4e31d84b4` |
+| 6d35c5e | `ad7e8bbc39d120a1c4ce777a187b7cee952e920ebf9bb6d789d23b86cda6a842` |

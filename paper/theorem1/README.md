@@ -28,7 +28,9 @@ The circuit construction and its gate-complexity analysis are presented in natur
 
 ## Standalone Lean check
 
-[TheoremOneThreshold.lean](../../KSVacuum/TheoremOneThreshold.lean) proves the time-40 estimate directly against the project's oscillator envelope, constructs `KSVacuum.TheoremOne.forty`, and verifies log(2)/41 > 1/60. Its theorem `small_box_of_fiber` takes a `FiberInput` with this time and 36 ≤ m. The [unconditional theorem](../../KSVacuum/WeakGaussianAll.lean) `Physical.eventual_floor` gives the bound for all sufficiently large integer pitches. The companion [Threshold.lean](Threshold.lean) checks the public statements. After building the project, use the `run_lean_limited` function in the [repository guide](../../README.md) from the repository root.
+[TheoremOneThreshold.lean](../../KSVacuum/TheoremOneThreshold.lean) proves the time-40 estimate directly against the project's oscillator envelope, constructs `KSVacuum.TheoremOne.forty`, and verifies log(2)/41 > 1/60. Its theorem `small_box_of_fiber` takes a `FiberInput` with this time and 36 ≤ m. The [unconditional theorem](../../KSVacuum/WeakGaussianAll.lean) `Physical.eventual_floor` gives the bound for all sufficiently large integer pitches. [Threshold.lean](Threshold.lean) checks the time-40 estimates and the conditional reduction. [CheckPinnedGap.lean](../CheckPinnedGap.lean) checks the unconditional lower bound. The standard `bash verify.sh` command runs both files.
+
+To check the time-40 statements separately after building the project, use the `run_lean_limited` function in the [repository guide](../../README.md) from the repository root.
 
 ```sh
 lake --no-build query +KSVacuum.TheoremOneThreshold:transImports >/dev/null &&

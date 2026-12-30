@@ -87,18 +87,18 @@ Lean~4.37.1 proves both spectral inequalities in Theorem~\ref{result}
 for the $C^4$ smoothing in \S\ref{pin}. One can fix any sufficiently
 large power of two $m$ before choosing $X$. A single $\gamma(m,X)>0$
 then bounds both gaps from below for every even $N\ge4$.
-The first bound includes arbitrarily small $x>0$. In fact, for
-$0<x\le x_*(m)$ the fully pinned gap is at least $\log(2)/41$.
-The proof gives existence of $x_*(m)>0$.
+The fully pinned gap is at least $\log(2)/41$ for $0<x\le x_*(m)$,
+with $x_*(m)>0$ independent of $N$.
 
-The Lean declarations
 \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{\texttt{FixedBox.theorem\_one\_infima}}
-and \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedPath.lean}{\texttt{FixedBox.theorem\_one\_operator}}
-give the infima and the self-adjoint operator statement, respectively.
-The \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/paper/CheckPinnedGap.lean}{reader's check}
-expands the terms of \eqref{family} and counts the two lowest physical
-levels with multiplicity. The \href{Theorem1Audit.pdf}{companion notes}
-give the revised proof and correct the derivative estimate in \S7.4.
+proves both bounds.
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedPath.lean}{\texttt{FixedBox.theorem\_one\_operator}}
+identifies the self-adjoint operator in \eqref{family}. The
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/paper/CheckPinnedGap.lean}{reader's check}
+expands $\sum_e j_e(j_e+1)$ and identifies the gap as the distance
+from the simple ground energy to the rest of the spectrum. The
+\href{Theorem1Audit.pdf}{companion notes} give the revised proof
+and correct the derivative estimate in \S7.4.
 The circuit complexity argument is in prose.
 
 \lead{Proof guide.}

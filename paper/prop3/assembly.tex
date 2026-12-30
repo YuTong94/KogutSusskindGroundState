@@ -90,12 +90,12 @@ the pushforward error in \eqref{eq:density} depends only on the
 terminal field. This proves all the claims.
 \end{proof}
 
-\section{Interfaces for subsequent Lean verification}\label{sec:lean}
-This inventory refers to \texttt{KogutSusskindGroundState} at
+\section{Interfaces in the earlier Lean reduction}\label{sec:lean}
+This inventory describes \texttt{KogutSusskindGroundState} at
 \texttt{3528e45}. Names in typewriter font are project declarations
-or module names. Statements about constructing the missing data below
-are mathematical instructions for a proof. They do not declare that
-a Lean term of the indicated type has been built.
+or module names. The constructions below describe how to supply the
+data required by that reduction. The completed proof uses the
+comparisons described in \cref{sec:weak}.
 
 \subsection{The linear and integration lemmas}
 \begin{enumerate}
@@ -359,8 +359,12 @@ $2\le\lean{p.K}$ and $J\ge0$. The constants for the regular
 histories can be chosen uniformly after the aspect and the
 threshold are fixed. Enlarging \lean{p.D} and \lean{p.K} to pass
 these two numerical tests and then reducing the allowed $x$ is
-consistent with the bounds above. This leaves the three chart
-comparisons as substantive additional hypotheses.
+consistent with the bounds above. The three chart comparisons are
+additional hypotheses of that reduction. In the completed proof,
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalGaussianEndpoint.lean}{\lean{Physical.gaussian_layers}}
+gives the Gaussian data with one normalization for both time lengths
+and both pin strengths. The \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalGaussianPath.lean}{thermal comparison}
+combines these data with the physical charts.
 
 \section{Compact-box use of the reference law}\label{sec:compact}
 We give the additional mathematical details for translating the
@@ -618,6 +622,7 @@ used in the \leanfile{MicroLocalCompact}{compact-interval argument}.
 The bound can depend on $x_0$. For every sufficiently large dyadic
 blocking ratio and each fixed $X>0$, \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalPathIntervals.lean}{\lean{Physical.dyadic_unpinning}}
 also gives a positive lower bound along the full unpinning segment at
-$x=X$. The vacuum draft still requires a bound on the pinned segment
-that stays positive as $x\downarrow0$. The large-count case and the
-role of the separate Gaussian comparisons are described in \cref{sec:weak}.
+$x=X$. The comparison in \cref{sec:weak} and the small-count bound
+also give a \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/WeakGaussianAll.lean}{fully pinned gap}
+of at least $\log(2)/41$ for sufficiently small $x>0$. Combining the
+ranges gives \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{both positive infima}.

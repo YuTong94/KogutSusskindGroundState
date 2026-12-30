@@ -100,9 +100,12 @@ The declarations
 \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{\lean{FixedBox.theorem_one}} and
 \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{\lean{FixedBox.theorem_one_infima}}
 give the common bound and the two infima. The
-\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedPath.lean}{operator theorem}
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedPath.lean}{operator theorem}
 identifies the self-adjoint realization on the invariant Hilbert space
-and isolates its simple ground energy. The
+and isolates its simple ground energy. In the
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedRealization.lean}{product spin basis},
+the form and operator domains require finite first and second moments
+of $\sum_e j_e(j_e+1)$, respectively. The
 \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/WeakMaxwellMatrixEndpoint.lean}{matrix formulation}
 uses fundamental $\su$ matrices. Energies are in inverse side-length
 units. At zero pinning, $\LL_{x,0}=xH_{N,x}$ in the notation of
@@ -112,8 +115,9 @@ units. At zero pinning, $\LL_{x,0}=xH_{N,x}$ in the notation of
 The fixed-closure identity in \cref{prop:fixed} gives one common
 energy shift at both time lengths and both strengths.
 \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalGaussianEndpoint.lean}{\lean{Physical.gaussian_layers}}
-supplies the three comparisons, including the range
-$N\ge m^2\log^2(1/x)$.
+supplies the Gaussian data for $N\ge m^2\log^2(1/x)$.
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalGaussianPath.lean}{\lean{GaussianLayers.thermal}}
+combines them with the physical charts for the three comparisons.
 \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/WeakGaussianAll.lean}{\lean{Physical.eventual_floor}}
 gives $\gap\LL_{x,1}\ge\log(2)/41$ for all sufficiently small $x>0$
 uniformly in $N$. For $x$ bounded away from zero, \eqref{eq:pair}

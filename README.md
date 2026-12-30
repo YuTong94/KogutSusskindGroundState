@@ -1,6 +1,6 @@
 # A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions
 
-[Read the draft (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md) · [Manuscripts and proof notes](paper/README.md)
+[Read the draft (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md) · [Manuscripts and proof notes](paper/README.md) · [Pinned and unpinning gaps](docs/PinnedGap.md)
 
 [Theorem 1, formalized in Lean](KSVacuum/PhysicalUniformGap.lean), states that **the spectral gap stays bounded away from zero as the lattice spacing tends to zero at fixed physical volume**. The result applies to the unmodified Kogut–Susskind Hamiltonian on a periodic square with continuous time and no cutoff on the link representations.
 
@@ -58,21 +58,27 @@ The proof combines [short-time kernel estimates uniform in the spatial periods](
 
 ## Related work on vacuum preparation
 
-[Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf) ([LaTeX source](paper/KS_vacuum.tex)) asks for two uniform bounds along a modified Hamiltonian path. The two legs have different status in Lean.
+**Lean proves both spectral inequalities in Theorem 1 of [Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf).** Fix any sufficiently large power of two $m$ for the [specified smoothing](KSVacuum/Smoothing.lean). For each $X>0$, one $\gamma(m,X)>0$ works for every even $N\ge4$ on both legs of the path.
 
-* **Increasing the coupling at full pin strength.** The case $x\downarrow0$ with $N\ge m^2\log^2(1/x)$ remains open. [Physical.gap_iff_large](KSVacuum/PhysicalPathIntervals.lean) proves that controlling this region suffices.
-* **Removing the pin at fixed coupling.** [Physical.dyadic_unpinning](KSVacuum/PhysicalPathIntervals.lean) proves a positive lower bound for every $X>0$ and every sufficiently large dyadic $m$, uniform over $0\le u\le1$ and all even $N\ge4$.
+| Leg | Parameters | Lower bound in inverse side-length units |
+| --- | --- | --- |
+| Increase the coupling with the pin on | $0<x\le X$, $u=1$ | $E_1-E_0\ge\gamma(m,X)$ |
+| Remove the pin at the final coupling | $x=X$, $0\le u\le1$ | $E_1-E_0\ge\gamma(m,X)$ |
 
-The [updated proof notes](paper/Theorem1Audit.pdf) and [verification map](paper/theorem1/README.md) describe the [remaining thermal comparisons](docs/Progress.md#open-work). Quantum algorithm complexity is treated in the natural-language proof.
+[FixedBox.theorem_one](KSVacuum/PhysicalPinnedGap.lean) gives the common bound. The [operator theorem](KSVacuum/PhysicalPinnedPath.lean) proves that the ground energy is simple and isolated in the full physical spectrum. The [matrix theorem](KSVacuum/WeakMaxwellMatrixEndpoint.lean) uses SU(2) matrices on the links. For sufficiently small $x>0$ at full strength, the [explicit lower bound](KSVacuum/WeakGaussianAll.lean) is $\log(2)/41$. At $u=0$ the operator in these units is $xH_{N,x}$.
+
+[Proof guide](docs/PinnedGap.md) · [Expanded Lean statement](paper/CheckPinnedGap.lean) · [Manuscript source](paper/KS_vacuum.tex) · [Revised proof notes](paper/Theorem1Audit.pdf) · [Verification map](paper/theorem1/README.md)
+
+Quantum algorithm complexity is treated in prose. The older conditional reductions and implementation estimates below have their own hypotheses.
 
 **Correction to the earlier manuscript.** The first-derivative estimate on page 20 of [the archived vacuum preparation draft](paper/archive/KS_vacuum.pdf) fails. The [schedule note](docs/Schedule.md) gives the counterexample and distinguishes operator speed from transitions out of the ground state. The SHA-256 of that draft is `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
 
 * [Physical.small_count](KSVacuum/FiniteCount.lean) proves a physical gap of at least 7/10 in the weak-coupling region N < m²R(x)². The coupling threshold is uniform in N for fixed m ≥ 36.
-* [Physical.thermal_path](KSVacuum/PhysicalThermalPath.lean) derives both path bounds from three terminal comparisons on [the constructed histories](KSVacuum/CoverKernelThermalPair.lean), using the [compact theorem](KSVacuum/MicroLocalCompact.lean) directly.
+* [Physical.thermal_path](KSVacuum/PhysicalThermalPath.lean) derives both path bounds from three terminal comparisons on [the constructed histories](KSVacuum/CoverKernelThermalPair.lean). [Physical.gaussian_layers](KSVacuum/PhysicalGaussianEndpoint.lean) provides the common Gaussian normalization used by all three.
 * The earlier [Physical.spacetime_reduction](KSVacuum/SpacetimeReduction.lean) reduces the uniform gap inequalities and preparation to two sets of history and chart estimates on the [explicit microscopic spacetime measure](KSVacuum/MicroRing.lean). See [the proof inventory](docs/Progress.md) for the scope of those hypotheses.
 * [TheoremOne.quantitative](KSVacuum/TheoremOneBound.lean) combines [the two endpoint densities and the explicit constants](docs/Progress.md#two-endpoint-densities-and-the-combined-gap) of §§3–4. The result is conditional on the microscopic estimates at the time-40 threshold and on the compact intervals.
 * [Physical.fiber_reduction](KSVacuum/FiberReduction.lean) derives the common energy shift in the weak comparison from fixed-twist integral identities and [estimates on the time cover](docs/TimeCircle.md). It retains the compact-history input.
-* [TheoremOne.forty_periods](KSVacuum/TheoremOneThreshold.lean) checks the revised time-40 rounding and connects the floor log(2)/41 to the physical weak-coupling inequalities. The all-count result requires the microscopic input at this threshold.
+* [TheoremOne.forty_periods](KSVacuum/TheoremOneThreshold.lean) checks the revised time-40 rounding and connects the floor log(2)/41 to the physical weak-coupling inequalities. [Physical.eventual_floor](KSVacuum/WeakGaussianAll.lean) now gives this bound for all even side counts at sufficiently small positive coupling.
 
 * [The link basis](docs/LinkBasis.md) uses the normalized Peter–Weyl coefficient in §5. Lean verifies its completeness, Casimir eigenvalues, exact rational Haar moments and the [two-link realization of tree gauge](KSVacuum/PWDigits.lean). The [endpoint local sum](KSVacuum/EndpointLCU.lean) now uses explicit electric and plaquette blocks.
 * [Physical.register_ground](KSVacuum/ScheduledGaussian.lean) proves that the digitized starting register after the one-link conversion is within 11/S⁷ of the physical ground vector up to phase. [Physical.padded_path](KSVacuum/AllInputs.lean) proves the [revised procedure](docs/Schedule.md#selection-after-discarding-the-records) for all allowed inputs with one fixed padding integer, assuming a uniform path gap for a dyadic m ≥ 36. Under the stated implementation tolerances the output succeeds with probability one and has operational trace distance ≤ 23ε/80. The implementation tolerances are explicit hypotheses of this result.

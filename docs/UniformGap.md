@@ -43,7 +43,7 @@ a+bi & c+di \\
 \end{pmatrix}.
 $$
 
-The proof of `onto` recovers the quaternion from the first row by equating the adjugate and the conjugate transpose. Theorems `haar_probability` and `product_law` transport the measure on a link and on a configuration. The theorem `gauge_action` checks multiplication at the two ends of each link. The equality `loop_trace` uses both reversed links in the spatial plaquette. Finally, `matrix_quadratic` identifies the two forms on the same domain, and `matrix_gap` proves the lower bound for the form with the ordinary matrix trace. The states and kinetic derivatives in this corollary still use unit quaternion coordinates.
+The proof of `onto` recovers the quaternion from the first row by equating the adjugate and the conjugate transpose. Theorems `haar_probability` and `product_law` transport the measure on a link and on a configuration. The theorem `gauge_action` checks multiplication at the two ends of each link. The equality `loop_trace` uses both reversed links in the spatial plaquette. Finally, `matrix_quadratic` identifies the two forms on the same domain, and `matrix_gap` proves the lower bound for the form with the ordinary matrix trace. The states and kinetic derivatives in this corollary use unit quaternion coordinates. The [matrix formulation of the preparation path](PinnedGap.md#matrix-coordinates) also transports the Hilbert space, the kinetic derivatives and the gauge condition. Its [zero-strength identity](../KSVacuum/WeakMaxwellMatrixSpectrum.lean) relates the two energy units.
 
 ## How the uniform bound is obtained
 

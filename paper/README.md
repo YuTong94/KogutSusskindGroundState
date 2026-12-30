@@ -1,19 +1,37 @@
 # Manuscripts and Lean verification
 
+**Both gap bounds in Theorem 1 of [KS_vacuum](KS_vacuum.pdf) are proved in Lean 4.37.1.** The [common bound and positive infima](../KSVacuum/PhysicalPinnedGap.lean) cover the fully pinned interval $0<x\le X$ and the entire removal of the pin at $X$. The [operator theorem](../KSVacuum/PhysicalPinnedPath.lean) and [matrix theorem](../KSVacuum/WeakMaxwellMatrixEndpoint.lean) give two further formulations. The [proof guide](../docs/PinnedGap.md) connects them to the manuscript.
+
 **Theorem 1 of [UniformGap](UniformGap.pdf) is proved in Lean 4.37.1.** For each $0<x_0\le X<\infty$, a single positive constant bounds the gauge-invariant spectral gap from below for every even $N\ge4$ and every $x=g^2L\in[x_0,X]$. See [the Lean statement](../KSVacuum/PhysicalUniformGap.lean), the [proof guide](../docs/UniformGap.md) and [verification instructions](../README.md#build-and-verify).
 
 | Document | Source | Scope |
 | --- | --- | --- |
 | [Uniform finite-volume spectral gap](UniformGap.pdf) | [UniformGap.tex](UniformGap.tex) | The unmodified Hamiltonian in units of $g^2$ |
-| [Vacuum preparation by pinning two smoothed holonomies](KS_vacuum.pdf) | [KS_vacuum.tex](KS_vacuum.tex) | Two gap inequalities for the path and a proposed algorithm |
+| [Vacuum preparation by pinning two smoothed holonomies](KS_vacuum.pdf) | [KS_vacuum.tex](KS_vacuum.tex) | Both verified path gaps and a proposed algorithm |
 | [Regular histories](Proposition3Audit.pdf) | [Proposition3Audit.tex](Proposition3Audit.tex) | Proof notes on Proposition 3 and a [guide to the estimates](prop3/README.md) |
 | [The fixed-box gap and vacuum preparation](Theorem1Audit.pdf) | [Theorem1Audit.tex](Theorem1Audit.tex) | [Revised argument](theorem1/README.md) for the preparation theorem, including the corrected schedule |
 
-The two papers use different energy units. The unpinned form in the preparation draft is $xH_{N,x}$. For sufficiently large dyadic blocking ratios, [Physical.dyadic_unpinning](../KSVacuum/PhysicalPathIntervals.lean) proves positivity of the second infimum in the preparation draft for every $X>0$. Its first infimum includes arbitrarily small $x$. The [remaining comparison](../KSVacuum/PhysicalThermalPath.lean) concerns the pinned regime $N\ge m^2\log^2(1/x)$ near zero. The algorithmic complexity argument is given in prose.
+The preparation paper uses inverse side-length units, so its unpinned operator is $xH_{N,x}$. It fixes a sufficiently large dyadic ratio and the $C^4$ smoothing in Section 2. At full pinning the gap is [at least $\log(2)/41$](../KSVacuum/WeakGaussianAll.lean) throughout a sufficiently small positive interval. Both the interval endpoint and the common bound for the whole path may depend on the ratio. The circuit complexity argument is given in prose.
 
 The companions cite the [archived December draft](archive/KS_vacuum.pdf), SHA-256 `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`. The [schedule note](../docs/Schedule.md) explains the first-derivative issue in that draft.
 
 ## Check Theorem 1 in Lean
+
+### The preparation path
+
+[CheckPinnedGap.lean](CheckPinnedGap.lean) expands the strong derivatives, gauge condition, plaquette sum, both winding penalties and both variational levels. It checks the order of quantifiers, the weak-box lower bound, the graph of the self-adjoint operator and the matrix expression for the gap. The theorem names are relative to `KSVacuum.Physical`.
+
+From the repository root after the [library build](../README.md#build-and-verify), use the memory wrapper defined there.
+
+```bash
+lake --no-build query +KSVacuum.PhysicalPinnedPath:transImports \
+  +KSVacuum.WeakMaxwellMatrixEndpoint:transImports \
+  +KSVacuum.WeakMaxwellMatrixBasis:transImports \
+  +KSVacuum.WeakMaxwellMatrixAxes:transImports >/dev/null &&
+  run_lean_limited lake env lean -DwarningAsError=true paper/CheckPinnedGap.lean
+```
+
+### The unmodified Hamiltonian
 
 [CheckUniformGap.lean](CheckUniformGap.lean) spells out the domain, the factor $2/(x/N)^2$, the sum over spatial plaquettes and the two variational levels. Lean accepts the expanded statement by applying `theorem_one` directly. A third example gives the bound for the two lowest energies of a complete spectral resolution.
 

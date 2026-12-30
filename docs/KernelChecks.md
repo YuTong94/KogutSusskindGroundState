@@ -1,10 +1,10 @@
 # Kernel check records
 
-These checks concern the formal statements in the indicated commits. A theorem with hypotheses still needs a mathematical argument providing them before it can be used for a particular Hamiltonian. The [proof inventory](Progress.md) describes the connections that remain open.
+These checks concern the formal statements in the indicated commits. A theorem with hypotheses still needs a mathematical argument providing them before it can be used for a particular Hamiltonian. The [proof inventory](Progress.md) and [guide to the two path gaps](PinnedGap.md) distinguish intermediate reductions from complete spectral theorems.
 
 ## Uniform finite-volume gap
 
-On 29 December 2026, a clean checkout with the source tree of [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) passed `bash verify.sh` with Lean 4.37.1. Its [proof guide](UniformGap.md) describes [Theorem 1](https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalUniformGap.lean). The bound holds uniformly over all even $N\ge4$ and $x\in[x_0,X]$ for each $0<x_0\le X<\infty$. The [small-coupling pinned estimate](Progress.md#open-work) for vacuum preparation is a separate question.
+On 29 December 2026, a clean checkout with the source tree of [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) passed `bash verify.sh` with Lean 4.37.1. Its [proof guide](UniformGap.md) describes [Theorem 1](https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalUniformGap.lean). The bound holds uniformly over all even $N\ge4$ and $x\in[x_0,X]$ for each $0<x_0\le X<\infty$. The [small-coupling pinned estimate](PinnedGap.md) is a separate result proved in a later revision.
 
 The strict replay started from an empty kernel environment. It checked all 8,794 requested theorem names, including `KSVacuum.Physical.UniformGap.theorem_one`, `fixed_volume`, `uniform_vacuum` and `KSVacuum.Physical.dyadic_unpinning`. The only axioms were `propext`, `Classical.choice` and `Quot.sound`.
 

@@ -13,10 +13,9 @@ $$
 
 Here $x=g^2L$, the lattice spacing in these units is $x/N$, and energies are measured in units of $g^2$. The two lowest energies, counted with multiplicity, are those of the [unpinned Hamiltonian](../../KSVacuum/PhysicalUniformForm.lean) on the gauge-invariant Hilbert space. In the notation of these notes the operator is $\mathcal L_{x,0}/x$. The bound may depend on both ends of the interval.
 
-The archived draft asks for two path bounds in units of $\mathcal L$.
+**Lean also proves both spectral inequalities in Theorem 1 of the vacuum draft.** For every sufficiently large $m=2^j$ and every $X>0$, [FixedBox.theorem_one](../../KSVacuum/PhysicalPinnedGap.lean) gives one $\gamma(m,X)>0$ for all even $N\ge4$, both for $\mathcal L_{x,1}$ with $0<x\le X$ and for $\mathcal L_{X,u}$ with $0\le u\le1$. The pitch is chosen before $X$ and the denominator is the one specified in [Section 1](weak.tex).
 
-- **Unpinning is proved.** For all sufficiently large dyadic $m=2^j$, [`Physical.dyadic_unpinning`](../../KSVacuum/PhysicalPathIntervals.lean) proves that for every $X>0$ the infimum of $\operatorname{gap}\mathcal L_{X,u}$ over even $N\ge4$ and $0\le u\le1$ is positive. One can fix $m$ before choosing $X$.
-- **The pinned weak endpoint remains open.** The [compact estimate](../../KSVacuum/MicroLocalCompact.lean) covers $x\in[x_0,X]$ at every strength. For sufficiently small $x>0$, [`Physical.small_count`](../../KSVacuum/FiniteCount.lean) covers $N<m^2\log^2(1/x)$. The remaining estimate is a uniform positive lower bound for $\operatorname{gap}\mathcal L_{x,1}$ when $N\ge m^2\log^2(1/x)$, including equality. [`Physical.gap_iff_large`](../../KSVacuum/PhysicalPathIntervals.lean) proves the equivalence with the full path bound for the constructed parameters.
+[The operator theorem](../../KSVacuum/PhysicalPinnedPath.lean) gives the same bound for a simple isolated ground energy of a self-adjoint Hamiltonian on the invariant Hilbert space. The [matrix theorem](../../KSVacuum/WeakMaxwellMatrixEndpoint.lean) uses the fundamental representation for each link. See the [proof guide](../../docs/PinnedGap.md) and [expanded reader check](../CheckPinnedGap.lean).
 
 The circuit construction and its gate-complexity analysis are presented in natural language.
 
@@ -29,15 +28,16 @@ The circuit construction and its gate-complexity analysis are presented in natur
 
 ## Standalone Lean check
 
-[TheoremOneThreshold.lean](../../KSVacuum/TheoremOneThreshold.lean) proves the time-40 estimate directly against the project's oscillator envelope, constructs `KSVacuum.TheoremOne.forty`, and verifies log(2)/41 > 1/60. Its theorem `small_box_of_fiber` gives the log(2)/41 conclusion **assuming** a `FiberInput` with this time and 36 ≤ m. The companion [Threshold.lean](Threshold.lean) checks the public statements. After building the project, use the `run_lean_limited` function in the [repository guide](../../README.md) from the repository root.
+[TheoremOneThreshold.lean](../../KSVacuum/TheoremOneThreshold.lean) proves the time-40 estimate directly against the project's oscillator envelope, constructs `KSVacuum.TheoremOne.forty`, and verifies log(2)/41 > 1/60. Its theorem `small_box_of_fiber` takes a `FiberInput` with this time and 36 ≤ m. The [unconditional theorem](../../KSVacuum/WeakGaussianAll.lean) `Physical.eventual_floor` gives the bound for all sufficiently large integer pitches. The companion [Threshold.lean](Threshold.lean) checks the public statements. After building the project, use the `run_lean_limited` function in the [repository guide](../../README.md) from the repository root.
 
 ```sh
-run_lean_limited lake env lean -DwarningAsError=true paper/theorem1/Threshold.lean
+lake --no-build query +KSVacuum.TheoremOneThreshold:transImports >/dev/null &&
+  run_lean_limited lake env lean -DwarningAsError=true paper/theorem1/Threshold.lean
 ```
 
 ## Verification map
 
-[`Physical.dyadic_thermal`](../../KSVacuum/PhysicalThermalPath.lean) constructs the regular-history input at both time lengths. The [paired histories](../../KSVacuum/CoverKernelThermalPair.lean) share their terminal coefficients, and the scalar term doubles exactly when the period doubles. The construction includes the tail bounds. The open hypothesis [`Physical.ThermalFibers`](../../KSVacuum/PhysicalThermalPath.lean) asks for three comparisons at fixed temporal closure for each such pair. They must use one common Gaussian conversion for the short period at strength $1$ and the long period at strengths $1$ and $1/2$. [`ThermalInput.complete`](../../KSVacuum/CoverKernelThermalComplete.lean) and `Physical.thermal_path` show that this would suffice for the pinned bound.
+[The paired histories](../../KSVacuum/CoverKernelThermalPair.lean) share their terminal coefficients and the scalar doubles exactly with the period. [Physical.gaussian_layers](../../KSVacuum/PhysicalGaussianEndpoint.lean) constructs the Gaussian data, and [GaussianLayers.thermal](../../KSVacuum/PhysicalGaussianPath.lean) supplies `ThermalFibers` at the chosen parameters. The [three fixed-closure comparisons](../../KSVacuum/CoverKernelLayerActual.lean) use one conversion for the short period at strength $1$ and the long period at strengths $1$ and $1/2$. [ThermalInput.complete](../../KSVacuum/CoverKernelThermalComplete.lean) gives the weak input of [Physical.thermal_path](../../KSVacuum/PhysicalThermalPath.lean).
 
 The earlier [`Physical.fiber_reduction`](../../KSVacuum/FiberReduction.lean) takes a `FiberInput` and separate `CompactInput` records as hypotheses. Its conclusion includes both gap inequalities and the eventual [FromCells](../../KSVacuum/CellSeed.lean) statement. The compact proof now uses [`BareCompact`](../../KSVacuum/MicroLocalCompact.lean) directly.
 
@@ -56,7 +56,7 @@ The earlier [`Physical.fiber_reduction`](../../KSVacuum/FiberReduction.lean) tak
 | Adiabatic evolution and gates | [§6](circuits.tex). The full derivative permits time `S^1000`. A relative derivative estimate also justifies `S^530`. Positive quadrature and two reflections implement the nonlocal multiplier compression. | [Schedule note](../../docs/Schedule.md#the-revised-main-proof), [MainCutoff](../../KSVacuum/MainCutoff.lean), [HopfNodes](../../KSVacuum/HopfNodes.lean), [CodeSchedule](../../KSVacuum/CodeSchedule.lean), [Candidate](../../KSVacuum/Candidate.lean), [shorter variant](../../KSVacuum/ScheduledRamps.lean) |
 | Endpoint precision | [§7](precision.tex). The common full cutoff has an exponential spin tail. Choose the register with lowest median energy across independent outputs. | [UnrestrictedGap](../../KSVacuum/UnrestrictedGap.lean), [CommonReadout](../../KSVacuum/CommonReadout.lean), [SelectionPicker](../../KSVacuum/SelectionPicker.lean), [Unconditional](../../KSVacuum/Unconditional.lean), [AllInputs](../../KSVacuum/AllInputs.lean), [TaylorReadout](../../KSVacuum/TaylorReadout.lean), [ScheduleExistence](../../KSVacuum/ScheduleExistence.lean), [error budget](../../docs/Schedule.md#selection-after-discarding-the-records) |
 
-The [`FiberChart.physical` and `FiberChart.quadratic`](../../KSVacuum/FiberChart.lean) fields require exact integral identities before the asymptotic estimates. A multiplicative approximation for the final trace alone would leave these fields unproved.
+The [`FiberChart.physical` and `FiberChart.quadratic`](../../KSVacuum/FiberChart.lean) fields require exact integral identities before the asymptotic estimates. The [reconstruction of the physical integrals](../../KSVacuum/WeakTerminalPair.lean) and [Gaussian reduction](../../KSVacuum/CoverKernelLayerCumulative.lean) establish the identities before the trace comparison.
 
 ## Reproduction
 

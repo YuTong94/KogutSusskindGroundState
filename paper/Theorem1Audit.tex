@@ -86,36 +86,38 @@ Our short-distance argument uses the \href{Proposition3Audit.pdf}{companion
 on regular histories} (RH). Citations to \texttt{17f43ea} refer to
 an earlier state of the Lean library.
 
-\lead{Formal verification.}
-Lean~4.37.1 verifies Theorem~1 of \href{UniformGap.pdf}{\emph{UniformGap}}
-at revision \texttt{3314499} as
-\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/KSVacuum/PhysicalUniformGap.lean}{\lean{KSVacuum.Physical.UniformGap.theorem_one}}.
-Let $E_0,E_1$ be the two lowest physical energies of
-$H_{N,x}=\LL_{x,0}/x$ in units of $g^2$, counted with multiplicity.
-For every $0<x_0\le X<\infty$ there is a $\gamma(x_0,X)>0$ such that
+\lead{Formal verification of both spectral inequalities.}
+Lean~4.37.1 proves the two positive infima in \cref{thm:main} for
+the explicit $C^4$ denominator in \cref{sec:weak}.
+For every sufficiently large dyadic $m$, fixed before $X$, and
+every $X>0$, there is a $\gamma(m,X)>0$ such that for every even
+$N\ge4$,
 \[
- E_1(N,x)-E_0(N,x)\ge\gamma(x_0,X)
- \qquad(N\ge4\ \text{even},\quad x_0\le x=g^2L\le X).
+ \gap\LL_{x,1}\ge\gamma(m,X)\quad(0<x\le X),\qquad
+ \gap\LL_{X,u}\ge\gamma(m,X)\quad(0\le u\le1).
 \]
+The declarations
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{\lean{FixedBox.theorem_one}} and
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{\lean{FixedBox.theorem_one_infima}}
+give the common bound and the two infima. The
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedPath.lean}{operator theorem}
+identifies the self-adjoint realization on the invariant Hilbert space
+and isolates its simple ground energy. The
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/WeakMaxwellMatrixEndpoint.lean}{matrix formulation}
+uses fundamental $\su$ matrices. Energies are in inverse side-length
+units. At zero pinning, $\LL_{x,0}=xH_{N,x}$ in the notation of
+\href{UniformGap.pdf}{\emph{UniformGap}}.
 
-\lead{The two path bounds.}
-For all sufficiently large dyadic $m$,
-\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalPathIntervals.lean}{\lean{Physical.dyadic_unpinning}}
-proves the second infimum in \cref{thm:main} is positive for every $X>0$.
-For the first infimum the open case in Lean is $u=1$ at small $x>0$
-with $N\ge m^2\log^2(1/x)$.
-The reduction \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalThermalPath.lean}{\lean{Physical.thermal_path}}
-requires three comparisons at fixed temporal closure with a common
-Gaussian normalization (\lean{Physical.ThermalFibers}).
-
-\lead{Gap.}
-The main normalization is the identity at a fixed temporal closure
-in \cref{prop:fixed}. It leaves one common energy shift for both
-time lengths and both strengths. The argument proposed here gives
-a pinned gap of at least
-$\log(2)/41$ at all sufficiently small $x$, uniformly in $N$.
-For box sizes bounded away from zero, \eqref{eq:pair} compares
-the two observed planes and gives \eqref{eq:compactconstant}.
+\lead{The small-box bound.}
+The fixed-closure identity in \cref{prop:fixed} gives one common
+energy shift at both time lengths and both strengths.
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalGaussianEndpoint.lean}{\lean{Physical.gaussian_layers}}
+supplies the three comparisons, including the range
+$N\ge m^2\log^2(1/x)$.
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/WeakGaussianAll.lean}{\lean{Physical.eventual_floor}}
+gives $\gap\LL_{x,1}\ge\log(2)/41$ for all sufficiently small $x>0$
+uniformly in $N$. For $x$ bounded away from zero, \eqref{eq:pair}
+compares the two observed planes and gives \eqref{eq:compactconstant}.
 Appendices A and B prove the single-well and two-band estimates.
 
 \lead{Circuit.}

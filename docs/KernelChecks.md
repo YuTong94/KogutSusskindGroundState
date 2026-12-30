@@ -2,6 +2,16 @@
 
 These checks concern the formal statements in the indicated commits. A theorem with hypotheses still needs a mathematical argument providing them before it can be used for a particular Hamiltonian. The [proof inventory](Progress.md) and [guide to the two path gaps](PinnedGap.md) distinguish intermediate reductions from complete spectral theorems.
 
+## Pinned and unpinning gaps
+
+On 30 December 2026, [bc0d8d4](https://github.com/YuTong94/KogutSusskindGroundState/commit/bc0d8d4049e7eff0f850346f34bd2a653879ed3b) passed the project audit and local kernel replay with Lean 4.37.1. The [two path bounds](https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean) have one constant for every even $N\ge4$, at $0<x\le X$ with $u=1$ and at $x=X$ with $0\le u\le1$. The [reader’s check](https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/paper/CheckPinnedGap.lean) expanded the Hamiltonian and the two variational levels. See the [proof guide](PinnedGap.md) for the roles of $m$ and $X$.
+
+The [dependency traversal](https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/tools/GapDependencies.lean) from `Physical.FixedBox.theorem_one` reached 29,748 local declarations, including 23,168 theorem entries in 3,555 modules. It found the small-count bound, the three thermal integrals and the Gaussian comparison, including the winding terms. The [operator version](https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedPath.lean) reached 29,855 local declarations, including 23,262 theorem entries in 3,574 modules. The [matrix version](https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/WeakMaxwellMatrixEndpoint.lean) reached 29,925 local declarations, including 23,294 theorem entries in 3,570 modules.
+
+The strict Lean replay started with an empty kernel environment and checked 127,156 declarations, including 96,338 theorems. It verified all 9,916 registered theorem names. The only axioms were `propext`, `Classical.choice` and `Quot.sound`.
+
+Nanoda, con-ron, con-leche and Lean’s regular and paranoid checkers accepted the same 1,279,486,682-byte archive. Lean4Lean replayed all 48,171 local logical entries in 4,221 modules. The export and local replay distinguished 267 repeated proofs and excluded 88 generated recursion helpers and 6 unsafe runtime entries. Every checker accepted its valid control and rejected its ill-typed control.
+
 ## Uniform finite-volume gap
 
 On 29 December 2026, a clean checkout with the source tree of [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) passed `bash verify.sh` with Lean 4.37.1. Its [proof guide](UniformGap.md) describes [Theorem 1](https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalUniformGap.lean). The bound holds uniformly over all even $N\ge4$ and $x\in[x_0,X]$ for each $0<x_0\le X<\infty$. The [small-coupling pinned estimate](PinnedGap.md) is a separate result proved in a later revision.
@@ -73,6 +83,7 @@ The counts below are the numbers reported by each driver on the same input file.
 | [1f57815](https://github.com/YuTong94/KogutSusskindGroundState/commit/1f578150533935e20e9d1a6f67b4d66f13a2266e) | 2,093 | 28,624 (20,375) | 105,313 | 105,313 | 102,125 | 102,125 | Passed |
 | [c4f64f2](https://github.com/YuTong94/KogutSusskindGroundState/commit/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5) | 3,889 | 44,945 (32,320) | 123,437 | 123,437 | 119,810 | 119,810 | Passed |
 | [da0a646](https://github.com/YuTong94/KogutSusskindGroundState/commit/da0a64650b759a47b6fe0d4f6d2feb18566d57b3) | 3,890 | 44,971 (32,341) | — | 123,502 | 119,875 | 119,875 | — |
+| [bc0d8d4](https://github.com/YuTong94/KogutSusskindGroundState/commit/bc0d8d4049e7eff0f850346f34bd2a653879ed3b) | 4,221 | 48,171 (34,753) | 127,156 | 127,156 | 123,491 | 123,491 | Passed |
 
 The SHA-256 values identify the particular exported `proof.jsonl` inputs used for replay. The large generated files are excluded from version control. The [instructions in the README](../README.md#cross-checks) regenerate the archive using the files at the corresponding revision.
 
@@ -111,3 +122,4 @@ The SHA-256 values identify the particular exported `proof.jsonl` inputs used fo
 | 1f57815 | `3cae61c94190a66ee7968b55e7db6f1775aef0a572ebe9a00b077e86e5afdf9c` |
 | c4f64f2 | `dc17001ba1b5021f3fdcf7f69ffa780a85eb9943220c93109888f56052676cc0` |
 | da0a646 | `4bdc90e2be5a5b82db42eeb9637f1b1ec630fee99027c1f830bb39f17983733c` |
+| bc0d8d4 | `7f35ab926accaeb36f15fde5c4d5f87ca01e753fc09ba627f9ef14b4e31d84b4` |

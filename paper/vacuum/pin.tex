@@ -6,11 +6,18 @@ At an anchor $v$ of the current lattice and its next anchor $w$ in a positive di
 \[
  v\longrightarrow v+s\longrightarrow w+s\longrightarrow w .
 \]
-Use coordinate order on both outgoing connectors, reversing the last one. The middle path is straight. The spatial offset has independent weights $(d-|s_i|)_+/d^2$ on the two axes, with $d=n$ at the first reduction and $d=m$ afterwards. Average unit quaternions as vectors in $\R^4$. The exact blocking $Q$ normalizes the average to unit length and uses the straight path at zero. For the potential only, use
+Use coordinate order on both outgoing connectors, reversing the last one. The middle path is straight. The spatial offset has independent weights $(d-|s_i|)_+/d^2$ on the two axes, with $d=n$ at the first reduction and $d=m$ afterwards. Average unit quaternions as vectors in $\R^4$. The exact blocking $Q$ normalizes the average to unit length and uses the straight path at zero. For the potential only, send $Y$ to $Y/h(|Y|)$ at each reduction,
+using quaternion conjugation on reversal. We fix the $C^4$ smoothing
+used in the formal proof. Take $h(t)=\max(1/2,t)$ outside
+$[9/20,11/20]$. Inside this interval put $v=10t-9/2$ and set
 \[
-                       Y\longmapsto Y/\max(1/2,|Y|)
+ h(t)=\tfrac12+\tfrac1{10}\sum_{j=0}^{10}\binom{10}{j}
+       v^j(1-v)^{10-j}(j/10-1/2)_+ .
 \]
-at each reduction, with quaternion conjugation on reversal. This maps the unit ball to itself and is Lipschitz. One may smooth the corner from above in the denominator inside $(.4,.6)$ while keeping the denominator at least $|Y|$. We use such a smooth version, obtained for example by convolving the scalar maximum with an even probability bump supported on $[-.05,.05]$. A fixed finitely differentiable piecewise polynomial bump of class $C^4$ suffices. At each stage the resulting links transform at their endpoints as usual, including for nonunit quaternions.
+Convexity gives $h(t)\ge\max(1/2,t)$. The correction to the affine
+rule at either endpoint vanishes to order six. The resulting map
+preserves the unit ball, and even nonunit links transform at their
+endpoints as usual.
 
 Let $Y_1,Y_2$ be the two positive straight winding products from the root at the last stage. Set
 \begin{equation}\label{pinform}

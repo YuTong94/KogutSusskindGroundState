@@ -73,7 +73,7 @@ Set $X=g^2 L>0$ and take even $N\ge4$ sites per side. Write $D=\sum_e C_e$, with
 \end{equation}
 The preparation path first increases $x$ from an inverse polynomial to $X$ with $u=1$, then lowers $u$ to zero at $X$. The last operator is $X$ times the target in units $g^2$. No assumption on the gap at fixed bare coupling in a thermodynamic limit will be used.
 
-\begin{theorem}[Proposed fixed-box result]\label{result}
+\begin{theorem}[Fixed-box gap and proposed preparation algorithm]\label{result}
 For the $P_N$ specified below, the gap on the physical space satisfies
 \[
  \inf_{N,\ 0<x\le X}\operatorname{gap}\LL_{x,1}>0,\qquad
@@ -82,12 +82,24 @@ For the $P_N$ specified below, the gap on the physical space satisfies
 For fixed polynomial-time computable $X$ there is a quantum circuit algorithm using $\operatorname{poly}_X(N,1+\log(1/\epsilon))$ elementary gates, classical preprocessing and qubits for trace distance $\epsilon$ from the uncut target vacuum, $0<\epsilon<1/4$. The output registers use the Peter--Weyl basis, with polynomial spin cutoff. The success probability is at least $2/3$. No energy oracle is required.
 \end{theorem}
 
-\lead{Formal verification of the gap.}
-For $H_{N,x}=\LL_{x,0}/x$, Lean~4.37.1 verifies a common positive lower bound on the physical spectral gap for every even $N\ge4$ and $0<x_0\le x\le X$, with the bound depending only on $x_0,X$. This is Theorem~1 of \emph{A Uniform Finite-Volume Spectral Gap for $\SU$ Yang--Mills Theory in $2{+}1$ Dimensions}, formalized as \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/KSVacuum/PhysicalUniformGap.lean}{\texttt{KSVacuum.Physical.UniformGap.theorem\_one}}.
-For the explicit $C^4$ smoothing in the formalization and any sufficiently large dyadic $m$, \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/c4f64f2969a00a3977ed8957a1f21da5b4e72cc5/KSVacuum/PhysicalPathIntervals.lean}{\texttt{Physical.dyadic\_unpinning}} proves the second infimum in Theorem~\ref{result} is positive.
+\lead{Formal verification of both gap bounds.}
+Lean~4.37.1 proves both spectral inequalities in Theorem~\ref{result}
+for the $C^4$ smoothing in \S\ref{pin}. One can fix any sufficiently
+large power of two $m$ before choosing $X$. A single $\gamma(m,X)>0$
+then bounds both gaps from below for every even $N\ge4$.
+The first bound includes arbitrarily small $x>0$. In fact, for
+$0<x\le x_*(m)$ the fully pinned gap is at least $\log(2)/41$.
+The proof gives existence of $x_*(m)>0$.
 
-\lead{Remaining scope.}
-For the first infimum, the case $x\downarrow0$ with $N\ge m^2\log^2(1/x)$ remains open in Lean. The complexity argument is given in prose. The \href{Theorem1Audit.pdf}{companion proof notes on Theorem~1} correct the first-derivative estimate in \S7.4 of this draft and give a revised schedule.
+The Lean declarations
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{\texttt{FixedBox.theorem\_one\_infima}}
+and \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedPath.lean}{\texttt{FixedBox.theorem\_one\_operator}}
+give the infima and the self-adjoint operator statement, respectively.
+The \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/paper/CheckPinnedGap.lean}{reader's check}
+expands the terms of \eqref{family} and counts the two lowest physical
+levels with multiplicity. The \href{Theorem1Audit.pdf}{companion notes}
+give the revised proof and correct the derivative estimate in \S7.4.
+The circuit complexity argument is in prose.
 
 \lead{Proof guide.}
 Section~\ref{pin} specifies the added interaction. Section~\ref{input} isolates the short-distance estimates used in the two spectral arguments. Section~\ref{compact} treats all $x$ bounded away from zero. Sections~\ref{gauss}--\ref{small} treat $x\downarrow0$ by comparing \emph{two trace lengths} to the same quadratic model. Section~\ref{circuit} gives initialization, truncation and gate implementation. Section~\ref{precision} reduces the tolerance cost to polynomial in the number of precision bits. The appendices give the local integration argument and the reflection estimates for general counts.

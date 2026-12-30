@@ -79,7 +79,7 @@ draft, using the scale and period conventions of its appendices.
 The \href{KS_vacuum.pdf}{updated vacuum draft} is available separately.
 \medskip
 
-\noindent\textbf{Verified result.}
+\noindent\textbf{Verified spectral bounds.}
 Lean 4.37.1 at revision \texttt{3314499} proves Theorem~1 of
 \href{UniformGap.pdf}{\emph{UniformGap}} in
 \leanfile{PhysicalUniformGap}{\lean{KSVacuum.Physical.UniformGap.theorem_one}}.
@@ -94,8 +94,14 @@ in units of $g^2$. The formal proof uses the
 \leanfile{MicroLocalKernel}{short-time kernel estimate},
 \leanfile{RegularUpperTileActual}{unequal-grid probability bounds} and
 \leanfile{RectNeumannWindow}{two-band comparison}.
-The verification covers the stated Lean declarations. Individual arguments
-in these notes may follow different routes.
+The same library now proves
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{both spectral inequalities of the vacuum draft}
+with the $C^4$ smoothing of the \href{Theorem1Audit.pdf}{companion notes}.
+For each sufficiently large dyadic $m$ and each $X>0$ one positive bound
+works for every even $N\ge4$, both at full pinning for $0<x\le X$ and
+during removal of the pin at $X$. These gaps are in inverse side-length
+units. The circuit complexity argument is in prose. Individual estimates
+in these notes may use different proofs from the formalization.
 \medskip
 
 \noindent\textbf{Findings.}

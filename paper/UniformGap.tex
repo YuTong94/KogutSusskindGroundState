@@ -1,12 +1,20 @@
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{microtype}
+\usepackage{microtype,booktabs,needspace}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\headheight}{14pt}
+\setcounter{tocdepth}{1}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[hidelinks,pdfencoding=auto]{hyperref}
-\hypersetup{pdftitle={A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions},
-            pdfauthor={Yu Tong}}
+\hypersetup{
+ pdftitle={A uniform spectral gap and quantum vacuum preparation in SU(2) lattice gauge theory in 2+1 dimensions},
+ pdfauthor={Yu Tong},bookmarksnumbered=true,bookmarksopen=false,
+ bookmarksdepth=3}
 \usepackage[capitalise,noabbrev]{cleveref}
 
 \newtheorem{theorem}{Theorem}
@@ -39,8 +47,27 @@
 \DeclareMathOperator{\osc}{osc}
 \DeclareMathOperator{\sech}{sech}
 
-\title{A Uniform Finite-Volume Spectral Gap for\\
-SU(2) Yang--Mills Theory in \(2{+}1\) Dimensions}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\F}{\mathcal F}
+\newcommand{\J}{\mathcal J}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\g}{\mathfrak{su}(2)}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spec}{spec}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+
+\title{A uniform spectral gap and quantum vacuum preparation\\[2pt]
+in SU(2) lattice gauge theory in \(2{+}1\) dimensions}
 \author{Yu Tong\thanks{GPT-6.3 Astra did all the work.}}
 \date{}
 
@@ -48,20 +75,29 @@ SU(2) Yang--Mills Theory in \(2{+}1\) Dimensions}
 \maketitle
 \vspace{-2em}
 \begin{abstract}
-We consider the Kogut--Susskind Hamiltonian for pure $\su$ gauge
-theory on a periodic $N\times N$ lattice with continuous time.
-We prove a positive lower bound on the gap above the vacuum in
-the gauge-invariant Hilbert space. For each
-$0<x_0\le X<\infty$ the bound is uniform over even $N\ge4$
-and side lengths $L$ satisfying $x_0\le g^2L\le X$.
-We have formalized the theorem and its proof in Lean~4.
-The main step is to compare the gauge field on two opposite slices
-of a Euclidean time circle with two independently sampled fields.
-We join the two fields on a coarse lattice and control the change
-in their joint density as we restore the short-distance fluctuations.
-A bound on the vacuum-subtracted heat trace controls the contribution
-of the discarded configurations.
+Consider the Kogut--Susskind Hamiltonian on a periodic square of
+side $L$ with $N$ lattice intervals per side and continuous time.
+We prove a positive lower bound on the physical excitation gap,
+uniform in even $N\ge4$ and in $x=g^2L$ on compact subintervals of
+$(0,\infty)$. To prepare the vacuum we first pin two spatially
+averaged holonomies. The resulting gap, measured in units of $1/L$,
+stays positive as $g^2L$ tends to zero and as we remove the pin at
+the target size. The proof compares two time slices at positive
+box size and two heat traces in a shrinking box. We have formalized
+the spectral bounds in Lean. For fixed polynomial-time computable
+$g^2L>0$ we give a quantum circuit which prepares the vacuum to
+trace distance $\varepsilon$ at cost polynomial in $N$ and
+$\log(1/\varepsilon)$. We compare the output with the ground state
+in the full link Hilbert space.
 \end{abstract}
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section{\addvspace{2pt}\@dottedtocline{1}{0pt}{1.9em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
 
 \section{Introduction}\label{sec:intro}
 
@@ -73,8 +109,8 @@ connection, and on a torus these need not be gauge equivalent.
 Put the same matrix on every horizontal link and the identity on
 every vertical link. All plaquettes are trivial, yet the trace of
 the holonomy around a horizontal cycle can take any value in
-$[-2,2]$. A bound on the nonzero momentum modes leaves this
-question open.
+$[-2,2]$. How much energy does it cost to change this holonomy?
+A bound on the nonzero momentum modes leaves the question open.
 
 At fixed $N$ the configuration space is compact and the heat kernel
 is strictly positive, so the vacuum is simple and isolated. The
@@ -85,7 +121,20 @@ probability. Two spatial fields drawn independently from its
 one-slice marginals can occur together in a single history at a
 cost bounded uniformly in $N$.
 
-Let us state the result precisely. We measure energies in units of
+There is a second reason to ask about the gap. Suppose we want
+to prepare the vacuum on a quantum computer. We might start with
+a small box, where the coupling is weak, and slowly increase the
+size of the box. In the quadratic approximation the nonzero
+momenta give harmonic oscillators. What state should we prepare
+for the zero momentum modes? We will arrange that these modes,
+too, are oscillators. Near the trivial field, the two holonomies around the torus supply
+exactly the six missing real coordinates. We add an interaction
+which favors the identity for both holonomies and turn it off
+once the box has reached the desired size.
+
+\subsection{The Hamiltonian and the three results}
+
+We measure energies in units of
 $g^2$ and lengths in units of $1/g^2$, and put
 \[
                        x=g^2L,\qquad a=x/N .
@@ -118,7 +167,9 @@ self-adjoint operator commuting with the gauge transformations.
 Write $E_0,E_1$ for its two lowest eigenvalues on $\mc H_{\phys}$,
 counted with multiplicity.
 
-\begin{theorem}\label{thm:gap}
+\Needspace{3.5\baselineskip}
+\pdfbookmark[3]{Theorem 1. The unmodified Hamiltonian}{mainthm1}
+\begin{theorem}[The unmodified Hamiltonian]\label{thm:gap}
 For every $0<x_0\le X<\infty$ there is a number $\gamma(x_0,X)>0$
 such that
 \begin{equation}\label{eq:gap}
@@ -133,6 +184,172 @@ every excitation costs at least $g^2\gamma(x,x)$ in energy.
 There is no cutoff on the representations carried by a link.
 Whether these lattice theories converge to a continuum theory
 is a separate question.
+
+To describe the preparation, it is convenient to measure energy
+in units of the inverse side length. Put $D=-\sum_e\Delta_e$ and
+$V=\sum_p(2-\tr U_p)$. We use the family
+\begin{equation}\label{eq:family}
+ \LL_{x,u}=xH_{N,x}+\frac{u}{x}P_N
+          =\frac{x}{2}D+\frac{2N^2}{x}V+\frac{u}{x}P_N,
+ \qquad 0\le u\le1 .
+\end{equation}
+Each occurrence of the gap below refers to the gauge-invariant
+subspace unless we specify the full space. The lowest two energies
+are always counted with multiplicity.
+
+The pin $P_N$ depends on a fixed integer $m$. Represent $\su$ by
+unit quaternions. At each of a sequence of spatial scales, replace a
+link by an average of nearby transports with its endpoints held fixed.
+Normalize the average by the $C^4$ rule in \cref{sec:pin}. On the
+last lattice form the two straight transports $Y_1,Y_2$ once around
+the torus from the origin. Set
+\begin{equation}\label{eq:pin}
+                 P_N=2\big(|Y_1-1|^2+|Y_2-1|^2\big).
+\end{equation}
+On a flat field these are the original holonomies. In general a
+smoothed $Y_i$ can have length less than one. For this reason the
+squared distance in \eqref{eq:pin} is important.
+
+\Needspace{3.5\baselineskip}
+\pdfbookmark[3]{Theorem 2. The preparation path}{mainthm2}
+\begin{theorem}[The preparation path]\label{thm:path}
+There is an integer $j_0$ such that for every integer $j\ge j_0$,
+with $m=2^j\ge36$, and every $X>0$ there is a $\gamma(m,X)>0$ for which,
+simultaneously for all even $N\ge4$,
+\begin{align}
+ \gap\LL_{x,1}&\ge\gamma(m,X) &&(0<x\le X),\label{eq:increase}\\
+ \gap\LL_{X,u}&\ge\gamma(m,X) &&(0\le u\le1).\label{eq:remove}
+\end{align}
+Moreover there is an $x_*(m)>0$ independent of $N$ such that
+\begin{equation}\label{eq:explicit}
+          \gap\LL_{x,1}\ge \frac{\log 2}{41}>\frac1{60}
+                       \qquad(0<x\le x_*(m)).
+\end{equation}
+\end{theorem}
+
+The order of choices matters. We can choose $m$ before specifying
+the target $X$. At zero pinning $\LL_{X,0}=XH_{N,X}$, so the
+two operators have the same vacuum. The path visits $x$ arbitrarily
+close to zero only with $u=1$. Nothing in \eqref{eq:increase}
+asserts a uniform gap as $x\downarrow0$ on the lower edge of
+\cref{fig:path}. We do not compute $j_0$ or $x_*(m)$.
+
+\begin{figure}[htb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(322,104)
+\put(29,17){\vector(1,0){275}}
+\put(29,17){\line(0,1){56}}
+\put(29,81){\vector(0,1){17}}
+\put(308,14){\makebox(10,8){$x$}}
+\put(15,91){\makebox(10,8){$u$}}
+\put(10,13){\makebox(12,8){$0$}}
+\put(10,74){\makebox(12,8){$1$}}
+\put(29,77){\circle{7}}
+\thicklines
+\put(33,77){\vector(1,0){108}}
+\put(141,77){\line(1,0){98}}
+\put(239,77){\circle*{5}}
+\put(239,77){\vector(0,-1){35}}
+\put(239,42){\line(0,-1){25}}
+\put(239,17){\circle*{5}}
+\put(232,0){\makebox(14,10){$X$}}
+\put(48,85){\makebox(170,10){\small Increase the box size}}
+\put(246,40){\makebox(72,13)[l]{\small Remove the pin}}
+\put(80,27){\makebox(145,13){\small Unmodified Hamiltonian}}
+\end{picture}
+\caption{The two stages of preparation. The open circle is a limit.
+The circuit starts at a small positive $x_i$ which depends on the
+lattice size and the required precision.}\label{fig:path}
+\end{figure}
+
+\clearpage
+\pdfbookmark[3]{Theorem 3. Quantum vacuum preparation}{mainthm3}
+\begin{theorem}[Quantum vacuum preparation]\label{thm:circuit}
+Fix a positive polynomial-time computable $X$. There is a uniform
+family of quantum circuits which, for even $N\ge4$ and
+$0<\varepsilon<1/4$, prepares the vacuum of $H_{N,X}$ with success
+probability at least $2/3$. Conditional on success, the output
+registers in the Peter--Weyl basis have trace distance at most
+$\varepsilon$ from the vacuum in the full,
+untruncated space $L^2(G^{E_N},\Pi)$. The number of elementary gates, the number of qubits, the classical
+preprocessing time and the maximum spin on any link are bounded by
+\[
+                 \poly_X\big(N,1+\log(1/\varepsilon)\big).
+\]
+The circuit needs no oracle for the energy or the gap.
+\end{theorem}
+
+We give the circuit the integer $p=\lceil\log_2(1/\varepsilon)\rceil$
+and require accuracy $2^{-p}$. Trace distance means half the trace
+norm of the difference of the density operators. Polynomial-time
+computability means that
+we can obtain $b$ bits of $X$ in time polynomial in $b$. The
+polynomial in the theorem is for each fixed $X$. In particular,
+it gives no cost bound uniform in the volume. The program uses
+one fixed integer depending on $X$ for which we prove existence
+without giving a numerical value. In fact the success bit in our
+construction can always be set to one. The error bound is on the
+selected register after we discard the measurement records. We
+allow a small component outside the physical space. This is why
+we will need to control the charged sectors at the endpoint.
+
+\subsection{How the two gaps enter the computation}
+
+Consider a single oscillator of frequency $\omega$. Its partition
+function at inverse temperature $t$ is
+$Z(t)=e^{-t\omega/2}/(1-e^{-t\omega})$, so
+\[
+           \frac{Z(t)^2}{Z(2t)}
+             =\frac{1+e^{-t\omega}}{1-e^{-t\omega}} .
+\]
+Two features of this formula survive in the interacting theory.
+Any additive constant in the energy cancels. Also, if there are
+two almost degenerate lowest levels, the ratio cannot be close
+to one. In a small box we will exploit both facts. We keep the
+pin while reducing the field to a Gaussian with a boundary condition
+that implements the gauge projection. We shall need a common
+normalization of the two traces, even for modes of frequency much
+higher than the sampling rate.
+
+For $x$ bounded away from zero the ratio may be quite large.
+A uniform upper bound still limits the number of low levels.
+To separate the lowest two, we ask how strongly the fields on
+two opposite time slices can be correlated. A lower bound on
+the joint density excludes a second nearly stationary state.
+The bounded interaction $uP_N/x$ changes the comparison constants
+by controlled factors on this range.
+
+At the starting point we can prepare a Gaussian in coordinates
+obtained by fixing a tree of links. Jordan, Lee and Preskill \cite{JLP} used adiabatic evolution
+to turn a free vacuum into an interacting one in a scalar field
+theory. In our gauge theory the analogous evolution also has
+to remove the pin. The gap controls the time required for the
+transport. It leaves two further
+questions. How do we implement the spatially extended interaction
+in a finite spin register? How do we improve the accuracy without
+taking a number of time steps proportional to $1/\varepsilon$?
+To see why these questions are related, imagine measuring the
+energy of a trial state whose squared overlap with the vacuum is
+$1/2$. An ideal energy measurement already prepares the exact
+vacuum half the time. Which half? We do not know the vacuum
+energy, but if we repeat the experiment on fresh systems, with
+high probability the lowest energy we find is the right one.
+
+Lin and Tong \cite{LT} discuss ground state preparation given
+overlap and gap bounds, including how to proceed without knowing
+the ground energy. Here we use slow evolution only to obtain
+substantial overlap. We can afford a fairly coarse approximation
+during this stage. All paths lead to the same local Hamiltonian,
+for which every plaquette can change a link spin by at most
+$1/2$. Bounds on changes of local quantum numbers are useful in
+controlling the truncation of gauge theories \cite{TAMPS}. In
+our case this simple rule implies an exponential tail for the
+vacuum at the endpoint. We can then make the final energy
+measurements very reliable at polynomial cost in the number of
+bits of accuracy.
+
+\subsection{Scope and relation to other results}
 
 What happens if we now let $L$ tend to infinity? Our lower bound
 could tend to zero. In their formulation of the Yang--Mills
@@ -300,36 +517,48 @@ Uhlenbeck's gauge theorem \cite{Uhlenbeck} has a simple lattice
 counterpart. In \cref{sec:bands} we construct the required gauges by
 parallel transport and extension on cells.
 
-We first explain how a comparison of two time slices gives a gap.
-\Cref{sec:histories,sec:bands} give the proof of \cref{thm:gap}
-from estimates on the sequence of fields obtained by averaging.
-The rest of the paper proves those estimates. The quadratic problem
-controls the iteration of a local expansion, and reflection positivity
-controls the probability of leaving its domain of validity.
+\subsection{Organization and formal verification}
 
-\paragraph{Formal verification.}
-The proof of \cref{thm:gap} has been checked in Lean~4.37.1
-\cite{Lean}. The declaration
-\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/KSVacuum/PhysicalUniformGap.lean}{\texttt{KSVacuum.Physical.UniformGap.theorem\_one}}
-takes only the hypotheses $0<x_0$ and $x_0\le X$. In particular, the
-estimates on the Euclidean measures used to obtain a constant
-independent of $N$ are proved in the formalization.
-The \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/3314499b193b043629e428d244b9d7ff2e910343/docs/UniformGap.md}{proof guide}
-identifies the definitions and the main intermediate results.
+\Cref{sec:spectrum,sec:histories,sec:bands} prove the gap on
+compact positive intervals from one proposition on Euclidean
+histories. \Cref{sec:linear,sec:fiber,sec:iteration,sec:initial,sec:tails}
+prove that proposition. The same estimates apply in the shrinking
+boxes used in \cref{sec:weak,sec:layers,sec:shrink}. The direct
+oscillator estimate of \cref{sec:well} has two uses. It covers the
+coarser lattices in a small box and identifies the wave function
+used to start the circuit. Readers interested primarily in the
+algorithm can proceed from \cref{thm:gap,thm:path} to
+\cref{sec:well,sec:prep,sec:circuits,sec:precision}.
 
-The formalization uses unit quaternions for $\su$. It defines
-$E_0$ and $E_1$ variationally on the gauge-invariant form domain and
-identifies them with the first two levels of an ordered spectral
-resolution, counting multiplicity. In the notation of the auxiliary
-pinned family in the repository, setting $u=0$ and dividing the
-quadratic form by $x$ gives exactly \eqref{eq:H}.
-
-A \href{https://github.com/YuTong94/KogutSusskindGroundState/blob/bc0d8d4049e7eff0f850346f34bd2a653879ed3b/KSVacuum/PhysicalPinnedGap.lean}{separate Lean theorem}
-proves both gap bounds for the path in
-\href{KS_vacuum.pdf}{\emph{Vacuum preparation by pinning two smoothed holonomies}}.
-In inverse side-length units one bound holds down to arbitrarily small
-$x>0$ \emph{with the pin on}, and through removal of the pin at fixed
-$X>0$. The unpinned bound in \cref{thm:gap} allows dependence on $x_0$.
+We have formalized the two spectral bounds in Lean~4.37.1
+\cite{Lean}. The source, build instructions and independent
+kernel checks are available at
+\begin{center}
+\url{https://github.com/YuTong94/KogutSusskindGroundState}
+\end{center}
+The following declarations, relative to the namespace
+\texttt{KSVacuum.Physical}, give the precise statements.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration \\
+\midrule
+Unmodified gap, \eqref{eq:gap} &
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalUniformGap.lean}{\texttt{UniformGap.theorem\_one}}\\
+Both stages, \eqref{eq:increase} and \eqref{eq:remove} &
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedGap.lean}{\texttt{FixedBox.theorem\_one}}\\
+Small box, \eqref{eq:explicit} &
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/WeakGaussianAll.lean}{\texttt{eventual\_floor}}\\
+Operator form of \cref{thm:path} &
+\href{https://github.com/YuTong94/KogutSusskindGroundState/blob/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8/KSVacuum/PhysicalPinnedPath.lean}{\texttt{FixedBox.theorem\_one\_operator}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last result identifies the variational spacing with the
+distance from the simple lowest energy to the rest of the complex
+spectrum. The proof of \cref{thm:circuit} is in
+\cref{sec:prep,sec:circuits,sec:precision} and is given in prose.
 
 \section{Two slices of a Euclidean time circle}\label{sec:spectrum}
 
@@ -356,12 +585,37 @@ be orthogonal. Since $H$ is real, the complex ground space is also
 one dimensional. Each gauge transformation preserves the positive
 normalized ground state, so it belongs to $\mc H_{\phys}$.
 
+This reasoning applies at fixed $N,x$ to \eqref{eq:family} as
+well. The pin is a nonnegative bounded gauge-invariant multiplier.
+To see explicitly which operator is involved, take the product
+basis of link matrix elements, with label $i$ specifying spins
+$j_e$ and matrix indices, and put $d_i=\sum_e j_e(j_e+1)$.
+The electric term is diagonal in this basis. If $c_i(f)$ are the
+coefficients, the physical form domain and operator domain are,
+respectively, the invariant vectors for which
+\[
+ \sum_i d_i|c_i(f)|^2<\infty,\qquad
+ \sum_i d_i^2|c_i(f)|^2<\infty .
+\]
+Indeed the electric form is the sum of squared link gradients,
+and bounded self-adjoint multiplication leaves the two domains
+unchanged. The projection onto the physical subspace commutes
+with both terms. On the operator domain,
+\[
+ c_i(\LL_{x,u} f)=\tfrac{x}{2}d_i c_i(f)
+                  +c_i\big((2N^2 V+uP_N)f/x\big).
+\]
+The coefficients here run over all product modes. In particular
+a finite spin cutoff in the circuit will be an approximation to
+a specified operator. The formulas for the matrix elements are
+given in \cref{sec:pw}.
+
 For a circle of circumference $T$ put
 \[
  Z(T)=\Tr_{\phys} e^{-TH},\qquad
  Q(T)=e^{TE_0} Z(T)=\sum_{n\ge0}e^{-T(E_n-E_0)} .
 \]
-Here and below the $E_n$ are the physical energies. Let $K(U,V)$
+Here the $E_n$ are the physical energies of $H$. Let $K(U,V)$
 be the kernel of $\mc P e^{-\tau(H-E_0)}$ on the full space.
 It is real, symmetric and nonnegative, and the operator has norm
 one. Cutting a circle of length $2\tau$ at $0$ and $\tau$ gives
@@ -381,6 +635,7 @@ little amplitude between the two parts, since changing their relative
 sign could hardly increase the heat pairing. The following lemma
 quantifies the obstruction to this behavior.
 
+\Needspace{3.5\baselineskip}
 \begin{lemma}\label[lemma]{lem:gap}
 Let $0<\tau\le2$ and $Q(2\tau)\le C_*$. Suppose there are
 subprobability measures $\nu_i\le\mu_i$, $i=1,2$, and $c_*>0$ such
@@ -455,7 +710,7 @@ bound \eqref{eq:cap} and a second, finer scale to obtain
 
 \section{Fields at successive scales}\label{sec:histories}
 
-\subsection{The measure and the averaging map}
+\subsection{The measure and the averaging map}\label{sec:average}
 
 We use unit quaternions for $G$ and write $e(A)=\exp(A/2)$ for
 the group element with angle $A\in\R^3$, regarded as an imaginary
@@ -487,9 +742,11 @@ a sampling time. There is no time discretization error in
 \eqref{eq:ring}.
 
 We describe the coarsening of the sampled field. Fix a sufficiently
-large power of two $m$. On a square with $N$ large let $N_1=32m^j$
+large power of two $m$. The choice of $m$ will be independent of
+$x_0$ and $X$. On a square let $N_1=32m^j$
 be maximal subject to $mN_1\le N$, and put $n=\lfloor N/N_1\rfloor$.
-Thus $m\le n<m^2$. For the first step retain the spatial sites whose
+If there is no such $N_1$ with $j\ge0$, we keep the original
+lattice. Otherwise $m\le n<m^2$. For the first step retain the spatial sites whose
 coordinates lie at the knots
 \[
       p_i=\lfloor iN/N_1\rfloor,\qquad p_{i+N_1}=p_i+N .
@@ -502,8 +759,8 @@ The nominal spatial spacings are
 \]
 At spacing $z$ the temporal spacing is $cz$ and the actual spatial
 widths lie in $[z,(1+1/n)z]$. We stop at a listed spacing $b$
-and choose $T$ so that $T/(cb)$ is a multiple of 32. The last
-possible spacing is at least $x/64$. Thus any fixed threshold
+and choose $T$ so that $T/(cb)$ is a multiple of 32. For $N\ge32m$ the last possible spacing
+is at least $x/64$, since $n\ge (N/N_1)/2$. Thus any fixed threshold
 sufficiently small compared with $x_0$ lies below the last possible
 spacing, and for large $N$ at least one step fits below the threshold.
 
@@ -530,26 +787,111 @@ temporal links. The absence of time offsets is important. The
 coarse spatial field on a retained plane depends only on the
 spatial links of that plane.
 
-Let $U^z$ be the fields so obtained, $v_z$ the number of spacetime
+\subsection{The two spatial holonomies}\label{sec:pin}
+
+What should we do with an average very close to zero? The map
+$\mc B$ is useful for integration, but its derivative can then
+be very large. We make a different choice for the Hamiltonian.
+Starting on a spatial plane, perform exactly the sequence of
+spatial reductions just specified, all the way to count 32 if
+there is a reduction. At each step take the same weighted sum $q$
+of the words \eqref{eq:paths}, using quaternion conjugation for
+a reversed edge, and put
+\begin{equation}\label{eq:smoothing}
+ \begin{split}
+  \mc B_{\rm sm}(q)&=q/h(|q|),\\
+  h(t)&=\tfrac12+\tfrac1{10}\sum_{k=0}^{10}
+        \binom{10}k v^k(1-v)^{10-k}(k/10-1/2)_+,
+       \qquad v=10t-\tfrac92
+ \end{split}
+\end{equation}
+for $9/20\le t\le11/20$. Use $h(t)=1/2$ below the interval and
+$h(t)=t$ above it. The polynomial is a Bernstein average of the
+positive part. Convexity gives $h(t)\ge\max(1/2,t)$. At the lower
+end the correction to the constant vanishes to order six. By
+symmetry the correction to the linear function does the same
+at the upper end. In particular the rule is $C^4$ even at the
+joins, and near $q=0$ it is linear.
+
+Take the ordered product from the origin along each positive
+coordinate axis, closing after exactly one turn of the last
+lattice. These products are the $Y_i$ of \eqref{eq:pin}. Each
+averaged link transforms by multiplication by the two endpoint
+gauges, and the $Y_i$ transform by conjugation. Since every link
+has norm at most one, $0\le P_N\le16$. If the field is flat, all
+the detours are equal to the straight transport by commuting steps
+on the cover. The reductions then preserve the two holonomies
+exactly.
+
+For example take a constant horizontal link $e(z/N)$ and vertical
+link $1$. Its potential $V$ vanishes, while
+$P_N=2|e(z)-1|^2=|z|^2/2+O(|z|^4)$ near the identity. At $z=0$ the
+tangent vector that varies $z$ has squared norm $N^2|dz/N|^2=|dz|^2$.
+Thus the restoring force acts at order one in the coordinates of
+unit kinetic norm. In \cref{sec:well} we check that mixing with
+the nonconstant modes does not destroy this bound.
+
+For the comparison with the spacetime integrals, consider a step
+from a field whose plaquette distances are at most $\Delta$. The
+loop formed by a detour and the reverse straight segment can be
+filled using at most $C l^2$ faces, by interchanging adjacent
+coordinate steps. Its transport has distance at most $C l^2\Delta$
+from the identity by bi-invariance. Consequently if $l^2\Delta$
+is sufficiently small the mean has length at least $11/20$ and the
+two rules agree. Hence on a history regular through a sufficiently fine stopping
+scale $b$, all the child tests up to $b$ ensure agreement. We
+can compute the pin from the field at $b$ by applying the remaining
+smoothed reductions.
+
+\subsection{Two ranges of box sizes}\label{sec:boxes}
+
+Let $U^z$ be the fields so obtained by exact averaging, $v_z$ the number of spacetime
 sites at scale $z$, and $\Pi_z$ product Haar probability on the
 $3v_z$ links. We shall also need spatial rectangles with arbitrary
 periodic sequences of first lengths $n,n+1$ on the two axes,
 including the case of equal lengths, and grids with every ratio
-equal to $m$. The microscopic spacing remains $a$. All three
-physical periods range in fixed compact subintervals of
-$(0,\infty)$. We require all three final counts to be multiples
-of 32. Uniformly over these grids,
+equal to $m$. The microscopic spacing remains $a$. Write $L_1,L_2,L_3$ for the physical
+periods in the three directions, including $L_3=T$. We shall use
+two ranges.
+\begin{enumerate}
+\item In the compact range all three periods lie in a fixed compact
+subinterval of $(0,\infty)$, and $b$ is sufficiently small.
+\item In the shrinking range all three periods lie between $d_-x$
+and $d_+x$ for fixed $0<d_-<d_+$. Here $x\downarrow0$,
+$R=\log(1/x)$ and $b\le x/R^2$.
+\end{enumerate}
+We require the counts in all three directions to be multiples
+of 32 at the stopping scale. The unequal first step allows
+microscopic spatial counts which are not multiples of 32. Uniformly
+over these grids,
 \begin{equation}\label{eq:volumes}
- v_z\asymp z^{-3},\qquad
+ v_z\asymp L_1 L_2 L_3 z^{-3},\qquad
  \frac{v_z}{v_b}\le C(b/z)^3,\qquad
  \sum_{z\le b}v_z z^4\le C v_b b^4 .
 \end{equation}
 Sums over $z$ run over the listed spacings. Distances in cells
 at a given scale are measured in lattice steps, using the maximum
 of the coordinate distances and the shorter distances on a torus.
-Constants may depend on the chosen ranges of the physical periods.
-We use $C_m$ for constants that may also depend on $c$ and $m$,
-hence on the finite set of allowed ratios.
+Constants may depend on the chosen ranges. We use $C_m$ for
+constants that may also depend on $c$ and $m$, hence on the finite
+set of allowed ratios. A fixed enlargement of either range is
+allowed by adjusting the thresholds.
+
+We record the separation between the period and a logarithmic
+number of steps. In the compact range the shortest period in steps
+at scale $z$ is at least $c_0/z$. In the shrinking range it is at
+least $c_0 w$ with $w=x/z\ge R^2$, and
+\[
+       \log(1/z)=R+\log w\le\sqrt w+\log w=o(w).
+\]
+Thus for the shortest period $P_{\min}$ in lattice steps, in either
+range and at every retained scale, we have
+\begin{equation}\label{eq:periodseparation}
+     e^{-\epsilon P_{\min}}=O(z^k)
+     \qquad\text{for every fixed }\epsilon>0,\ k>0.
+\end{equation}
+This is the place where having many cells across a small box is
+useful. The total volume of the box may be vanishingly small.
 
 \subsection{Regular histories}
 
@@ -573,10 +915,13 @@ of them describes how to generate finer fields given a coarse one.
 This will let us observe microscopic links even after using a
 coarse description of the partition function.
 
+\Needspace{3.5\baselineskip}
 \begin{proposition}\label[proposition]{prop:histories}
-One can choose $c>0$ sufficiently small and then $m$ sufficiently
-large so that the following statements hold for the grids just
-described. For each fixed $0<\rho\le1$ take $b$ sufficiently small.
+Fix $c>0$ sufficiently small and then take any sufficiently large
+power of two $m$. For each fixed $0<\rho\le1$ the following estimates
+hold in both ranges of \cref{sec:boxes}, for sufficiently small
+$b$ in the compact range and sufficiently small $x$ in the
+shrinking range.
 All bounds are independent of $a$, the number of steps and the
 allowed periods.
 
@@ -595,7 +940,8 @@ fields to
             \exp\{T A_b-S_b(B)+O(v_b b^4)\}
 \end{equation}
 and zero elsewhere. At fixed spatial grid, spacings and $c$, the
-number $A_b$ is independent of $T$. The action satisfies
+number $A_b$ is independent of $T$. The action $S_b$ is gauge
+invariant and satisfies
 \begin{equation}\label{eq:floor}
  \begin{aligned}
    -C_m v_b\le S_b(B)&\le C_m v_b/b
@@ -604,6 +950,17 @@ number $A_b$ is independent of $T$. The action satisfies
                     &&\text{if }\max_e d_G(B_e,1)\le\sqrt b .
  \end{aligned}
 \end{equation}
+
+More precisely, if $\chi_X$ denotes the local tree logarithms of
+\cref{sec:fiber} and $F_{b,X}$ the dimensionless Maxwell energy
+in the cell at $X$ of \cref{cor:cells}, then on regular fields
+\begin{equation}\label{eq:quadratic-density}
+       S_b(B)=b^{-1}\sum_{X\bmod\Lambda}
+           F_{b,X}(\chi_X(B),\chi_X(B))+O_m(v_b b^{47/100}).
+\end{equation}
+The forms are evaluated on the cover, including all images of
+their arguments. The error tends to zero in the shrinking range
+when $b>x/(mR^2)$, since then $v_b=O_m(R^6)$.
 
 \emph{(iii)} There is a probability law $\lambda$ on histories,
 starting from $\Pi_b$ and proceeding towards finer scales, such that
@@ -665,6 +1022,9 @@ $b_*/m\le b_1\le b_*$. Choose
       \tau=32c b_1\left\lceil\frac{1}{32c b_1}\right\rceil
            \in[1,2].
 \]
+For the extension to all pin strengths reserve the factor
+$D_*=\exp(64/x_0^2)$, an upper bound on
+$\exp(2\tau\cdot16/x_0^2)$.
 The two circumferences $2\tau$ and $4\tau$ use the same spatial
 grid and the same sequence of spacings. Their final counts in
 time are multiples of 32. Choose $b_*$ small enough that the
@@ -691,7 +1051,7 @@ are still retained. We shall specify a small fixed $\rho>0$ in
 \cref{sec:bands}. Having fixed it, decrease the second threshold
 so that
 \begin{equation}\label{eq:discard}
-                    C_*\,\mu((\A_b^\rho)^c)\le10^{-6}.
+                    D_*^2 C_*\,\mu((\A_b^\rho)^c)\le10^{-6}.
 \end{equation}
 We may increase the lower bound on $N$ so that $b$ is again
 bounded below by the second threshold divided by $m$. Repeating
@@ -859,6 +1219,7 @@ $\theta d(j,k)e^{\theta d(j,k)}$. The first row sum in
 difference by $C\theta$. The bound persists for segment averages
 of these Hessians.
 
+\Needspace{3.5\baselineskip}
 \begin{lemma}[Weighted covariance]\label[lemma]{lem:weighted}
 For smooth real $f,h$ on the box and either choice of sign,
 \[
@@ -1132,6 +1493,49 @@ gaps has positive minimum on the interval. Taking the least of
 the resulting bounds proves the theorem.
 \end{proof}
 
+\subsection{Removing the pin at any positive box size}\label{sec:compact}
+
+Why can we use this proof for a nonlocal interaction? Look at
+$\LL_{x,u}/x=H+uP_N/x^2$. In the compact range the extra potential
+lies between zero and $16/x_0^2$, uniformly in the number of links.
+Here the comparison is made for a whole half-circle at once.
+Comparing one link at a time would incur an unacceptable loss.
+
+\Needspace{3.5\baselineskip}
+\begin{corollary}\label[corollary]{cor:tilt}
+For $0<x_0\le X<\infty$ the infimum of
+$\gap\LL_{x,u}/x$ over $x\in[x_0,X]$, $0\le u\le1$ and
+even $N\ge4$ is positive.
+\end{corollary}
+\begin{proof}
+Use a tilde for quantities formed with $H+uP_N/x^2$ and keep
+the same $\tau$. The ground energy increases by at most $16/x_0^2$.
+Min--max for all the levels therefore gives
+$\widetilde Q(2\tau)\le D_*C_*$. The bridge formula bounds each
+unshifted half-circle kernel between $e^{-\tau16/x_0^2}$ times
+its unperturbed value and that value. This holds also after the
+positive gauge average. In particular $\widetilde\mu_{12}$ has
+density $w$ relative to $\mu_{12}$ with
+$D_*^{-1}\le w\le D_*$, since the normalizing traces satisfy
+the corresponding bounds at time $2\tau$.
+
+For clarity, the large-mass marginals must be changed as well.
+Weight the unpinned history law by $w(\pi_1,\pi_2)$, restrict it
+to $\A_b^\rho$ and project to plane $i$ to get $\widetilde\nu_i$.
+Then $\widetilde\nu_i\le\widetilde\mu_i$,
+$\widetilde\nu_i\le D_*\nu_i$ and
+$1-\widetilde\nu_i(1)\le D_*\mu((\A_b^\rho)^c)$. Hence
+\[
+  D_*C_*(1-\widetilde\nu_i(1))\le10^{-6},\qquad
+  \widetilde\mu_{12}\ge D_*^{-3}c_*\,
+                  \widetilde\nu_1\otimes\widetilde\nu_2 .
+\]
+Here we used the reserve in \eqref{eq:discard}. Apply
+\cref{lem:gap} with these constants. For each remaining finite
+lattice, positivity and continuity on $[x_0,X]\times[0,1]$
+give the conclusion as before.
+\end{proof}
+
 \section{The constrained Maxwell problem}\label{sec:linear}
 
 It remains to prove \cref{prop:histories}. At a small spacing $z$
@@ -1169,6 +1573,7 @@ equals $B$. We denote by $T_{r,R}B$ the average of this minimizer
 at any intermediate listed spacing $r$. Only the curl of this
 field will matter. We specify the action and the constraint below.
 
+\Needspace{3.5\baselineskip}
 \begin{proposition}[Circulations at intermediate scales]\label[proposition]{prop:curl}
 For $p'=R/r$ and a face $P$ at spacing $r$ based in the half-open
 output cell $X$, on the cover and on its periodic quotients,
@@ -1303,6 +1708,7 @@ on $g d_0$ gives $\|g d_0\|_h^2=0$ by $K_{\rm el}g=0$ and $Lg=\nabla_{\rm c}M$. 
 For coarse data $B$ equal to one on the link $e$ and zero elsewhere, let $x_e,j_e$ be its actual spatial knot and
 time plane. Define $\ell_e(x,j)=|x-x_e|_\infty+|j-j_e|$, with physical
 spatial distances in output units.
+\Needspace{3.5\baselineskip}
 \begin{lemma}[Boundary data]\label[lemma]{lem:boundary}
 The system \eqref{eq:saddle} has a unique solution. For some $\beta>0$ one has on the cover
 \[
@@ -1458,6 +1864,7 @@ hold also after reducing $\theta$.
 
 Let $R_s=s^2(P^2+s^2)^{-1}$ with $s\ge s_0>0$. We will use the following
 bounds, including their uniformity for $s>1/h$.
+\Needspace{3.5\baselineskip}
 \begin{lemma}\label[lemma]{lem:mass}
 $R_s$ is a probability kernel. Products of $R_{s_l}$ or of
 $t^2 I+(1-t^2)R_{s_l}$, $0\le t\le1$, have uniformly bounded weighted
@@ -1536,6 +1943,7 @@ For fixed $h$ the products converge in kernel mass norm since
 $\|I-R_s\|_{\ell^1\to\ell^1}\le 8h^{-2}/s^2$.
 Weighted bounds pass by Fatou.
 
+\Needspace{3.5\baselineskip}
 \begin{lemma}[Smoothing and interpolation]\label[lemma]{lem:smooth}
 For $0\le t\le1$, $S_t$ has a uniformly bounded weighted kernel.
 The operators $A,B_0$
@@ -1704,6 +2112,7 @@ localized curl or averaged link. Thus their periodized entries converge
 to the cover entries. This proves the composition statement.
 \end{proof}
 
+\Needspace{3.5\baselineskip}
 \begin{corollary}[Energy in a coarse cell]\label[corollary]{cor:cells}
 Assign to each output root $X$ the part $F_X$ of \eqref{eq:slab}
 at the minimum in its actual half-open spatial cell and time interval,
@@ -1758,9 +2167,9 @@ will eventually reconstruct the links near the two observation
 planes. We describe the action to be integrated before constructing
 these coordinates.
 
-The shortest period in lattice steps at spacing $z$ is at least a fixed multiple of $z^{-1}$. In particular
-it is much larger than $|\log z|$ at all scales under consideration
-when $b$ is sufficiently small.
+In either range of \cref{sec:boxes} the shortest period at
+spacing $z$ is much larger than $|\log z|$. Thus finite-period
+errors obey \eqref{eq:periodseparation} throughout the integration.
 
 \subsection{The form of the action}
 
@@ -1819,6 +2228,7 @@ site, since $j-1+(11-2j)\eta\ge4.39$. Each Gaussian contraction
 in the integration below uses two derivatives and gains one power
 of $z$. The retained degrees thus suffice also after integration.
 
+\Needspace{3.5\baselineskip}
 \begin{proposition}[Integration over one scale]\label[proposition]{prop:step}
 Starting with the action at $a$ constructed in \cref{sec:initial},
 there are actions \eqref{eq:list} at every listed spacing, with
@@ -2016,6 +2426,7 @@ exponent for that separation, keeping the support marked when
 necessary. This argument uses actual support, including undifferentiated
 path factors.
 
+\Needspace{3.5\baselineskip}
 \begin{lemma}[Locality under contraction]\label[lemma]{lem:exterior}
 For two backgrounds let $Z$ be the set of locations of their unequal
 entries. For a kernel difference $\delta K$, use the norm in
@@ -2101,7 +2512,6 @@ This proves the gap, \eqref{eq:deriv} and the exterior gradient
 assertion of \cref{prop:step}. The same proof works on larger product
 neighborhoods of three-vectors used before restricting to a cube.
 
-
 \subsection{The minimum on the fiber}\label{sec:stationary}
 On the cover an extensive action is used only through its gradients,
 derivatives, or individual rooted summands. Absolute sums above give
@@ -2154,7 +2564,6 @@ Differences of inverses use $Q^{-1}-\widetilde Q^{-1}
 differentiated equation, using its substitution statement with
 the bound just proved for $u_s(B)-u_s(\widetilde B)$. This gives
 exterior bounds for all fixed derivatives. This reasoning compares arbitrary holonomies directly.
-
 
 \subsection{The plaquettes at the minimum}\label{sec:taylorrule}
 
@@ -2226,7 +2635,7 @@ $\|u\|_\infty\le C_m\rho(lz)^\eta$ and the second inclusion in
 \section{Iteration of the local expansion}\label{sec:iteration}
 
 The integral in \eqref{eq:step} is finite dimensional, but its
-dimension grows like $z^{-3}$. In an ordinary saddle point
+dimension can grow as fast as $z^{-3}$. In an ordinary saddle point
 calculation one might expand the exponential of the interaction
 and integrate each term against a Gaussian. A square of a sum
 over sites would then give two sums over the volume. We need
@@ -2363,6 +2772,7 @@ The equation for its negative logarithm has just one nonlinear
 term, a squared gradient. The two factors in that term share
 a differentiation index.
 
+\Needspace{3.5\baselineskip}
 \begin{lemma}\label[lemma]{lem:heatflow}
 Keep the extended $V_j$ of \eqref{eq:V} fixed.
 For $r,s\ge0$, $r+s\le3$, define
@@ -2579,7 +2989,6 @@ $j_i$ to $j$ forces a single factor and zero contractions. For a
 parent degree $k$, a factor of order $j_i$ therefore needs at most
 $k+2(j-j_i)$ total derivatives before the implicit changes. The
 following details explain this count for the changes themselves.
-
 
 A mixed Taylor coefficient of degree $r$ of $H$ or $P$ in $(x,B)$ uses the
 classical energy through degree $r+2$ and $u$ through degree $r$.
@@ -2900,6 +3309,7 @@ cover prescription for the initial list.
 
 \subsection{A relative estimate for the kernel}
 
+\Needspace{3.5\baselineskip}
 \begin{lemma}\label[lemma]{lem:kernel}
 For $c$ fixed sufficiently small, $a$ sufficiently small and each
 endpoint distance within a fixed sufficiently small radius,
@@ -3151,7 +3561,12 @@ $C(1+D)\sqrt z$ directly by path length. We obtain
 \end{equation}
 
 The absolute bound $|S_z|\le C_m v_z/z$ follows at once from
-the cutoff and \eqref{eq:list}. This proves part (ii) of
+the cutoff and \eqref{eq:list}. To obtain \eqref{eq:quadratic-density}
+use \eqref{eq:path} on the regular domain. A term of degree $k$
+and order $j$ in \eqref{eq:list} is at most $C_m z^{j-1+k\eta}$
+per root after summing its slots, since exponential decay absorbs
+the polynomial in the path lengths. Apart from $(0,2)$ the smallest
+exponent is $3\eta-1=47/100$. This proves part (ii) of
 \cref{prop:histories}.
 
 For part (iii), start with $\Pi_b$ and use independent internal
@@ -3258,6 +3673,7 @@ at least $(c_8 a^{-3/2})^M e^{-C M}$. The Haar volumes cost at most
 $C v_0\log(2/a)$ in the negative logarithm. This proves the
 unrestricted microscopic estimate after reducing $\theta$.
 
+\Needspace{3.5\baselineskip}
 \begin{lemma}[A bounded number of steps]\label[lemma]{lem:many}
 Fix an integer $K_0\ge1$. At level $i$ suppose an event $D_i$ forces
 at least $J_i=v_i/8^3$ distinct faces to fail the threshold
@@ -3282,7 +3698,6 @@ $C_{m,K_0}\log(2/z_i)$, since all ratios for this bounded number
 of steps are bounded. Absorb it into half the gain for sufficiently
 small final spacing. At zero use the unrestricted bound.
 \end{proof}
-
 
 \subsection{Reflection and the transfer operator}
 
@@ -3468,8 +3883,10 @@ probability on a slightly shorter torus tiled by its reflections.
 The relevant quantity is the change in pressure. We first bound
 this change using only the result for equal intervals.
 
-For fixed $a$ choose $z=a m^i$ maximal below a fixed small
-threshold $z_*$. We may assume $a\le z_*$. Round each spatial
+For fixed $a$ choose $z=a m^i$ maximal at or below a fixed small
+threshold $z_*$ in the compact range. In the shrinking range
+take $z_*=x/R^2$ and again choose $z$ maximal with $z\le z_*$.
+We may assume $a\le z_*$. Round each spatial
 length up or down to a multiple of $32z$ and the temporal length
 to a multiple of $32cz$. Choose $z_*$ small enough relative to the
 shortest length for these rounded boxes to lie in a fixed enlargement
@@ -3483,11 +3900,18 @@ By monotonicity in \eqref{eq:pressure}, the pressure on the
 original torus lies between those on the two rounded tori. Since
 $z\ge z_*/m$, this proves
 \begin{equation}\label{eq:osc}
-                            \osc P\le C
+ \osc P\le
+ \begin{cases}
+     C & \text{in the compact range},\\
+     C R^7/x^3 & \text{in the shrinking range}.
+ \end{cases}
 \end{equation}
-over the allowed periods at fixed $a$, with $C$ independent of $a$.
-We can take the range of periods slightly larger here, choosing
-$z_*$ small enough for the rounding on that enlarged range.
+In the second line the inverse cell volume costs $O_m(R^6/x^3)$
+and the logarithm $O_m(R)$. This comparison uses only equal
+intervals at fixed $a$. We allow a fixed enlargement of the
+period range in the rounding. Put $\Xi=1$ in the first case and
+$\Xi=R^7$ in the second. On multiplying by the physical volume
+the error in either case is bounded by $C\Xi$.
 
 Consider a Cartesian array of $k_1k_2k_3$ marks, each a copy of one
 closed microscopic tile of widths $w_i\asymp r$ with $r$ a listed
@@ -3524,15 +3948,15 @@ By \eqref{eq:osc} and the volume upper bound, for indicator
 marks we get
 \begin{equation}\label{eq:array}
  \Prob(\text{all indicated marks})\le
- e^{C k_1 k_2 k_3}
+ e^{C\Xi k_1 k_2 k_3}
  \Prob_{\rm rep}(\text{all reflected marks})^{k_1 k_2 k_3/(p_1'p_2'p_3')}.
 \end{equation}
 Indeed, put $a_i=k_i/p_i'$ and let $E_i$ be the correction
 $\ell_i L_jL_k(P'-P)=\log Z'-(p_i'/p_i)\log Z$ at the $i$th
-step. Each $|E_i|\le C$ by \eqref{eq:osc} at the \emph{current}
+step. Each $|E_i|\le C\Xi$ by \eqref{eq:osc} at the \emph{current}
 transverse lengths. The total additive error in the log probability
 is $a_1 E_1+a_1a_2 E_2+a_1a_2a_3 E_3$. Since each $a_i\le2$,
-its absolute value is at most $14C$. Every period is shortened by less than $4w_i$. The repeated torus
+its absolute value is at most $14C\Xi$. Every period is shortened by less than $4w_i$. The repeated torus
 has a multiple of four tiles per axis and hence a multiple of 32
 retained intervals. This argument applies even if translates of
 the original tile cannot fill the torus.
@@ -3541,7 +3965,9 @@ the original tile cannot fill the torus.
 
 Fix $a,n,m$ and the sequence of spacings. Choose $0<L_-<L_+$
 with the prescribed lengths strictly inside this interval by
-a fixed margin, and use \eqref{eq:osc} on a fixed enlargement.
+a fixed margin in the compact range. In the shrinking range
+choose $L_\pm$ to be fixed multiples of $x$, with a margin
+proportional to $x$. In both cases use \eqref{eq:osc} on a fixed enlargement.
 At each $i$ define $P_i^*$ as the largest $J_i$-th root of the full
 failure probability on tori obtained by alternating reflection of
 a single level-$i$ tile, allowing arbitrary admissible sequences of first lengths,
@@ -3572,7 +3998,7 @@ earlier tile is allowed to sit strictly inside its block, and its
 reflected positions may have gaps. Equation \eqref{eq:array}
 bounds the probability of this array by
 \[
- e^{C J_i/8}(P_k^*)^{J_i/8}.
+ e^{C\Xi J_i/8}(P_k^*)^{J_i/8}.
 \]
 Indeed after repeating the array the new periods lose at most
 $C_0 z_k$ each, so they are at least $L_-+A z_k$ if
@@ -3587,25 +4013,25 @@ event $F_{k,p}$ this gives
 \[
  \Prob(D_i\cap F_{k,p})\le
  \Prob(D_i)^{1-8/J_i}
-       \big(e^{C J_i/8}(P_k^*)^{J_i/8}\big)^{8/J_i}
- = (P_i^*)^{J_i-8} e^{C} P_k^*.
+       \big(e^{C\Xi J_i/8}(P_k^*)^{J_i/8}\big)^{8/J_i}
+ = (P_i^*)^{J_i-8} e^{C\Xi} P_k^*.
 \]
 The exponent on $P_k^*$ is exactly one. The old and new numbers
 of level-$k$ cells have canceled.
 Summing the earlier possibilities gives
 \[
  (P_i^*)^{J_i}\le e^{-c_9 J_i z_i^{-\kappa}}
-       +C e^{C}(P_i^*)^{J_i-8}
+       +C e^{C\Xi}(P_i^*)^{J_i-8}
                        \sum_{k\le i-K_0} z_k^{-3}P_k^* ,
 \]
 with the sum omitted when $i\le K_0$. The same division argument as
 for \eqref{eq:recur} proves $P_i^*\le e^{-\omega z_i^{-\kappa}}$
-because the extra factor is bounded independently of the
-spacings. In detail, choose $b$ small enough that
-$C\le\omega b^{-\kappa}/4$ in the factor $e^C$ above. At a first
+because $\Xi=o(b^{-\kappa})$. Indeed in a shrinking box
+$b^{-\kappa}\ge e^{\kappa R}R^{2\kappa}$. In both cases we can
+ensure $C\Xi\le\omega b^{-\kappa}/4$. At a first
 violation the exponent in each term after division satisfies
 \[
- C+8\omega z_i^{-\kappa}-\omega z_k^{-\kappa}
+ C\Xi+8\omega z_i^{-\kappa}-\omega z_k^{-\kappa}
  \le -(\omega/4) z_k^{-\kappa}.
 \]
 This leaves a fixed fraction of the gain for summing the earlier
@@ -3614,7 +4040,7 @@ This induction never assumes an unequal-grid pressure estimate
 derived from unequal-grid failure probabilities.
 
 Apply \eqref{eq:array} with just one tile covering the desired
-plaquette on the original torus. Absorb $e^{C}$ by decreasing
+plaquette on the original torus. Absorb $e^{C\Xi}$ by decreasing
 $\omega$ once more. This proves
 \begin{equation}\label{eq:fail}
  \Prob\{d_G((U^i)_p,1)>\rho z_i^\eta\}
@@ -3631,16 +4057,2877 @@ For the last inequality use a part of the exponent to bound
 $s_i^3$, and sum the rest using
 $m^{t \kappa}\ge 1+t(m^{\kappa}-1)$ for integers $t\ge0$.
 This proves \eqref{eq:tails}, the remaining part of
-\cref{prop:histories}, and completes the proof of \cref{thm:gap}.
+\cref{prop:histories}. This completes the proof of \cref{thm:gap,cor:tilt}.
 
+\section{The six constant modes and a single potential well}\label{sec:well}
+
+What changes when we make the box small? The comparison in
+\cref{sec:compact} loses a factor exponential in $1/x^2$.
+On the other hand a large coefficient in front of the potential
+is just what we need for an oscillator approximation. Near the
+trivial field, in link angle variables $A$, the magnetic potential
+to second order is $\|d_s A\|^2/4$, where $d_s$ is the unscaled
+oriented sum around each spatial plaquette. Indeed
+$2-\tr e(a)=|e(a)-1|^2=|a|^2/4+O(|a|^4)$. Let $B$ be the differential
+of $(Y_1,Y_2)$ in angle units at the identity. Thus
+$Y_i=1+(BA)_i/2+O_N(\|A\|^2)$ and the quadratic part of $P_N$ is
+$|BA|^2/2$. The problem is to control the remainder as $N$ grows.
+
+There are two regimes. Put $R=\log(1/x)$. For $N<m^2 R^2$ the
+whole lattice fits into the following direct estimate. For
+$N\ge m^2 R^2$ there can be arbitrarily many fine links at fixed
+$x$. In that regime we shall integrate out the fine links before
+making a quadratic approximation. Throughout the small-box proof
+fix the aspect $0<c\le1/4$ sufficiently small, then take $m=2^j$
+sufficiently large for \cref{prop:histories} and the elementary
+bounds below. Neither choice requires a value of $X$.
+
+\subsection{What does the pin measure?}\label{sec:linearperiod}
+
+On one spatial slice of the microscopic lattice let
+$D_o:\R^\nu\to\R^{6N^2}$ be the gradient on based vertex triples,
+$\nu=3(N^2-1)$. In our convention
+$(D_o\phi)_{vw}=\phi(w)-\phi(v)$ and $\phi(o)=0$ at the origin.
+This is the infinitesimal action of the gauges $e(-\phi)$ at the
+trivial field. Let $\mc S=(\operatorname{ran}D_o)^\perp$,
+$s=\dim\mc S=3(N^2+1)$, with its Euclidean volume, and orthogonal
+projection $P$. Let $T_0:\R^s\to\R^{6N^2}$ put nontree entries in
+the spatial links with zeros on the tree. Write
+\[
+ W_0^2=N^2 d_s^*d_s\big|_{\mc S},\qquad W_0\ge0,\qquad
+ M=N^2d_s^*d_s+B^*B+(I-P).
+\]
+The last formula extends the squared oscillator frequency to
+the link space by the identity on gradients. We take the tree to consist
+of the bottom row and all vertical columns, omitting the wrapping
+edges. There are $N^2+1$ free spatial edges. All these maps intertwine
+the simultaneous color rotations, with $B$ taking values in
+$\R^6$. Write $\omega_i$ for the eigenvalues of $W_0$, including
+six zeros, in an orthonormal basis. The six-dimensional kernel is
+the constant subspace by spatial Fourier transform. Equivalently a
+closed form is the sum of a periodic gradient and a constant fixed
+by its periods.
+
+The linearized gauge transformations are precisely the gradients.
+The six remaining constant components have a useful normalization.
+For a pair of triples $z=(z_1,z_2)$ put the angle $z_i/N$ on all
+links of direction $i$. This field has Euclidean norm $|z|$ and
+linear periods $z$. At nonzero centered momentum $j$ the gradient
+occupies one spatial direction per color. On the other the frequency
+is
+\[
+  2N\sqrt{\sin^2(\pi j_1/N)+\sin^2(\pi j_2/N)}\ge 4|j|.
+\]
+This follows from the two-component Fourier curl and
+$\sin v\ge2v/\pi$ on $[0,\pi/2]$. Counting complexified dimensions
+counts the correct real multiplicities, including the Nyquist modes.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Linear winding estimates]\label[lemma]{lem:winding}
+For the plan of \cref{sec:average,sec:pin} with any integer
+$d\ge2$ in place of $m$,
+$\|B\|^2\le32d$. On $\mc S$ the squared frequency at strength
+one satisfies
+\[
+ W_0^2+B^*B\ \ge\ \tfrac56 I .
+\]
+\end{lemma}
+\begin{proof}
+In direction one the period is a convex combination of the row
+sums of the horizontal field, and in direction two it is a convex
+combination of the column sums of the vertical field. In fact the
+derivative of normalization on tangents at one is identity.
+The sums of connector derivatives cancel around a period. By
+linearity use the same offset for each segment of that period,
+so the middle paths concatenate, even at the unequal step. Repeat
+for each lower level. This proves the assertion, including
+annihilation of gradients and identity on period coordinates of
+constants.
+
+Write $p_y$ for the resulting distribution of the transverse row
+index. If there is no reduction then $N<32d$ and the squared norm
+of the row functional is $N\sum_y p_y^2\le N$. Otherwise let
+$n_1=\lfloor N/(32d^j)\rfloor$ be the first pitch and $K_1=n_1d^j$.
+In the first output units the sum of the higher offsets has the
+law of the difference of two independent uniform digits from
+$0$ to $d^j-1$, by base-$d$ expansion of each digit. Thus
+its masses are at most $1/d^j$. At each selected knot in
+microscopic units the first offset has weight
+$(n_1-|s|)_+/n_1^2$. Knots are at least $n_1$ apart, so their
+translated tents sum at most $1/n_1$ at each integer (at most
+two nonzero terms, including across the periodic boundary).
+Distinct higher displacements give distinct knot indices modulo $32d^j$.
+It follows that $\max p_y\le1/K_1$. Hence
+$N\sum p_y^2\le N/K_1\le32(1+1/n_1)\le32d$. The two functionals
+use disjoint link directions, giving the bound for $B$.
+
+Now write $Y=z/N+Y_f$ with zero-mean $Y_f\in\mc S$. For any
+mean-zero vector sequence on the cycle,
+\[
+ |r_y|^2\le\frac{N^2-1}{12N}\sum_j |r_{j+1}-r_j|^2.
+\]
+Indeed expand $r_y=N^{-1}\sum_j(r_y-r_{y+j})$ by telescoping.
+The coefficients of the differences, after subtracting their
+mean since the differences sum to zero, are up to sign
+$(j-(N-1)/2)/N$. Their squared sum gives the displayed constant.
+Apply this to the row sums of $Y_f$. Their first differences
+are signed row sums of $d_sY_f$ by telescoping in the other
+direction. Cauchy--Schwarz costs a factor $N$. Sum the two
+directional estimates after averaging the rows or columns to obtain
+$|B Y_f|^2\le N^2\|d_sY\|^2/6$. Thus
+\[
+ |z|^2\le\tfrac65 |BY|^2+6 |BY_f|^2,\qquad
+ \|Y_f\|^2\le N^2\|d_sY\|^2/16
+\]
+by the nonzero momentum bound for the last inequality.
+Adding yields
+$\|Y\|^2\le(6/5)|BY|^2+(17/16)N^2\|d_sY\|^2$,
+which gives the desired bound.
+\end{proof}
+
+\subsection{Tree coordinates}\label{sec:tree}
+
+An oscillator trial state is useful only if no other well has
+comparable energy. A flat field can have nontrivial periods, so
+tests of the plaquettes alone would be insufficient. We will use
+them together with the two winding tests to put all low-potential
+fields in one coordinate chart.
+
+For each free edge $e$ with endpoints $v,w$
+set $R_e(U)=f_v U_e f_w^{-1}$, where $f_v$ is the tree word from
+the root to $v$. Write $\mathcal R=(R_e)_e$. Conditional on
+all tree links, the residuals $R_e$ are independent with Haar law,
+since each is obtained from a different free link by a left and a
+right translation. Thus pullback by $\mathcal R$ is an isometry.
+Write $B_0$ for the differential of $\mathcal R$ at the identity
+in angle units, on the full link space or restricted to $\mc S$. It kills gradients
+and $B_0 T_0=I$, so $B_0\big|_{\mc S}$ has inverse $PT_0$.
+Each row has at most $4N+1$ signed occurrences. In particular all
+singular values on $\mc S$ lie in $[1,CN^2]$ by the inverse bound
+and the sum of squared row norms.
+
+In angle coordinates $R_e=e(z_e)$ with $|z_e|<2\pi$ the one-link
+Haar density is
+\begin{equation}\label{eq:rho-angles}
+       \rho(z_e)=\frac{1}{16\pi^2}\sinc^2(|z_e|/2),
+       \qquad \sinc(t)=\frac{\sin t}{t},\quad\sinc(0)=1 .
+\end{equation}
+In polar coordinates on the sphere of radius two the area factor
+at distance $r$ is $(2\sin(r/2))^2$ per unit solid angle. Dividing
+by $r^2$ and by the total volume $16\pi^2$ gives this formula.
+
+\subsection{One chart contains every sufficiently low potential}
+Write $W=2N^2V+P_N$ for the numerator at strength one,
+$\Delta_0=\max_p d_G(U_p,1)$, and $R_e$ for the residual word of
+\cref{sec:tree}. Since $2-\tr U=|U-1|^2$ and $d_G(U,1)\le
+\pi |U-1|$, we have
+\[
+ \Delta_0\le C\sqrt{W}/N,\qquad |Y_i-1|\le\sqrt{W/2}.
+\]
+There is a uniform global bound
+\begin{equation}\label{eq:globaltree}
+ \max_e d_G(R_e(U),1)\ \le\ C_m N^5\sqrt{W(U)} .
+\end{equation}
+To prove it, suppose first $\Delta_0\le c_0 N^{-3}$, with $c_0$
+a small absolute constant. At one pitch $r$ the signed word for
+a detour followed by the reversed straight line encloses a filling
+of at most $C r^2$ elementary squares on the cover, by interchanging
+adjacent steps and cancelling reversals. Thus for input plaquette
+bound $\Delta$ each detour lies within $Cr^2\Delta$ of the straight
+line. When this is sufficiently small the smoothed reduction agrees
+with normalization. Its result is within $C' r^2\Delta$ of the
+straight line in round distance, since
+$|q/|q|-v|\le2|q-v|$ for $|v|=1$ and $q\ne0$. Each new plaquette
+then has distance at most $C''r^2\Delta$, by the four link errors
+and the filling of the straight rectangle. The lengths $r,r+1$
+both obey these estimates. Choose $m$ large enough to have
+$C''r^2\le r^3$ for all $r\ge m$. Inductively the current bound is
+at most $(\prod_{\rm past}r)^3\Delta_0$. Since the product of all
+pitches is at most $N$, the smallness prerequisite holds throughout.
+
+The change of a root winding in one step is bounded by $CNr^2\Delta$
+because consecutive straight segments give the old winding.
+Consequently the accumulated change over at most $N$ steps is at
+most $C N^5\Delta_0$. In the absence of reductions the change is
+zero. Every residual word is a loop of length at most $4N+1$.
+Commute adjacent steps in its lift to the cover at cost
+$C N^2\Delta_0$ to put it into coordinate order and cancel opposite
+steps. The resulting runs have lengths divisible by $N$ and are
+bounded powers of the two original windings. The triangle
+inequality gives \eqref{eq:globaltree}. If $\Delta_0>c_0N^{-3}$
+the initial plaquette bound makes $N^5\sqrt W$ bounded below by
+an absolute positive constant, so the group diameter suffices.
+
+Fix a small angle radius $a_0>0$ and use the chart
+\[
+ R_e=e(z_e),\quad |z_e|<a_0,\qquad
+ A=PT_0 z\in\mc S,\quad z=B_0 A .
+\]
+For all sufficiently small $s_0>0$ with $C N^2 s_0$ small, the
+whole ball $|A|\le 2s_0$ lies in the chart by the row bound on
+$B_0$. Conversely if a configuration is off the chart or has
+$|A|\ge s_0$, then
+\begin{equation}\label{eq:outerwell}
+                  W(U)\ge c_m s_0^2 N^{-12}.
+\end{equation}
+Indeed off the chart one residual has distance at least $a_0$.
+On it $|A|\le |z|\le\sqrt{N^2+1}\max_e d_G(R_e,1)$.
+Apply \eqref{eq:globaltree} in each case.
+
+\subsection{Pullback of the physical form}
+Gauge fixing identifies invariant functions with functions of $\mathcal R$
+invariant under simultaneous conjugation. For smooth functions this
+follows by transforming to the tree representative and observing
+the remaining constant gauges. The general assertion follows by
+density and the exact Haar product law. In the chart a physical
+function is $f(A)$ invariant under simultaneous color rotations.
+The natural unitary change to flat volume is $F(A)=J(A)^{1/2}f(A)$,
+where
+\[
+ J(A)=|\det(B_0|_{\mc S})|\prod_e\rho((B_0 A)_e).
+\]
+There are only free links in this product. In particular
+\begin{equation}\label{eq:metric}
+ \|\nabla_A\log J(A)\|\le C N^4 s_0,\qquad
+ \|G(A)-I\|\le C N^4 s_0\qquad(|A|\le2s_0)
+\end{equation}
+provided $CN^4s_0\le1$, where $G$ is the matrix for the squared
+link gradient on these functions.
+
+Here are the details of the second assertion. Compute the differential
+$L_U$ of $U\mapsto PT_0(\operatorname{angularLog} R_e(U))_e$ in
+orthonormal left-translation frames at a tree representative.
+This suffices for the integrated physical energy, since based
+gauge changes are isometries and preserve $\mathcal R$. The squared
+link gradient has matrix $G=L_U L_U^*$. At identity
+$L_1=PT_0 B_0=P$ as a map onto $\mc S$. At the representative all
+tree links equal one and each residual word has just its free link
+possibly different from one. In an individual derivative, matrices
+are products of isometries of left and right translation and the
+derivative of the local logarithm. At each occurrence the change
+from the identity-field matrix has norm at most $C\max_e |z_e|$,
+by bounded second derivatives on the fixed link ball. The number
+of occurrences in any row is at most $4N+1$. Summing the row norm
+bounds in squares over $3(N^2+1)$ output rows before applying
+$PT_0$ gives
+$\|L_U-L_1\|\le C N^2\max_e|z_e|\le C N^4s_0$. This yields
+\eqref{eq:metric} for $G$. For the density use
+$|\nabla\log\rho(z_e)|\le C|z_e|$ and $\|B_0\|\le CN^2$ twice.
+
+There is also the estimate
+\begin{equation}\label{eq:wellcubic}
+ \left|W(U)-\tfrac12\ip A{M A}\right|\le C_m N^{12}|A|^3 ,
+                   \qquad |A|\le2s_0 ,
+\end{equation}
+with $M$ restricted to $\mc S$. To check the powers, in
+maximum-link norm derivatives of orders $k=1,2,3$ of one reduction
+of pitch $r$ are bounded by $(C r)^k$. Differentiate the products
+of at most $6r$ unit-ball factors and use the fixed smooth radial
+map, whose derivatives through order three are bounded on the ball.
+If the previous derivative bounds are $L^k$, the next bounds are
+$(C' r L)^k$ by the chain rule through order three, with an absolute
+$C'$. Take $m\ge C'$ and use $\prod r\le N$. The final two periods
+have length $32$ in the reduced case and length less than $32m$
+in the other. The corresponding bounds for $P_N$ as a function
+of unblocked angles are $C_m N^{2k}$, including the angular
+exponential in the input. The third derivative of $2N^2 V$ is
+bounded by $C N^4$ on the same space. Substitution of $T_0 B_0 A$
+in the angle representative costs at most $(C N^2)^3$ in the
+third derivative. The constant and first derivatives vanish, and
+the quadratic term is $\tfrac12(N^2\|d_s A\|^2+|B A|^2)$, since
+$T_0B_0 A-A$ is a gradient and the differential of $e$ divides
+angles by two. This proves \eqref{eq:wellcubic}.
+
+Write $q$ for the physical energy form at $(x,1)$ and
+\[
+ q_0[F]=\int_{\mc S}
+ \left(\tfrac x2|\nabla F|^2+\tfrac1{2x}\ip A{M A}|F|^2\right)\dd A .
+\]
+For $f$ supported in $|A|\le2s_0$ extend $F$ by zero outside that
+region. Then
+\begin{equation}\label{eq:wellcompare}
+ |q[f]-q_0[F]|\le \lambda(q_0[F]+\|F\|^2),
+             \qquad \lambda=C_m N^{12}s_0
+\end{equation}
+for $0<x\le1$ and $N^{12}s_0$ sufficiently small. Indeed use
+\cref{lem:winding} for the relative potential error in
+\eqref{eq:wellcubic}. The kinetic integrand is $x/2$ times the
+squared $G$-norm of $\nabla F-\tfrac12F\nabla\log J$. Inserting
+\eqref{eq:metric} and $2|F||\nabla F|\le|F|^2+|\nabla F|^2$
+gives the remaining error. The computations for smooth functions
+extend to the form domain by smooth density, gauge averaging and
+a smooth cutoff inside the chart.
+
+\subsection{Two eigenvalues and the Gaussian vector}
+Take $s_0=x^{1/4}$. The following bounds hold when $N^{15}s_0$
+is sufficiently small depending on $m$. On flat volume the unit
+ground vector of $q_0$ and its energy are
+\[
+ G_0(A)=\text{const.}\,\exp\big(-\ip A{M^{1/2}A}/(2x)\big),
+ \qquad E_{\rm osc}=\tfrac12\Tr_{\mc S} M^{1/2}\le C_m N^3 ,
+\]
+where the positive constant is chosen for unit norm. It is color
+invariant. The first excitation is at least
+$\gamma_0=\sqrt{5/6}$ above the ground by \cref{lem:winding}.
+For instance diagonalize $M$ and rescale each coordinate. In one
+dimension the normalized Gaussian times polynomials orthogonal
+for its square density give the eigenbasis. Conjugating by the
+Gaussian gives $-\tfrac12\partial^2+t\partial$ after subtracting
+the ground energy and dividing by the frequency. It preserves
+degree with leading eigenvalue the degree. Symmetry gives the
+orthogonal polynomial eigenfunctions. Completeness follows since
+a function orthogonal to all polynomials in Gaussian $L^2$ has
+zero entire Laplace transform against that density by its Taylor
+series, hence zero Fourier transform. Tensor products give the claim.
+For the energy bound, $\|d_s\|^2\le8$ by Cauchy--Schwarz on
+each plaquette and the two occurrences of each link. Thus the
+maximum frequency is $O_m(N)$ and there are $3(N^2+1)$ modes.
+
+Choose a smooth angle function $\beta(|A|/s_0)$ equal to zero
+up to radius $s_0$ and $\pi/2$ from $2s_0$ onwards. Put
+$\chi=\cos\beta$, $\chi_{\rm out}=\sin\beta$, extending by zero
+and one respectively off this chart. These are smooth invariant
+cutoffs. The squared gradients in configuration space sum to at
+most $C/s_0^2$ by \eqref{eq:metric}. Expanding the two kinetic
+squares, the cross terms cancel by differentiation of the sum of
+squared cutoffs. Hence
+\[
+ q[f]\ge q[\chi f]+q[\chi_{\rm out} f]-C s_0^2\|f\|^2 .
+\]
+For the outer term use the floor $c_m N^{-12}s_0^{-2}$ from
+\eqref{eq:outerwell}, which exceeds $E_{\rm osc}+2$ under the
+stated smallness condition. On the inner term use
+\eqref{eq:wellcompare}. For a lower bound on the second level
+impose the single linear condition
+$\ip{G_0}{J^{1/2}\chi f}=0$. Min--max now yields for the physical
+levels of $\LL_{x,1}$, denoted here by $E_0,E_1$,
+\[
+ E_0\ge E_{\rm osc}-C_mN^{15}s_0,\qquad
+ E_1\ge E_{\rm osc}+\gamma_0-C_mN^{15}s_0 .
+\]
+
+For an upper trial use $J^{-1/2}\chi G_0$ and normalize. Its
+squared norm before normalizing is at least $1-C N^2s_0^2$
+because $\E_{G_0^2}|A|^2=\tfrac x2\Tr_{\mc S}M^{-1/2}\le Cx N^2$.
+The eigenfunction identity tested against $\chi^2G_0$ yields
+\[
+ q_0[\chi G_0]=E_{\rm osc}\|\chi G_0\|^2
+                     +\tfrac x2 \int G_0^2|\nabla\chi|^2\dd A .
+\]
+The second term is $O(s_0^2)$. Equation \eqref{eq:wellcompare}
+therefore gives upper trial energy $E_{\rm osc}+C_m N^{15}s_0$.
+It follows that
+\begin{equation}\label{eq:independentwell}
+ \gap\LL_{x,1}\big|_{\phys}\ge\gamma_0-C_m N^{15}x^{1/4},\qquad
+ \inf_{|\theta|=1}\|\psi_{\rm tr}-\theta\psi_i\|
+ \le C_m (N^{15}x^{1/4})^{1/2},
+\end{equation}
+where $\psi_{\rm tr}$ is the normalized trial and $\psi_i$ is the physical ground at $x$. For the
+vector bound divide the Rayleigh excess by the gap, and use
+$2(1-|\ip vw|)\le2(1-|\ip vw|^2)$ for unit vectors. In particular
+\begin{equation}\label{eq:smallcount}
+ N<m^2R^2\quad\Longrightarrow\quad
+               \gap\LL_{x,1}\ge 7/10
+\end{equation}
+for sufficiently small $x$, since
+$N^{15}x^{1/4}\le m^{30} R^{30} e^{-R/4}\to0$ uniformly there.
+We will use the vector estimate of \eqref{eq:independentwell}
+in \cref{sec:starting} with an initial $x$ small enough to
+satisfy $N^{15}x^{1/4}\ll1$ even for the largest input lattice
+at the chosen computational accuracy.
+
+\section{The heat trace in a shrinking box}\label{sec:weak}
+
+For the rest of the proof of \cref{thm:path} the central question
+is how to compare partition functions at times $t$ and $2t$.
+One might try to expand the energy near its minimum as in
+\cref{sec:well}. Even small errors per link can add up to an
+arbitrarily large change of the partition function. We shall use
+the cancellation in \eqref{eq:cap} twice. The local integration
+of the physical field contributes a term proportional to the
+time. A second such term comes from the determinants in a Gaussian
+integration. We need the error left over after these cancellations
+to be small in absolute value in the logarithm.
+
+\subsection{Three traces on the same mesh}
+
+Work in inverse side-length units, so that a duration $t$ for
+$\LL_{x,0}$ corresponds to a circumference $xt$ for $H_{N,x}$.
+For the following limits $x\downarrow0$ and $R=\log(1/x)$.
+In the range left open by \eqref{eq:smallcount}, use the largest
+listed spacing $b\le x/R^2$. Then
+\begin{equation}\label{eq:count}
+ \begin{gathered}
+ N\ge m^2R^2,\qquad a=x/N,\qquad \frac{x}{mR^2}< b\le\frac{x}{R^2},\\
+ K=b/a,\qquad \sigma=c/N,\qquad \delta=K\sigma=cb/x .
+ \end{gathered}
+\end{equation}
+Indeed the first step has pitch less than $m^2$ and fits below
+the threshold. The last possible spacing is at least $x/64$.
+All subsequent ratios are $m$. Let $N_b$ be the spatial count
+at $b$. Since the actual intervals have lengths between $b$ and
+$(1+1/m)b$, we have
+\[
+             R^2/(1+1/m)\le N_b\le m R^2.
+\]
+Although spatial intervals may be unequal, the number of microscopic
+time intervals between successive observations is exactly $K$.
+
+Choose
+\[
+ t_*=40,\qquad \ell=32\left\lceil\frac{t_*}{32\delta}\right\rceil,
+ \qquad t=\ell\delta,\qquad n=k\ell,\quad k=1,2 .
+\]
+Then $40\le t<40+32\delta\le41$ and $96m\delta^2\le1$ for small
+enough $x$. The periods $x,x,xkt$ meet the shrinking-box conditions
+of \cref{sec:boxes} with $v_b=nN_b^2\le C_m R^6$. Write
+\begin{equation}\label{eq:sample}
+ Z_n(\alpha)=\Tr_{\phys}
+          (e^{-\delta\alpha P_N/x}e^{-\delta\LL_{x,0}})^n .
+\end{equation}
+In this notation the subscript specifies the number of observations
+and the mesh is $\delta$. By \eqref{eq:ring}, $Z_n(\alpha)$ is
+the integral of the product of the pin factors over the unnormalized
+histories with $nK$ microscopic steps. This follows by inserting
+the gauge projection and composing the heat kernels between
+observations. Let $I_{k,\alpha}$ be the part restricted to $\A_b^1$
+with the further condition $|Y_i-1|\le x^\eta$ on both windings at
+every observation.
+
+The comparison we need is
+\begin{equation}\label{eq:matching}
+ \begin{aligned}
+ \log Z_n(\alpha)&=kt A+\log Z_n^{\rm G}(\alpha)+o(1),\\
+ \log Z_n(\alpha)&\ge\log Z_n(0)-C_m R^7 .
+ \end{aligned}
+\end{equation}
+Here $Z_n^{\rm G}$ is the sampled oscillator trace defined in
+\eqref{eq:gaussian} below. The number $A$ may depend on $N,x$
+and on the mesh, but the same $A$ must work for
+\[
+       (k,\alpha)=(1,1),\quad(2,1),\quad(2,1/2).
+\]
+The last comparison will bound the expectation of the pin while
+we refine the mesh on the longer circle. The bounds in this section
+are uniform in \eqref{eq:count} and hold for $1/2\le\alpha\le1$.
+
+\subsection{Restricting the integral}
+
+Let $\mc U_b$ be the set of regular fields at the last level, and
+use $\Pi_b$ for product Haar probability on its $3v_b$ links.
+By \eqref{eq:density-main} the image of the unpinned measure
+restricted to regular histories through $b$ is
+\[
+ \one_{\mc U_b}\exp(C_k-S_{*,k})\,\dd\Pi_b,\qquad
+ C_k=xkt A_b=k C_1,\qquad |S_{*,k}-S_b|\le C_m v_b b^4
+                   \quad\text{on }\mc U_b .
+\]
+Here
+$S_{*,k}$ includes the actual logarithmic error. We take a Borel
+gauge-invariant version. Indeed the regular pushforward is invariant
+under all terminal gauges since they lift to microscopic gauges at
+the anchors, and the straight fallback is equivariant. First clamp
+a Borel density on the regular set to the displayed lower and upper
+bounds and set it to zero elsewhere. This changes it only on a null
+set. Average it over terminal gauges. By Fubini it represents
+the same measure, is invariant at every field, and lies between
+the same two positive pointwise bounds on $\mc U_b$ by invariance
+of $S_b$. Take its negative log after removing $C_k$ there, and set
+$S_{*,k}=0$ off $\mc U_b$. This choice avoids comparing different
+versions of a density on a tree section of zero product measure.
+
+With the forms of \cref{cor:cells}, applied to each of the
+three colors, \eqref{eq:floor} and \eqref{eq:quadratic-density}
+give
+\begin{align}
+ S_{*,k}&\ge-C v_b\quad\text{on }\mc U_b,\qquad
+ S_{*,k}\le C v_b\quad\text{on the link ball of radius }\pi x^2 ,
+ \label{eq:boxfloor}\\
+ \left|S_{*,k}-b^{-1}\sum_X F_{b,X}(\chi_X,\chi_X)\right|
+ &\le C v_b b^{47/100}\quad\text{on }\mc U_b .\label{eq:terminalquad}
+\end{align}
+The ball bound follows since $\pi x^2=o(\sqrt b)$. In
+particular the chordal box of radius $x^2$ lies in the ball
+at each link, and all such fields are regular.
+
+On the restricted histories the normalized averages up to $b$ are
+exactly the smoothed ones for $P_N$. Indeed every contributing word
+on each small stencil is within $C_m r^\eta$ of the straight word
+at spacing $r$ by filling, so the average is in the upper linear
+part of the denominator. Thus each observation uses only the
+remaining spatial plan $r_b$ starting at $b$. Its depth is
+$O_m(1+\log R)$ and every single step has bounded first three
+derivatives and bounded overlap, with the bound allowed to depend
+on $m$. The resulting derivatives of orders up to three cost
+$C_m R^{C_m}$ in the maximum norm by the chain rule. This also
+holds along straight angle segments in the small terminal chart.
+Hence on the link ball of radius $x^2$ the total sampled cost is
+$O(R^C x^3)$ and the periods pass the cuts. Integrating over this
+ball, whose Haar probability is at least $(c_1 x^6)^{3v_b}$, gives
+$I_{k,\alpha}\ge \exp(C_k-C R^7)$.
+
+The unpinned integral with regular histories is at most
+$\exp(C_k+C v_b)$ and is at least half the full unpinned integral
+by \eqref{eq:tails}. Thus $I_{k,\alpha}/Z_n(0)\ge e^{-C R^7}$. A failed period
+cut costs at least $2\alpha\delta x^{-\kappa}$ in the exponent of a
+nonnegative insertion. The unrestricted unpinned failure probability
+for any regularity test is at most $C R^6 e^{-c_2 b^{-\kappa}}$. Consequently
+\begin{equation}\label{eq:boxdiscard}
+ 0\le\frac{Z_n(\alpha)-I_{k,\alpha}}{I_{k,\alpha}}
+ \le e^{C R^7}\left(C R^6 e^{-c_2 b^{-\kappa}}+
+                         e^{-\delta x^{-\kappa}}\right)=o(1).
+\end{equation}
+The estimate uses only the cost of a single failed cut, independent
+of which cut failed. In particular it is a relative estimate even
+if the pinned trace is a very small fraction of the unpinned trace.
+
+\subsection{Exact Haar coordinates at the terminal scale}\label{sec:haar}
+On each slice use the spatial tree of \cref{sec:tree} with the
+horizontal row from the origin, omitting its wrap, and the upward
+vertical columns without their wraps. Its transport change of variables
+takes tree links to independent Haar gauges at the nonroot sites.
+Conditional on these, all other links still have product Haar law
+after tree fixing, by translations. Denote the temporal root links
+after this operation by $h_0,\ldots,h_{n-1}$. Set $g_0=1$ and
+$g_{j+1}=g_j h_j$ up to $j=n-2$. Conjugate slice $j$ by $g_j$
+and transform temporal links by left and right endpoint multiplication.
+Now the root links are $1$ except for the last, which is
+$\Omega=h_0\cdots h_{n-1}$. The change to $g_1,\ldots,g_{n-1},\Omega$
+is triangular for Haar, so $\Omega$ has precisely probability Haar
+measure. The integrand is independent of all removed gauges.
+
+Write $\tau j=j+1\bmod n$, $w_j=1$ for $j<n-1$ and
+$w_{n-1}=\Omega$. Conditional on the root variables the nontree
+spatial links and the nonroot temporal links after right multiplication
+by $w_j^{-1}$ are independent Haar variables before weighting.
+Use coordinates $z=(A_j,u_j)_{j<n}$ by writing the spatial links as
+$e(A_j)$ and the temporal links as $e(u_j)w_j$, setting $A_j=0$ on
+the tree and $u_j(o)=0$ at the origin. There are $N_b^2+1$ free
+spatial triples and $N_b^2-1$ temporal triples per slice, giving
+$6v_b$ real variables. Restrict each triple to the open ball
+of radius $2\pi$, discarding only a Haar-null antipode. Write
+$U_\Omega(z)$ for the reconstructed field and $\mc D_\Omega$ for
+the points in this product with $U_\Omega(z)\in\mc U_b$ passing the
+two cuts in every slice. Put
+\[
+ S_\Omega(z)=S_{*,k}(U_\Omega(z)),\quad
+ V_\alpha(z)=\frac{\alpha\delta}{x}\sum_j P_{r_b}(e(A_j)),\qquad
+ W(z)=-\sum_{a\ {\rm free\ triple}}\log\sinc^2(|a|/2).
+\]
+Here $P_{r_b}$ denotes the pin computed by the remaining
+spatial plan. By \eqref{eq:rho-angles} we have the exact identity
+\begin{equation}\label{eq:physical}
+ I_{k,\alpha}=e^{kP_*}\int_G\int_{\mc D_\Omega}
+     e^{-S_\Omega(z)-V_\alpha(z)-W(z)}\dd z\dd\Omega,\qquad
+ P_*=C_1-2\ell N_b^2\log(16\pi^2).
+\end{equation}
+In particular there is no factor for choosing a conjugacy class
+of $\Omega$. This also explains why dividing by the group volume
+an extra time at the temporal seam would change the gap argument.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Two inclusions]\label[lemma]{lem:domain}
+Uniformly in $\Omega$, with the maximum over free triples,
+\[
+ \{\|z\|_\infty\le x^{99/200}\}\subset\mc D_\Omega
+ \subset\{\|z\|_\infty\le d_0\},\qquad
+ d_0=4\pi N_b^4 x^\eta .
+\]
+\end{lemma}
+\begin{proof}
+For the first inclusion the plaquettes are products of at most four
+small rotations after transporting across the seam. Their distances
+are at most $4x^{99/200}=o(b^\eta)$. The remaining plan on a
+constant identity input gives identity periods. Its derivative bound
+gives a displacement at most $C R^C x^{99/200}=o(x^\eta)$.
+
+For the reverse inclusion we first estimate how much the two
+windings can have changed during the reductions beyond $b$.
+The remaining
+plan has only uniform steps. Set $\Delta=b^\eta$ and let $p$ be the
+product of their pitches so far, starting at $p=1$. At count $N_b/p$
+the plaquette bound is at most $p^3\Delta$. Indeed the one-step
+filling estimate in \cref{sec:well} changes a blocked link from
+the straight line by at most $C m^2p^3\Delta$ in round distance,
+and increases the curvature bound by at most $m^3$. The smallness
+needed for exact normalization holds since $N_b^3\Delta=o(1)$.
+Straight segments concatenate around the old winding. Hence one
+step changes it by at most
+\[
+ \frac{N_b}{pm}\,C m^2p^3\Delta=C N_b m p^2\Delta .
+\]
+Summing over the geometric list $p\le N_b/m$ costs at most
+$C_m N_b^3\Delta$. The winding cuts therefore bound both original
+root windings in round distance by $\pi x^\eta+C_m N_b^3\Delta$.
+A spatial tree path closed by an edge has length at most $4N_b+1$.
+Ordering its steps on the cover costs $O(N_b^2)$ plaquettes and
+leaves bounded powers of the two windings. Thus every spatial
+angle is at most $C_m N_b^3 x^\eta\le4\pi N_b^4x^\eta$ eventually.
+Along each tree edge both spatial transports are one, so the mixed
+plaquette bounds propagate the temporal root value in round
+distance by at most $2N_b\Delta$ along the entire tree path. The
+principal chart identifies these distances with angle norms.
+\end{proof}
+
+\subsection{Unwrapping the seam and the word estimate}\label{sec:words}
+Put $O=\Ad\Omega$ on the imaginary quaternions, extending by the
+identity on real scalars. Extend $Z=(A,u)$ periodically in space and
+by $Z_{j+qn}=O^q Z_j$ in time. Indeed the change of frame by
+$\Omega^q$ on layer $j+qn$, $0\le j<n$, removes $w$ from the
+last edge of each period. It changes all angles in that period by
+$O^q$. For reversed edges in this frame use the negative of the
+forward angle. A rooted loop of \cref{sec:fiber} is closed on the cover itself,
+so its product in this frame at a root in the original period is
+the actual group product there. This applies even to a loop passing
+through many translates of that period.
+
+Let $\pi_X$ be the linear tree projection of \cref{sec:fiber} on the cover. Define
+\begin{align}
+ F_\Omega(z)&=b^{-1}\sum_{X\bmod\Lambda} F_{b,X}(Z,Z)
+   =b^{-1}\sum_{X\bmod\Lambda}F_{b,X}(\pi_X Z,\pi_X Z),\label{eq:linear}\\
+ Q_{\Omega,\alpha}(z)&=F_\Omega(z)+
+         \frac{\alpha\delta}{2x}\sum_{j=0}^{n-1}|B_b A_j|^2,\label{eq:q}\\
+ J_b(\Omega,\alpha)&=\int_{\R^{6v_b}}e^{-Q_{\Omega,\alpha}(z)}\dd z .
+ \label{eq:jb}
+\end{align}
+Here $\Lambda$ denotes the periods, and $B_b$ is the linear period map
+of $r_b$. The second equality of \eqref{eq:linear} uses that the
+difference from $\pi_X$ is a gradient of at most polynomial growth,
+annihilated by the absolutely summable cell form by \cref{cor:cells}.
+All terms on the right converge absolutely. In particular the
+field in this formula is extended with the twist \emph{before}
+applying the form.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Uniform quadratic approximation]\label[lemma]{lem:half}
+Write $O_j=\Ad w_j$ and $d_{\rm v}$ for the forward spatial
+gradient on vertex triples. On the whole coordinate space,
+\begin{equation}\label{eq:maxwell}
+ \sum_j\big(\|\curl_s A_j\|^2+
+   \|A_j+d_{\rm v}u_j-O_j A_{\tau j}\|^2\big)\le C b F_\Omega(z).
+\end{equation}
+Here $\curl_s$ is the unscaled spatial curl on the terminal
+lattice. Uniformly on $\mc D_\Omega$ we have
+\begin{equation}\label{eq:boxapprox}
+           S_\Omega(z)+V_\alpha(z)+W(z)
+                =Q_{\Omega,\alpha}(z)+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:celltrace} to the bounded lifted field.
+Summing over one period costs bounded multiplicity even at the
+seam, since a common color rotation preserves each cell value.
+The spatial and mixed faces give exactly the two squared norms in
+\eqref{eq:maxwell}, up to the choice of orientation.
+
+Consider one rooted loop from the definition of $\chi_X$, and
+let $h$ be its length. In the frame on the cover the signed
+angle at every occurrence has norm at most $d_0$. If $h d_0$ is
+small, expansion of the exponentials followed by the logarithm
+shows that the angle of the loop differs from the sum of the
+signed angles by $O((h d_0)^2)$. The bound follows, for example,
+by majorizing all terms of degree at least two by the exponential
+series with argument $h d_0$. If $h d_0$ exceeds a fixed small
+constant, use the uniform bound on the cutoff logarithm and the
+triangle inequality on the sum. In both cases the two quantities
+are $O(h d_0)$ and their difference is $O((h d_0)^2)$.
+The sum is the corresponding entry of $\pi_X Z$.
+
+In a bilinear term with two loop lengths bounded by $h$ the
+replacement therefore costs at most $C(h d_0)^3$ times the
+coefficient norm. Loop lengths grow at most linearly in the
+largest slot distance. The exponential sum in \eqref{eq:cellnorm}
+absorbs this third power. Equations \eqref{eq:terminalquad} and
+\eqref{eq:linear} now give
+\[
+ |S_\Omega-F_\Omega|
+ \le C_m v_b(b^{47/100}+d_0^3/b)
+ \le C_m(R^6+R^{32})x^{47/100}=o(1).
+\]
+Notice that this bound includes loops visiting arbitrarily many
+images of a time slice.
+
+The pin has zero constant and linear terms. Its quadratic term
+on a retained plane is $|B_b A_j|^2/2$. The derivative bounds on
+the remaining plan and Taylor's formula bound the sum of the
+remainders by $C_m n\delta R^{C_m}d_0^3/x=o(1)$, since
+$3\eta-1=47/100$. Finally, $0\le W\le C v_b d_0^2=o(1)$ by the
+small-angle expansion of $\sinc$. This proves \eqref{eq:boxapprox}.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\begin{proposition}[Relative comparison on the terminal space]\label[proposition]{prop:relative}
+Uniformly in the stated parameters,
+\begin{equation}\label{eq:relative}
+ I_{k,\alpha}=e^{kP_*}\left(\int_G J_b(\Omega,\alpha)\dd\Omega\right)
+                    \exp(o(1)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+It remains to check that extending the Gaussian integral to the
+whole space is harmless. We will show
+\[
+ \|z\|_2^2\le C_m N_b^6\sum_j\left(\|\curl_s A_j\|^2+
+ \|A_j+d_{\rm v}u_j-O_j A_{\tau j}\|^2+|B_b A_j|^2\right).
+\]
+Let $Y$ be the orthogonal
+projection of $A_j$ off the spatial gradients, and write
+$Y=z_c/N_b+Y_f$ with $Y_f$ of mean zero. Use the Fourier estimate
+and \cref{lem:winding} at count $N_b=32m^h$ with the remaining $h$
+uniform steps. They give
+\[
+ \|Y_f\|\le (N_b/4)\|\curl_s A_j\|,\qquad
+ |z_c|\le |B_b A_j|+\sqrt{32m}\,\|Y_f\| .
+\]
+To recover $A_j$ from $Y$ take the signed sums along the tree
+loops, since they annihilate the removed gradient. Each row has
+at most $4N_b+1$ occurrences and there are $3(N_b^2+1)$ free rows.
+The operator norm is at most $C N_b^2$ by Cauchy--Schwarz, giving
+\[
+ \|A_j\|^2\le C_m\big(N_b^4|B_b A_j|^2+N_b^6\|\curl_s A_j\|^2\big).
+\]
+On spatial tree edges $A_j$ and $A_{\tau j}$ vanish, so the
+mixed curl there is exactly the spatial difference $d_{\rm v}u_j$
+of the temporal link angles. Sum along at most $2N_b$ tree edges from the zero
+root and then over $N_b^2$ sites to obtain
+$\|u_j\|^2\le 2N_b^3\|A_j+d_{\rm v}u_j-O_j A_{\tau j}\|^2$.
+
+With \eqref{eq:maxwell}, $\delta\ge c/(mR^2)$ and $\alpha\ge1/2$,
+the displayed bound gives $\|z\|_2^2\le C x R^{14} Q_{\Omega,\alpha}$.
+Thus the Gaussian is positive definite, has covariance at most
+$C x R^{14}I$, and lies outside the inner ball of \cref{lem:domain}
+with probability at most
+$C v_b\exp[-c_3 x^{-1/100}/R^{14}]=o(1)$ by the scalar normal
+tail on the $6v_b$ coordinates. The Gibbs integrals are therefore
+compared multiplicatively at every $\Omega$. The quadratic coefficients
+vary continuously with $\Omega$ by uniform absolute summability of
+the weighted words, so the positive finite Gaussian integral is a
+measurable function of $\Omega$ (indeed continuous). Integrate the
+uniform bounds and use \eqref{eq:physical}.
+\end{proof}
+
+\section{The Gaussian identity at a fixed temporal closure}\label{sec:layers}
+The small fluctuations have left us with a finite Gaussian integral
+$J_b(\Omega,\alpha)$ for each $\Omega$. Why not simply diagonalize
+its quadratic form? The field at spacing $b$ has lost all modes
+that average to zero. Their determinants enter the trace ratio.
+It is easier to start with the microscopic Gaussian and integrate
+these modes out, keeping track of the volume at each step.
+
+There is one subtlety concerning the temporal boundary. Even in
+a very small box the closing gauge transformation $\Omega$ need
+not be close to one. Its adjoint action $O$ always has a fixed
+axis. We will do the calculation at fixed $\Omega$, without
+inverting $1-O$ or choosing an axis.
+
+\subsection{Quotient coordinates and internal gradients}
+For each listed spacing $r\le b$, let $N_r$ denote the spatial
+count and let $n_r=n b/r$ be the number of time steps. Write
+$v_r=n_r N_r^2$ and $\Lambda_r$ for the periods. In this section
+all link variables are \emph{angles}. Boundary conditions are
+ordinary in space, twisted by $O$ in time on every edge type.
+Put $O_j=I$ except on the last step, where $O_j=O$, at each scale.
+Let $\mc V_r$ be the real vector space of all such links. On it
+consider the positive semidefinite action
+\[
+ \mc E_r(Z)=r^{-1}\sum_{X\bmod\Lambda_r} F_{r,X}(Z,Z).
+\]
+At the observation times add $\alpha\delta/(2x)$ times the sum of
+squared linear periods obtained by the remaining spatial reductions
+from that scale. Write $\mc B_r$ for this addition, so
+$\mc E_b+\mc B_b=Q_{\Omega,\alpha}$ on the terminal tree section.
+
+The redundant parameters at level $r$ act by
+\begin{equation}\label{eq:red}
+ (\phi_j(v),s_j),\qquad \phi_j(o)=0,\qquad
+ (A_j,u_j)\longmapsto
+ (A_j+d_{\rm v}\phi_j,\ u_j+O_j\phi_{\tau j}-\phi_j+s_j).
+\end{equation}
+Here $s_j$ is one color triple constant in space and $\tau$ is
+successor at that scale. This action is free, since the spatial
+differences first determine $\phi$ and the temporal root then
+determines $s$. Each $F_{r,X}$ annihilates the added field. Indeed
+on the cover the constant temporal additions are gradients of the
+partial sums of the extended $s_j$, of at most linear growth, and
+\cref{cor:cells} applies. The pin annihilates spatial gradients.
+Use product coordinate volume on parameters and the spatial tree
+and root-zero section $\mc Z_r$ as at the terminal scale. Ordinary
+Lebesgue measure on $\mc V_r$ is the product of these two volumes.
+In the reserved rows of the map from parameters and section to
+$\mc V_r$, tree differences of based potentials have determinant
+of magnitude one by ordering from the root, and root temporal
+entries are the $s_j$. All other entries have identity derivative
+in the section.
+
+For a step $r\to r'=dr$ let $Q_r$ be the differential of the
+\emph{full} exact blocking at identity, using the above parallel
+frames. It is the average of the signed angle sums of the entire
+paths including connectors. On the redundant parameters it sends
+$\phi$ to its anchor values and the temporal constants to the sum
+over each successive interval of $d$ fine steps. The first statement
+is path telescoping. For the second, all temporal edges in a
+coarse interval lie in one period with their initial vertices
+in the chosen frame, even in the interval ending at the seam.
+Thus $Q_r$ maps the redundant directions onto the coarse ones.
+Since the pin uses no time offsets and its linear periods kill
+spatial gradients, one has exactly
+\begin{equation}\label{eq:pinpush}
+                  \mc B_r=\mc B_{r'}\circ Q_r .
+\end{equation}
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Volume of the lost parameters]\label[lemma]{lem:lost}
+In the kernel of this map of parameters the shifts
+\eqref{eq:red} are precisely the gradients of fine vertex fields
+zero on all coarse anchors. Furthermore fine parameter volume
+factors into ordinary volume on those internal vertex values and
+coarse parameter volume.
+\end{lemma}
+\begin{proof}
+On an interval starting at $j_0$, replace its $d$ temporal constants
+by their total and the $d-1$ partial sums $p_h=\sum_{i=0}^{h-1}
+s_{j_0+i}$, $1\le h<d$. The absolute determinant is one.
+Use $p_0=0$ and keep as the coarse based potentials the values
+of $\phi_{j_0}$ on the anchors. For the kernel put
+\[
+ \psi_{j_0+h}(v)=\phi_{j_0+h}(v)+p_h,\qquad 0\le h<d .
+\]
+Then $\psi$ is zero at the retained vertices and its gradient gives
+exactly the shifts since $p_d=0$ in the kernel. In the seam step
+the endpoint value is $O\phi_0$, with no twisted partial sum to
+add. Conversely read off $p_h$ at the root, take differences with
+endpoints zero, and subtract these root values to recover $\phi$.
+The change from nonroot values to their sums with the root value
+is triangular of determinant one, also on the intermediate slices.
+On retained slices the unkept values are simply free.
+
+For the full splitting choose a linear section of coarse parameters
+by extending coarse based values constantly over each half-open cell
+and putting the temporal total on the final step of each interval.
+Subtract this section first. The preceding kernel coordinates are
+then changed only by translations depending on the coarse variables.
+This proves the volume assertion.
+\end{proof}
+
+\subsection{The quotient Jacobian}
+Use the reserved black stars and the forest of \cref{sec:fiber},
+with one fixed
+parity on the time cover. Let $y$ denote the free off-forest,
+unreserved coordinates after subtracting the forest-fixed linear
+reference of the output. The reference before forest fixing places
+the output angle on crossings between adjacent half-open cells and
+zero elsewhere. If a field changes by \eqref{eq:red}, its change
+minus the change of this reference is an internal gradient.
+For the spatial part of the parameter section in \cref{lem:lost}
+the gradient is supported on crossings and is precisely the reference
+of the coarse gradient. For the temporal part its last-step placement
+is the reference of the coarse constants. The rest is in the kernel.
+Thus the free $y$ are well defined on the quotient.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Jacobian on the actual quotient]\label[lemma]{lem:jac}
+The map from $\mc Z_r$ to $\mc Z_{r'}\times\R^{6(v_r-v_{r'})}$
+given by the coarse section representative of $Q_r Z$ and $y$
+is a linear isomorphism. In volume integrals,
+\begin{equation}\label{eq:jac}
+ \dd Z_{\mc Z_r}
+       = d^{24v_{r'}/2}\dd Z_{\mc Z_{r'}}\dd y .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the full space first separate internal gradients by the forest.
+Tree differences have determinant of magnitude one in the internal
+parameters and the remaining entries have identity derivatives.
+When a lifted path crosses a seam, use a frame based at its anchor.
+All individual frame changes are orthogonal. Alternatively, a
+tree ordered from its root has one diagonal orthogonal block per
+new vertex, so no seam changes the absolute determinant.
+
+With forest fixed, solve the reserved links from the coarse outputs
+holding the actual other links fixed. The stars are disjoint and
+the determinant of each six by six map in one real color is
+$d^{-8}$, by \eqref{eq:star}.
+Indeed the two spatial differences have eigenvalues $1/d$, the
+two spatial sums have eigenvalues $1,d^{-2}$, and the remaining
+two diagonal entries are $d^{-2}$. This computation is in the
+local frame at the black vertex. A consistent lift of its bounded
+stencil exists even when an edge crosses the seam. Therefore there
+are $v_{r'}/2$ identical absolute determinants $d^{-24}$. Subtract
+the reference at fixed output, a shear. The free dimension is
+$3(3v_r-(v_r-v_{r'})-3v_{r'})=6(v_r-v_{r'})$.
+
+Finally split the output into coarse parameters and section. The
+map just computed on the full space, in fine parameter and section
+coordinates, has zero block from fine parameters to $(\mc Z_{r'},y)$.
+Its block from the fine parameters to the coarse parameters and
+the internal forest variables has determinant of magnitude one
+by \cref{lem:lost} and the forest ordering. In coordinates of that
+lemma the block fixes coarse parameters and adds to the internal
+variables a linear function of coarse ones, up to the sign convention
+for removing a tree potential. The complementary diagonal block
+therefore has the full absolute determinant $d^{-24v_{r'}/2}$. This
+proves bijectivity and \eqref{eq:jac} by finite-dimensional determinants,
+without cancelling infinite volumes of noncompact fibers.
+\end{proof}
+
+\subsection{An exact stationary identity and its time-cover Hessian}
+In this subsection $B$ denotes a coarse link field. Write
+$Z=L B+U y$ in forest gauge for the inverse
+chart at fixed full output $B$. Here $L,U$ stand for the two
+finite-range linear maps at this step. They can be formed on the
+cover first, since they use only the fixed forest, the star inverse,
+and the reference. On one real color let $H$ be the Hessian in
+$y$ of $r\mc E_r(LB+Uy)$. It is independent of $B$. Take the
+spatial quotient by summing the spatial images, leaving time on
+$\Z$. The entries are translation covariant by \emph{two} parent
+layers because of the star parity. Group a pair of successive
+parent layers into one time cell. There are
+\begin{equation}\label{eq:layersizes}
+ T_r=\frac{\ell b}{2r'},\qquad
+ D_r=4(dN_r^2-N_{r'}^2)
+\end{equation}
+cells on the short circle and free entries per cell per color,
+respectively. The count uses two parent layers, $2d$ child
+layers and $2(v_r-v_{r'})$ variables per color in the full period.
+In particular $3 k T_r D_r=6(v_r-v_{r'})$.
+
+Write $H(p)$ for the real $D_r$-square block from column time $s+p$
+to row time $s$. We suppress $r$ when no confusion results. The
+following constants can all be fixed before selecting $x,N,k$.
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Uniform symbol and the twisted minimum]\label[lemma]{lem:hessian}
+For some $\lambda,M,h_-,h_+>0$,
+\begin{align}
+ H(-p)&=H(p)^{\mathsf T},\qquad
+ \sup_a\sum_{b',p}e^{\lambda |p|}|H(p)_{a b'}|\le M,
+       \label{eq:hrow}\\
+ h_- I&\le \widehat H(\theta):=\sum_{p\in\Z} e^{\ii p\theta} H(p)
+          \le h_+ I \qquad(\theta\in\R).\label{eq:hspec}
+\end{align}
+On $T=k T_r$ cells the three-color Hessian is
+\begin{equation}\label{eq:image}
+ H_T^O[(a,s),(b',s')]=
+     \sum_{q\in\Z} H(s'-s+qT)_{a b'} O^q .
+\end{equation}
+It satisfies the same positive spectral bounds. For each fixed
+coarse $B$ the minimum of $\mc E_r$ in the chart is exactly
+$\mc E_{r'}(B)$, including the individual half-open cell assignments
+after grouping.
+\end{lemma}
+\begin{proof}
+The one-color Hessian is $U^{\mathsf T}$ times the Hessian of
+the sum of the child forms times $U$. On the spatial and temporal
+cover, the exponential row bound follows from \eqref{eq:cellnorm}.
+Indeed, for an observed child edge sum over the possible roots
+of a slot containing it. A root at distance $D$ costs $C e^{-\gamma D}$
+before weakening the exponent, with a polynomial number of roots per
+shell. Keep a smaller exponent on the separation of the two slots
+by the triangle inequality. Multiplication by $U,U^{\mathsf T}$
+has bounded range and bounded absolute row and column sums with
+constants depending only on $m,c$. Spatial periodization preserves
+this bound, and grouping time in pairs gives \eqref{eq:hrow}.
+Symmetry follows from polarization. For finite spatial quotients
+and arbitrary finitely supported free fields on the time cover
+we have the lower bound
+\[
+ \|y\|_2^2\le C_m\sum_P |(\curl Uy)_P|^2
+         \le C'_m \ip{y}{H y}.
+\]
+The first inequality is the zero-output loop filling of \cref{sec:local},
+which uses the actual reserved-star constraints. For the second
+one sum \eqref{eq:celltrace} over space modulo the periods
+and over time. All sums converge, either by the row bounds or by
+finite supports and positivity. The estimate applies to complex
+vectors by taking real and imaginary parts. The upper bound is
+Schur's estimate from \eqref{eq:hrow}. Test both bounds on
+$y_s=e^{\ii s\theta}w$ for $-j\le s\le j$, zero elsewhere, and
+divide by $2j+1$. The term of displacement $p$ has the additional
+factor $(1-|p|/(2j+1))_+$, so dominated convergence proves
+\eqref{eq:hspec} for every real $\theta$.
+
+For a field with $y_{s+T}=O y_s$ the row action is \eqref{eq:image}
+by substitution. It really is the Hessian of the sum of assigned
+terms over one period. To differentiate such a sum at a fixed slot,
+translate each occurrence of that slot to its chosen lift, moving
+the root as well. The derivative of a translated input brings the
+transpose of its rotation, exactly cancelled by expressing the
+gradient in the translated frame. The other slot is then summed
+over all its images. Absolute summability justifies regrouping.
+In particular the index $q$ in \eqref{eq:image} carries $O^q$,
+since the image at $s'+qT$ has that rotation. Diagonalize $O$ over $\C$.
+For an eigenvalue $e^{\ii\theta_0}$ use the $T$ waves at frequencies
+$(2\pi j+\theta_0)/T$, $0\le j<T$. They form an orthogonal basis
+in that channel and their matrices are $\widehat H$ at these
+frequencies, proving the bounds on the circle.
+
+We detail why minimization on this quotient introduces no error.
+On the full cover the free Hessian has the same gap on $\ell^2$
+and the same exponential bound, by the preceding proof without
+periodization. Its inverse has exponentially summable rows and
+columns by conjugation with truncated exponential weights. For clarity, the change in operator norm is $O(\beta)$
+for weight $\exp(\beta\min(\dist(\cdot,i),D))$ by Schur's test.
+Choose $\beta$ with this error below $h_-/2$, apply the inverse
+series, then send $D$ to infinity. Summing the resulting pointwise
+exponential estimate at a smaller exponent uses only polynomial
+growth of grid balls. Thus the stationary map
+\[
+ y_*(B)=-H^{-1}U^{\mathsf T}\big(\nabla^2(r\mc E_r)\big)L B
+\]
+is a local summable matrix on bounded lifted inputs, interpreting
+the full-cover expression by its rows. It commutes with color
+rotations and period translations. Acting on the twisted extension
+it solves the actual finite equations by the same regrouping as
+above. The gap proves that it gives the unique minimum in the chart.
+
+For this map the grouped child value equals the assigned coarse
+value at each root on periodically repeated data by \eqref{eq:group}. The forest and the use of the full paths only
+change the gauge representative of that minimum. For arbitrary
+bounded data on the cover choose larger and larger periodic repetitions
+of boxes of the data, with periods multiple of the pattern and the
+star parity. At each fixed slot their stationary fields converge
+by the row estimate and have one common supremum bound. At a fixed
+root the cell values converge by the absolute coefficient bound.
+This proves the rooted identity on all bounded inputs, in particular
+on the twisted extension. The change of prefactor is already
+included in $\mc E_r,\mc E_{r'}$. Summing the identity over the
+coarse period proves the last assertion.
+\end{proof}
+
+\subsection{The determinants of the eliminated modes}
+Let $J_r$ be the integral of $\exp(-\mc E_r-\mc B_r)$ in the section
+$\mc Z_r$, with $k,\Omega,\alpha$ suppressed. At $b$ it is
+\eqref{eq:jb}. Apply \cref{lem:jac,lem:hessian} and
+\eqref{eq:pinpush}. Translating the free coordinates by $y_*(B)$
+does not change their measure. The remaining exponent in them is
+$-\ip{y}{H_{kT_r}^O y}/(2r)$. Thus
+\begin{align}
+ J_r&=\mathcal G_r(k,O)J_{r'},\nonumber\\
+ \mathcal G_r(k,O)
+ &=\big(d^{24 N_{r'}^2}\big)^{kT_r}
+   \frac{(2\pi r)^{3 k T_r D_r/2}}{\sqrt{\det H_{kT_r}^O}} .
+ \label{eq:factor}
+\end{align}
+There are $N_{r'}^2$ black stars per two-layer cell. The identity
+also proves integrability back to the microscopic lattice.
+All factors are independent of the insertion strength.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[One slope for the two lengths]\label[lemma]{lem:slope}
+There exists $z_*$ depending on the list, $x,N$ and the short
+length, independent of $k,\Omega,\alpha$, such that
+\begin{equation}\label{eq:slope}
+ \left|\log\prod_{r<b}\mathcal G_r(k,O)-k z_*\right|\le C x.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is a direct determinant proof. For a fixed step
+$\widehat H(\theta)$ is analytic in a strip by \eqref{eq:hrow}.
+In a smaller strip its norm difference from the value on the real
+axis is at most $C|\Im\theta|$ by the same bound on rows and
+columns. The symbol $U=I-\widehat H/h_+$ has norm at most
+$1-h_-/(2h_+)$ there by \eqref{eq:hspec}. Thus
+\[
+ f(\theta)=D_r\log h_+-\sum_{j\ge1}\frac{\Tr U(\theta)^j}{j}
+\]
+is analytic, $2\pi$-periodic and bounded by $C D_r$. It equals
+$\log\det\widehat H$ on the real axis. Its Fourier coefficients are
+bounded by $C D_r e^{-\beta |j|}$ by shifting the integration line
+a fixed distance inside the strip. Averaging at the $T$ frequencies
+in one color channel retains the constant coefficient and multiples
+of $T$ with unit phases. By \eqref{eq:image}
+\[
+ |\log\det H_T^O-3T f_0|\le C T D_r e^{-\beta T},\qquad
+ f_0=(2\pi)^{-1}\int_0^{2\pi} f(\theta)\dd\theta.
+\]
+Use $3T f_0$ in \eqref{eq:factor} and sum the resulting logs for
+$k=1$ to define $z_*$. The factors containing $\log r$ are exactly proportional to
+$k$. They require no uniform bound on $|\log r|$.
+
+Number steps backwards, $i=0$ for the step ending at $b$.
+Then $b/r'\ge m^i$ and
+\[
+ T_r\ge \frac{t_*}{2c}R^2 m^i\ge R^2+i,\qquad
+ 3T_r D_r\le C_m T_r^3 .
+\]
+Indeed $N_r\le x/r=d x/r'$ and $T_r=t x/(2c r')$.
+The sum of the errors at $k=1,2$ is at most
+$C\sum_{i\ge0}\exp[-\beta(R^2+i)/2]=O(x)$, since $R=\log(1/x)$.
+No bound on the number of microscopic reductions is used.
+\end{proof}
+
+\subsection{The microscopic integral at fixed closure}\label{sec:micro}
+
+We can now identify the Gaussian on the finest lattice. Use the
+transverse space $\mc S$, projector $P$, dimensions $s,\nu$, map
+$B$ of linear periods and frequencies $\omega_i$ of $W_0$ from
+\cref{sec:linearperiod}. For $v>0$ define
+\[
+ C_v=\prod_{i=1}^s
+   \left(\frac{\omega_i}{2\pi\sinh(v\omega_i)}\right)^{1/2},
+ \qquad
+ L_v(y,y')=\sum_i
+  \frac{\omega_i\{\cosh(v\omega_i)(y_i^2+(y_i')^2)-2y_i y_i'\}}
+       {2\sinh(v\omega_i)} .
+\]
+The ratios $\omega_i/\sinh(v\omega_i)$ are $1/v$ at zero. The
+kernel $K_v=C_v e^{-L_v}$ is the free oscillator transfer on
+$\mc S$, with the particle kernel in each zero mode. The desired
+amplitude and sampled Gaussian trace are
+\begin{align}
+ \mathcal A_n(\Omega,\alpha)&=
+ \int_{\mc S^n}\prod_{j=0}^{n-1}
+ \left[e^{-\alpha\delta |B y_j|^2/2}
+       K_\delta(y_j,y_{j+1})\dd y_j\right],
+       \quad y_n=O y_0,\label{eq:amplitude}\\
+ Z_n^{\rm G}(\alpha)&=\int_G\mathcal A_n(\Omega,\alpha)\dd\Omega .
+ \label{eq:gaussian}
+\end{align}
+The closure acts in the chosen basis of $\mc S$. Invariance of
+$|By|^2$ allows the pin to be split equally between the two
+adjacent intervals also at $j=0$. In particular these
+integrals depend on the actual microscopic frequencies. They will
+enter our comparison before any limit in the mesh is taken.
+
+We explain the normalization of the transfer kernel. In a single
+mode of frequency $\omega>0$ the diagonal and off-diagonal
+coefficients of the quadratic exponent are
+$a_v=\omega\coth(v\omega)$ and $b_v=\omega/\sinh(v\omega)$,
+so the exponent is
+$\tfrac12(a_v y^2+a_v y'^2-2b_v yy')$. Integrating a shared
+endpoint between intervals $v$ and $w$ gives the new coefficients
+\[
+ a_v-\frac{b_v^2}{a_v+a_w}
+    =a_w-\frac{b_w^2}{a_v+a_w}=a_{v+w},
+ \qquad \frac{b_v b_w}{a_v+a_w}=b_{v+w}.
+\]
+The same denominator gives the factor
+$\sqrt{b_{v+w}/(2\pi)}$ in the integral. The limits at $\omega=0$
+are ordinary free propagation, with $a_v=b_v=1/v$.
+Thus $K_v K_w=K_{v+w}$, including in the six flat directions.
+
+\Needspace{3.5\baselineskip}
+\begin{proposition}[Exact fixed-closure identity]\label[proposition]{prop:fixed}
+Define
+\[
+ c_a=(2\pi ca)^{\nu/2}\,x^{s/2}/C_\sigma,
+ \qquad M_*=-\ell K\log c_a .
+\]
+For every $\Omega$,
+\begin{equation}\label{eq:fixed}
+ \mathcal A_n(\Omega,\alpha)=
+ e^{k M_*}\left(\prod_{r<b}\mathcal G_r(k,O)\right)
+ J_b(\Omega,\alpha).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At the microscopic scale use variables $A_j=T_0 z_j$ and
+$u_j(o)=0$ in the quotient. Put $A_j=Y_j+D_o\phi_j$ with
+$Y_j=P A_j$. The square matrix $[T_0,D_o]$ has absolute determinant
+one by elimination on the spatial tree. In orthonormal coordinates
+on $\mc S\oplus\operatorname{ran}D_o$ it is block triangular, with
+lower right block of absolute determinant
+$\Delta_o=\sqrt{\det D_o^{\mathsf T}D_o}$. Therefore
+\[
+ |\det(P T_0)|=\Delta_o^{-1},\qquad
+ \dd z_j=\Delta_o\,\dd Y_j .
+\]
+Use \eqref{eq:red} to remove the $D_o\phi_j$, translating the
+temporal variables to $\tilde u_j=u_j-O_j\phi_{\tau j}+\phi_j$.
+The root stays zero and the triangular translation costs one.
+The pin is unchanged. At microscopic times the spatial part of
+$Q_r$ is exactly the full spatial linear blocking on that time
+slice, so its composition with the remaining periods is $B$.
+
+In physical time the dimensionful one-interval minimum in $\mc E_a$
+is the minimum of
+\begin{equation}\label{eq:microaction}
+ \frac12\int_0^{ca}
+ \left(\left|\dot Y-D_o\tilde u_j/(ca)\right|^2+
+                            a^{-2}|d_s Y|^2\right)\dd\tau
+\end{equation}
+from $Y_j$ to $O_jY_{\tau j}$. This follows from the microscopic
+quadratic assignment in \cref{sec:base}, with the integrated temporal angle
+redistributed at constant speed. Both endpoints are transverse.
+The gradient path component has zero endpoints, hence zero integrated
+cross term against the constant $D_o\tilde u_j/(ca)$. Its minimum
+is attained at zero. The longitudinal cost is
+$|D_o\tilde u_j|^2/(2ca)$ and integration contributes
+$(2\pi ca)^{\nu/2}/\Delta_o$. In particular the tree determinant
+cancels \emph{on every slice}, uniformly in the closure.
+
+Set $\tau=xv$, $Y=\sqrt x\, y$. The transverse integral becomes
+$\tfrac12\int_0^\sigma (|y'|^2+|W_0 y|^2)\dd v$, whose minimum
+is $L_\sigma$ by solving $y_i''=\omega_i^2 y_i$ and evaluating
+the endpoint term. At $\omega_i=0$ use the straight segment.
+The volume contributes $x^{s/2}$ and writing $e^{-L_\sigma}$
+as $K_\sigma/C_\sigma$ gives the remaining factors of $c_a$.
+On retained planes $\alpha\delta|B Y_j|^2/(2x)$ becomes the
+pin of \eqref{eq:amplitude}. Composing the $K$ consecutive
+kernels in each interval gives $K_\delta$, by completing the
+square for each mode, including convolution of ordinary Gaussians
+when $\omega_i=0$. This calculation
+uses only nonnegative kernels. Thus $J_a=c_a^{nK}\mathcal A_n$.
+Combine this equality with \eqref{eq:factor} at every step.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\begin{corollary}[Common normalization of the three traces]\label[corollary]{cor:match}
+Equation \eqref{eq:matching} holds with $A=(P_*-M_*-z_*)/t$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:slope} and \eqref{eq:fixed} we may write
+\[
+ J_b(\Omega,\alpha)
+   =e^{-k(M_*+z_*)+O(x)}\mathcal A_n(\Omega,\alpha),
+\]
+with an error uniform in the closure. All the factors are
+positive, so the two bounds may be integrated against Haar
+probability. Now \eqref{eq:relative} and \eqref{eq:boxdiscard}
+give the first line of \eqref{eq:matching}. The second was proved
+when we bounded the cost of restricting the integral. The
+coefficient $A$ is independent of $\alpha$ and $k$, even though
+each of its three terms can depend strongly on the microscopic
+spacing.
+\end{proof}
+
+\section{From three sampled traces to the gap}\label{sec:shrink}
+
+We have reduced the interacting problem to a sampled Gaussian
+with $3(N^2+1)$ degrees of freedom on a spatial slice. It is
+tempting to let the sampling interval $\delta$ tend to zero
+at once. But $\delta$ times the largest frequency need not be
+small. Instead we shall compute the sampled frequencies. The
+corresponding ground energy may be large, but it is the same
+at both time lengths.
+
+\subsection{The frequencies seen at the observation times}
+
+Use the notation of \cref{sec:linearperiod,sec:micro}. The
+frequencies of $W_0$ are $\omega_i$, including six zeros.
+We write $\alpha$ for the strength of the insertions.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Two uniform sampled bounds]\label[lemma]{lem:mesh}
+Put
+\[
+ D_\delta^2=\frac{\sinh(\delta W_0)}{W_0},\qquad
+ A_\delta=\cosh(\delta W_0)+
+          \tfrac{\alpha\delta}{2}D_\delta B^*B D_\delta ,
+ \qquad
+ \lambda_i=\delta^{-1}\operatorname{arcosh} a_i ,
+\]
+where $D_\delta$ is the positive square root, $D_\delta^2=\delta I$
+on the kernel, and $a_i$ are the eigenvalues of $A_\delta$.
+Write $E_\delta(\alpha)=\tfrac12\sum_i\lambda_i$ and
+$e_f=\tfrac12\Tr W_0$. For $0<\delta\le1$ and $1/2\le\alpha\le1$
+there exist constants $\gamma>0,C$ depending only on $m$ such that
+\[
+ \min_i\lambda_i\ge\gamma,\qquad
+ e_f\le E_\delta(\alpha)\le e_f+C .
+\]
+If $96m\delta^2\le1$ we can take $\gamma=2/5$. In that case
+for $n\delta\ge t_*=40$ one has
+\begin{equation}\label{eq:meshlog}
+ |\log Z_n^{\rm G}(\alpha)+n\delta E_\delta(\alpha)|
+ \le \log(11/10).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First observe that
+\[
+ A_\delta-I=\tfrac\delta2 D_\delta
+    \left(\tfrac{2W_0}{\delta}\tanh(\delta W_0/2)
+                     +\alpha B^*B\right)D_\delta .
+\]
+On a positive frequency $\omega\ge4$ the first operator in
+parentheses is at least $8\tanh(2)$ since $\tanh(v)/v$ decreases
+for $v>0$. For $Y=z/N+Y_f$ in the orthogonal splitting one has
+$|z|\le |B Y|+\|B\|\|Y_f\|$. Consequently the parentheses dominate
+$c_m I$ and $D_\delta^2\ge\delta I$. Since
+$\cosh(\gamma\delta)-1\le\delta^2(\cosh\gamma-1)$ for
+$\delta\le1$, a sufficiently small $\gamma$ works.
+
+We can get the explicit floor without losing powers of $N$.
+Write $B_f$ for $B$ on the nonconstant transverse subspace, and on
+that subspace put $W=W_0$ and $D=(2W/\delta)\tanh(\delta W/2)$.
+Then
+\[
+ D^{-1}\le W^{-2}+\tfrac\delta2 W^{-1}
+\]
+by $\coth u=1+2/(e^{2u}-1)\le 1+1/u$. From \cref{lem:winding}
+and its proof, $\|B_f W^{-1}\|^2\le1/6$ and $\|B_f\|^2\le32m$.
+Thus
+\[
+ \|B_f D^{-1/2}\|^2\le
+ \tfrac16+\tfrac\delta2\sqrt{32m/6}\le\tfrac13,\qquad
+ \|D^{-1}\|\le \tfrac1{16}+\tfrac{\delta}8\le\tfrac3{16}
+\]
+when $96m\delta^2\le1$. For the middle term in the first bound
+use $\|B_f W^{-1} B_f^*\|\le\|B_f W^{-1}\|\|B_f\|$.
+Since $z=BY-B_fY_f$,
+\[
+ \|Y\|^2\le 2|BY|^2+(\tfrac23+\tfrac3{16})\ip{Y_f}{D Y_f}
+ \le 4\left(\alpha|BY|^2+\ip{Y_f}{D Y_f}\right).
+\]
+Hence $A_\delta-I\ge\delta^2 I/8$. This implies $\lambda_i\ge2/5$
+because $\cosh(2/5)-1<1/8$, as is seen from its positive series.
+
+Order both spectra increasingly. By min--max
+$\lambda_i\ge\omega_i$ and the lower energy bound follows.
+For the upper bound increase $A_\delta$ by
+$(\cosh\delta-1)P_0$, where $P_0$ is the constant projection.
+Concavity and monotonicity of $\operatorname{arcosh}$ on $[1,\infty)$
+give an upper bound on its trace by summing the function on the
+diagonal of this increased matrix in the free eigenbasis. Indeed
+each diagonal is a convex combination of the eigenvalues and
+the coefficients sum to one down every column as well. Take
+the tangent at $\cosh(\delta\omega_i')$ where $\omega_i'=\omega_i$
+for $\omega_i>0$ and $1$ otherwise. Its derivative equals
+$1/\sinh(\delta\omega_i')$. Dividing by $2\delta$ gives
+\[
+ E_\delta(\alpha)\le e_f+3+
+ \frac{\alpha}{4}\sum_i |B e_i|^2
+ \begin{cases}
+    1/\omega_i,&\omega_i>0,\\
+    \delta/\sinh\delta,&\omega_i=0,
+ \end{cases}
+ \le e_f+3+\tfrac14\operatorname{Tr}(B^*B).
+\]
+The last trace is at most $6\|B\|^2$. The use of the free eigenbasis has kept the large entries
+of $D_\delta$ paired with small derivatives of the inverse
+hyperbolic cosine.
+
+For the partition function symmetrize the pin in
+\eqref{eq:amplitude} and set $y_j=D_\delta z_j$ on each slice.
+The determinant cancels the free widths, leaving coefficient
+$(2\pi)^{-s/2}$ per slice. The pair exponent, before its negative
+sign, is
+\[
+ \tfrac12\left(z_j^T A_\delta z_j+
+ z_{j+1}^T A_\delta z_{j+1}-2 z_j^T z_{j+1}\right).
+\]
+Both $D_\delta$ and $A_\delta$ commute with $O$. In a common
+frequency space of dimension $d_\lambda$ the kernel is Mehler
+with frequency $w=\sinh(\delta\lambda)>0$ and time parameter
+$\delta\lambda/w$. After $n$ steps the hyperbolic argument is
+$n\delta\lambda$. For the rotation $O_\lambda$ on this space,
+integrating with last argument $O_\lambda z_0$ gives
+\[
+ \frac{\exp(-n\delta\lambda d_\lambda/2)}
+      {\det(I-e^{-n\delta\lambda}O_\lambda)} .
+\]
+In detail, Gaussian integration cancels the factors
+$w/\sinh(n\delta\lambda)$ and gives the inverse square root of
+the determinant of $2\cosh(n\delta\lambda)I-O_\lambda-O_\lambda^T$.
+Factor this matrix as $e^{n\delta\lambda}(I-r O_\lambda)^T
+(I-r O_\lambda)$, $r=e^{-n\delta\lambda}$. The determinant of
+$I-rO_\lambda$ is positive by continuity from $r=0$.
+Its log has absolute value at most $-d_\lambda\log(1-r)$.
+
+Consequently the error in the log of every twisted integral and
+in the log of their Haar average is bounded for $u=n\delta$ by
+\[
+ -6\log(1-e^{-u\gamma})
+ -3\sum_{j\in\Z^2\setminus\{0\}}\log(1-e^{-4u|j|}).
+\]
+Use the floor on the first six sorted eigenvalues and the
+free lower bounds on all others. For the small mesh use $\gamma=2/5$. At time one the sum of the
+corresponding exponentials is at most
+$6+24\sum_{j\ge1} j e^{-4j}$ by counting square shells. This is
+less than
+\[
+ C_{\rm heat}=512\sum_{j\ge0}(j+1)^2e^{-j}
+              =512\,\frac{1+e^{-1}}{(1-e^{-1})^3}<4096.
+\]
+For each frequency lower bound $w\ge2/5$ use
+\[
+ -\log(1-e^{-u w})\le
+ \frac{e^{-(u-1)2/5}}{1-e^{-2/5}}\,e^{-w}.
+\]
+Multiplying by the heat sum bounds the log error for
+$u\ge40$ by $4\cdot4096(2/5)^{15}<1/16$, since
+$e>5/2$ and $1-e^{-2/5}>1/4$. As $e^{1/16}\le16/15<11/10$,
+this proves \eqref{eq:meshlog}.
+\end{proof}
+
+\subsection{A single slice under the tilted physical law}
+We next estimate the error in inserting the pin at discrete
+times. For this subsection and the next write $P=P_N/x$ for the
+potential, distinct from the linear projection in
+\cref{sec:linearperiod}. A direct bound on the supremum of
+$|\nabla P|$ would cost powers of the number of links. We only
+need to bound an average at one observation time.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}\label[lemma]{lem:force}
+On a microscopic spatial slice let $E_r$ denote the event that some
+spatial plaquette after exact averaging to level $r\le b$ has
+distance greater than $r^\eta$ from the identity. In the angular
+metric, pointwise on the configuration space,
+\begin{equation}\label{eq:exgradient}
+ x|\nabla P|^2\le C_m P+
+             \frac{C_m}{x}\sum_{r\le b}(x/r)^{C_m}\one_{E_r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Euclidean norm of link velocities modulo infinitesimal
+gauges, that is, the infimum of their norm over representatives.
+At a regular step of pitch $d$ all words in one average are within
+$C_m r^\eta$ of its normalized mean link $U$ by filling. In
+left angular components the variation of a product is the sum
+of the variations of its letters transported by the preceding
+partial products. Here our velocity convention is $\dot U U^{-1}$,
+in the orthonormal Lie algebra basis. For a detour $C_v(s)D(s)C_w(s)^{-1}=U_s$, its
+velocity has the form
+\[
+      c_v(s)+\Ad_{C_v(s)}d(s)-\Ad_{U_s}c_w(s),
+\]
+where $c_v,c_w$ are connector velocities and $d(s)$ is the
+velocity of the straight part. The differential of normalization
+is tangent projection divided by the length of the mean. Expressed
+in the frame at $U$, the differential of the normalized average
+therefore differs from the average of these velocities by at most
+$C_m r^\eta$ times the norm of the velocities on that stencil.
+The same estimate permits us to replace $\Ad_{U_s}$ by $\Ad_U$.
+
+The connector terms now average to $\bar c_v-\Ad_U\bar c_w$,
+an output gauge velocity since the outgoing connector distribution
+is the same for every edge at the anchor. The errors have operator
+norm at most $C_m r^\eta$ since stencils overlap a bounded number
+of times. For the remaining straight terms the rotations are
+isometries. Their norms are bounded by the scalar nonnegative
+matrix of averaging weights. On a uniform step its row sum is
+$d$. Its column sum is $1/d$, since for each longitudinal offset
+the shifted segments tile a row and the transverse translates of
+the tent sum to $1/d$. The product of the sums is one, so
+Cauchy--Schwarz gives operator norm at most one. For the single
+unequal step both sums are bounded in terms of $m$. Equivariance
+allows us to minimize over input representatives. We obtain a
+bound $1+C_m r^\eta$ on the quotient at a uniform step, and $C_m$
+at the first step.
+
+Before a first failure the product of these bounds is bounded since
+$\sum_{r\le b}r^\eta\le C b^\eta$. If there is no failure, curvatures
+at the remaining $O_m(1+\log R)$ inputs stay at most $C R^C b^\eta$.
+Indeed a sufficiently small input bound is multiplied at most by
+$C_m$ by a local filling and normalization, and the proposed upper
+bound tends to zero. Their sum also tends to zero. Apply the
+quotient bound through the end. At the final bounded lattice
+the differential of the squared distances costs at most
+$C_m\sqrt{P_N}$, and kills the simultaneous conjugation directions.
+If the first failure is at $r$, the subsequent scalar function is
+still gauge invariant and its full derivative costs at most a
+fixed constant per remaining step times a bounded terminal derivative,
+because the smoothed links stay in the closed unit ball.
+There are $O_m(1+\log(x/r))$ remaining steps, and the preceding
+bounded product acts on the quotient. This gives the other term
+in \eqref{eq:exgradient} after squaring and rescaling. This proof
+uses no smoothness of exact blocking at a zero average on a failed
+step.
+\end{proof}
+
+\subsection{Refining just the longer trace}
+Write $Z(\beta)=\Tr_{\phys} e^{-\beta\LL_{x,1}}$ and take $\beta=2t$ for now.
+At refinement $j$ use $2^{j+1}\ell$ observations with mesh
+$\delta_j=2^{-j}\delta$. Write $L_j(\alpha)$ for the log of
+\eqref{eq:sample} with these parameters and let $\E_{j,\alpha}$
+be expectation at one marked observation in its normalized ring.
+For any $j$ and $\alpha\ge0$,
+\begin{equation}\label{eq:double}
+ 0\le L_j(\alpha)-L_{j+1}(\alpha)\le
+ \frac{\beta\alpha^2\delta_j^2}{16}\,
+        \E_{j,\alpha}\big[x|\nabla P|^2\big].
+\end{equation}
+We give the argument because its direction matters. Only the
+longer trace will require the upper bound on the loss.
+Work on the physical space and put $H=\LL_{x,0}$, $d=\delta_j$,
+$l=\beta/d$, $M_d=e^{-d\alpha P/2}$. At fixed $N,x$ the multiplier is
+bounded $C^4$, $H\ge0$ and the heat operator is trace class at all
+positive times. For $0\le s\le d$ write
+\[
+ F(s)=\Tr[(M_d e^{-sH}M_d e^{-(d-s)H})^l]
+ =\|e^{-sH/2}M_d e^{-(d-s)H/2}\|_{2l}^{2l},
+\]
+using the Schatten norm and cyclicity. It is positive and symmetric
+under $s\mapsto d-s$. Its logarithm is convex. In finite spectral
+compressions of the operator inside the norm, the complex parameter
+$s+\ii t$ contributes left and right unitary factors. Apply the
+scalar three-lines inequality between any two vertical lines
+against a norm-one dual functional attaining the norm at the
+desired intermediate real point. This gives log convexity there.
+The finite compressions converge in the indicated norm by the
+heat factor of positive length, including at both endpoints.
+Pass to the limit. Thus $0\le\log F(0)-\log F(d/2)
+\le-(d/2)F'(0+)/F(0)$.
+
+Let $T=e^{-dH}$. The right derivative under the trace is legitimate.
+In fact $HM_d(H+1)^{-1}$ is bounded by the product rule since
+$\|\nabla f\|^2\le(2/x)\ip f{Hf}$ and the multiplier has bounded
+first two derivatives. Hence $HM_d T$ is trace class. For any $C$
+with $C,HC$ trace class and range in the operator domain,
+$(e^{-sH}-I)C/s\to-HC$ in trace norm by averaging $-e^{-vH}HC$
+over $0\le v\le s$ and approximating $HC$ by finite rank operators.
+The other heat factor differentiates in trace norm at positive
+time by its spectral series. Splitting the product difference
+with $M_dT$ held fixed in the first term proves the claim.
+Differentiation and cyclicity now give
+\[
+ F'(0+)=-\tfrac l2\Tr\big([M_d,[H,M_d]]\,T(M_d^2 T)^{l-1}\big).
+\]
+Indeed the traces with $H M_d^2$ and $M_d^2 H$ in the commutator
+expansion coincide. Move the initial $H$ in $H(M_d^2T)^l$ to
+the end by taking diagonals in the $H$ eigenbasis. Both products
+are trace class. Commute $H$ through $T$ and rotate the last factor
+cyclically. The product rule gives the bounded multiplication
+$[M_d,[H,M_d]]=x|\nabla M_d|^2=x d^2\alpha^2 M_d^2|\nabla P|^2/4$.
+Consequently the tangent bound is exactly \eqref{eq:double} since
+$F(0)$ and $F(d/2)$ are the two successive traces.
+
+At fixed $N,x$, $L_j(1)\to\log Z(\beta)$. To see this, put the
+commuting gauge average at closure. Conditional
+on endpoints the heat bridges for the kinetic term have continuous
+paths. Keep the bare potential weight throughout and pass to the
+limit in the Riemann sums for $P$. All weights are bounded by one
+under the finite free loop measure with that gauge closure, so
+dominated convergence and the bridge formula give the trace.
+The same monotonicity and limit hold for the short trace.
+
+Let $D_j=L_0(1)-L_j(1)$, and first suppose $D_j\le1$. Convexity
+of $L_j$ in $\alpha$, differentiation of the bounded insertions and
+cyclic symmetry imply
+\begin{align*}
+ \tfrac{\beta}2\E_{j,1}P
+ &\le L_j(1/2)-L_j(1)
+ \le L_0(1/2)-L_0(1)+D_j \\
+ &\le \beta\big(E_\delta(1)-E_\delta(1/2)\big)
+                +2\log(11/10)+o(1)+D_j\le C_{m,t_*}.
+\end{align*}
+The common $A$ of \cref{cor:match} cancels between strengths.
+In the unpinned measure the marked slice has the same distribution
+at every refinement by the heat semigroup law. It agrees with a
+spatial slice of the long unpinned history in \eqref{eq:ring},
+by taking that slice as origin. The absence of time offsets gives
+the same spatial blocking on this slice at every retained scale.
+Thus $\Prob_{\rm bare}(E_r)\le C(x/r)^2\exp(-c_1 r^{-\kappa})$.
+The extra nonnegative pin costs can only decrease an unnormalized
+integral, and the worst ratio of normalizations is
+$\exp(C R^7+D_j)$ by \eqref{eq:matching}. Consequently the expectation
+of the second term of \eqref{eq:exgradient} is at most
+\[
+ \frac{C_m}{x}e^{C R^7+1}
+ \sum_{r\le b}(x/r)^{C_m+2}e^{-c_1 r^{-\kappa}}=o(1).
+\]
+To check uniformity, $r^{-1}\ge b^{-1}$ and the fixed powers
+of $r^{-1}$ can be absorbed in half of the exponential. The remaining
+terms are summable with total at most $C\exp(-c_2 b^{-\kappa})$
+since $r^{-\kappa}$ grows by a factor at least $m^\kappa$ going
+backwards. Finally $b^{-\kappa}\ge e^{\kappa R}R^{2\kappa}$. No
+union over the increasing number of insertions is taken.
+
+By \eqref{eq:double}, $D_{j+1}-D_j\le C_{m,t_*}\delta^2 4^{-j}$
+as long as $D_j\le1$. Choose $x$ so the infinite sum is below one.
+Induction from $D_0=0$ and then the trace limit give the pair of
+one-sided estimates
+\[
+ \log Z(2t)\ge\log Z_{2\ell}(1)-O(\delta^2),\qquad
+ \log Z(t)\le\log Z_\ell(1).
+\]
+The second inequality requires no short-time half-strength comparison.
+
+\subsection{Completion of the path argument}
+
+\Needspace{3.5\baselineskip}
+\begin{proposition}[The fully pinned gap at small volume]\label[proposition]{prop:weak}
+For the chosen $m$ there is $x_*>0$ independent of $N$ such that
+\[
+ \gap\LL_{x,1}\big|_{\phys}\ \ge\ \frac{\log 2}{41}>\frac1{60}
+ \qquad (0<x\le x_*,\ N\ge4\text{ even}).
+\]
+The numerical bound is in the units of $\LL$. The threshold $x_*$
+is not evaluated numerically.
+\end{proposition}
+\begin{proof}
+Here $E_0$ denotes the ground energy of $\LL_{x,1}$. For
+counts in \eqref{eq:count} take $x$ small enough that each
+logarithmic error in the first line of \eqref{eq:matching} is
+at most $1/100$ in absolute value and the cost of refining the
+longer trace is at most $1/20$. Use \eqref{eq:meshlog} at the
+same mesh for both sampled traces. Both $A$ and $E_\delta(1)$
+drop out of the ratio, giving
+\[
+ 1+e^{-t\gap\LL_{x,1}}
+ \le e^{t E_0}Z(t)
+ \le \frac{Z(t)^2}{Z(2t)}
+ \le (11/10)^3 e^{2/25}<3/2 .
+\]
+Indeed $2/25=3/100+1/20$ and $e^{2/25}\le25/23$.
+The middle inequality follows by summing
+$e^{-2t(E_i-E_0)}\le e^{-t(E_i-E_0)}$. Thus the gap is at least
+$\log(2)/(t_*+1)$. For the rational comparison use
+$\log 2=2\operatorname{arctanh}(1/3)>2(1/3+1/81)>41/60$.
+
+For $N<m^2R^2$ we have \eqref{eq:smallcount}. Reduce $x_*(m)$
+to satisfy both smallness requirements. Equality in the count
+threshold belongs to the trace comparison, so all even $N\ge4$
+are covered.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:path}]
+Take $a_*=\min\{x_*(m),X\}>0$. By \cref{cor:tilt} there is
+$g_*>0$ such that $\gap\LL_{x,u}/x\ge g_*$ for
+$a_*\le x\le X$ and $0\le u\le1$. Consequently
+\[
+         \gamma(m,X)=\min\{\log(2)/41,\ a_*g_*\}>0
+\]
+works on both segments, by \cref{prop:weak} on the rest of the
+pinned segment. The lower bounds on $m$ came from the local
+integration, the reflection estimates and the single-well
+comparison. In each case $c$ and then $m$ can be fixed before
+the box sizes. The dependence on $X$ in the compact-interval
+proof enters through the two stopping scales and the resulting
+comparison constants.
+\end{proof}
+
+\section{Preparing a wave function in spin registers}\label{sec:prep}
+
+We turn to \cref{thm:circuit}. There are two quite different
+accuracy requirements. Suppose for a moment that a candidate
+state has probability at least $1/2$ of giving the ground energy
+in a measurement at the target. Then $r$ independent copies
+miss the ground state with probability at most $2^{-r}$. It is
+enough to simulate the preparation path to modest accuracy if
+we can subsequently compare energies very reliably. We use this
+observation to keep all the high precision Hamiltonian simulation
+at the endpoint, where the pin has disappeared.
+
+The construction has three steps.
+\begin{enumerate}
+\item Prepare an approximation to the oscillator wave function
+of \cref{sec:well} at a small positive $x_i$. This involves
+correlated Gaussian amplitudes, a change to the spin basis on
+each link, and multiplication along a spatial tree.
+\item Evolve along the two segments of \cref{fig:path} in a
+finite spin space. We will bound the error in the state, including
+any leakage from that space.
+\item Estimate the energies of independently prepared registers
+at the common endpoint. Output the register with the lowest
+median estimate. The proof in \cref{sec:precision} includes the
+effect of discarding the estimates.
+\end{enumerate}
+
+Take an integer $p\ge3$, set $e_p=2^{-p}$, and work at size
+$S=100(N+p+1+S_X)$ for a fixed nonnegative integer $S_X$.
+At first we give estimates for sufficiently large $S$, uniformly
+for $N,p\le S$. The choice of the padding $S_X$ is explained in
+\cref{sec:finite}. Use
+\begin{equation}\label{eq:schedules}
+ x_i=\frac{X}{1+X}S^{-128},\qquad J_0=S^{140},\qquad J=S^{236}.
+\end{equation}
+Here $J_0$ is the spin cutoff before applying the tree words
+and $J$ the cutoff during evolution. We have
+$N^{15} x_i^{1/4}\le S^{-17}$, so \eqref{eq:independentwell}
+is applicable. The exponents provide slack for several independent
+approximations. They are large even for very modest lattices.
+
+There is no need to know how large a ratio $m$ suffices for
+\cref{thm:path}. Try every power of two $d$ in $[2,S]$, using
+$d$ in place of $m$ in \cref{sec:average,sec:pin}. Fix one $m$
+for which the proofs of \cref{thm:path} and \eqref{eq:independentwell}
+apply. We call $d=m$ the good candidate. Only its path needs to
+have the proven gap. Every candidate ends at $XH_{N,X}$, so all
+of them can enter the same selection procedure.
+
+\subsection{Elementary gates and numerical precision}\label{sec:compile}
+Take a fixed finite gate set with reversible Boolean gates, swaps,
+Hadamard, a fixed sufficiently fine inverse-closed net of one-qubit
+special unitaries and their controlled versions. We can take the net
+with algebraic entries, for instance normalized nonzero integer
+four-vectors in a sufficiently large fixed box, viewed as unit
+quaternions. Rounding the components of a large fixed multiple of
+a unit vector and renormalizing proves the net property. A gate
+with a bounded number of Boolean controls may use a clean bit
+for their conjunction. We give details behind two uniform
+compilation facts used below. The bit parameter $b'$ in this
+subsection concerns arithmetic precision.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Compilation with polynomial bit cost]\label[lemma]{lem:compile}
+\begin{enumerate}
+\item Single-qubit special unitaries and their controlled versions
+given to adequate bit precision can be synthesized to operator error
+$2^{-b'}$ with polynomial work and gates in $1+b'$. The same holds
+for a phase on a specified Boolean predicate.
+\item Suppose $F:\C^a\to\C^b$ is an isometry with $a,b\le\poly(S)$
+and entries computable to error $2^{-q}$ in $\poly(S,q)$ time.
+There is a padded unitary circuit sending the designated input
+subspace to within $2^{-b'}$ of $F$ in operator norm, with cost
+$\poly(S,b')$. For a list of polynomially many nonnegative rational
+masses of polynomial bit size summing to one, the vector of their
+square roots can also be prepared conditionally on another register
+whenever the list can be computed reversibly in polynomial time.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We give the commutator argument for the Solovay--Kitaev
+construction \cite{DNsk} to specify the precision model. The distance between two unit quaternions equals the operator norm
+of the difference of the corresponding $2\times2$ matrices. For a target $U$ and approximation $V$ within
+$\xi\ll1$, write $UV^*=s+w$ with $w$ imaginary,
+$|w|\le\xi$, $s=1+O(\xi^2)$. Choose perpendicular vectors $a,b$
+of length $\sqrt{|w|/2}$ such that $2a\times b=w$, taking zeros
+if $w=0$. Use the quaternion orientation for the cross product.
+Set $A=(1+a)/|1+a|$, $B=(1+b)/|1+b|$. Then
+\[
+ ABA^*B^*-I=(AB-BA)A^*B^*=w+O(\xi^{3/2}).
+\]
+Changing $A,B$ by at most $\xi$ each costs $O(\xi^{3/2})$ in
+the commutator. Indeed $AB-BA$ is the commutator of $A-I,B-I$,
+of norms $O(\sqrt{\xi})$, and the change of the final unitary
+factor costs $O(\xi)$ times $O(\xi)$. Thus three calls at accuracy
+$\xi$ for $V,A,B$, using adjoints of the last two words as well,
+give error $C\xi^{3/2}$ for $U$ with an absolute $C$.
+
+These estimates admit fixed finite guard margins. For example use
+precision levels $\xi_j=2^{-b_j}$ with $b_0$ a large constant
+and $b_{j+1}=\lfloor 4 b_j/3\rfloor$. At the base choose a net
+point using distances accurate to $\xi_0/8$ with mesh $\xi_0/4$.
+At the next level compute the residual vector within $\xi_j^3$.
+If the rounded vector has length below $\xi_j^2$, use identity
+for the correction. Otherwise use it to construct $a,b$, choosing
+a coordinate axis with smallest absolute component in its direction
+and normalizing the perpendicular cross product. The latter norm
+for unit vectors is at least $\sqrt{2/3}$. The resulting targets
+can be rounded to normalized dyadic vectors within $\xi_j^2$,
+at $O(b_j)$ guard bits since the only small direction divisor
+is at least $\xi_j^2$. Base targets too can first be approximated
+by normalized dyadics, allocating half the desired error. The
+norm estimates absorb these roundings. Taking $b_0$ large makes
+$C\xi_j^{3/2}\le \xi_{j+1}$ with room for them. Products of
+approximating words can be evaluated with $O(b_j+\log(\text{word
+length}+1))$ bits up to constant factors by unitarity and telescoping.
+There are $O(\log(2+b'))$ levels, with at most a factor five in
+word length and a constant number of recursive calls per level
+per node. This proves polynomial cost. Conditional versions use
+controlled generators. A phase $e^{\ii t}$ can be realized by
+$\diag(e^{\ii t},e^{-\ii t})$ on a fresh zero bit conditioned
+on the predicate, so relative phases are retained.
+
+For state preparation on a polynomial-size register, round the
+desired amplitudes to dyadics, with Euclidean error below a small
+fraction of the target and normalize. A binary tree of rotations
+splits amplitude according to the sums of squared moduli on its
+two subtrees. At zero total use the identity. Nonzero totals for
+the dyadics have reciprocal of polynomial bit length, and all phases
+can be applied on individual leaves. This construction and the
+analogous tree for rational masses only take polynomial work.
+For coherent classical data compute the needed angles, apply binary
+controlled rotations to the target, and uncompute from the unchanged
+input or prefix registers. Computing an angle to $q$ bits can use
+bisection on a quadrant with sine and cosine evaluated to $O(q)$
+bits, terminating on a small residual since chord and angle there
+are comparable (one can compare both coordinates). Binary
+decomposition of rotations on one axis and the first assertion
+give polynomial cost. The uniform error of a controlled operation
+is the maximum error over the controlling strings. All deterministic
+finite computations used here admit reversible circuits by retaining
+the intermediate bits, copying the outputs and reversing the gates.
+
+For an isometry put disjoint input and output spaces in one padded
+register. We can add a single bit to distinguish them. The unit vectors
+$v_j=(|{\rm in},j\rangle-|{\rm out},Fj\rangle)/\sqrt2$, where
+$Fj$ denotes column $j$, are orthonormal. The product of the
+reflections $I-2v_jv_j^*$ sends every input column to its specified
+output. Implement each reflection by state preparation, a phase
+flip and inverse preparation. A vector error $\rho$ changes the
+reflection by at most $4\rho$. With precision $b'+O(\log(ab+2))$
+and the corresponding gate budgets we approximate the product of
+reflections on the \emph{whole} padded data space, with the
+auxiliary bits initially clean. This will be important when
+the state temporarily leaves the input space. Padding, subspace labels and their removal on valid
+outputs are reversible relabelings. This argument does not need
+a computable choice of an arbitrary orthogonal complement.
+\end{proof}
+
+We use finite-precision addition and multiplication, positive square
+roots, and elementary functions on arguments of polynomial size.
+For clarity, square roots can be found by bisection, divisions use
+a lower bound on the magnitude of a nonzero divisor, and the
+exponential series after $O(1+|z|+q)$ terms with a large enough
+constant gives absolute error $2^{-q}$ by the factorial bound.
+The total absolute sum is at most $e^{|z|}$, so $O(1+|z|+q)$
+guard bits up to logarithmic overhead suffice. The same applies
+to sine and cosine, and the series with the removable value
+at zero computes sinc. For $\pi$ one may use the arctangent addition
+formula $\pi/4=4\arctan(1/5)-\arctan(1/239)$ and alternating series.
+For fixed computable $X>0$ as in the theorem, positive rational
+lower and upper bounds can be found once by increasing the requested
+precision. Interval approximations then suffice for all uses of
+$X,1/X$. Comparisons in the algorithms below are on rounded
+rational numbers, including tests at thresholds.
+
+\subsection{An explicit one-link basis}\label{sec:pw}
+Write $U$ as a $2\times2$ special unitary. For $q=0,\ldots,2J$
+and $0\le r,s\le q$ use the normalized matrix elements
+\begin{equation}\label{eq:pw}
+ \psi^q_{rs}(U)=
+ \sqrt{(q+1)\binom qs/\binom qr}\,
+ [z^r](U_{00}+U_{10}z)^{q-s}(U_{01}+U_{11}z)^s .
+\end{equation}
+Indeed these are $\sqrt{q+1}$ times the entries of the $q$th
+symmetric power in the normalized occupation basis, as follows by
+expanding the image of the monomial with $s$ second coordinates.
+They are the Peter--Weyl basis at spin $q/2$. For completeness,
+the torus weights in the symmetric power are distinct and the raising
+and lowering operators join adjacent monomials, proving irreducibility.
+Different $q$ have different dimensions.
+Haar averaging a matrix between two such representations gives
+an intertwiner. It vanishes between inequivalent irreducibles
+and equals the normalized trace times the identity for equal
+representations. Applied to matrix units this gives orthonormality
+of \eqref{eq:pw}. For the Casimir write the Hermitian angular
+momenta as $J_k$ and $J_\pm=J_1\pm\ii J_2$. Then
+$\sum J_k^2=J_-J_++J_3(J_3+1)$ acts on a highest weight vector
+by $(q/2)(q/2+1)$, hence by that scalar on the entire irreducible. The identity
+$\operatorname{Sym}^q\otimes\C^2\simeq
+\operatorname{Sym}^{q+1}\oplus\operatorname{Sym}^{q-1}$ for $q>0$
+follows by multiplication of binary forms, whose kernel is the
+alternating two-tensor times the degree $q-1$ forms. For $q=0$
+only the first summand occurs. Since the coordinate functions and
+their conjugates are linear combinations of fundamental entries,
+this proves that degree at most $2J$ in real coordinates spans
+exactly spins at most $J$. Completeness follows from
+polynomial density on the sphere. The number of labels is
+$\sum_{q=0}^{2J}(q+1)^2=O((J+1)^3)$.
+
+The supremum of a basis function is at most $\sqrt{q+1}$ by
+unitarity. Its first derivative in a unit direction is at most
+$C(q+1)^{3/2}$ by differentiating the tensor power. Entries and
+products on a fixed number of links can be computed to $q'$ bits
+in polynomial time in $J,q'$. The polynomial expansions have
+polynomially many distinct monomials for fixed real dimension,
+and the sum of magnitudes of coefficients is bounded by
+$\exp(\poly(J))$ by the binomial expansion. Thus polynomial
+guard bits suffice even when values arise by cancellation.
+For exact polynomial integrals over one unit quaternion use
+\begin{equation}\label{eq:moments}
+ \int\prod_{i=1}^4 U_i^{2a_i}\dd U=
+ \frac{\prod_i(2a_i-1)!!}{\prod_{j=0}^{A-1}(4+2j)},\qquad
+ A=\sum_i a_i ,
+\end{equation}
+with $(-1)!!=1$ and zero for any odd power. This follows by
+factoring a standard four-dimensional normal into radius and
+uniform direction, with radial moments from integration by parts.
+In particular the rational moments have polynomial bit length.
+No diagonalization of a matrix on the entire lattice is involved.
+
+\subsection{The probability distribution to be prepared}\label{sec:starting}
+
+For each candidate $d$ form the matrix $M$ of
+\cref{sec:linearperiod} using its linear periods $B$. By
+\cref{lem:winding} its restriction to $\mc S$ is positive, and
+$M$ acts as the identity on gradients. Let $B_0$ be the derivative
+of the residual words in \cref{sec:tree}. In the tree angles
+$z=B_0 A$, the probability density of the oscillator ground
+state at $x_i$ is a centered Gaussian with covariance
+\begin{equation}\label{eq:cov}
+ \Sigma=\tfrac{x_i}{2} B_0 M^{-1/2}B_0^* .
+\end{equation}
+Indeed $B_0$ kills gradients, so extending the frequency matrix
+to the full link space has no effect. The factor $1/2$ occurs
+because we square the wave function to get a probability density.
+The number of scalar coordinates is $s=3(N^2+1)$.
+
+For each real coordinate take $S^{99}$ half-open bins partitioning
+$[-1/(8S),1/(8S))$ of width $w=1/(4S^{100})$, plus a symbol
+for the two tails together. Let $p_z$ be the exact probabilities
+of all joint digit strings for $\mathcal N(0,\Sigma)$. Retain
+strings with no tail symbol. For one triple with cell $C$, write
+\begin{equation}\label{eq:pixel}
+ F_C(e(a))=w^{-3/2}\one_C(a)/\sqrt{\rho(a)},\qquad
+ \rho(a)=\frac1{16\pi^2}\sinc^2(|a|/2),
+\end{equation}
+using $\sinc(t)=\sin(t)/t$ by continuity and extending by zero
+off the chart. By \eqref{eq:rho-angles}
+these columns are orthonormal in the one-link Haar space. For
+the vector of retained amplitudes $(\sqrt{p_z})$ apply the tensor
+product of these one-link maps, then the isometry of pullback
+by the tree map $\mathcal R$. Denote the resulting vector by
+$\Phi$. It has squared norm equal to the retained probability.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Uniform numerical bounds]\label[lemma]{lem:numerical}
+For all the candidates $2\le d\le S$ one has
+\begin{equation}\label{eq:covbounds}
+ \tfrac56 I\le M\le C S^2 I,\qquad
+ l I\le\Sigma\le u I,\qquad
+ l=c_X S^{-129},\quad u=C_X S^{-124},
+\end{equation}
+with positive constants independent of $d$. The entries of $\Sigma$
+and all successive one-coordinate regression coefficients and
+conditional variances can be computed to absolute error $2^{-q}$
+in $\poly_X(S,q)$ time.
+\end{lemma}
+\begin{proof}
+By \cref{lem:winding} we have both $\|B\|^2\le32d$ and
+$M\ge(5/6)I$, including when there is no reduction. The
+four-edge bound gives $\|d_s\|^2\le8$. This proves the first
+estimate. The bounds on the singular values of $B_0$ in
+\cref{sec:tree} give the second by \eqref{eq:cov}.
+For explicit rational inputs to the quadratures choose
+$0<X_-\le X\le X_+$ rational as in \cref{sec:compile}. One may take
+\[
+ c_X=\frac{X_-}{16(1+X_+)},\qquad C_X=256 .
+\]
+Indeed $\|M\|\le 8N^2+32d+1\le50S^2$ and
+$\|B_0\|^2\le3(N^2+1)(4N+1)^2\le150 N^4$ for $N\ge4$.
+The least singular value of $B_0^*$ is at least one.
+
+All entries of $M$ are rational of polynomial bit length.
+Compute $P=I-D_o(D_o^*D_o)^{-1}D_o^*$ by rational elimination.
+The gradient on based potentials is injective by connectedness.
+Minors of polynomial-size rational matrices of polynomial bit
+length have polynomial bit length by clearing denominators and
+the determinant bound. Compute $B$ by applying the linear word
+averages stage by stage. The derivative of normalization on
+tangents at $1$ is the identity, and the two tent weights have a
+common denominator at each stage. The product of these denominators
+and the product of the word lengths have polynomial bit length.
+This also describes a polynomial algorithm since there are only
+polynomially many stored links and offsets and the intermediate
+words use links of the immediately preceding stage.
+
+Choose a rational $L\ge\|M\|$ of order $S^2$, for example $50S^2$.
+Then
+\[
+ M^{-1/2}=L^{-1/2}\sum_{j\ge0}4^{-j}\binom{2j}j(I-M/L)^j .
+\]
+The coefficients are at most one and the norm ratio is at most
+$1-5/(6L)$. A polynomial number $O(L(q+\log S+1))$ of terms
+suffices, including the factors in \eqref{eq:cov} and conversion
+of entrywise to matrix error. Finite sums may be formed exactly
+over common rational denominators before scalar rounding. Products
+of a polynomial number of such matrices have polynomial bit
+length using the common denominator at each step.
+
+For any earlier coordinate set $A$ in a fixed ordering and next
+coordinate $i$ use the Gaussian conditional mean $a z_A$ and
+variance $v$ given by
+\[
+ a=\Sigma_{iA}\Sigma_{AA}^{-1},\qquad
+ v=\Sigma_{ii}-a\Sigma_{Ai},\qquad
+ l\le v\le u,\quad \|a\|\le \sqrt{u/l}.
+\]
+The residual is uncorrelated with the past and hence independent
+by the joint Gaussian characteristic function. Minimizing the
+variance of $Z_i-bZ_A$ over $b$ gives the two variance bounds.
+Also $a\Sigma_{AA}a^*\le u$ proves the norm bound. Rounding the
+matrix within $l/2$ leaves the principal blocks invertible with
+inverse norm at most $2/l$. The resolvent identity bounds the
+error of each inverse by $2/l^2$ times matrix error. Thus a further
+$O_X(1+\log S)$ bits beyond $q$ suffice for rational elimination
+and the stated precision. The empty prefix gives the ordinary
+one-dimensional marginal.
+\end{proof}
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Approximation to the initial vacuum]\label[lemma]{lem:seed}
+For $d=m$ and all sufficiently large $S$, the normalized
+ground state $\psi_i$ of $\LL_{x_i,1}$ satisfies
+\[
+        \inf_{|\theta|=1}\|\Phi-\theta\psi_i\|=O_X(S^{-17/2}).
+\]
+Here and below the constants for the good candidate may depend
+on that fixed choice of $m$.
+\end{lemma}
+\begin{proof}
+The trial state in \eqref{eq:independentwell} differs from
+$\psi_i$ up to phase by $O_m(S^{-17/2})$. Put $s_0=x_i^{1/4}$.
+For $x=x_i$ the image of $G_0^2\dd A$ under $z=B_0 A$ is
+$\mathcal N(0,\Sigma)$ by \eqref{eq:cov}. Let $\Gamma$ be the
+positive square root of its density in $z$. The unitary change
+from flat $A$ to flat $z$ sends $G_0$ to $\Gamma$, and the chart
+conversion back to Haar divides by the square root of the product
+of the one-link densities. In particular the determinant of $B_0$
+does not remain in a relative normalization of the two vectors.
+
+Remove the cutoff and normalization of the trial in flat $z$
+space at norm cost $O(Ns_0)=O_X(S^{-31})$ since $\E_{G_0^2}|A|^2\le C x_i N^2$ and $x_i=s_0^4$. On every retained product bin $C$ replace $\Gamma$ by its
+root mean square $b_C=(|C|^{-1}\int_C\Gamma^2)^{1/2}$. Let
+$a_C$ be its mean. Since $0\le a_C\le b_C$,
+\[
+ \int_C|\Gamma-b_C|^2
+ \le 2\int_C|\Gamma-a_C|^2
+ \le 2w^2\int_C|\nabla\Gamma|^2 .
+\]
+The last inequality follows by telescoping the successive
+coordinate averages in $L^2(C)$. The differences are orthogonal
+since these are commuting orthogonal projections. In one coordinate
+subtract the average and integrate the fundamental theorem of
+calculus followed by Cauchy--Schwarz to obtain the bound with $w^2$.
+By \eqref{eq:covbounds},
+$\int|\nabla\Gamma|^2=\Tr(\Sigma^{-1})/4=O_X(S^{131})$.
+The mass of omitted cells is $O_X(S^{-120})$ by the union bound over
+$s$ coordinates, each with variance at most $u$ in
+\eqref{eq:covbounds}, since $su(8S)^2=O_X(S^{-120})$.
+Thus the norm cost of this replacement and omission is
+$O_X(S^{-69/2}+S^{-60})$. Both the original trial and the retained
+piecewise constant vector are supported in the angular chart,
+even though $\Gamma$ itself is used on all of Euclidean space for
+this comparison. The latter vector maps exactly to $\Phi$ by
+\eqref{eq:pixel}. The triangle inequality proves the claim.
+\end{proof}
+
+\subsection{Computing and preparing the amplitudes}
+
+There are exponentially many strings. We will use a circuit
+which computes one conditional distribution at a time, with
+the preceding digits in superposition. Conditioning on digits
+is slightly different from conditioning on the underlying real
+coordinates.
+
+For a prefix of interior digits use its vector of bin centers $z_A$
+to evaluate the next normal. This is a controlled computation on
+the prefix. Conditional on the \emph{digits} of the exact Gaussian
+the next law is a mixture over points in the prefix box. Every such
+point differs from $z_A$ by at most $\sqrt{s}\,w$. Translating a
+normal density of variance $v$ by $h$ changes its $L^1$ norm of
+difference by at most $|h|\sqrt{2/(\pi v)}$, by integrating its
+absolute derivative. Binning contracts this difference. The error
+per prefix in the $\ell^1$ norm of the transition law is therefore
+at most
+\[
+ C\sqrt{u/l}\sqrt{s}\,w/\sqrt{l}\le C_X S^{-31}.
+\]
+
+For implementation compute for each interior interval a nonnegative
+rational lower approximation to its probability with that conditional
+mean and variance, with deficit at most $S^{-125}$. This can be done uniformly.
+The scalar density has derivative bounded by $C/v\le C_X S^{129}$
+in its argument. A uniform midpoint mesh of size at most $S^{-270}$
+suffices eventually, with ample slack. The density and its first
+derivatives in the mean and variance have polynomial bounds where
+$v\ge l/2$, by the explicit formula and boundedness of
+$|t|^j e^{-t^2/2}$ for fixed $j$. The exponent evaluated on this
+bounded input region is of polynomial magnitude by
+\cref{lem:numerical}. Thus interval evaluation with polynomial bit
+precision gives the required lower estimate, clipping below at zero.
+One can use the derivative bound with the known $l$ to choose the
+mesh and subtract the quadrature error. Assign the remainder to the
+tail. This contributes at most $2S^{99-125}$ per step in $\ell^1$.
+Use an absorbing failure record after the first tail in both laws.
+
+By induction the $\ell^1$ error of the joint laws is bounded by
+$s(C_X S^{-31}+2S^{-26})=O_X(S^{-24})$. Indeed extending a law by
+a fixed stochastic kernel is a contraction, and changing the kernel
+costs its worst row error. The retained exact probabilities are
+unchanged by the absorbing convention. Since
+$(\sqrt a-\sqrt b)^2\le |a-b|$, the retained vector has norm
+error $O_X(S^{-12})$. The exact tail probability is at most
+$s u(8S)^2=O_X(S^{-120})$ by the union and second moment bounds.
+Use \cref{lem:compile} at each coordinate, uncomputing the
+probability list after the rotation. Prefixes are never enumerated.
+The state on retained strings has the desired nonnegative square
+roots, up to any further inverse-polynomial error budget.
+
+\subsection{Changing basis and restoring the tree}
+Write $F$ for the isometry with columns \eqref{eq:pixel}. Let
+$\Pi^{(1)}_{J_0}$ be the one-link spin projection. With
+$v_0=S^{-120}<w/2$, replace each indicator on its cube by a product
+of three cutoffs, linear from zero to one on the two boundary strips
+of width $v_0$ in each coordinate and one in the interior. Denote
+the new map by $F_t$. Its columns have disjoint interiors and zero
+boundary values. They belong to the form domain by extension by
+zero. On this patch the metric and density and their necessary
+inverses and first derivatives are uniformly bounded. It follows
+for every coefficient vector $b$ that
+\[
+ \|(F-F_t)b\|\le C\sqrt{v_0/w}\|b\|,\qquad
+ \|\nabla F_t b\|\le C(1+1/v_0)\|b\|.
+\]
+The first estimate uses the volume of six strips, and in both
+estimates disjointness removes any factor of the number of cells.
+As the omitted Casimir is at least $J_0^2$, we obtain
+\begin{equation}\label{eq:pixelerror}
+ \|(I-\Pi^{(1)}_{J_0})F\|
+ \le C\left(\sqrt{v_0/w}+(1+1/v_0)/J_0\right)=O(S^{-10}).
+\end{equation}
+
+Form a rational complex matrix $A$ approximating
+$\Pi^{(1)}_{J_0} F$ in its spin basis within $S^{-12}$ in
+operator norm. For entry $(\psi,C)$ integrate
+$w^{-3/2}\overline{\psi(e(a))}\sqrt{\rho(a)}$ on $C$. This is a
+fixed three-dimensional integral with a polynomial bound on its
+first derivatives by \eqref{eq:pw}. Midpoint quadrature with
+inverse-polynomial mesh and the elementary evaluations above suffice,
+targeting entry error $S^{-12}$ divided by the product of the two
+matrix dimensions. Both dimensions are polynomial in $S$. Even
+though this quadrature cost grows with the inverse tolerance, the
+matrix is formed only at this one tolerance. In particular it is
+unnecessary to compute these integrals to exponential accuracy.
+
+By \eqref{eq:pixelerror}, $\|A-F\|=O(S^{-10})$ after embedding
+in Haar space. Each singular value of $A$ is within this distance
+of one. Therefore
+\[
+ F_{\rm spin}=A(A^*A)^{-1/2},\qquad
+ \|F_{\rm spin}-F\|=O(S^{-10}).
+\]
+Indeed the polar factor changes each singular value to one and
+preserves the two singular bases. Eventually $\|I-A^*A\|\le1/2$,
+so the binomial series as in \cref{lem:numerical} computes this
+specific isometry with polynomial cost in $S$ and the desired
+number of bits. One may check the series condition using a rational
+positive definiteness test, with arbitrary valid fallback on failure.
+Apply \cref{lem:compile} to the matrix. Telescoping over free links
+costs $O(S^{-8})$ in norm by the isometries. This tensor estimate
+also holds on entangled digits.
+
+To implement the pullback by $\mathcal R$, add constant spin-zero functions
+on all tree links. Each residual word can be made by composing
+two-link pullbacks of the forms
+\[
+ h(U,V)\longmapsto h(U,U^{\pm1}V),\qquad
+ h(U,V)\longmapsto h(U,VU^{\pm1})
+\]
+where $U$ is always a tree link and $V$ a free link. For example
+successive left substitutions by $U_1,U_2$ give
+$h(U_1U_2 V)$ in the target argument, while the right substitutions
+are performed in reverse word order. The other variables stay
+unchanged. Each substitution preserves Haar measure, preserves
+the spin of the target by the representation law, and increases
+the allowed spin on its control by at most the target spin by
+polynomial degree. There are at most $4N(N^2+1)$ substitutions.
+Even charging every one to a single control fits into spin $J$.
+Use the successive upper bounds as input and output spaces of
+two-link isometries. Their entries are integrals over two unit
+quaternions of products of \eqref{eq:pw} with elementary word
+substitutions. Equation \eqref{eq:moments} and the fixed number
+of variables give polynomial bit complexity. Thus
+\cref{lem:compile} implements each of them. No global table for
+the tree isometry is used.
+
+\Needspace{3.5\baselineskip}
+\begin{proposition}[The initial register]\label[proposition]{prop:warm}
+There is a polynomial circuit producing a state supported on the
+spin-$J$ tensor space for every candidate. For $d=m$ it is within
+$O_X(S^{-8})$ in trace distance of the uncut initial ground state,
+for all sufficiently large $S$.
+\end{proposition}
+\begin{proof}
+Give all gate approximations in this section combined norm error
+at most $S^{-12}$ by dividing the budget among the polynomially
+many operations. In the ideal computation the retained vector
+after conversion and pullback differs from $\Phi$ by $O_X(S^{-8})$
+and the discarded probability is $O_X(S^{-24})$. The tail flag
+may be measured, replacing its failure branch by a fixed valid
+state. Together with \cref{lem:seed} this proves the estimate,
+since $\|vv^*-ww^*\|_1\le(\|v\|+\|w\|)\|v-w\|$. Finally discard
+work and test the validity of all spin labels, substituting spin
+zero everywhere if any label is invalid. This channel fixes the
+ideal converted state and is contractive in trace distance. Here
+and below trace distance means half the trace norm of the difference.
+Contraction follows by duality against effects $0\le E\le I$ and
+the unital positive adjoint. The same argument bounds the effect of
+finite gate errors using their vector error before discarding work.
+\end{proof}
+
+\section{Adiabatic transport with a nonlocal potential}\label{sec:circuits}
+
+There are two different truncation questions. Does the ground
+state of the finite matrix approximate the vacuum? And can we
+implement the evolution of that matrix without enumerating its
+entries? The first question is answered by an energy inequality.
+The second requires some care because the pin can act on links
+all across the lattice.
+
+Write $\Pi_J$ for the projection imposing spin at most $J$ on
+\emph{each} link. It commutes with all gauge actions since left
+and right translations preserve the spin spaces. We use the full
+tensor cutoff for the computation and its physical subspace for
+the transport estimate. Write $W=2N^2 V+uP_N$, $F=W/x$ and
+$H_J=\Pi_J\LL_{x,u}\Pi_J$ on its range. Here $P_N$ is the pin for the current
+candidate. Two affine paths with
+parameter $0\le z\le1$ are used in succession,
+\[
+ (x_i+(X-x_i)z,1),\qquad (X,1-z).
+\]
+Use real time $T=S^{1000}$ on each. We choose this time to accommodate
+the full operator derivatives on the spin space.
+
+\subsection{The low eigenvalues and the transport error}
+For both paths, every candidate and all $z$,
+\[
+ 0\le F\le B_*=(8N^4+16)/x_i=O_X(S^{132}).
+\]
+Let $\zeta=S^{-24}$ and split a form vector into $v+q$ in the
+range and kernel of $\Pi_J$. There is no kinetic cross term.
+Completing a square gives
+\begin{equation}\label{eq:compression}
+ \ip{v+q}{\LL_{x,u}(v+q)}
+ \ge\ip v{H_J v}-\zeta\|v\|^2+
+ \left(\tfrac{x_i}2 J^2-B_*^2/\zeta\right)\|q\|^2 .
+\end{equation}
+The last coefficient exceeds $B_*+1$ eventually, since the positive
+term has order $S^{344}$ and the subtraction is $O_X(S^{288})$.
+This calculation applies on either the full or the physical space.
+The constant function belongs to both cutoff spaces and its
+Rayleigh quotient is at most $B_*$. In the direct sum on the
+right of \eqref{eq:compression} the lowest energy must therefore
+come from the first block. If $E_0^J,E_1^J$ denote the two lowest
+compressed energies and $E_0,E_1$ the uncut ones, min--max gives
+\[
+          E_0^J-\zeta\le E_0\le E_0^J,\qquad E_1\le E_1^J .
+\]
+Here the two upper bounds on the uncut energies follow by restriction.
+
+For the good candidate let $g$ be a common physical gap bound
+from \cref{thm:path}. The compressed physical gap is at least
+$g-\zeta\ge g/2$ eventually. The compressed ground vector has
+Rayleigh excess at most $\zeta$ in the uncut problem. Thus its
+weight off the uncut ground line is at most $\zeta/g$, and its
+trace distance to that line is at most $\sqrt{\zeta/g}$. We used
+the identity
+$\frac12\|vv^*-ww^*\|_1=\sqrt{1-|\ip vw|^2}$ for unit vectors,
+obtained by diagonalizing the difference on their span.
+
+\lead{The derivative on the first ramp.}
+Write $K=\Pi_J D\Pi_J$ and $W_J=\Pi_J W\Pi_J$. With primes denoting
+$z$-derivatives on that ramp one has
+\[
+ H_J'=\tfrac{x'}2 K-\tfrac{x'}{x^2} W_J,\qquad
+ H_J''=\tfrac{2(x')^2}{x^3}W_J.
+\]
+On the other ramp the derivative is $-\Pi_J P_N\Pi_J/X$ and the
+second derivative is zero. Since $\|K\|\le 2N^2 J(J+1)$, admissible
+bounds for either path are
+\begin{equation}\label{eq:speeds}
+ \sup\|H_J\|\le C_X S^{474},\qquad
+ B_1=\sup\|H_J'\|\le C_X S^{474},\qquad
+ B_2=\sup\|H_J''\|\le C_X S^{388}.
+\end{equation}
+The largest term in $B_1$ comes from differentiating the electric
+energy. We can see the dependence on $J$ already in the physical subspace.
+The character of the spin-$J$ holonomy around a single plaquette
+is gauge invariant and has spin $J$ on each of its four links.
+It is nonzero by Haar orthogonality, and $K$ acts on it by
+$4J(J+1)$. Thus increasing the spin cutoff can substantially
+increase the norm of the derivative, even at fixed $N$.
+We use a direct adiabatic bound of the type studied in \cite{JRS}.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Adiabatic estimate in the physical cutoff]\label[lemma]{lem:adiabatic}
+For the good candidate let $P_z$ be the compressed physical
+ground projection, and $U'=-\ii T H_J U$ with $U(0)=I$ on the
+physical cutoff. Then for either ramp
+\[
+ \|U(1)^*P_1 U(1)-P_0\|
+ \le C_g(B_1+B_1^2+B_2)/T=O_X(S^{-52}).
+\]
+Here and below constants in estimates for the good candidate may
+depend on that fixed candidate.
+\end{lemma}
+\begin{proof}
+Suppress subscripts on the physical restriction $H$ and the
+rank-one projection $P$. Write $E$ for its eigenvalue and
+$R=(H-E)^{-1}$ on $P^\perp$, extended by zero. These functions
+are $C^2$ by the local circle formula for $P$ (diagonalize at
+each point and integrate the resolvent on a fixed small circle
+enclosing the eigenvalue locally), $E=\Tr(HP)$ and
+$R=(H-E+P)^{-1}-P$. We have $\|R\|\le2/g$. Differentiating
+$P^2=P$, $(H-E)P=0$ and $R(H-E)=I-P$, $RP=0$ gives
+\[
+ |E'|\le B_1,\qquad
+ P'=-RH'P-PH'R,\qquad
+ R'=-R(H'-E')R-RP'-P'R .
+\]
+For the first bound sandwich the differentiated eigenvalue equation
+with $P$. The other two formulas follow by splitting into $P$ and
+$I-P$ blocks. In particular $\|P'\|+\|R'\|\le C_g B_1$.
+Put $Y=PH'R^2-R^2H'P$. Multiplying by $H-E$ gives $[H,Y]=P'$,
+and the product rule gives
+$\|Y\|\le C_g B_1$, $\|Y'\|\le C_g(B_1^2+B_2)$. Therefore
+\[
+ \frac{\dd}{\dd z}\big[U^*(P+\ii Y/T)U\big]
+                  =\ii U^*Y'U/T .
+\]
+Integrate over $[0,1]$ and bound both boundary terms. This proves
+the lemma using \eqref{eq:speeds}.
+\end{proof}
+
+The norm of the difference of rank-one projections is their pure
+state trace distance. Thus the result controls transport from
+the exact cutoff ground state. No gap for charged states along
+the first ramp is needed.
+
+\subsection{Positive quadrature for a tensor compression}\label{sec:quadrature}
+Suppose we can evaluate $F(U)$ efficiently. Why not just
+multiply a wave function by $e^{-\ii h F(U)}$? This can take it
+out of the spin space. Even the compression of this phase need
+not be unitary there. We shall first approximate the
+\emph{generator} $\Pi_J F\Pi_J$ by a diagonal matrix pulled back
+by a tensor product of one-link isometries. A reflection will
+then cancel the unwanted off-diagonal blocks to first order in
+the time step.
+
+Use coordinates on the unit three-sphere
+\[
+ (\sqrt t\, e^{2\pi\ii a},\sqrt{1-t}\,e^{2\pi\ii b})\in\C^2,
+ \qquad (t,a,b)\in[0,1]^3 .
+\]
+Uniform cube volume gives Haar probability. Indeed in two
+independent complex standard Gaussians the angles are uniform and
+the two squared radii are independent equal-rate exponentials.
+Their first fraction of the sum is uniform by the change of
+variables to sum and fraction. Divide each of the three axes
+into $M_0=S^{4800}$ equal parts. Call the midpoints of the product
+boxes, mapped to the sphere, $U_\beta$. Each image box has chord
+diameter at most $C M_0^{-1/2}$. Let $D_J$ be the one-link spin
+dimension and set
+\[
+ A_{\beta j}=M_0^{-3/2}\psi_j(U_\beta),\qquad
+ W_1=A(A^*A)^{-1/2}\colon\C^{D_J}\to\C^{M_0^3}.
+\]
+The positive square root will be well defined by the next bound.
+For a scalar function $f$ on one link write $C(f)$ for its exact
+compression, $D(f)$ for the diagonal of sampled values.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Single and many link estimates]\label[lemma]{lem:quadrature}
+With $\operatorname{Lip}$ taken in chord distance, one has
+\[
+ \|W_1^*D(f)W_1-C(f)\|
+ \le C(J+1)^5 M_0^{-1/2}
+                   (\|f\|_\infty+\operatorname{Lip} f).
+\]
+For a real function on $n_e$ links the same estimate holds with
+$W_1^{\otimes n_e}$ and an extra factor $n_e$, using the largest
+of the one-variable Lipschitz constants with all other links fixed.
+\end{lemma}
+\begin{proof}
+Each $\overline{\psi_i}\psi_j$ has sup norm $O(J+1)$ and Lipschitz
+constant $O((J+1)^2)$ by the derivative bound and comparability
+of chord and shorter arc. Integrating the variation over each
+box bounds the entry error for $A^*D(f)A$. Multiplication by
+$D_J=O((J+1)^3)$ bounds the operator norm. The case $f=1$ gives
+$\|A^*A-I\|=O((J+1)^5 M_0^{-1/2})=o(1)$. Thus $W_1$ exists,
+and the same order bounds $\|W_1-A\|$ by singular values.
+Inserting the two polar factors proves the first assertion.
+
+The two one-link maps on functions are integration against positive
+operator-valued measures of total mass $I$. For the exact rule
+the density is $(\overline{\psi_i}\psi_j)_{ij}$ and for the new
+rule the atoms are $W_1^*|\beta\rangle\langle\beta|W_1$.
+Replace one measure at a time and telescope. At fixed values of all
+other variables the error in that coordinate is bounded in order
+between $\pm\lambda I$ by the single-link estimate. Tensoring
+with the positive densities or atoms of the other measures and
+integrating gives the very same order bound on the tensor space,
+since those measures have mass $I$. Summing gives the claimed
+factor. There is no exponential dimension factor.
+\end{proof}
+For the present $F$ there is a useful estimate uniform even over
+unsuccessful candidates. The smoothing denominator of \eqref{eq:smoothing} is $1$-Lipschitz.
+On the transition interval its rescaled polynomial is the degree-ten
+Bernstein average of $(j/10-1/2)_+$, $0\le j\le10$. Differentiating
+the Bernstein basis gives ten times consecutive differences averaged
+in degree nine, between zero and one. The affine pieces have this
+property as well. Thus the radial map $q\mapsto q/h(|q|)$ for that
+denominator $h$ is $4$-Lipschitz, since $h\ge1/2$ and
+$|q|/h(|q|)\le1$. Quaternion products in the unit ball telescope.
+A reduction of pitch $r\ge2$ uses words of length at most $6r$,
+so its maximum-link Lipschitz factor is at most $24r$. If there
+are $k$ reductions and the last count is $L$, then
+$L\prod r\le N$ and $k\le\log_2 N$, including unequal first pitches.
+The final period has factor at most $N24^k\le N^6$. Squaring
+the two distances costs only an absolute factor. Each plaquette
+trace has constant Lipschitz bound in maximum distance. We have
+proved
+\[
+ \sup\|F\|_\infty+\sup\operatorname{Lip} F
+ \le C_X S^{134}
+\]
+even using maximum-link distance. In particular, on $n_e=2N^2$
+links, writing $W_{\rm grid}=W_1^{\otimes n_e}$,
+\begin{equation}\label{eq:xi}
+ \|W_{\rm grid}^*D(F)W_{\rm grid}-\Pi_J F\Pi_J\|
+ \le C_X S^{2+1180+134-2400}=C_X S^{-1084}
+ \le \xi=S^{-1040}
+\end{equation}
+eventually and uniformly in ramp time.
+
+The matrix $W_1$ is available to any $q$ bits in time polynomial
+in $S,q$ by \eqref{eq:pw} and the binomial series. In this use
+$A$ has computable entries. For clarity, one can truncate the series
+for $A^*A$ with $\|I-A^*A\|\le 1/2$ after $O(q+\log S+1)$ terms.
+Approximating the preliminary matrix by dyadics preserves a ratio
+at most $3/4$ with adequate guard bits. For the perturbation one
+can sum $j(3/4)^{j-1}$ times the perturbation norm by telescoping
+the powers. This proves bit stability of the computed isometry.
+The circuit in \cref{lem:compile} implements a local extension and
+its inverse. The grid register uses $O(\log S)$ qubits per link,
+even though each one-link matrix has a high polynomial cost. To evaluate $F$ coherently on a tuple of grid labels,
+form the link values and use the local word averages in successive
+arrays. Each stage has polynomially many entries, with polynomially
+many offsets per entry. Work with the denominator as the continuous
+piecewise polynomial above, evaluating at a rounded radius, so
+no exact boundary decision is required. Square roots at zero can
+use twice the requested bit precision in their arguments. Errors
+can be bounded by projecting each rounded result back to the unit
+ball (or rounding slightly towards zero with a certified margin).
+Such a rounding costs at most a constant times the requested
+absolute accuracy because the exact output is in that ball.
+The preceding product bound propagates the errors with polynomial
+loss. The affine ramp coefficients and the division by $x\ge x_i$
+also have polynomial precision costs. Consequently the phase of
+a diagonal entry can be computed to $q$ bits in $\poly_X(S,q)$
+work. Separate binary controlled rotations and uncomputation use
+\cref{lem:compile}. At no point do we form a table indexed by
+whole lattice configurations.
+
+\subsection{Dynamics on the encoded subspace}
+Call the subspace of valid tensor spin labels with zero padding
+and clean work registers the code. Let $C_0$ be its projection. Use a
+unitary extension $W_{\rm ext}$ of $W_{\rm grid}$ there, supplied
+locally by the reflection construction. Extend the grid diagonal
+by zero outside grid labels. On the larger space define
+\[
+ R_c=2C_0-I,\qquad G=W_{\rm ext}^*D(F)W_{\rm ext},\qquad
+ G_{\rm diag}=\tfrac12(G+R_c G R_c).
+\]
+The cross blocks of $G_{\rm diag}$ cancel, and its restriction to
+$C_0$ is $W_{\rm grid}^*D(F)W_{\rm grid}$. The reflection is a
+Boolean validity and padding test. Extend $xK/2$ diagonally, for
+example by zero off $C_0$, and denote it by $K_x$. Thus
+$K_x+G_{\rm diag}$ preserves the code, has norm at most $C_X S^{474}$
+and approximates the desired restriction there within \eqref{eq:xi}.
+
+For each ramp take time steps of length $h=S^{-2048}$ in
+\emph{real} time, with $T/h=S^{3048}$ steps. Freeze coefficients
+at the left end of each step. Use the unitary
+\begin{equation}\label{eq:gate-step}
+ e^{-\ii h K_x}\,e^{-\ii hG/2}R_c e^{-\ii hG/2}R_c .
+\end{equation}
+For bounded self-adjoint summands $A_j$ the error in replacing
+the exponential of the sum by the product over a step is at most
+$h^2(\sum\|A_j\|)^2$. Indeed the values and first derivatives in
+$h$ agree at zero and the sum of the two second derivative bounds
+is at most twice the square of this norm sum by unitarity. Apply
+this to $K_x,G/2,R_c G R_c/2$. The exact compressed propagator on
+the step differs from the one frozen at its start by at most
+$h^2 B_1/(2T)$, by differentiation of the relative propagator and
+integration. Changing the frozen generator on the code by at most
+$\xi$ costs $h\xi$ in the same way. Therefore the total norm error
+on code inputs in a ramp, with each step compiled within $S^{-3100}$,
+is bounded by
+\begin{equation}\label{eq:simulation}
+ C_X(T h S^{948}+hS^{474})+T\xi+S^{3048-3100}=O_X(S^{-40}).
+\end{equation}
+This telescope uses exact code-preserving reference vectors and
+unitary approximate steps, so it also bounds leakage. Padding need
+not be postselected at every step. All terms of \eqref{eq:gate-step}
+are available as just shown, with the kinetic phases computed by
+summing the individual spin eigenvalues. Allocate the step error
+among the local isometries, their adjoints and phases. This needs
+only $O_X(1+\log S)$ bits of target accuracy up to polynomial
+arithmetic guard costs. Additional clean work can be supplied
+fresh if necessary, still at polynomial total cost.
+
+\Needspace{3.5\baselineskip}
+\begin{corollary}[One good candidate]\label[corollary]{cor:candidate}
+For all sufficiently large $S$, the two simulated ramps on the
+input of \cref{prop:warm}, with a validity test and
+replacement as in its proof after the second ramp, output a valid state for every candidate. For
+$d=m$ its trace distance to the uncut endpoint ground state tends
+to zero uniformly in $N,p$.
+\end{corollary}
+\begin{proof}
+Compare the input to the compressed physical ground state by
+\cref{prop:warm} and \eqref{eq:compression}. The exact full cutoff
+evolution agrees on physical states with the physical evolution.
+Apply \cref{lem:adiabatic} on each ramp, whose meeting ground
+lines agree at $(X,1)$. Use \eqref{eq:simulation}, contraction
+under the final channel, and \eqref{eq:compression} at $(X,0)$.
+The total trace error is $O_X(S^{-8}+S^{-12}+S^{-52}+S^{-40})$.
+The physical subspace was used to estimate the ideal evolution.
+The circuit itself only checks the validity of the spin labels.
+\end{proof}
+
+\section{Obtaining the desired accuracy at the endpoint}\label{sec:precision}
+At the end of every candidate path the pin is absent. Each
+plaquette then changes the spin of any link by at most $1/2$.
+This elementary selection rule has a powerful consequence. Although
+the estimate \eqref{eq:compression} along the path is only
+algebraic in the cutoff, the endpoint vacuum has an exponentially
+small tail. Thus we can ask for many more bits of accuracy at the
+endpoint than we used in simulating the path.
+
+\subsection{Full gap and exponential spin tail}
+Let $H_f=\LL_{X,0}$, $E_0$ its lowest energy, $\psi$ its unit
+positive ground state and $F_f=2N^2 V/X$.
+The ideal adiabatic argument only required a gap on the physical
+subspace, since the exact dynamics preserves that subspace.
+A numerical output can have a small component in other sectors.
+We will perform the energy measurements in the full space.
+We claim that there the gap of $H_f$ is at least
+\begin{equation}\label{eq:full-gap}
+                    g_f=\min\{g,3X/64\}>0.
+\end{equation}
+
+At each fixed $N$ the ground vector has a smooth
+representative bounded away from zero. Indeed the half-step tail
+recursion in the proof of \cref{lem:endpoint} below uses only the
+eigenvalue equation and $E_0\le8N^4/X$, independently of any gap.
+It gives exponential decay of the $L^2$ norms on successive spin
+shells. For fixed $N$ the number of basis elements on each shell
+and the supremum norms of any fixed number of their derivatives
+are bounded by polynomials in the cutoff, by differentiating the
+tensor powers in \eqref{eq:pw}. Thus the differentiated series
+converge uniformly by Cauchy--Schwarz. At any fixed positive time the continuous free heat
+kernel has positive minimum by compactness. The comparison in
+\cref{sec:spectrum} and the ground equation then give a strictly
+positive lower bound for $\psi$ at this $N$.
+
+Take smooth $f=\psi h$ orthogonal to invariant functions. The
+orbit average of $f$ is zero, so that of $h$ is zero as well
+by invariance and positivity of $\psi$. Testing the ground
+equation against $\psi|h|^2$ cancels its potential and the
+terms involving derivatives of $\psi$ in the energy of $f$,
+giving
+\[
+ \ip f{(H_f-E_0)f}=\tfrac X2\int\psi^2|\nabla h|^2 .
+\]
+On the product of vertex groups the Poincaré constant in gap units
+is $3/4$, by the first nonconstant spin and tensor products.
+Apply that inequality to the orbit function of $h$ and integrate
+against $\psi^2$ times Haar measure. At each vertex the derivative
+is a sum of four link derivatives transported by isometries.
+Squaring costs at most four, and each link has two endpoints.
+Thus $(3/4)\|f\|^2\le8\int\psi^2|\nabla h|^2$. Smooth functions
+suffice by form closure and averaging over the gauge group.
+This proves the charged bound. Together with the invariant sector
+bound and commutation it gives $g_f$.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[Endpoint approximation]\label[lemma]{lem:endpoint}
+For all sufficiently large $S$, $H_f^J=\Pi_J H_f\Pi_J$ on the
+full cutoff has a simple lowest eigenvalue, gap at least $g_f/2$
+and a ground line of trace distance at most $e_p/8$ from $\psi$.
+\end{lemma}
+\begin{proof}
+Put $B_f=8N^4/X$ and $Q_j=I-\Pi_j$ for half-integers $j\ge0$.
+Then $0\le E_0\le B_f$ and $\|F_f\|\le B_f$.
+A plaquette uses four distinct links since $N\ge4$, and multiplication
+by a fundamental entry changes spin by at most $1/2$ from
+\eqref{eq:pw} and the tensor product rule. Thus
+$Q_jF_f\Pi_{j-1/2}=0$. For $j\ge j_*=\lceil\sqrt{6B_f/X}\rceil+1$
+apply $Q_j$ to the eigenvalue equation and invert the kinetic
+energy minus $E_0$ there. This gives
+\[
+ \|Q_j\psi\|\le
+ \frac{B_f}{Xj^2/2-E_0}\|Q_{j-1/2}\psi\|
+ \le\tfrac12\|Q_{j-1/2}\psi\|.
+\]
+The kinetic floor holds as soon as \emph{one} link exceeds $j$.
+Iteration in half steps gives $\|Q_J\psi\|\le 2^{-2(J-j_*)}$ for
+$J\ge j_*$. For $J\ge j_*+1$ the normalized $\Pi_J\psi$ has
+Rayleigh excess
+\[
+ -\frac{\Re\ip{\Pi_J\psi}{F_f Q_J\psi}}{\|\Pi_J\psi\|^2}
+ \le 2B_f\,2^{-2(J-j_*)}.
+\]
+Eventually this is at most $g_f e_p^2/64$, since $j_*=O_X(S^2)$,
+$p\le S$ and $J=S^{236}$. The second compressed eigenvalue is
+at least $E_0+g_f$ by min--max. This proves the gap and simplicity.
+The same Rayleigh excess bound applies to the compressed ground
+vector, so its squared overlap with $\psi$ is at least $1-e_p^2/64$.
+\end{proof}
+
+\subsection{Controlled evolution at high accuracy}\label{sec:taylor}
+The product formula in
+\cref{sec:circuits} gave inverse-polynomial accuracy, sufficient
+for substantial overlap with the vacuum. We give
+the high-accuracy argument for the local endpoint separately.
+We use the truncated Taylor construction of Berry, Childs, Cleve,
+Kothari and Somma \cite{BCCKS}. We include the block calculation
+and the dependence on bit precision.
+
+\Needspace{3.5\baselineskip}
+\begin{lemma}[High precision simulation]\label[lemma]{lem:controlled}
+Let $\tau$ be a time of polynomial size computable to any $q$
+bits in $\poly_X(S,q)$ work. For each $b\ge1$ the controlled exponential of
+$H_f^J$ has an implementation with vector error at most $2^{-b}$
+on clean ancillary inputs, uniformly on the system including any
+reference, with cost $\poly_X(S,b)$.
+\end{lemma}
+\begin{proof}
+A link label takes $O(\log S)$ bits. Pad each term by zero on
+invalid labels of its own support. This extension of the Hamiltonian
+preserves the valid subspace. Each kinetic or plaquette term is
+on at most four links, hence on a space of polynomial dimension.
+Entries are computable to any specified bits by \eqref{eq:pw}
+and \eqref{eq:moments}, with the bounded four-link trace expanded
+into products and $X$ evaluated to enough bits. Expand each padded
+term in tensor products of the four one-qubit Pauli matrices.
+A coefficient is the normalized trace against that Pauli, real
+by Hermiticity and bounded in magnitude by the term norm. Thus the
+number of coefficients and their absolute sum are polynomial.
+These are local expansions, tensoring identity elsewhere.
+
+Take rational approximations to all the real coefficients and to
+$\tau$ such that their total contribution to the exponential error
+is at most $2^{-b}/8$. Indeed the Hamiltonian norm perturbation is
+at most the sum of the coefficient errors and the exponential
+perturbation is at most $|\tau|$ times this norm plus the time
+error times the rounded norm. This takes $b+O_X(1+\log S)$ bits
+of target precision. Write the rounded operator as
+$\widetilde H=\sum_\nu c_\nu U_\nu$ with signs absorbed in the
+Paulis and $c_\nu\ge0$. Adding cancelling signed identities if
+needed makes $\Lambda=\sum c_\nu\ge1$. Split the rounded time
+into $r=O(1+\Lambda|\widetilde\tau|)$ equal segments of length
+$s_0$ with $\Lambda|s_0|\le1/2$.
+
+For one such segment the Taylor polynomial
+\[
+ D_k=\sum_{a=0}^k\frac{(-\ii s_0)^a}{a!}\widetilde H^{\,a}
+\]
+has remainder at most $\sigma$ in norm with
+$k=O(1+\log(1/\sigma))$, by the scalar majorant. Its expansion
+has absolute weight $\mu=\sum_{a=0}^k(\Lambda|s_0|)^a/a!<2$.
+Supply two extra terms $\pm I$ of equal weight $(2-\mu)/2$.
+Prepare a length register with the square roots of the length
+weights divided by two inside the root, including the two extra
+terms. Use $k$ coefficient registers with probabilities $c_\nu/\Lambda$.
+On the length-$a$ branch apply the first $a$ selected Paulis in
+the specified product order with the Taylor phase, ignoring the
+unused registers. On each extra branch apply its signed identity.
+Unprepare. This is a unitary $U$ whose zero-work block is $A=D_k/2$.
+Only the polynomial length and coefficient lists are enumerated.
+The required rational weights have bit lengths polynomial in $S,k,b$.
+They can be prepared by \cref{lem:compile}.
+
+Here the length register and the coefficient registers are
+uncomputed only after applying all selected operations. Let $P_0$
+project onto zero work. By expansion and $U^*U=UU^*=I$
+the zero-work block of
+\[
+ -U(I-2P_0)U^*(I-2P_0)U
+\]
+is $3A-4AA^*A$. At $A=e^{-\ii s_0\widetilde H}/2$ this equals
+the desired unitary. Since $\|A\|\le1$, telescoping the cubic
+shows block error at most $8\sigma$ for the truncated series.
+Unitarity then bounds the norm of the orthogonal leakage on any
+unit input by $4\sqrt{\sigma}$ for small $\sigma$. The resulting
+vector bound includes entanglement with an arbitrary reference
+by the operator norm estimate on the input subspace. In the
+controlled version the leading minus sign is a controlled phase.
+Take, for example, $\sigma=(2^{-b}/(100r))^2$. Telescoping with
+fresh zero work for each segment gives the stated precision with
+room for synthesizing all controlled operations to combined norm
+error $2^{-b}/4$. The gate set may include controlled versions
+of its fixed elementary gates, or use conjunctions of controls
+and \cref{lem:compile} for the variable rotations. The final
+or intermediate validity labels need no postselection.
+\end{proof}
+
+\subsection{Selecting a state without a spectral oracle}
+We use phase estimation \cite{Kitaev,AL} at an energy resolution
+which decreases only as $1/S$. Choose a known rational $B\ge1$ bounding $\|H_f^J\|$, for instance
+$1+X_+ N^2 J(J+1)+8N^4/X_-$ with rational $0<X_-<X<X_+$.
+For an eigenvalue $E$ use phase
+$\varphi(E)=1/4+E/(4B)\in[1/4,1/2]$. Take $M_1$ the least power of
+two at least $1024 BS$. Prepare the uniform clock on
+$0,\ldots,M_1-1$, apply to each time $j$ the phase
+$e^{2\pi\ii j\varphi(H_f^J)}$ using controlled powers, apply the
+inverse discrete Fourier transform, and read $y$. Output the
+energy estimate $4B(y/M_1-1/4)$. The total evolution time is
+$O(M_1/B)=O(S)$, and even the entire clock dimension is polynomial
+in $S$. Thus the clock transform can use \cref{lem:compile}.
+
+Conditional on an eigenstate, with $\Delta$ the circular distance
+from $y/M_1$ to $\varphi(E)$, the probability at $y$ is
+\[
+ \left|\frac1{M_1}\sum_{j=0}^{M_1-1}
+       e^{2\pi\ii j(\varphi(E)-y/M_1)}\right|^2
+ \le\frac1{4M_1^2\Delta^2}\qquad(\Delta>0)
+\]
+by the geometric sum and $\sin(\pi\Delta)\ge2\Delta$. Each annulus
+$k\le M_1\Delta<k+1$ contains at most four labels.
+Consequently $\Prob(\Delta>1/(4BS))\le\sum_{k\ge256}k^{-2}<1/32$.
+On the complement there is no wraparound and the energy error
+is at most $1/S$. Ideal repetitions on one eigenstate leave it
+unchanged and give independent estimates.
+
+Use the following procedure on fresh systems and discard all
+registers except the selected one and the success flag.
+\begin{enumerate}
+\item For every candidate prepare $4p+20$ independent outputs as
+in \cref{cor:candidate}, including any replacements. Denote the
+total number of registers by $A_0$.
+\item For each register perform $r_0$ energy estimates on that
+same register and compute the median. Take the smallest odd $r_0$
+at least $2p+\lceil\log_2 A_0\rceil+12$.
+\item Keep the register having the smallest median, breaking
+ties by a fixed order. Check the validity of the output labels,
+replace any invalid output by a valid one, and set success to one.
+\end{enumerate}
+
+\Needspace{3.5\baselineskip}
+\begin{proposition}[Trace distance of the selected register]\label[proposition]{prop:select}
+For all sufficiently large $S$ this procedure, with combined
+implementation error at most $e_p/16$ in the energy tests, gives
+trace distance less than $e_p$ to the uncut vacuum.
+\end{proposition}
+\begin{proof}
+First use ideal energy tests on the actual outputs of the ramps. By
+\cref{lem:endpoint,cor:candidate}, for all sufficiently large
+$S$ each good preparation has weight at least $1/2$ in the
+unique compressed ground line. Indeed the trace distance bounds
+control the expectation of its projection. The good candidate
+occurs since $m$ is fixed.
+
+Here is the precise classical experiment for computing the final
+ground weight. Draw an energy on each register according to its
+spectral probabilities, then draw the repeated estimates from
+the corresponding eigenstate laws and perform the selection.
+To prove the assertion, a fixed string of ideal clock outcomes
+has a Kraus operator on one register of the form
+$\sum_E a_E P_E$ for the spectral projections $P_E$ of $H_f^J$.
+The coefficient is the product of the corresponding clock
+amplitudes. For a joint outcome string, the effect of asking if
+the selected register is in the ground line is obtained by inserting
+that projection on the chosen factor and identity on the others
+between the Kraus operator and its adjoint in the trace. All
+off-diagonal energy blocks vanish by cyclicity and orthogonality.
+What remains is exactly the indicated probability. This proves
+the assertion for mixed inputs and arbitrary degeneracy above
+the ground, without assuming the output density matrix itself
+diagonal in energy.
+
+The probability of no ground draw among the good copies is at most
+$2^{-4p-20}$. Conditional on any energy draw, a median fails to
+be within $1/S$ with probability at most
+$2^{r_0}(1/32)^{r_0/2}\le2^{-r_0}$ by summing over bad subsets.
+If any ground draw occurs and no median fails, then the winner
+is a ground draw as soon as $g_f/2>2/S$. Thus the ground
+weight missing from the selected register after forgetting all
+records is at most
+\[
+ 2^{-4p-20}+A_0\,2^{-r_0}\le e_p^2/100.
+\]
+For any state $\rho$ and unit vector $v$, its distance to $vv^*$
+is at most $\sqrt{1-\ip v{\rho v}}$, by decomposing $\rho$ into
+pure states and using concavity of the square root. The ideal
+output is therefore within $e_p/10$ of the compressed ground state.
+
+By \cref{lem:controlled,lem:compile} the total implementation error
+can be made at most $e_p/16$ in trace distance. For example keep
+clock records coherently, use reversible median and selection
+followed by controlled swaps, then trace out the records.
+Divide the budget among the polynomially many controlled evolutions
+and clock operations. This costs $O_X(p+\log S)$ target bits with
+polynomial guard work. The vector error on purifications bounds
+trace distance including after the validity channel. Finally
+\cref{lem:endpoint} costs at most $e_p/8$. The sum is below $e_p$.
+\end{proof}
+
+\subsection{Cost and uniformity}\label{sec:finite}
+
+\begin{proof}[Proof of \cref{thm:circuit}]
+Choose $p=\lceil\log_2(1/\varepsilon)\rceil$. The comparison of
+\cref{cor:candidate} supplies a candidate with substantial ground
+weight. By \cref{prop:select} the selected output is within
+$2^{-p}\le\varepsilon$ in trace distance of the vacuum in the
+uncut Hilbert space. The replacements on failed internal tests
+and the discarding of records are part of the channel that was
+analyzed. There is no conditioning on an unlikely event. We
+may report success with probability one.
+
+For clarity, the sizes used in this construction are collected in
+\cref{tab:cost}. A local table of dimension polynomial in $S$ can
+be generated classically and compiled using \cref{lem:compile}.
+Computations controlled by many link registers, including the
+evaluation of the pin, use reversible arithmetic. The tensor
+product of the one-link tables never has to be stored. Each
+candidate uses two ramps. The number of candidates is at most
+$\log_2 S$ and the total number of output registers before selection
+is $A_0=O((1+p)\log S)$. Each register requires $O(p+\log A_0)$
+energy estimates. For each estimate \cref{lem:controlled} has
+polynomial cost in $S$ and the requested number of bits, and
+$O_X(p+\log S)$ target bits suffice. These bounds cover both
+classical preprocessing and the total number of elementary gates
+and qubits, even if we supply fresh ancillas throughout.
+
+\begin{table}[htb]
+\centering
+\caption{One choice of sizes for the circuit. The exponents
+bound the cost of the construction and have not been optimized.}
+\label{tab:cost}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Choice or bound \\
+\midrule
+Starting size $x_i$ & $X S^{-128}/(1+X)$ \\
+Spin cutoffs before and after the tree words & $S^{140},\ S^{236}$ \\
+Bins per real coordinate, excluding the tail & $S^{99}$ \\
+Quadrature intervals per one-link coordinate & $S^{4800}$ \\
+Duration and step length of each ramp & $S^{1000},\ S^{-2048}$ \\
+Number of steps per ramp & $S^{3048}$ \\
+Independent outputs per candidate & $4p+20$ \\
+Energy resolution for the median test & $S^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, what constants does the generator have to know? The
+input includes neither a gap bound nor the ground energy. The
+candidate search also removes the need to supply $m$. All the
+sufficient-size conditions hold simultaneously once $S$ exceeds
+one threshold depending on $X$, with $N,p\le S$. Fix an integer
+$S_X$ above this threshold in the program for this $X$. With
+$S=100(N+p+1+S_X)$ the same program now works for all $N,p$,
+and $S$ is linear in $N+p+1$ at fixed $X$. This is an existence
+proof of a uniform generator for each fixed polynomial-time
+computable $X$. It gives no numerical estimate of the padding
+constant $S_X$.
+\end{proof}
+
+We have used the pin twice, in quite different ways. At small
+volume it localizes the two holonomies and lets us write down a
+starting wave function. At the target volume we remove it, so that
+every trial is tested against exactly the same Hamiltonian. The
+precision in \cref{thm:circuit} measures the error in preparing
+that finite-lattice vacuum. Bounding the error made when one
+replaces a continuum observable by a lattice observable is a
+separate question.
+
+\Needspace{7\baselineskip}
+\phantomsection
+\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
-\setlength{\itemsep}{0pt}
+\small
+\setlength{\itemsep}{2pt}
 
 \bibitem{KS}
 J.~Kogut and L.~Susskind,
 \href{https://doi.org/10.1103/PhysRevD.11.395}{Hamiltonian formulation
 of Wilson's lattice gauge theories},
 \emph{Phys. Rev. D} \textbf{11}, 395--408 (1975).
+
+\bibitem{JLP}
+S.~P.~Jordan, K.~S.~M.~Lee and J.~Preskill,
+\href{https://doi.org/10.1126/science.1217069}{Quantum algorithms for quantum
+field theories}, \emph{Science} \textbf{336}, 1130--1133 (2012).
+
+\bibitem{LT}
+L.~Lin and Y.~Tong,
+\href{https://doi.org/10.22331/q-2020-12-14-372}{Near-optimal ground
+state preparation}, \emph{Quantum} \textbf{4}, 372 (2020).
+
+\bibitem{TAMPS}
+Y.~Tong, V.~V.~Albert, J.~R.~McClean, J.~Preskill and Y.~Su,
+\href{https://doi.org/10.22331/q-2022-09-22-816}{Provably accurate
+simulation of gauge theories and bosonic systems},
+\emph{Quantum} \textbf{6}, 816 (2022).
 
 \bibitem{JW}
 A.~Jaffe and E.~Witten,
@@ -3934,10 +7221,10 @@ bounds on curvature}, \emph{Commun. Math. Phys.} \textbf{83},
 31--42 (1982).
 
 \bibitem{Lean}
-\emph{KogutSusskindGroundState}, Lean formalization of the uniform
-finite-volume spectral gap, revision
-\href{https://github.com/YuTong94/KogutSusskindGroundState/tree/3314499b193b043629e428d244b9d7ff2e910343}{\texttt{3314499}}.\\
-\url{https://github.com/YuTong94/KogutSusskindGroundState/}.
+Y.~Tong, \emph{KogutSusskindGroundState}, Lean sources for the
+spectral gaps of the unmodified and pinned Hamiltonians.
+\href{https://github.com/YuTong94/KogutSusskindGroundState/tree/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8}{Proof revision \texttt{6d35c5e}}.\\
+\url{https://github.com/YuTong94/KogutSusskindGroundState}.
 
 \bibitem{Menz}
 G.~Menz,
@@ -3950,6 +7237,34 @@ J.~Fr\"ohlich, R.~Israel, E.~H.~Lieb and B.~Simon,
 \href{https://doi.org/10.1007/BF01940327}{Phase transitions and
 reflection positivity. I. General theory and long range lattice
 models}, \emph{Commun. Math. Phys.} \textbf{62}, 1--34 (1978).
+
+\bibitem{DNsk}
+C.~M.~Dawson and M.~A.~Nielsen,
+\href{https://arxiv.org/abs/quant-ph/0505030}{The Solovay--Kitaev
+algorithm}, \emph{Quantum Inf. Comput.} \textbf{6}, 81--95 (2006).
+
+\bibitem{JRS}
+S.~Jansen, M.-B.~Ruskai and R.~Seiler,
+\href{https://doi.org/10.1063/1.2798382}{Bounds for the adiabatic
+approximation with applications to quantum computation},
+\emph{J. Math. Phys.} \textbf{48}, 102111 (2007).
+
+\bibitem{BCCKS}
+D.~W.~Berry, A.~M.~Childs, R.~Cleve, R.~Kothari and R.~D.~Somma,
+\href{https://doi.org/10.1103/PhysRevLett.114.090502}{Simulating
+Hamiltonian dynamics with a truncated Taylor series},
+\emph{Phys. Rev. Lett.} \textbf{114}, 090502 (2015).
+
+\bibitem{Kitaev}
+A.~Yu.~Kitaev,
+\href{https://arxiv.org/abs/quant-ph/9511026}{Quantum measurements
+and the Abelian stabilizer problem}, arXiv:quant-ph/9511026 (1995).
+
+\bibitem{AL}
+D.~S.~Abrams and S.~Lloyd,
+\href{https://doi.org/10.1103/PhysRevLett.83.5162}{A quantum algorithm
+providing exponential speed increase for finding eigenvalues and
+eigenvectors}, \emph{Phys. Rev. Lett.} \textbf{83}, 5162--5165 (1999).
 
 \end{thebibliography}
 \end{document}

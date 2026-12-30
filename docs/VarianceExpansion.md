@@ -1,6 +1,6 @@
 # The logarithmic integral by variation of the Gaussian variance
 
-This follows the second derivation in [§4 of the revised argument](../paper/prop3/expansion.tex). The main finite-dimensional estimate is [Variance.Data.heat](../KSVacuum/VarianceTheorem.lean). The [application to a rectangular step](../KSVacuum/RectBulkReduction.lean) has a further hypothesis on the inverse map and the forward log determinant, each tested through order eight. The estimates below distinguish fixed-volume constants from those uniform in the periods.
+This follows the second derivation in [§4 of the revised argument](../paper/archive/2026-12-30/prop3/expansion.tex). The main finite-dimensional estimate is [Variance.Data.heat](../KSVacuum/VarianceTheorem.lean). The [application to a rectangular step](../KSVacuum/RectBulkReduction.lean) has a further hypothesis on the inverse map and the forward log determinant, each tested through order eight. The estimates below distinguish fixed-volume constants from those uniform in the periods.
 
 ## Domain of the smooth representative
 

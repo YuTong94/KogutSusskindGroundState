@@ -1,6 +1,6 @@
 # The short-time action and the physical heat kernel
 
-This page tracks the [initial list](../paper/prop3/initial.tex) in the [revised proof](../paper/UniformGap.tex). There are two time scales. The classical problem uses a path on $[0,1]$ and a parameter $s$. On the square lattice the walk of duration $s$ with coefficient $x/N$ represents Hamiltonian time $s/N$.
+This page tracks the [initial list](../paper/archive/2026-12-30/prop3/initial.tex) in the [revised proof](../paper/UniformGap.tex). There are two time scales. The classical problem uses a path on $[0,1]$ and a parameter $s$. On the square lattice the walk of duration $s$ with coefficient $x/N$ represents Hamiltonian time $s/N$.
 
 ## The classical branch
 

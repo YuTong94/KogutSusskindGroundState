@@ -1,6 +1,6 @@
 # Regular rectangular histories
 
-This proof map follows [the local expansion](../paper/prop3/expansion.tex), [the density estimates](../paper/prop3/tails.tex) and [the assembly of Proposition 3](../paper/prop3/assembly.tex). The same iteration and restricted density appear in §§7–8 of [the finite-volume gap paper](../paper/UniformGap.pdf).
+This proof map follows [the local expansion](../paper/archive/2026-12-30/prop3/expansion.tex), [the density estimates](../paper/archive/2026-12-30/prop3/tails.tex) and [the assembly of Proposition 3](../paper/archive/2026-12-30/prop3/assembly.tex). The same iteration and restricted density appear in §§7–8 of [the finite-volume gap paper](../paper/UniformGap.pdf).
 
 ## Uniform iteration
 
@@ -36,4 +36,4 @@ where $s_a$ are the extracted scalars and $W$ is [a common bound on the error co
 
 ## Scope
 
-The result assumes the initial action and its pointwise approximation. [The one-link character calculation](../KSVacuum/MicroHeatCharacter.lean) gives [a continuous spectral kernel](../KSVacuum/MicroHeatSpectral.lean) for positive times, including agreement with the free link at time 20. The [classical path, heat kernel and probability estimates](Progress.md#revised-proposition-3-classical-paths-moments-and-tails) give further steps toward the microscopic input. The short-time logarithmic estimate, construction of the initial coefficients, reflection inputs and comparison with the descending law still require work. The uniform spectral gaps and Theorem 1 remain open.
+The result assumes the initial action and its pointwise approximation. [The one-link character calculation](../KSVacuum/MicroHeatCharacter.lean) gives [a continuous spectral kernel](../KSVacuum/MicroHeatSpectral.lean) for positive times, including agreement with the free link at time 20. The [short-time estimates](ShortTime.md) and [reflection estimates](Reflection.md) supply the microscopic comparisons. The guides to the [unmodified gap](UniformGap.md) and [preparation path](PinnedGap.md) explain how the proof reaches the two uniform spectral theorems. Sections 3–9 of [the paper](../paper/UniformGap.pdf) give the regular-history argument.

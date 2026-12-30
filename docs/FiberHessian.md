@@ -1,6 +1,6 @@
 # The single-step action and its derivatives
 
-This page follows [the local estimates in §3 of the revised proof](../paper/prop3/fiber.tex). The [rectangular chart](RectangularFiber.md) fixes the six links in each star. The variables here are the three real coordinates of every other free link. The pitch $k$ is at least 100. The constants below are independent of the three periods.
+This page follows [the local estimates in §3 of the revised proof](../paper/archive/2026-12-30/prop3/fiber.tex). The [rectangular chart](RectangularFiber.md) fixes the six links in each star. The variables here are the three real coordinates of every other free link. The pitch $k$ is at least 100. The constants below are independent of the three periods.
 
 ## Which action is differentiated?
 
@@ -62,4 +62,4 @@ For two parents agreeing through distance $S$ from a chosen output, apply the sa
 
 [The exterior comparison](../KSVacuum/RectInfluenceComparison.lean) allows arbitrary changes on a nonempty set $Z$ of parent sites. After multiplication by $e^{\beta d(a,Z)}$ at any one input or the output $a$, the entry difference has the same majorant with rate $\beta/2$ and a changed constant. This follows by comparing the distances of the changed set and the farthest input from the output.
 
-[The stationary margin](FiberMargin.md) uses the minimizing differential and the single-ratio circulation bound to put both stationary points inside the regular integration domain. The full regular partition estimate and its iteration remain open.
+[The stationary margin](FiberMargin.md) uses the minimizing differential and the single-ratio circulation bound to put both stationary points inside the regular integration domain. See [the variance expansion](VarianceExpansion.md) and §§6–7 of [the paper](../paper/UniformGap.pdf) for the subsequent integration and iteration.

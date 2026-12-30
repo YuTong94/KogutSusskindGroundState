@@ -1,6 +1,6 @@
 # Covariance and concentration on a box
 
-The two main estimates in the first part of [§4.1](../paper/KS_vacuum.pdf) now have proofs for real rectangular Gibbs laws in arbitrary finite dimension.
+The two main estimates in the first part of [§4.1](../paper/archive/2026-12-30/KS_vacuum.pdf) now have proofs for real rectangular Gibbs laws in arbitrary finite dimension.
 
 | Result | Lean statement |
 | --- | --- |

@@ -1,6 +1,6 @@
 # The rooted one-step expansion
 
-This is the Lean proof map for the end of §4 and the start of §5 of the [revised Proposition 3 argument](../paper/prop3/expansion.tex). Let $N,M,T$ be child periods, $n,m,l$ be parent periods, $k$ the blocking ratio and $z>0$ the child spacing. A root specifies the site to which a local contribution is assigned.
+This is the Lean proof map for the end of §4 and the start of §5 of the [revised Proposition 3 argument](../paper/archive/2026-12-30/prop3/expansion.tex). Let $N,M,T$ be child periods, $n,m,l$ be parent periods, $k$ the blocking ratio and $z>0$ the child spacing. A root specifies the site to which a local contribution is assigned.
 
 ## Uniform error for three integrals
 

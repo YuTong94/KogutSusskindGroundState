@@ -1,6 +1,6 @@
 # The two uniform gaps for vacuum preparation
 
-Lean 4.37.1 proves both spectral inequalities of Theorem 1 in [Vacuum preparation by pinning two smoothed holonomies](../paper/KS_vacuum.pdf). The circuit complexity argument is in prose. The [companion notes](../paper/Theorem1Audit.pdf) give the mathematical proof.
+Lean 4.37.1 proves both uniform gap inequalities of Theorem 2 in [the paper](../paper/UniformGap.pdf). The pin is defined in §3.2. Section 4.4 treats compact intervals and §§10–13 treat shrinking boxes. Theorem 3 and its circuit complexity proof in §§14–16 are given in prose. The name `FixedBox.theorem_one` retains the numbering of the [archived vacuum manuscript](../paper/archive/2026-12-30/KS_vacuum.pdf).
 
 ## Statement
 

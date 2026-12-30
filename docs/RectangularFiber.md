@@ -1,6 +1,6 @@
 # Rectangular fibers
 
-The starting point is [the geometry and change of variables in the Proposition 3 audit](../paper/prop3/fiber.tex). [Mesh.regular_pushforward](../KSVacuum/RectFiberRegularIntegral.lean) integrates over all children below a positive pitch-dependent curvature threshold. It uses the exact blocked parent field, the normalized Jacobian and the subset of the free cube that reconstructs regular children.
+The starting point is [the geometry and change of variables in the Proposition 3 audit](../paper/archive/2026-12-30/prop3/fiber.tex). [Mesh.regular_pushforward](../KSVacuum/RectFiberRegularIntegral.lean) integrates over all children below a positive pitch-dependent curvature threshold. It uses the exact blocked parent field, the normalized Jacobian and the subset of the free cube that reconstructs regular children.
 
 All geometric declarations are in `KSVacuum.Haar.Forest.Rect`. A `Mesh k N M T n m l` has fine periods `N,M,T` and coarse periods `n,m,l`. Its minimum pitch is `k`, called $l$ in the manuscript. The three axes allow independent periodic knot words with gaps $k$ or $k+1$, even positive parent periods and $k ≥ 100$. [slab](../KSVacuum/RectForestGrid.lean) specializes to the floor knots of the first spatial grid and a uniform temporal pitch. [physical_separation](../KSVacuum/RectForestBonds.lean) uses the bond labels of the physical ring measure.
 
@@ -100,4 +100,4 @@ On the full cover [TreeChart.chi_deriv](../KSVacuum/RectTreeLinear.lean) identif
 
 ## From the flat bound to the corrected action
 
-The [fiber Hessian proof map](FiberHessian.md) connects the cover trace and periodic readback to the full classical Hessian, the marked derivative sums, and both stationary charts at small-curvature parents on sufficiently large tori. It also describes [the parent derivatives](FiberHessian.md#dependence-on-the-parent) and the effect of distant changes. The stationary margin with the required dependence on the ratio and the full integration and iteration estimates in Proposition 11 remain open.
+The [fiber Hessian proof map](FiberHessian.md) connects the cover trace and periodic readback to the full classical Hessian, the marked derivative sums, and both stationary charts at small-curvature parents on sufficiently large tori. It also describes [the parent derivatives](FiberHessian.md#dependence-on-the-parent) and the effect of distant changes. See [the stationary margin](FiberMargin.md) for its dependence on the ratio and §§6–7 of [the paper](../paper/UniformGap.pdf) for integration and iteration.

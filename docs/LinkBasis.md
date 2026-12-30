@@ -1,6 +1,6 @@
 # Link labels and local operations in Theorem 1
 
-The [preparation argument](../paper/theorem1/preparation.tex) uses normalized matrix coefficients of the symmetric powers of the fundamental SU(2) representation. The project uses the same labels in the sampled grid, the tree conversion, the kinetic pulses and the local sum for energy readout. The cutoff argument n is twice the maximum spin. All Haar integrals use total mass one.
+The [preparation argument](../paper/archive/2026-12-30/theorem1/preparation.tex) uses normalized matrix coefficients of the symmetric powers of the fundamental SU(2) representation. The project uses the same labels in the sampled grid, the tree conversion, the kinetic pulses and the local sum for energy readout. The cutoff argument n is twice the maximum spin. All Haar integrals use total mass one.
 
 ## Normalization and completeness
 
@@ -53,4 +53,4 @@ lake env lean -DwarningAsError=true tools/LinkExamples.lean
 
 ## Scope
 
-These theorems establish exact finite sums, dimensions, error propagation and several integer size bounds. A proof of uniform classical running time and synthesis into the specified finite gate set is still required. In particular, the digit-to-spin isometry is an input to `tree_output`. Evaluating its entries, rounding the radicals and converting the polar correction to gates require additional error and cost bounds. See [Schedule](Schedule.md) for the other components and [Progress](Progress.md#open-work) for the remaining physical hypotheses.
+These theorems establish exact finite sums, dimensions, error propagation and several integer size bounds. The digit-to-spin isometry is an input to `tree_output`. Sections 14–16 of [the paper](../paper/UniformGap.pdf) give the classical running time and the gate synthesis argument in prose, including evaluation of the entries, rounding and polar correction. See [Schedule](Schedule.md) for the error estimates and [the preparation path](Progress.md#the-two-parts-of-the-vacuum-preparation-path) for the physical gap.

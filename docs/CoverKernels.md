@@ -1,6 +1,6 @@
 # From cover kernels to finite traces
 
-These estimates support the [coefficient construction in §5](../paper/prop3/expansion.tex). The distinction between summing over all images of a site and taking only the diagonal on the cover affects the scalar term at each step.
+These estimates support the [coefficient construction in §5](../paper/archive/2026-12-30/prop3/expansion.tex). The distinction between summing over all images of a site and taking only the diagonal on the cover affects the scalar term at each step.
 
 ## Determinants
 

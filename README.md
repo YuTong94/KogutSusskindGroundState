@@ -1,6 +1,6 @@
-# A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions
+# A uniform spectral gap and quantum vacuum preparation in SU(2) lattice gauge theory in 2+1 dimensions
 
-[Read the draft (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md) · [Manuscripts and proof notes](paper/README.md) · [Pinned and unpinning gaps](docs/PinnedGap.md)
+[Read the paper (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md) · [Paper and verification guide](paper/README.md) · [Pinned and unpinning gaps](docs/PinnedGap.md)
 
 [Theorem 1, formalized in Lean](KSVacuum/PhysicalUniformGap.lean), states that **the spectral gap stays bounded away from zero as the lattice spacing tends to zero at fixed physical volume**. The result applies to the unmodified Kogut–Susskind Hamiltonian on a periodic square with continuous time and no cutoff on the link representations.
 
@@ -15,15 +15,17 @@ At fixed $g^2$ and $L$, the same lower bound $g^2\gamma(x,x)$ in physical energy
 
 The proof compares the gauge fields on two opposite slices of a Euclidean time circle. It first joins two independently drawn fields on a coarse lattice, then controls the cost of restoring the finer links. Sections 2–4 explain how this comparison gives a spectral gap. Sections 5–9 prove the short-distance estimates used in the comparison.
 
+**Theorem 2** gives a [uniform gap along the preparation path](#the-pinned-gap-and-vacuum-preparation), including arbitrarily small positive boxes with the pin on. **Theorem 3** uses this gap to prepare the vacuum with gate complexity polynomial in $N$ and $\log(1/\varepsilon)$ at fixed polynomial-time computable $X=g^2L>0$. Lean checks the spectral results. Sections 14–16 give the circuit proof in prose.
+
 ## Lean formalization
 
-[**Physical.UniformGap.theorem_one**](KSVacuum/PhysicalUniformGap.lean) proves the displayed bound for the [gauge-invariant quadratic form](KSVacuum/PhysicalUniformForm.lean). Its only real hypotheses are $0<x_0$ and $x_0\le X$. [**fixed_volume**](KSVacuum/PhysicalUniformGap.lean) specializes it to a single $x>0$. The [proof guide](docs/UniformGap.md) gives the Lean statement, conventions and chain of estimates. The [reader’s check](paper/README.md#check-theorem-1-in-lean) expands the formula in Lean. The [kernel check record](docs/KernelChecks.md#uniform-finite-volume-gap) gives the exact revision, archive checksum and replay results.
+[**Physical.UniformGap.theorem_one**](KSVacuum/PhysicalUniformGap.lean) proves the displayed bound for the [gauge-invariant quadratic form](KSVacuum/PhysicalUniformForm.lean). Its only real hypotheses are $0<x_0$ and $x_0\le X$. [**fixed_volume**](KSVacuum/PhysicalUniformGap.lean) specializes it to a single $x>0$. The [proof guide](docs/UniformGap.md) gives the Lean statement, conventions and chain of estimates. The [reader’s check](paper/README.md#check-the-spectral-theorems-in-lean) expands the formula in Lean. The [kernel check record](docs/KernelChecks.md#uniform-finite-volume-gap) gives the exact revision, archive checksum and replay results.
 
 The [matrix representation](KSVacuum/PhysicalUniformMatrix.lean) identifies the unit quaternions with the determinant-one unitary $2\times2$ matrices. It takes Haar probability to Haar probability and preserves the gauge action. The corollary `MatrixModel.matrix_gap` writes each plaquette energy using the matrix trace.
 
-The [ordered eigenvalues](KSVacuum/PhysicalUniformSpectrum.lean) are counted with multiplicity. The [weak eigenvalue equations](KSVacuum/PhysicalUniformEigen.lean) and [complete Hilbert basis](KSVacuum/PhysicalUniformComplete.lean) use the invariant subspace for product Haar probability. The auxiliary pinning term vanishes at $u=0$. Dividing the earlier Hamiltonian by $x$ gives the units in equation (1.1). The [vacuum estimate](KSVacuum/PhysicalUniformVacuum.lean) bounds the squared distance to the ground-state line by the excess energy divided by the uniform gap.
+The [ordered eigenvalues](KSVacuum/PhysicalUniformSpectrum.lean) are counted with multiplicity. The [weak eigenvalue equations](KSVacuum/PhysicalUniformEigen.lean) and [complete Hilbert basis](KSVacuum/PhysicalUniformComplete.lean) use the invariant subspace for product Haar probability. The auxiliary pinning term vanishes at $u=0$. Dividing $\mathcal L_{x,0}$ by $x$ gives the Hamiltonian in equation (1.1). The [vacuum estimate](KSVacuum/PhysicalUniformVacuum.lean) bounds the squared distance to the ground-state line by the excess energy divided by the uniform gap.
 
-The proof combines [short-time kernel estimates uniform in the spatial periods](docs/ShortTime.md#kernel-comparison), [reflection on unequal grids](docs/Reflection.md) and [two-band comparison](KSVacuum/RectNeumannWindow.lean). The [proof notes on regular histories](paper/Proposition3Audit.pdf) describe the analytic argument. Numbered references in the inventory also refer to the [archived manuscript](paper/archive/KS_vacuum.pdf) and its companions.
+The proof combines [short-time kernel estimates uniform in the spatial periods](docs/ShortTime.md#kernel-comparison), [reflection on unequal grids](docs/Reflection.md) and [two-band comparison](KSVacuum/RectNeumannWindow.lean). Sections 3 and 5–9 of the [paper](paper/UniformGap.pdf) give the regularity estimates. Some section numbers and module names in the inventory follow the [archived manuscripts](paper/archive/2026-12-30/README.md).
 
 ### From time slices to the spectral gap
 
@@ -56,20 +58,24 @@ The proof combines [short-time kernel estimates uniform in the spatial periods](
 * [Local.Ladder.from_sources](KSVacuum/LocalSources.lean) gives a bound uniform in the number of levels for the [triangular coefficient recursion](docs/LocalExpansion.md), under the stated lift and local source hypotheses.
 * [Hessian.Comparison.regular_integral](KSVacuum/ConstrainedIntegration.lean) proves a normalized integral estimate on [finite cubes](docs/Hessians.md) from local convexity comparisons, a variation bound and an interior margin. [The regular-integral notes](docs/RegularIntegral.md) cover moments, integration by parts and the conditional fourth-order error.
 
-## Related work on vacuum preparation
+## The pinned gap and vacuum preparation
 
-**Lean proves both spectral inequalities in Theorem 1 of [Vacuum preparation by pinning two smoothed holonomies](paper/KS_vacuum.pdf).** Fix any sufficiently large power of two $m$ for the [specified smoothing](KSVacuum/Smoothing.lean). For each $X>0$, one $\gamma(m,X)>0$ works for every even $N\ge4$ on both legs of the path.
+**Lean proves both inequalities in [Theorem 2](paper/UniformGap.pdf).** Fix any sufficiently large power of two $m$ for the [specified smoothing](KSVacuum/Smoothing.lean). For each $X>0$, one $\gamma(m,X)>0$ works for every even $N\ge4$ on both legs of the path.
 
 | Leg | Parameters | Lower bound in inverse side-length units |
 | --- | --- | --- |
-| Increase the coupling with the pin on | $0<x\le X$, $u=1$ | $E_1-E_0\ge\gamma(m,X)$ |
-| Remove the pin at the final coupling | $x=X$, $0\le u\le1$ | $E_1-E_0\ge\gamma(m,X)$ |
+| Increase the box size with the pin on | $0<x\le X$, $u=1$ | $E_1-E_0\ge\gamma(m,X)$ |
+| Remove the pin at the target size | $x=X$, $0\le u\le1$ | $E_1-E_0\ge\gamma(m,X)$ |
 
 [FixedBox.theorem_one](KSVacuum/PhysicalPinnedGap.lean) gives the common bound. The [operator theorem](KSVacuum/PhysicalPinnedPath.lean) proves that the ground energy is simple and isolated in the full physical spectrum. The [spin representation](docs/PinnedGap.md#product-spins-and-the-operator-domain) gives the exact operator domain and the eigenvalue $j(j+1)$ for a single link Casimir. The [matrix theorem](KSVacuum/WeakMaxwellMatrixEndpoint.lean) uses SU(2) matrices on the links. For sufficiently small $x>0$ at full strength, the [explicit lower bound](KSVacuum/WeakGaussianAll.lean) is $\log(2)/41$. At $u=0$ the operator in these units is $xH_{N,x}$.
 
-[Proof guide](docs/PinnedGap.md) · [Kernel checks](docs/KernelChecks.md#spin-representation-of-the-operator) · [Expanded Lean statement](paper/CheckPinnedGap.lean) · [Manuscript source](paper/KS_vacuum.tex) · [Revised proof notes](paper/Theorem1Audit.pdf) · [Verification map](paper/theorem1/README.md)
+[Proof guide](docs/PinnedGap.md) · [Kernel checks](docs/KernelChecks.md#spin-representation-of-the-operator) · [Expanded Lean statement](paper/CheckPinnedGap.lean) · [Manuscript source](paper/UniformGap.tex) · [Archived proof notes](paper/archive/2026-12-30/Theorem1Audit.pdf)
 
-Quantum algorithm complexity is treated in prose. The older conditional reductions and implementation estimates below have their own hypotheses.
+**Theorem 3** starts with a Gaussian in tree coordinates, evolves in a finite spin space, and selects a register by estimating the energy of the unmodified endpoint. The trace distance is measured against the vacuum in the full Hilbert space after the measurement records are discarded. The uniform circuit family uses a fixed padding integer depending on $X$. The proof establishes its existence without computing a numerical value or requiring an energy or gap oracle.
+
+### Additional results and historical notes
+
+The conditional reductions and implementation estimates below have their own hypotheses. The [archive](paper/archive/2026-12-30/README.md) gives the source for the original numbering of the notes.
 
 **Correction to the earlier manuscript.** The first-derivative estimate on page 20 of [the archived vacuum preparation draft](paper/archive/KS_vacuum.pdf) fails. The [schedule note](docs/Schedule.md) gives the counterexample and distinguishes operator speed from transitions out of the ground state. The SHA-256 of that draft is `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`.
 
@@ -80,7 +86,7 @@ Quantum algorithm complexity is treated in prose. The older conditional reductio
 * [Physical.fiber_reduction](KSVacuum/FiberReduction.lean) derives the common energy shift in the weak comparison from fixed-twist integral identities and [estimates on the time cover](docs/TimeCircle.md). It retains the compact-history input.
 * [TheoremOne.forty_periods](KSVacuum/TheoremOneThreshold.lean) checks the revised time-40 rounding and connects the floor log(2)/41 to the physical weak-coupling inequalities. [Physical.eventual_floor](KSVacuum/WeakGaussianAll.lean) now gives this bound for all even side counts at sufficiently small positive coupling.
 
-* [The link basis](docs/LinkBasis.md) uses the normalized Peter–Weyl coefficient in §5. Lean verifies its completeness, Casimir eigenvalues, exact rational Haar moments and the [two-link realization of tree gauge](KSVacuum/PWDigits.lean). The [endpoint local sum](KSVacuum/EndpointLCU.lean) now uses explicit electric and plaquette blocks.
+* [The link basis](docs/LinkBasis.md) uses the normalized Peter–Weyl coefficient in §14.2 of the paper. Lean verifies its completeness, Casimir eigenvalues, exact rational Haar moments and the [two-link realization of tree gauge](KSVacuum/PWDigits.lean). The [endpoint local sum](KSVacuum/EndpointLCU.lean) now uses explicit electric and plaquette blocks.
 * [Physical.register_ground](KSVacuum/ScheduledGaussian.lean) proves that the digitized starting register after the one-link conversion is within 11/S⁷ of the physical ground vector up to phase. [Physical.padded_path](KSVacuum/AllInputs.lean) proves the [revised procedure](docs/Schedule.md#selection-after-discarding-the-records) for all allowed inputs with one fixed padding integer, assuming a uniform path gap for a dyadic m ≥ 36. Under the stated implementation tolerances the output succeeds with probability one and has operational trace distance ≤ 23ε/80. The implementation tolerances are explicit hypotheses of this result.
 * [Physical.path_schedule](KSVacuum/ScheduleExistence.lean) gives a single [padded schedule with Taylor energy readout](docs/Schedule.md#controlled-times-and-one-schedule) under the path gap. `Physical.fiber_schedule` derives this schedule and both positive infima under the microscopic fiber and compact-history hypotheses.
 * [Quadrature.Hopf.main_nodes](KSVacuum/HopfNodes.lean) proves the [explicit midpoint rule](docs/Schedule.md#explicit-midpoint-grid) with a one-link polar correction. Its tensor product meets the node tolerance for the full magnetic and winding potential.
@@ -109,7 +115,7 @@ lake --no-build query +KSVacuum.PhysicalPinnedPath:transImports >/dev/null &&
   run_lean_limited lake --fail-fast build +KSVacuum.PhysicalPinnedPath
 ```
 
-Use the same wrapper for each export and replay below. The verification script checks the source import graph, builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, checks the three [manuscript examples](paper/README.md#check-theorem-1-in-lean), audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
+Use the same wrapper for each export and replay below. The verification script checks the source import graph, builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, checks the three [manuscript examples](paper/README.md#check-the-spectral-theorems-in-lean), audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
 
 ## Cross-checks
 

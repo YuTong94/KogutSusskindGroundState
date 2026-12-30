@@ -1,21 +1,20 @@
-# Manuscripts and Lean verification
+# A uniform spectral gap and quantum vacuum preparation
 
-**Both gap bounds in Theorem 1 of [KS_vacuum](KS_vacuum.pdf) are proved in Lean 4.37.1.** The [common bound and positive infima](../KSVacuum/PhysicalPinnedGap.lean) cover the fully pinned interval $0<x\le X$ and the entire removal of the pin at $X$. The [operator theorem](../KSVacuum/PhysicalPinnedPath.lean) and [matrix theorem](../KSVacuum/WeakMaxwellMatrixEndpoint.lean) give two further formulations. The [proof guide](../docs/PinnedGap.md) connects them to the manuscript.
+[Read the paper](UniformGap.pdf) · [Single-file LaTeX source](UniformGap.tex) · [Build and verification](../README.md#build-and-verify) · [Manuscript archive](archive/2026-12-30/README.md)
 
-**Theorem 1 of [UniformGap](UniformGap.pdf) is proved in Lean 4.37.1.** For each $0<x_0\le X<\infty$, a single positive constant bounds the gauge-invariant spectral gap from below for every even $N\ge4$ and every $x=g^2L\in[x_0,X]$. See [the Lean statement](../KSVacuum/PhysicalUniformGap.lean), the [proof guide](../docs/UniformGap.md) and [verification instructions](../README.md#build-and-verify).
+The paper treats pure SU(2) lattice gauge theory on a periodic square in continuous time. It uses even $N\ge4$ intervals per side and $x=g^2 L$. The spectral statements are for the gauge-invariant subspace with all link representations allowed.
 
-| Document | Source | Scope |
+| Result | Where to find the proof | Verification |
 | --- | --- | --- |
-| [Uniform finite-volume spectral gap](UniformGap.pdf) | [UniformGap.tex](UniformGap.tex) | The unmodified Hamiltonian in units of $g^2$ |
-| [Vacuum preparation by pinning two smoothed holonomies](KS_vacuum.pdf) | [KS_vacuum.tex](KS_vacuum.tex) | Both verified path gaps and a proposed algorithm |
-| [Regular histories](Proposition3Audit.pdf) | [Proposition3Audit.tex](Proposition3Audit.tex) | Proof notes on Proposition 3 and a [guide to the estimates](prop3/README.md) |
-| [The fixed-box gap and vacuum preparation](Theorem1Audit.pdf) | [Theorem1Audit.tex](Theorem1Audit.tex) | [Revised argument](theorem1/README.md) for the preparation theorem, including the corrected schedule |
+| **Theorem 1** gives a positive gap in units of $g^2$ uniform on $x\in[x_0,X]$ for $x_0>0$. | §§2–4 use the estimates of §§5–9. | [Lean theorem](../KSVacuum/PhysicalUniformGap.lean) and [proof guide](../docs/UniformGap.md) |
+| **Theorem 2** gives a common positive gap in units of $1/L$ for $0<x\le X$ with the pin on and throughout removal of the pin at $X$. | §3.2 defines the pin. §4.4 handles compact intervals and §§10–13 cover small boxes. | [Lean theorem](../KSVacuum/PhysicalPinnedGap.lean), [operator formulation](../KSVacuum/PhysicalPinnedPath.lean), [matrix formulation](../KSVacuum/WeakMaxwellMatrixEndpoint.lean) and [proof guide](../docs/PinnedGap.md) |
+| **Theorem 3** gives a quantum circuit polynomial in $N$ and $\log(1/\varepsilon)$ at fixed positive polynomial-time computable $X$. | §§14–16 prove the state preparation, transport and energy selection estimates. | The circuit complexity proof is in prose. |
 
-The preparation paper uses inverse side-length units, so its unpinned operator is $xH_{N,x}$. It fixes a sufficiently large dyadic ratio and the $C^4$ smoothing in Section 2. At full pinning the gap is [at least $\log(2)/41$](../KSVacuum/WeakGaussianAll.lean) throughout a sufficiently small positive interval. Both the interval endpoint and the common bound for the whole path may depend on the ratio. The circuit complexity argument is given in prose.
+For Theorem 2, first choose a sufficiently large dyadic ratio $m$, then choose the target $X$. At full pinning the [explicit bound](../KSVacuum/WeakGaussianAll.lean) $\log(2)/41$ applies for all sufficiently small $x>0$ with the threshold depending on $m$. At zero pinning the operator in inverse side-length units is $xH_{N,x}$.
 
-The companions cite the [archived December draft](archive/KS_vacuum.pdf), SHA-256 `755765f2ea1406c95e4c00a5d64d6c725840398178884ed37c9dd8aad8e1a604`. The [schedule note](../docs/Schedule.md) explains the first-derivative issue in that draft.
+## Check the spectral theorems in Lean
 
-## Check Theorem 1 in Lean
+Lean 4.37.1 checks both gap statements. The [kernel records](../docs/KernelChecks.md) identify the proof revisions and their independent replays. Some file headers and theorem names use the numbering of the [archived vacuum paper](archive/2026-12-30/KS_vacuum.pdf). The two gap assertions of its first theorem appear together as Theorem 2 here.
 
 The standard `bash verify.sh` command checks both expanded gap statements below and the [time-40 estimates](theorem1/Threshold.lean). The commands below also allow each gap statement to be checked separately.
 
@@ -49,15 +48,26 @@ The [kernel check record](../docs/KernelChecks.md#uniform-finite-volume-gap) ide
 
 The [matrix trace corollary](../KSVacuum/PhysicalUniformMatrix.lean) gives the same gap bound with the trace of a two-by-two complex matrix on each plaquette. See the [coordinate conventions](../docs/UniformGap.md#matrix-conventions) and the [checks of this extension](../docs/KernelChecks.md#matrix-trace-corollary).
 
-## Rebuild the papers
+## Rebuild the paper
 
-Run these commands from this directory with pdfLaTeX and latexmk. The temporary output directory keeps auxiliary files separate from the tracked PDFs. A build in another checkout can change pdfTeX’s trailer identifier even when the page contents and links are identical.
+Run the following from `paper/` with pdfLaTeX, latexmk, Latin Modern, the AMS packages, `mathtools`, `microtype`, `booktabs`, `needspace`, `hyperref` and `cleveref`. The source contains the figure and bibliography. This build uses an empty temporary directory so the only input from the repository is `UniformGap.tex`.
 
 ```bash
 out=$(mktemp -d)
-export SOURCE_DATE_EPOCH=1798575921 FORCE_SOURCE_DATE=1
-for paper in UniformGap KS_vacuum Proposition3Audit Theorem1Audit; do
+cp UniformGap.tex "$out/"
+(
+  cd "$out" || exit 1
+  export SOURCE_DATE_EPOCH=1798621200 FORCE_SOURCE_DATE=1
   latexmk -norc -pdf -halt-on-error -interaction=nonstopmode -file-line-error \
-    -outdir="$out" -pdflatex="pdflatex -no-shell-escape %O %S" "$paper.tex" || exit 1
-done
+    -pdflatex="pdflatex -no-shell-escape %O %S" UniformGap.tex
+)
 ```
+
+The two finite check suites run with the Python standard library. From `paper/` use
+
+```bash
+python3 prop3/checks.py
+python3 theorem1/checks.py
+```
+
+The [regular-history checks](prop3/README.md) and [Gaussian and circuit checks](theorem1/README.md) cover identities and sample cases. The uniform estimates require the arguments in the paper.

@@ -106,7 +106,7 @@ For a positive exponential weight w, conjugate the spatial gradient by w and by 
 
 ### Intermediate scales
 
-The [revised regular-history argument](../paper/prop3/linear.tex) works directly with the forcing in the stationarity equation. For a fine source bounded by (H/K) exp(α dist(z,x)/K), [green_physical](../KSVacuum/EllipticLocal.lean) gives
+The [revised regular-history argument](../paper/archive/2026-12-30/prop3/linear.tex) works directly with the forcing in the stationarity equation. For a fine source bounded by (H/K) exp(α dist(z,x)/K), [green_physical](../KSVacuum/EllipticLocal.lean) gives
 
 ```text
 ‖1_{dist(z,·) ≤ KR} d G₀(P) v‖₂ ≤ C(B) R (1 + log(1/R)) H,   1/K ≤ R ≤ 1.
@@ -170,7 +170,7 @@ A [temporal profile](../KSVacuum/EllipticTimeProfile.lean) can be any integrable
 
 ### Exhaustion by square tori
 
-The padding lemma of [the updated proof](../paper/prop3/linear.tex) starts from independent, possibly unequal, words. [Padding](../KSVacuum/EllipticCoverPadding.lean) complements the lengths on the unused segment of each period. [Square](../KSVacuum/EllipticCoverSquare.lean) fixes the common counts 4d and 4bdn + 2bd for d starting at 1. [Windows](../KSVacuum/EllipticCoverWindows.lean) proves eventual agreement on any fixed set, including the inverse cell map inside the actual random stencil.
+The padding lemma of [the updated proof](../paper/archive/2026-12-30/prop3/linear.tex) starts from independent, possibly unequal, words. [Padding](../KSVacuum/EllipticCoverPadding.lean) complements the lengths on the unused segment of each period. [Square](../KSVacuum/EllipticCoverSquare.lean) fixes the common counts 4d and 4bdn + 2bd for d starting at 1. [Windows](../KSVacuum/EllipticCoverWindows.lean) proves eventual agreement on any fixed set, including the inverse cell map inside the actual random stencil.
 
 * [Exhaustion.centered_limit](../KSVacuum/EllipticCoverCompactness.lean) extracts a field and multiplier on integer space and time. They satisfy the pulse constraint and absolute summability. [Weighted square sums](../KSVacuum/EllipticCoverWeighted.lean) retain the uniform constants by first bounding arbitrary finite windows at each time. This avoids summing pointwise bounds that deteriorate at small spacing.
 * [Walk.weight_sum](../KSVacuum/EllipticCoverWalkWeights.lean) gives mass 1/a². The [bounded solution is unique](../KSVacuum/EllipticCoverWalkUnique.lean), so the walk on [periodic inputs](../KSVacuum/EllipticCoverWalkPeriodic.lean) agrees with the massive inverse. [Spectrum.periodic](../KSVacuum/EllipticCoverSpectrumRadial.lean) and [the stiffness series](../KSVacuum/EllipticCoverSpectrumSlab.lean) pass the nonlocal spatial factors to bounded pointwise limits.

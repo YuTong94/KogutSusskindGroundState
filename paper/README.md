@@ -17,9 +17,11 @@ The companions cite the [archived December draft](archive/KS_vacuum.pdf), SHA-25
 
 ## Check Theorem 1 in Lean
 
+The standard `bash verify.sh` command checks both expanded gap statements below and the [time-40 estimates](theorem1/Threshold.lean). The commands below also allow each gap statement to be checked separately.
+
 ### The preparation path
 
-[CheckPinnedGap.lean](CheckPinnedGap.lean) expands the strong derivatives, gauge condition, plaquette sum, both winding penalties and both variational levels. It checks the order of quantifiers, the weak-box lower bound, the graph of the self-adjoint operator and the matrix expression for the gap. The theorem names are relative to `KSVacuum.Physical`.
+[CheckPinnedGap.lean](CheckPinnedGap.lean) expands the strong derivatives, gauge condition, plaquette sum, both winding penalties and both variational levels. It checks the order of quantifiers, the weak-box lower bound, the graph of the self-adjoint operator and the matrix expression for the gap. The [spin tests](../docs/PinnedGap.md#product-spins-and-the-operator-domain) identify the form and operator domains by their first and second electric moments. The spacing equals the distance to the rest of the complex spectrum. The theorem names are relative to `KSVacuum.Physical`. See the [kernel check record](../docs/KernelChecks.md#pinned-and-unpinning-gaps) for the proof revision and its independent replays.
 
 From the repository root after the [library build](../README.md#build-and-verify), use the memory wrapper defined there.
 
@@ -49,7 +51,7 @@ The [matrix trace corollary](../KSVacuum/PhysicalUniformMatrix.lean) gives the s
 
 ## Rebuild the papers
 
-Run these commands from this directory with pdfLaTeX and latexmk. The temporary output directory keeps auxiliary files separate from the tracked PDFs.
+Run these commands from this directory with pdfLaTeX and latexmk. The temporary output directory keeps auxiliary files separate from the tracked PDFs. A build in another checkout can change pdfTeX’s trailer identifier even when the page contents and links are identical.
 
 ```bash
 out=$(mktemp -d)

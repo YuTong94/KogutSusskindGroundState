@@ -65,9 +65,9 @@ The proof combines [short-time kernel estimates uniform in the spatial periods](
 | Increase the coupling with the pin on | $0<x\le X$, $u=1$ | $E_1-E_0\ge\gamma(m,X)$ |
 | Remove the pin at the final coupling | $x=X$, $0\le u\le1$ | $E_1-E_0\ge\gamma(m,X)$ |
 
-[FixedBox.theorem_one](KSVacuum/PhysicalPinnedGap.lean) gives the common bound. The [operator theorem](KSVacuum/PhysicalPinnedPath.lean) proves that the ground energy is simple and isolated in the full physical spectrum. The [matrix theorem](KSVacuum/WeakMaxwellMatrixEndpoint.lean) uses SU(2) matrices on the links. For sufficiently small $x>0$ at full strength, the [explicit lower bound](KSVacuum/WeakGaussianAll.lean) is $\log(2)/41$. At $u=0$ the operator in these units is $xH_{N,x}$.
+[FixedBox.theorem_one](KSVacuum/PhysicalPinnedGap.lean) gives the common bound. The [operator theorem](KSVacuum/PhysicalPinnedPath.lean) proves that the ground energy is simple and isolated in the full physical spectrum. The [spin representation](docs/PinnedGap.md#product-spins-and-the-operator-domain) gives the exact operator domain and the eigenvalue $j(j+1)$ for a single link Casimir. The [matrix theorem](KSVacuum/WeakMaxwellMatrixEndpoint.lean) uses SU(2) matrices on the links. For sufficiently small $x>0$ at full strength, the [explicit lower bound](KSVacuum/WeakGaussianAll.lean) is $\log(2)/41$. At $u=0$ the operator in these units is $xH_{N,x}$.
 
-[Proof guide](docs/PinnedGap.md) · [Expanded Lean statement](paper/CheckPinnedGap.lean) · [Manuscript source](paper/KS_vacuum.tex) · [Revised proof notes](paper/Theorem1Audit.pdf) · [Verification map](paper/theorem1/README.md)
+[Proof guide](docs/PinnedGap.md) · [Kernel checks](docs/KernelChecks.md#pinned-and-unpinning-gaps) · [Expanded Lean statement](paper/CheckPinnedGap.lean) · [Manuscript source](paper/KS_vacuum.tex) · [Revised proof notes](paper/Theorem1Audit.pdf) · [Verification map](paper/theorem1/README.md)
 
 Quantum algorithm complexity is treated in prose. The older conditional reductions and implementation estimates below have their own hypotheses.
 
@@ -107,7 +107,7 @@ lake --no-build query +KSVacuum.VarianceRootUniform:transImports >/dev/null &&
 run_lean_limited bash verify.sh
 ```
 
-Use the same wrapper for each export and replay below. The verification script checks the source import graph, builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
+Use the same wrapper for each export and replay below. The verification script checks the source import graph, builds every local module with warnings as errors, checks the root imports, scans the proof sources for placeholders, checks the three [manuscript examples](paper/README.md#check-theorem-1-in-lean), audits axiom dependencies, and replays compiled project declarations in a new Lean kernel environment containing only the external imports.
 
 ## Cross-checks
 

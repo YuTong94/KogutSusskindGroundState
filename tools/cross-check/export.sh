@@ -14,7 +14,8 @@ lake --no-build query +KSVacuum:transImports >/dev/null
 lake --fail-fast build
 shopt -s globstar
 sha256sum lean-toolchain lakefile.toml lake-manifest.json KSVacuum.lean KSVacuum/**/*.lean \
-  tools/Audit.lean tools/KernelReplay.lean verify.sh tools/cross-check/* > "$work/sources.sha256"
+  paper/CheckPinnedGap.lean paper/CheckUniformGap.lean paper/theorem1/Threshold.lean \
+  tools/Audit.lean tools/GapDependencies.lean tools/KernelReplay.lean verify.sh tools/cross-check/* > "$work/sources.sha256"
 cp "$tools"/{ExportProject.lean,Strict.lean,roots.txt,nanoda.json} "$work/"
 cd "$work"
 lean -DwarningAsError=true -c ExportProject.c ExportProject.lean

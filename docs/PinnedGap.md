@@ -35,7 +35,7 @@ $$
 $$
 The Hilbert space consists of gauge-invariant states in product Haar $L^2$, with Haar probability on each link. The form domain requires a strong derivative along each one-parameter link rotation. The electric form sums the squared derivative norms. The potential $V$ sums $2-\operatorname{tr}U_p$ over the $N^2$ spatial plaquettes. There is no spin cutoff.
 
-The [grid](../KSVacuum/Grid.lean) first uses the largest $32m^j$ with $32m^{j+1}\le N$, or skips reduction if there is no such count. The floor rule permits unequal blocks. Each spatial reduction averages parallel transports with [tent weights](../KSVacuum/Average.lean). In the pin it sends the quaternion average $q$ to $q/h(|q|)$ with the $C^4$ denominator `Smoothing.profile` on the transition interval $[9/20,11/20]$. The two final straight windings give
+The [grid](../KSVacuum/Grid.lean) first uses the largest $32m^j$ with $32m^{j+1}\le N$, or skips reduction if there is no such count. [The two count cases](../KSVacuum/PhysicalPinnedPlan.lean) determine the initial step. The floor rule permits unequal blocks. Each spatial reduction averages parallel transports. [Grouping the samples by offset](../KSVacuum/PhysicalPinnedTent.lean) gives the product of two tent weights. The [matrix formula](../KSVacuum/PhysicalPinnedSpatial.lean) writes this sum with the floor knots and identifies the resulting pointwise multiplier in the operator. In the pin it sends the quaternion average $q$ to $q/h(|q|)$ with the $C^4$ denominator `Smoothing.profile` on the transition interval $[9/20,11/20]$. The two final straight windings give
 $$
   P_N=2\bigl(|Y_1-1|^2+|Y_2-1|^2\bigr).
 $$
@@ -58,11 +58,30 @@ The [resolution](../KSVacuum/WeakGaussianBasis.lean) is a complete Hilbert basis
 
 The [operator graph](../KSVacuum/PhysicalPinnedGraph.lean) consists exactly of pairs $(v,y)$ with $v$ in the form domain and $q(a,v)=\langle a,y\rangle$ for every form test $a$. This also proves independence of the chosen resolution. The operator is [self-adjoint and closed](../KSVacuum/PhysicalPinnedAdjoint.lean). It has [compact resolvent](../KSVacuum/PhysicalPinnedCompact.lean), and the [entire spectrum](../KSVacuum/PhysicalPinnedSpectrum.lean) consists of the listed levels.
 
+[The lowest two spectral points](../KSVacuum/PhysicalPinnedDistance.lean) are $E_0$ and $E_1$. The distance in $\mathbb C$ from $E_0$ to the spectrum with $E_0$ removed equals $E_1-E_0$.
+
 The [ground eigenspace](../KSVacuum/PhysicalPinnedSimple.lean) is the complex line through $b_0$. For $r=|z-E_0|$ with $0<r<\gamma$, the [resolvent estimate](../KSVacuum/PhysicalPinnedIsolation.lean) gives
 $$
   \|(z-\mathcal L_{x,u})^{-1}\| \le \frac{1}{\min(r,\gamma-r)}.
 $$
 [OperatorGap](../KSVacuum/PhysicalPinnedOperatorGap.lean) collects these conclusions. The [energy excess inequality](../KSVacuum/WeakGaussianVacuum.lean) also bounds the squared distance of a form-domain state to the ground line by its excess energy divided by $\gamma$.
+
+## Product spins and the operator domain
+
+The [operator identification](../KSVacuum/PhysicalPinnedRealization.lean) uses the product Peter–Weyl basis for Haar $L^2$. The *states* are gauge invariant. The [testing modes](../KSVacuum/PhysicalPinnedSpin.lean) range over the whole product basis. Write $c_i(v)$ for a coefficient, $j_e$ for the spin of mode $i$ on link $e$, and $W=(2N^2 V+uP_N)/x$ for the [bounded multiplier](../KSVacuum/PhysicalPinnedSum.lean). Then
+$$
+ d_i=\sum_e j_e(j_e+1),\qquad
+ (v,y)\in\operatorname{graph}(\mathcal L_{x,u})
+ \iff
+ \forall i,\quad c_i(y)=\frac x2 d_i c_i(v)+c_i(Wv).
+$$
+
+For the [form domain](../KSVacuum/PhysicalPinnedFirstMoment.lean) the partial sums of $d_i|c_i(v)|^2$ must be bounded. For the [operator domain](../KSVacuum/PhysicalPinnedMoments.lean) the weight is $d_i^2$. Each condition is necessary and sufficient. A partial sum includes all tensor modes with $2j_e\le n$ on every link, and the test runs over every $n$. The [domain is common](../KSVacuum/PhysicalPinnedPW.lean) to the whole path.
+
+Two limits make the absence of a spin cutoff explicit. Write $\Pi_n$ for the invariant spin projection.
+
+* Finite-spin *inputs* form an [operator core](../KSVacuum/PhysicalPinnedCore.lean). The closure of the graph on those inputs gives the whole graph. Here $W$ acts without any projection on its output.
+* The [finite compressions](../KSVacuum/PhysicalPinnedCompression.lean) project the output as well. For a physical vector $v$, $\Pi_n\mathcal L_{x,u}\Pi_n v$ converges in norm to $y$ exactly when $(v,y)$ belongs to the full graph. This is a statement about convergence on individual vectors.
 
 ## Matrix coordinates
 
@@ -72,7 +91,7 @@ A smoothed winding matrix $Y$ can be nonunitary. The [matrix pin](../KSVacuum/We
 
 ## Reproduce the checks
 
-Run [the full verification](../README.md#build-and-verify) and the [expanded statement check](../paper/README.md#the-preparation-path) from the project root. To trace project dependencies of the gap theorems, use the same memory wrapper.
+Run [the full verification](../README.md#build-and-verify) from the project root. This includes the [expanded statement check](../paper/README.md#the-preparation-path). To trace project dependencies of the gap theorems, use the same memory wrapper.
 
 ```bash
 lake --no-build query +KSVacuum:transImports >/dev/null &&

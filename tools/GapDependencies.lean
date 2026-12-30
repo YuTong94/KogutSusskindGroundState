@@ -29,6 +29,14 @@ run_cmd do
     `KSVacuum.Weak.Gaussian.Micro.microscopic_action,
     `KSVacuum.Physical.small_count,
     `KSVacuum.Physical.FixedBox.Resolution.graph_iff,
+    `KSVacuum.Physical.FixedBox.Casimir.coefficient_equation,
+    `KSVacuum.Physical.FixedBox.Casimir.operator_moment,
+    `KSVacuum.Physical.FixedBox.Casimir.form_domain,
+    `KSVacuum.Physical.FixedBox.Casimir.graph_limit,
+    `KSVacuum.Physical.FixedBox.Resolution.spectral_distance,
+    `KSVacuum.Physical.FixedBox.Spatial.action_ae,
+    `KSVacuum.Physical.FixedBox.Spatial.tent_average,
+    `KSVacuum.Physical.FixedBox.Casimir.spin_energy,
     `KSVacuum.Physical.EnergyBasis.compact_resolvent,
     `KSVacuum.Physical.FixedBox.Fundamental.matrixEnergy_eq]
   for root in roots do

@@ -1,8 +1,8 @@
-# A uniform spectral gap and quantum vacuum preparation
+# A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions
 
-[Read the paper](UniformGap.pdf) · [Single-file LaTeX source](UniformGap.tex) · [Build and verification](../README.md#build-and-verify) · [Manuscript archive](archive/2026-12-30/README.md)
+[Read the paper](UniformGap.pdf) · [Single-file LaTeX source](UniformGap.tex) · [How to cite](../README.md#how-to-cite) · [Build and verification](../README.md#build-and-verify) · [Manuscript archive](archive/2026-12-30/README.md)
 
-The paper treats pure SU(2) lattice gauge theory on a periodic square in continuous time. It uses even $N\ge4$ intervals per side and $x=g^2 L$. The spectral statements are for the gauge-invariant subspace with all link representations allowed.
+The paper treats pure SU(2) Yang–Mills theory on a periodic square lattice in continuous time. It uses even $N\ge4$ intervals per side and $x=g^2 L$. The spectral statements are for the gauge-invariant subspace with all link representations allowed.
 
 | Result | Where to find the proof | Verification |
 | --- | --- | --- |

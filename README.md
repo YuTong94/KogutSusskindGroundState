@@ -1,6 +1,6 @@
-# A uniform spectral gap and quantum vacuum preparation in SU(2) lattice gauge theory in 2+1 dimensions
+# A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions
 
-[Read the paper (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [Lean proof inventory](docs/Progress.md) · [Paper and verification guide](paper/README.md) · [Pinned and unpinning gaps](docs/PinnedGap.md)
+[Read the paper (PDF)](paper/UniformGap.pdf) · [LaTeX source](paper/UniformGap.tex) · [How to cite](#how-to-cite) · [Lean proof inventory](docs/Progress.md) · [Paper and verification guide](paper/README.md) · [Pinned and unpinning gaps](docs/PinnedGap.md)
 
 [Theorem 1, formalized in Lean](KSVacuum/PhysicalUniformGap.lean), states that **the spectral gap stays bounded away from zero as the lattice spacing tends to zero at fixed physical volume**. The result applies to the unmodified Kogut–Susskind Hamiltonian on a periodic square with continuous time and no cutoff on the link representations.
 
@@ -16,6 +16,22 @@ At fixed $g^2$ and $L$, the same lower bound $g^2\gamma(x,x)$ in physical energy
 The proof compares the gauge fields on two opposite slices of a Euclidean time circle. It first joins two independently drawn fields on a coarse lattice, then controls the cost of restoring the finer links. Sections 2–4 explain how this comparison gives a spectral gap. Sections 5–9 prove the short-distance estimates used in the comparison.
 
 **Theorem 2** gives a [uniform gap along the preparation path](#the-pinned-gap-and-vacuum-preparation), including arbitrarily small positive boxes with the pin on. **Theorem 3** uses this gap to prepare the vacuum with gate complexity polynomial in $N$ and $\log(1/\varepsilon)$ at fixed polynomial-time computable $X=g^2L>0$. Lean checks the spectral results. Sections 14–16 give the circuit proof in prose.
+
+## How to cite
+
+Yu Tong. [*A Uniform Finite-Volume Spectral Gap for SU(2) Yang–Mills Theory in 2+1 Dimensions*](paper/UniformGap.pdf). Manuscript, 2026.
+
+```bibtex
+@misc{Tong2026UniformGap,
+  author = {Tong, Yu},
+  title  = {{A Uniform Finite-Volume Spectral Gap for SU(2) Yang--Mills Theory in 2+1 Dimensions}},
+  year   = {2026},
+  note   = {Manuscript},
+  url    = {https://github.com/YuTong94/KogutSusskindGroundState/blob/main/paper/UniformGap.pdf}
+}
+```
+
+If you cite the Lean formalization, include the commit you used. Run `git rev-parse HEAD` in your checkout to get its full identifier. The paper cites [proof revision `6d35c5e`](https://github.com/YuTong94/KogutSusskindGroundState/tree/6d35c5eaeecb4fc881ac6a1551f310dc5f74f6b8).
 
 ## Lean formalization
 
